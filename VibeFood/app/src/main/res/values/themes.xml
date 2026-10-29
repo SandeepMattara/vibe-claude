@@ -1,0 +1,7 @@
+<resources>
+    <style name="Theme.VibeFood" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FBF7F2</item>
+        <item name="android:statusBarColor">#FBF7F2</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

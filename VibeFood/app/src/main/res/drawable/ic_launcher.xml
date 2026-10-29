@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icon đơn giản: ghim vị trí trắng trên nền đỏ gạch -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="48" android:viewportHeight="48">
+    <path android:fillColor="#B83A22" android:pathData="M24,0a24,24 0 1,0 0.001,0z" />
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M24,10c-5.5,0 -10,4.5 -10,10c0,7.5 10,18 10,18s10,-10.5 10,-18c0,-5.5 -4.5,-10 -10,-10zM24,24a4,4 0 1,1 0.001,0z" />
+</vector>
