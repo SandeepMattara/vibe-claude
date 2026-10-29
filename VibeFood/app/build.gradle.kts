@@ -69,4 +69,6 @@ dependencies {
     implementation(libs.kotlinx.coroutines.play.services)
     implementation(libs.okhttp)
     implementation(libs.playservices.location)
+    // Play services kéo Fragment cũ; registerForActivityResult cần Fragment >= 1.3
+    implementation(libs.androidx.fragment.ktx)
 }
