@@ -54,6 +54,8 @@ class SummaryViewModel(private val hub: NotificationHubApp) : ViewModel() {
     /** Tăng sau mỗi lần tóm tắt xong để đọc lại cache. */
     private val refresh = MutableStateFlow(0)
     private var batches: List<ConversationBatch> = emptyList()
+    /** Tin đang dùng cho màn Tóm tắt (đã áp mốc Xoá), để soạn câu hỏi "Hỏi sâu". */
+    private var items: List<NotificationEntity> = emptyList()
 
     val loading = MutableStateFlow(false)
     /** Tiến độ (số lô xong, tổng số lô) khi đang tóm tắt. */
@@ -66,7 +68,8 @@ class SummaryViewModel(private val hub: NotificationHubApp) : ViewModel() {
     val state: StateFlow<SummaryUiState> =
         combine(hub.notifications.observeAll(), hub.settings.settings, unreadOnly, query, refresh) { stored, settings, onlyUnread, q, _ ->
             // Sau khi bấm "Xoá": chỉ dùng tin đến sau mốc, tin cũ vẫn nằm trong DB tới khi hết hạn lưu
-            val all = stored.filter { it.postTime > settings.summaryClearedAt }
+            val all = stored.filter { it.postTime > settings.summaryClearedAt && it.packageName in settings.allowlist }
+            items = all
             // Tóm tắt luôn tính trên TẤT CẢ tin (cả đã đọc) để đọc xong/thoát ra không bị mất;
             // "Chỉ chưa đọc" và lọc tên chỉ ảnh hưởng phần hiển thị.
             val built = SummaryInputBuilder.build(all, settings.allowlist, unreadOnly = false)
@@ -80,6 +83,9 @@ class SummaryViewModel(private val hub: NotificationHubApp) : ViewModel() {
     fun setUnreadOnly(value: Boolean) { unreadOnly.value = value }
     fun setQuery(value: String) { query.value = value }
     fun dismissError() { error.value = null }
+
+    fun messagesOf(packageName: String, title: String? = null): List<NotificationEntity> =
+        items.filter { it.packageName == packageName && (title == null || it.title == title) }
 
     /** Bắt đầu kỳ tóm tắt mới: lần sau không dùng lại tin đã có trước thời điểm này. */
     fun clearSummaries() {

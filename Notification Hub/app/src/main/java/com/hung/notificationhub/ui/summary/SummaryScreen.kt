@@ -2,6 +2,15 @@ package com.hung.notificationhub.ui.summary
 
 import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.rememberCoroutineScope
+import com.hung.notificationhub.util.AiApp
+import com.hung.notificationhub.util.AiAppSharer
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -68,8 +77,16 @@ fun SummaryScreen(
     val startedAt by vm.startedAt.collectAsStateWithLifecycle()
     val status by vm.status.collectAsStateWithLifecycle()
     var confirmClear by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val aiApps = remember { AiAppSharer.installed(context) }
+    val snackbar = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    fun share(ai: AiApp, text: String) {
+        if (!AiAppSharer.share(context, ai, text)) scope.launch { snackbar.showSnackbar("Không mở được ${ai.label}") }
+    }
 
     Scaffold(
+        snackbarHost = { SnackbarHost(snackbar) },
         topBar = {
             TopAppBar(
                 title = { Text("Tóm tắt") },
@@ -127,7 +144,23 @@ fun SummaryScreen(
             if (state.apps.isEmpty()) {
                 item { Text(if (state.query.isBlank()) "Không có tin nào." else "Không có ai khớp \"${state.query}\".", Modifier.padding(24.dp)) }
             }
-            items(state.apps, key = { it.packageName }) { app -> AppCard(app) }
+            items(state.apps, key = { it.packageName }) { app ->
+                AppCard(
+                    app,
+                    aiApps = aiApps,
+                    onAskApp = { ai ->
+                        share(ai, AiAppSharer.promptForApp(context, app.appLabel, vm.messagesOf(app.packageName)))
+                    },
+                    onAskPerson = { person, ai ->
+                        share(
+                            ai,
+                            AiAppSharer.promptForConversation(
+                                context, app.appLabel, person.title, vm.messagesOf(app.packageName, person.title),
+                            ),
+                        )
+                    },
+                )
+            }
         }
     }
 
@@ -225,8 +258,30 @@ private fun LoadingStatus(progress: Pair<Int, Int>, startedAt: Long, status: Str
     }
 }
 
+/** Nút "Hỏi sâu": đẩy tin sang ChatGPT / Claude, điền sẵn trong ô chat. */
 @Composable
-private fun AppCard(app: AppSummary) {
+private fun AskAiButton(aiApps: List<AiApp>, onAsk: (AiApp) -> Unit) {
+    if (aiApps.isEmpty()) return
+    var open by remember { mutableStateOf(false) }
+    Box {
+        TextButton(onClick = { if (aiApps.size == 1) onAsk(aiApps.first()) else open = true }) {
+            Text(if (aiApps.size == 1) "Hỏi ${aiApps.first().label}" else "Hỏi sâu")
+        }
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            aiApps.forEach { ai ->
+                DropdownMenuItem(text = { Text("Hỏi ${ai.label}") }, onClick = { open = false; onAsk(ai) })
+            }
+        }
+    }
+}
+
+@Composable
+private fun AppCard(
+    app: AppSummary,
+    aiApps: List<AiApp>,
+    onAskApp: (AiApp) -> Unit,
+    onAskPerson: (PersonSummary, AiApp) -> Unit,
+) {
     val context = LocalContext.current
     val icon = remember(app.packageName) { context.hubApp.installedApps.iconOf(app.packageName) }
     Card(Modifier.fillMaxWidth()) {
@@ -234,7 +289,8 @@ private fun AppCard(app: AppSummary) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 AppIcon(icon, 28.dp)
                 Spacer(Modifier.width(8.dp))
-                Text(app.appLabel, style = MaterialTheme.typography.titleMedium)
+                Text(app.appLabel, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                AskAiButton(aiApps, onAskApp)
             }
             Text(
                 "Tổng ${app.total} · Đã đọc ${app.read} · Chưa đọc ${app.unread}",
@@ -244,7 +300,7 @@ private fun AppCard(app: AppSummary) {
             )
             app.people.forEachIndexed { i, person ->
                 if (i > 0) HorizontalDivider(Modifier.padding(vertical = 6.dp))
-                PersonRow(person)
+                PersonRow(person) { AskAiButton(aiApps) { ai -> onAskPerson(person, ai) } }
             }
             if (app.people.isEmpty()) {
                 Text("Không có tin chưa đọc.", style = MaterialTheme.typography.bodySmall)
@@ -254,7 +310,7 @@ private fun AppCard(app: AppSummary) {
 }
 
 @Composable
-private fun PersonRow(p: PersonSummary) {
+private fun PersonRow(p: PersonSummary, actions: @Composable () -> Unit) {
     Column(Modifier.padding(top = 4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(
@@ -285,5 +341,6 @@ private fun PersonRow(p: PersonSummary) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) { actions() }
     }
 }

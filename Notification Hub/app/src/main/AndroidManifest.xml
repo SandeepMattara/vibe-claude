@@ -17,6 +17,9 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
+        <!-- Để biết ChatGPT / Claude đã cài và gửi nội dung sang (nút "Hỏi sâu") -->
+        <package android:name="com.openai.chatgpt" />
+        <package android:name="com.anthropic.claude" />
     </queries>
 
     <application
