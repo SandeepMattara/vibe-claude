@@ -93,7 +93,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             repo.db.manual().all().collect { syncGeofences(it) }
         }
-        viewModelScope.launch { importInbox() }
+        viewModelScope.launch {
+            importInbox()
+            // Lần tìm tọa độ trước bị dừng (tắt app, cài lại…) → tự chạy tiếp phần còn lại
+            if (repo.isOnline()) geocodeMissing(quiet = true)
+        }
     }
 
     // ---------- Vị trí ----------
@@ -224,23 +228,49 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private fun key(name: String, address: String) = (name + "|" + address).normalizeVi().replace(Regex("[^a-z0-9|]"), "")
 
     /** Tìm tọa độ cho quán tự thêm chưa có (Nominatim giới hạn ~1 request/giây nên chạy tuần tự). */
-    fun geocodeMissing() {
+    /*
+     * Tìm tọa độ chạy tiếp được: mỗi quán tìm ra là lưu ngay vào DB, lần sau chỉ xử lý quán còn thiếu.
+     * Quán đã thử mà không ra (lúc đang có mạng) được ghi nhớ theo id + địa chỉ để lần sau bỏ qua;
+     * sửa địa chỉ thì tự được thử lại.
+     */
+    private val geoPrefs by lazy { app.getSharedPreferences("geocode", android.content.Context.MODE_PRIVATE) }
+    private fun geoKey(m: ManualPlace) = "${m.id}:${m.address.hashCode()}"
+    private fun failedKeys(): Set<String> = geoPrefs.getStringSet("failed", emptySet()).orEmpty()
+    private fun markFailed(m: ManualPlace) = geoPrefs.edit().putStringSet("failed", failedKeys() + geoKey(m)).apply()
+
+    /** Số quán đã thử mà không tìm được tọa độ (đang bị bỏ qua). */
+    val geocodeFailed = combine(repo.db.manual().all(), _geocoding) { list, _ ->
+        val failed = failedKeys()
+        list.count { it.lat == null && geoKey(it) in failed }
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, 0)
+
+    /** [retryFailed] = thử lại cả những quán lần trước không tìm được. */
+    fun geocodeMissing(retryFailed: Boolean = false, quiet: Boolean = false) {
         if (geocodeJob?.isActive == true) return
+        if (retryFailed) geoPrefs.edit().remove("failed").apply()
         geocodeJob = viewModelScope.launch {
-            val todo = repo.db.manual().allOnce().filter { it.lat == null && it.address.isNotBlank() }
+            val failed = failedKeys()
+            val todo = repo.db.manual().allOnce()
+                .filter { it.lat == null && it.address.isNotBlank() && geoKey(it) !in failed }
+            if (todo.isEmpty()) { if (!quiet) toast("Không còn quán nào cần tìm tọa độ"); return@launch }
             var found = 0
-            todo.forEachIndexed { i, m ->
-                _geocoding.value = i to todo.size
-                val q = if (m.address.normalizeVi().contains("ho chi minh") || m.address.normalizeVi().contains("tp")) m.address
-                else "${m.address}, Hồ Chí Minh"
-                repo.geocode(q)?.let { g ->
-                    repo.db.manual().byId(m.id)?.let { cur -> repo.db.manual().update(cur.copy(lat = g.lat, lng = g.lng)) }
-                    found++
+            try {
+                for ((i, m) in todo.withIndex()) {
+                    if (!repo.isOnline()) { toast("Mất mạng — tạm dừng tìm tọa độ, lần sau chạy tiếp"); break }
+                    _geocoding.value = i to todo.size
+                    val q = if (m.address.normalizeVi().contains("ho chi minh") || m.address.normalizeVi().contains("tp")) m.address
+                    else "${m.address}, Hồ Chí Minh"
+                    val g = repo.geocode(q)
+                    if (g != null) {
+                        repo.db.manual().byId(m.id)?.let { cur -> repo.db.manual().update(cur.copy(lat = g.lat, lng = g.lng)) }
+                        found++
+                    } else if (repo.isOnline()) markFailed(m)
+                    delay(1100) // Nominatim giới hạn ~1 request/giây
                 }
-                delay(1100)
+            } finally {
+                _geocoding.value = null
             }
-            _geocoding.value = null
-            if (todo.isNotEmpty()) toast("Đã tìm được tọa độ cho $found/${todo.size} quán")
+            if (!quiet || found > 0) toast("Đã tìm được tọa độ cho $found/${todo.size} quán")
         }
     }
 

@@ -40,6 +40,7 @@ fun MyPlacesScreen(vm: MainViewModel) {
     var showAdd by remember { mutableStateOf(false) }
     var showImport by remember { mutableStateOf(false) }
     val geocoding by vm.geocoding.collectAsStateWithLifecycle()
+    val failed by vm.geocodeFailed.collectAsStateWithLifecycle()
     var detail by remember { mutableStateOf<PlaceItem?>(null) }
     val items = with(vm.repo) { list.map { (m, d) -> m.toItem(d) } }
 
@@ -59,8 +60,13 @@ fun MyPlacesScreen(vm: MainViewModel) {
                 item { InfoBox("Đang tìm tọa độ $done/$total quán…", "Dừng") { vm.stopGeocode() } }
             }
             val missing = items.count { it.lat == null }
-            if (geocoding == null && missing > 0) item {
-                InfoBox("$missing quán chưa có tọa độ", "Tìm tọa độ") { vm.geocodeMissing() }
+            if (geocoding == null && missing > failed) item {
+                InfoBox("${missing - failed} quán chưa có tọa độ", "Tìm tọa độ") { vm.geocodeMissing() }
+            }
+            if (geocoding == null && failed > 0) item {
+                InfoBox("$failed quán không tìm được tọa độ (sửa địa chỉ hoặc dùng vị trí hiện tại)", "Thử lại") {
+                    vm.geocodeMissing(retryFailed = true)
+                }
             }
             if (items.isEmpty()) item {
                 Text("Chưa có quán nào. Bấm + để thêm quán bạn biết mà các nguồn không có.", color = C.Sub, modifier = Modifier.padding(vertical = 24.dp))
