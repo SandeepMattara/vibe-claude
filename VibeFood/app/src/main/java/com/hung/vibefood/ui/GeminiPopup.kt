@@ -3,6 +3,10 @@ package com.hung.vibefood.ui
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -92,29 +96,70 @@ fun GeminiPopup(vm: MainViewModel, onDismiss: () -> Unit) {
             }
             GeminiBridge.status?.let { Text(it, fontSize = 12.sp, color = C.Sub) }
             error?.let { Text(it, fontSize = 13.sp, color = C.Accent) }
-            if (!GeminiBridge.isServiceEnabled(ctx)) TextButton(onClick = { askEnable = true }, contentPadding = PaddingValues(0.dp)) {
-                Text("Bật tự dán và tự gửi (tuỳ chọn)", fontSize = 12.sp, color = C.Sub)
-            }
+            AutoPasteRow(onNeedManual = { askEnable = true })
         }
     }
 
-    if (askEnable) AlertDialog(
-        onDismissRequest = { askEnable = false },
+    if (askEnable) AutoPasteDialog { askEnable = false }
+}
+
+
+/** Dòng kiểm tra quyền tự dán + nút Bật (thử tự bật bằng quyền WRITE_SECURE_SETTINGS như LeicaLook). */
+@Composable
+fun AutoPasteRow(onNeedManual: () -> Unit) {
+    val ctx = LocalContext.current
+    var enabled by remember { mutableStateOf(GeminiBridge.isServiceEnabled(ctx)) }
+    // Quay lại từ màn Cài đặt → kiểm tra lại
+    androidx.lifecycle.compose.LifecycleResumeEffect(Unit) {
+        enabled = GeminiBridge.isServiceEnabled(ctx)
+        onPauseOrDispose { }
+    }
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(if (enabled) C.NewBg else C.ManualBg)
+            .padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(if (enabled) "✓" else "!", color = if (enabled) C.NewFg else C.ManualFg, fontWeight = FontWeight.Bold)
+        Column(Modifier.weight(1f).padding(start = 10.dp)) {
+            Text("Tự dán & gửi vào Gemini", fontSize = 13.sp, fontWeight = FontWeight.SemiBold, color = C.Text)
+            Text(if (enabled) "Đang bật" else "Chưa bật — phải tự dán bằng tay", fontSize = 12.sp, color = C.Sub)
+        }
+        if (!enabled) TextButton(onClick = {
+            enabled = GeminiBridge.ensureEnabled(ctx)
+            if (!enabled) onNeedManual()
+        }) { Text("Bật", color = C.Accent, fontWeight = FontWeight.Bold) }
+    }
+}
+
+/** Hướng dẫn bật tay khi app chưa có quyền tự bật (kèm bước "cho phép cài đặt bị hạn chế" của Android 13+). */
+@Composable
+fun AutoPasteDialog(onDismiss: () -> Unit) {
+    val ctx = LocalContext.current
+    AlertDialog(
+        onDismissRequest = onDismiss,
         title = { Text("Bật tự dán và tự gửi?") },
         text = {
             Text(
                 "Để Quán Ngon tự dán câu hỏi vào Gemini rồi bấm Gửi, bạn cần bật dịch vụ \"Quán Ngon – tự dán và gửi vào Gemini\" một lần:\n\n" +
                     "Cài đặt → Trợ năng → Ứng dụng đã cài đặt → Quán Ngon Quanh Đây → Bật.\n\n" +
-                    "Dịch vụ chỉ hoạt động khoảng 40 giây sau khi bạn bấm Hỏi Gemini và chỉ với app Google; không lưu hay gửi đi nội dung màn hình. Bạn có thể tắt bất cứ lúc nào. Không bật thì bạn tự dán và tự gửi bằng tay.",
+                    "Nếu công tắc bị khóa (\"Cài đặt bị hạn chế\"): mở Thông tin ứng dụng → ⋮ → Cho phép cài đặt bị hạn chế, rồi bật lại.\n\n" +
+                    "Dịch vụ chỉ hoạt động khoảng 40 giây sau khi bạn bấm Hỏi Gemini và chỉ với app Google; không lưu hay gửi đi nội dung màn hình. Bạn có thể tắt bất cứ lúc nào.",
             )
         },
         confirmButton = {
             TextButton(onClick = {
-                askEnable = false
+                onDismiss()
                 runCatching { ctx.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
             }) { Text("Mở cài đặt Trợ năng", color = C.Accent) }
         },
-        dismissButton = { TextButton(onClick = { askEnable = false }) { Text("Để sau") } },
+        dismissButton = {
+            TextButton(onClick = {
+                onDismiss()
+                runCatching {
+                    ctx.startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, android.net.Uri.parse("package:${ctx.packageName}"))
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                }
+            }) { Text("Thông tin ứng dụng") }
+        },
     )
 }
-

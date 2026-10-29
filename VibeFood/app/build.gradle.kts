@@ -30,6 +30,15 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+    // File release tên Food.apk
+    applicationVariants.all {
+        val variant = this
+        outputs.all {
+            if (variant.buildType.name == "release") {
+                (this as com.android.build.gradle.internal.api.BaseVariantOutputImpl).outputFileName = "Food.apk"
+            }
+        }
+    }
     buildFeatures {
         compose = true
     }

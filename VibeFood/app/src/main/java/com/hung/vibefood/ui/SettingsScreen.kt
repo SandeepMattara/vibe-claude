@@ -147,6 +147,11 @@ fun SettingsScreen(vm: MainViewModel) {
         Text("Quét theo lưới điểm cách nhau 500 m khi đang có Wi‑Fi, để dùng offline sau.", fontSize = 12.sp, color = C.Sub)
         OutlinedButton(onClick = { vm.resetPrescan(); showPrescan = true }) { Text("Quét sẵn khu vực…", color = C.Text) }
 
+        Section("Gemini")
+        var askAuto by remember { mutableStateOf(false) }
+        AutoPasteRow(onNeedManual = { askAuto = true })
+        if (askAuto) AutoPasteDialog { askAuto = false }
+
         Section("Thông báo gần quán của tôi")
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("Báo khi vào bán kính 200 m của quán tự thêm (tối đa 100 quán, chạy cả khi offline)",

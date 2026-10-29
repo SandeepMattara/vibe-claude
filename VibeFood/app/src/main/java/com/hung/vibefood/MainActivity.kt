@@ -57,6 +57,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // Giống LeicaLook: tự bật lại dịch vụ Trợ năng của app nếu có quyền và Android đã tắt nó
+        com.hung.vibefood.ai.GeminiBridge.ensureEnabled(this)
         setContent {
             VibeTheme {
                 LaunchedEffect(Unit) {
