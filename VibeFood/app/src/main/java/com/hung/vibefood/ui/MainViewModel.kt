@@ -93,11 +93,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             repo.db.manual().all().collect { syncGeofences(it) }
         }
-        viewModelScope.launch {
-            importInbox()
-            // Lần tìm tọa độ trước bị dừng (tắt app, cài lại…) → tự chạy tiếp phần còn lại
-            if (repo.isOnline()) geocodeMissing(quiet = true)
-        }
+
     }
 
     // ---------- Vị trí ----------
@@ -393,5 +389,14 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun cleanupNow() = viewModelScope.launch {
         repo.cleanupOld(repo.settings.current().cleanupDays)
         refresh()
+    }
+
+    // Đặt cuối class: chạy sau khi mọi thuộc tính (geoPrefs…) đã khởi tạo xong
+    init {
+        viewModelScope.launch {
+            importInbox()
+            // Lần tìm tọa độ trước bị dừng (tắt app, cài lại…) → tự chạy tiếp phần còn lại
+            if (repo.isOnline()) geocodeMissing(quiet = true)
+        }
     }
 }
