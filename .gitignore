@@ -1,0 +1,25 @@
+# --- macOS / IDE ---
+.DS_Store
+.idea/
+*.iml
+.vscode/
+
+# --- Android / Gradle: file tự sinh, build ---
+.gradle/
+.kotlin/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+*.apk
+*.aab
+**/output/
+
+# --- Model AI nặng (>100 MB, giữ trên máy, không đưa lên GitHub) ---
+Leica App/Model/
+Leica App/LeicaLook/app/src/main/assets/models/
+
+# --- Tài liệu/ảnh tham khảo không commit ---
+Leica App/Bảng Màu Vivo/
+Leica App/Leica.rtf
