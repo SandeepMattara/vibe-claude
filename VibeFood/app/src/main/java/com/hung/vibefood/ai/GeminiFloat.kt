@@ -54,12 +54,13 @@ object GeminiFloat {
         cm.setPrimaryClip(ClipData.newPlainText("câu hỏi", text))
     }
 
-    fun openSession(): Boolean {
+    /** [openMic] = mở sẵn micro để nói thẳng với Gemini (không dán gì). */
+    fun openSession(openMic: Boolean = false): Boolean {
         val args = Bundle().apply {
             putLong("invocation_time_ms", SystemClock.elapsedRealtime())
             putInt("invocation_type", 1)
             putInt("invocation_phone_state", 1)
-            putBoolean("open_mic", false)
+            putBoolean("open_mic", openMic)
             putBoolean("request_assist_structure", false)       // không yêu cầu cấu trúc/ảnh chụp màn hình: câu hỏi sẽ được dán
             putBoolean("request_assist_screenshot", false)
         }

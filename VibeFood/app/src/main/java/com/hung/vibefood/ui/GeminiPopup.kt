@@ -1,21 +1,14 @@
 package com.hung.vibefood.ui
 
-import android.app.Activity
 import android.content.Intent
 import android.provider.Settings
-import android.speech.RecognizerIntent
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
@@ -23,7 +16,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -42,23 +34,27 @@ import androidx.compose.ui.unit.sp
 import com.hung.vibefood.ai.GeminiBridge
 import com.hung.vibefood.ai.GeminiFloat
 
-const val DEFAULT_GEMINI_QUERY = "Tìm quán ngon gần đây"
-
 /**
- * Popup hỏi Gemini: gõ hoặc nói câu hỏi → chép câu hỏi (kèm vị trí + quán đã lưu) vào clipboard
- * → bật thanh Gemini nổi của hệ thống; dịch vụ Trợ năng (nếu bật) tự dán và bấm Gửi.
- * Cách làm giống LeicaLook: Gemini tự lo mạng và trả lời ngay trên thanh nổi.
+ * Popup hỏi Gemini, cách làm giống LeicaLook (Gemini tự lo mạng, trả lời ngay trên thanh nổi):
+ * - Chưa chọn/nhập gì → mở Gemini nổi với micro bật sẵn, không dán gì, để tự nói.
+ * - Đã chọn/nhập → chép câu hỏi (kèm vị trí + quán đã lưu) vào clipboard, mở Gemini nổi;
+ *   dịch vụ Trợ năng (nếu bật) tự dán và bấm Gửi.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun GeminiPopup(vm: MainViewModel, onDismiss: () -> Unit) {
     val ctx = LocalContext.current
-    var query by remember { mutableStateOf(DEFAULT_GEMINI_QUERY) }
+    var query by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
     var askEnable by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { GeminiFloat.prewarm(ctx) }
 
     fun send(q: String) {
+        if (q.isBlank()) {
+            if (GeminiFloat.openSession(openMic = true)) onDismiss()
+            else error = "Không bật được Gemini nổi (cần app Google/Gemini là trợ lý mặc định)."
+            return
+        }
         GeminiFloat.copyToClipboard(ctx, vm.geminiPrompt(q))
         val auto = GeminiBridge.ensureEnabled(ctx)
         if (auto) GeminiBridge.arm()
@@ -71,47 +67,28 @@ fun GeminiPopup(vm: MainViewModel, onDismiss: () -> Unit) {
         }
     }
 
-    val voice = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { res ->
-        if (res.resultCode == Activity.RESULT_OK) {
-            res.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull()?.let { spoken ->
-                query = spoken
-                send(spoken) // nói xong là hỏi luôn
-            }
-        }
-    }
-
     ModalBottomSheet(onDismissRequest = onDismiss, containerColor = C.Bg) {
         Column(
             Modifier.padding(horizontal = 20.dp).padding(bottom = 20.dp).navigationBarsPadding(),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text("Hỏi Gemini", fontSize = 22.sp, fontWeight = FontWeight.Bold, color = C.Text)
-            Text("Gemini nhận kèm vị trí và các quán đã lưu quanh đây, trả lời ngay trên thanh nổi.", fontSize = 12.sp, color = C.Sub)
-            OutlinedTextField(query, { query = it }, label = { Text("Bạn muốn ăn gì?") }, modifier = Modifier.fillMaxWidth())
+            Text("Chọn hoặc gõ câu hỏi: app tự điền kèm vị trí và các quán đã lưu quanh đây. Để trống: mở Gemini để bạn tự nói.", fontSize = 12.sp, color = C.Sub)
+            OutlinedTextField(
+                query, { query = it }, label = { Text("Bạn muốn ăn gì?") },
+                placeholder = { Text("Để trống để nói trực tiếp với Gemini") }, modifier = Modifier.fillMaxWidth(),
+            )
             androidx.compose.foundation.lazy.LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(listOf("Ăn sáng gần đây", "Cafe yên tĩnh", "Quán nhậu ngon", "Món nước dưới 50k", "Ăn vặt buổi tối")) { s ->
-                    Pill(s, selected = query == s) { query = s }
+                items(listOf("Tìm quán ngon gần đây", "Ăn sáng gần đây", "Cafe yên tĩnh", "Quán nhậu ngon", "Món nước dưới 50k", "Ăn vặt buổi tối")) { s ->
+                    Pill(s, selected = query == s) { query = if (query == s) "" else s }
                 }
             }
-            Row {
-                OutlinedButton(
-                    onClick = {
-                        error = null
-                        runCatching {
-                            voice.launch(Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
-                                .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                                .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "vi-VN")
-                                .putExtra(RecognizerIntent.EXTRA_PROMPT, "Bạn muốn ăn gì?"))
-                        }.onFailure { error = "Máy không có dịch vụ nhận giọng nói" }
-                    },
-                    modifier = Modifier.weight(1f).height(52.dp), shape = RoundedCornerShape(14.dp),
-                ) { Text("🎤  Nói", color = C.Text, fontSize = 16.sp) }
-                Spacer(Modifier.width(10.dp))
-                Button(
-                    onClick = { error = null; send(query) },
-                    modifier = Modifier.weight(2f).height(52.dp), shape = RoundedCornerShape(14.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = C.Accent),
-                ) { Text("✦  Hỏi Gemini", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold) }
+            Button(
+                onClick = { error = null; send(query) },
+                modifier = Modifier.fillMaxWidth().height(52.dp), shape = RoundedCornerShape(14.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = C.Accent),
+            ) {
+                Text(if (query.isBlank()) "✦  Hỏi Gemini (nói)" else "✦  Hỏi Gemini", color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
             }
             GeminiBridge.status?.let { Text(it, fontSize = 12.sp, color = C.Sub) }
             error?.let { Text(it, fontSize = 13.sp, color = C.Accent) }
@@ -123,13 +100,19 @@ fun GeminiPopup(vm: MainViewModel, onDismiss: () -> Unit) {
 
     if (askEnable) AlertDialog(
         onDismissRequest = { askEnable = false },
-        title = { Text("Tự dán & gửi vào Gemini") },
-        text = { Text("Vào Cài đặt → Trợ năng → \"Quán Ngon – tự dán và gửi vào Gemini\" và bật lên. Dịch vụ chỉ hoạt động 40 giây sau khi bấm Hỏi Gemini, chỉ với app Google.") },
+        title = { Text("Bật tự dán và tự gửi?") },
+        text = {
+            Text(
+                "Để Quán Ngon tự dán câu hỏi vào Gemini rồi bấm Gửi, bạn cần bật dịch vụ \"Quán Ngon – tự dán và gửi vào Gemini\" một lần:\n\n" +
+                    "Cài đặt → Trợ năng → Ứng dụng đã cài đặt → Quán Ngon Quanh Đây → Bật.\n\n" +
+                    "Dịch vụ chỉ hoạt động khoảng 40 giây sau khi bạn bấm Hỏi Gemini và chỉ với app Google; không lưu hay gửi đi nội dung màn hình. Bạn có thể tắt bất cứ lúc nào. Không bật thì bạn tự dán và tự gửi bằng tay.",
+            )
+        },
         confirmButton = {
             TextButton(onClick = {
                 askEnable = false
                 runCatching { ctx.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-            }) { Text("Mở Cài đặt") }
+            }) { Text("Mở cài đặt Trợ năng", color = C.Accent) }
         },
         dismissButton = { TextButton(onClick = { askEnable = false }) { Text("Để sau") } },
     )
