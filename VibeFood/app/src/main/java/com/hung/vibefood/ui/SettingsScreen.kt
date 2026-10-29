@@ -1,6 +1,8 @@
 package com.hung.vibefood.ui
 
 import android.Manifest
+import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -103,6 +105,27 @@ fun SettingsScreen(vm: MainViewModel) {
         }
         Text(
             if (s.apiKey.isBlank()) "Để trống thì dùng key trong local.properties (nếu có)." else "Đang dùng key đã nhập.",
+            fontSize = 12.sp, color = C.Sub,
+        )
+        fun open(url: String) = runCatching {
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        }
+        OutlinedButton(onClick = { open("https://console.cloud.google.com/google/maps-apis/credentials") }, modifier = Modifier.fillMaxWidth()) {
+            Text("Lấy key (Google Cloud)", color = C.Text)
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = { open("https://console.cloud.google.com/apis/library/places.googleapis.com") }, modifier = Modifier.weight(1f)) {
+                Text("Bật Places (New)", color = C.Text, fontSize = 13.sp)
+            }
+            OutlinedButton(onClick = { open("https://console.cloud.google.com/apis/library/geocoding-backend.googleapis.com") }, modifier = Modifier.weight(1f)) {
+                Text("Bật Geocoding", color = C.Text, fontSize = 13.sp)
+            }
+        }
+        TextButton(onClick = { open("https://console.cloud.google.com/apis/api/places.googleapis.com/quotas") }) {
+            Text("Đặt quota Places (~30/ngày)")
+        }
+        Text(
+            "Khi giới hạn key theo Android app: package com.hung.vibefood, SHA-1 91:81:E7:48:FF:9C:F0:F8:AF:13:1F:D0:F3:CE:B1:58:40:72:AE:BD",
             fontSize = 12.sp, color = C.Sub,
         )
 
