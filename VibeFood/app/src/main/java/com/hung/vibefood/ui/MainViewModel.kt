@@ -5,6 +5,9 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.hung.vibefood.VibeFoodApp
 import com.hung.vibefood.data.AppSettings
+import com.hung.vibefood.data.Importer
+import com.hung.vibefood.util.normalizeVi
+import kotlinx.coroutines.delay
 import com.hung.vibefood.data.Categories
 import com.hung.vibefood.data.ManualPlace
 import com.hung.vibefood.data.PlaceEntity
@@ -66,6 +69,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             }.sortedBy { it.second ?: Double.MAX_VALUE }
         }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
+    /** Tiến trình tìm tọa độ hàng loạt cho quán tự thêm: (đã xử lý, tổng) hoặc null. */
+    private val _geocoding = MutableStateFlow<Pair<Int, Int>?>(null)
+    val geocoding = _geocoding.asStateFlow()
+    private var geocodeJob: Job? = null
+
     private val _prescan = MutableStateFlow(PrescanState())
     val prescan = _prescan.asStateFlow()
     private var prescanJob: Job? = null
@@ -80,6 +88,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             repo.db.manual().all().collect { syncGeofences(it) }
         }
+        viewModelScope.launch { importInbox() }
     }
 
     // ---------- Vị trí ----------
@@ -139,7 +148,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 when (outcome) {
                     is ScanOutcome.Done -> it.copy(
                         offline = false,
-                        message = "Đã quét ${outcome.requests} lượt, ${outcome.newPlaces} quán mới",
+                        message = "${outcome.newPlaces} quán mới — ${outcome.perSource}",
                     )
                     ScanOutcome.NearPrevious -> it.copy(
                         offline = false,
@@ -147,7 +156,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     )
                     is ScanOutcome.Offline -> it.copy(offline = true, message = "Không quét được (${outcome.reason}) — đang dùng dữ liệu offline")
                     ScanOutcome.LimitReached -> it.copy(message = "Đã hết ${s.dailyLimit} lượt hôm nay — chỉnh trong Cài đặt nếu cần")
-                    ScanOutcome.NoApiKey -> it.copy(offline = true, message = "Chưa có API key trong local.properties")
+                    ScanOutcome.NoProvider -> it.copy(message = "Chưa bật nguồn dữ liệu nào — vào Cài đặt")
                 }.copy(scanning = false)
             }
             refresh()
@@ -157,11 +166,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun consumeMessage() = _ui.update { it.copy(message = null) }
     fun toast(msg: String) = _ui.update { it.copy(message = msg) }
 
-    // ---------- Quán Google: yêu thích, ghi chú, điểm, loại ----------
+    // ---------- Quán từ API: yêu thích, ghi chú, điểm, loại ----------
 
-    suspend fun googlePlace(id: String): PlaceEntity? = repo.db.places().byId(id)
+    suspend fun apiPlace(id: String): PlaceEntity? = repo.db.places().byId(id)
 
-    fun updateGoogle(p: PlaceEntity) = viewModelScope.launch {
+    fun updateApiPlace(p: PlaceEntity) = viewModelScope.launch {
         repo.db.places().update(p)
         refresh()
     }
@@ -184,6 +193,63 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         toast("Đã gắn vị trí hiện tại cho ${p.name}")
     }
 
+    // ---------- Nhập hàng loạt từ text / JSON ----------
+
+    /** Lưu các quán nhận dạng được, bỏ quán trùng tên + địa chỉ. Trả về số quán đã thêm. */
+    suspend fun importDrafts(drafts: List<Importer.Draft>, geocode: Boolean): Int {
+        val existing = repo.db.manual().allOnce().map { key(it.name, it.address) }.toMutableSet()
+        val now = System.currentTimeMillis()
+        var added = 0
+        drafts.forEachIndexed { i, d ->
+            if (!existing.add(key(d.name, d.address))) return@forEachIndexed
+            // createdAt lệch nhau để giữ đúng thứ tự trong danh sách gốc
+            repo.db.manual().insert(with(Importer) { d.toManual(now - i) })
+            added++
+        }
+        if (geocode) geocodeMissing()
+        return added
+    }
+
+    private fun key(name: String, address: String) = (name + "|" + address).normalizeVi().replace(Regex("[^a-z0-9|]"), "")
+
+    /** Tìm tọa độ cho quán tự thêm chưa có (Nominatim giới hạn ~1 request/giây nên chạy tuần tự). */
+    fun geocodeMissing() {
+        if (geocodeJob?.isActive == true) return
+        geocodeJob = viewModelScope.launch {
+            val todo = repo.db.manual().allOnce().filter { it.lat == null && it.address.isNotBlank() }
+            var found = 0
+            todo.forEachIndexed { i, m ->
+                _geocoding.value = i to todo.size
+                val q = if (m.address.normalizeVi().contains("ho chi minh") || m.address.normalizeVi().contains("tp")) m.address
+                else "${m.address}, Hồ Chí Minh"
+                repo.geocode(q)?.let { g ->
+                    repo.db.manual().byId(m.id)?.let { cur -> repo.db.manual().update(cur.copy(lat = g.lat, lng = g.lng)) }
+                    found++
+                }
+                delay(1100)
+            }
+            _geocoding.value = null
+            if (todo.isNotEmpty()) toast("Đã tìm được tọa độ cho $found/${todo.size} quán")
+        }
+    }
+
+    fun stopGeocode() { geocodeJob?.cancel(); _geocoding.value = null }
+
+    /** File .json/.txt đặt vào thư mục import của app (qua adb) sẽ được tự nhập khi mở app. */
+    private suspend fun importInbox() {
+        val dir = java.io.File(getApplication<Application>().filesDir, "import")
+        val files = dir.listFiles()?.filter { it.isFile } ?: return
+        var total = 0
+        for (f in files) {
+            total += importDrafts(Importer.parse(f.readText()), geocode = false)
+            f.delete()
+        }
+        if (files.isNotEmpty()) {
+            toast("Đã nhập $total quán từ file")
+            geocodeMissing()
+        }
+    }
+
     // ---------- Quét sẵn khu vực ----------
 
     fun prescanPoints(center: LatLng, areaM: Int) = Geo.grid(center.lat, center.lng, areaM.toDouble())
@@ -201,19 +267,18 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         prescanJob = viewModelScope.launch {
             _prescan.value = PrescanState(running = true, total = total)
             val cats = repo.settings.current().categories
+            val providers = repo.providers(repo.settings.current())
             try {
                 for ((lat, lng) in points) for (c in categories) {
                     if (!isActive) return@launch
-                    val n = try {
-                        repo.scanOne(c, lat, lng, radius, cats)
-                    } catch (e: Exception) {
-                        // Không tự thử lại: dừng luôn để không đốt quota
-                        _prescan.update { it.copy(running = false, error = e.message ?: "Lỗi mạng") }
+                    val r = repo.scanOne(c, lat, lng, radius, cats, providers)
+                    repo.settings.addRequests(1)
+                    if (!r.anyOk) {
+                        // Mọi nguồn đều lỗi: dừng luôn, không tự thử lại
+                        _prescan.update { it.copy(running = false, error = "Lỗi: ${r.perSource}") }
                         return@launch
-                    } finally {
-                        repo.settings.addRequests(1)
                     }
-                    _prescan.update { it.copy(done = it.done + 1, newPlaces = it.newPlaces + n) }
+                    _prescan.update { it.copy(done = it.done + 1, newPlaces = it.newPlaces + r.newPlaces) }
                 }
             } finally {
                 _prescan.update { it.copy(running = false) }

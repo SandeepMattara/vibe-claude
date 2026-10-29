@@ -183,7 +183,7 @@ fun PlaceDetailSheet(vm: MainViewModel, item: PlaceItem, onDismiss: () -> Unit) 
     var confirmDelete by remember { mutableStateOf(false) }
 
     LaunchedEffect(item.key) {
-        if (item.source == Source.GOOGLE) google = vm.googlePlace(item.key)
+        if (item.source != Source.MANUAL) google = vm.apiPlace(item.key)
         else manual = vm.manualPlace(item.key.toLong())
     }
 
@@ -194,14 +194,14 @@ fun PlaceDetailSheet(vm: MainViewModel, item: PlaceItem, onDismiss: () -> Unit) 
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(item.name, fontSize = 20.sp, fontWeight = FontWeight.Bold, color = C.Text, modifier = Modifier.weight(1f))
-                if (item.source == Source.GOOGLE) google?.let { g ->
-                    IconButton(onClick = { google = g.copy(isFavorite = !g.isFavorite).also(vm::updateGoogle) }) {
+                if (item.source != Source.MANUAL) google?.let { g ->
+                    IconButton(onClick = { google = g.copy(isFavorite = !g.isFavorite).also(vm::updateApiPlace) }) {
                         Icon(Icons.Filled.Star, "Yêu thích", tint = if (g.isFavorite) C.Star else C.ChipBorder)
                     }
                 }
             }
             Row(verticalAlignment = Alignment.CenterVertically) {
-                SourceTag(item.source)
+                SourceTag(item)
                 Text("  ${item.address}", fontSize = 13.sp, color = C.Sub)
             }
             if (item.distance != null) Text("Cách ${Geo.formatDistance(item.distance)}", fontSize = 13.sp, color = C.Sub)
@@ -221,7 +221,7 @@ fun PlaceDetailSheet(vm: MainViewModel, item: PlaceItem, onDismiss: () -> Unit) 
                 var note by remember(g.placeId) { mutableStateOf(g.myNote.orEmpty()) }
                 var cat by remember(g.placeId) { mutableStateOf(g.category) }
                 Text("Điểm của tôi", fontSize = 13.sp, color = C.Sub)
-                ScoreRow(g.myScore) { google = g.copy(myScore = it).also(vm::updateGoogle) }
+                ScoreRow(g.myScore) { google = g.copy(myScore = it).also(vm::updateApiPlace) }
                 OutlinedTextField(note, { note = it }, label = { Text("Ghi chú của tôi") }, modifier = Modifier.fillMaxWidth())
                 CategoryPicker(settings.categories, cat) { cat = it }
                 TextButton(onClick = {
@@ -230,7 +230,7 @@ fun PlaceDetailSheet(vm: MainViewModel, item: PlaceItem, onDismiss: () -> Unit) 
                         myNote = note.trim().ifBlank { null },
                         category = edited,
                         categoryEdited = g.categoryEdited || edited != g.category,
-                    ).also(vm::updateGoogle)
+                    ).also(vm::updateApiPlace)
                     vm.toast("Đã lưu")
                 }) { Text("Lưu ghi chú & loại", fontWeight = FontWeight.Bold) }
             }

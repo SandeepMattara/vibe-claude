@@ -5,6 +5,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -37,6 +38,8 @@ fun MyPlacesScreen(vm: MainViewModel) {
     val list by vm.myPlaces.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var showAdd by remember { mutableStateOf(false) }
+    var showImport by remember { mutableStateOf(false) }
+    val geocoding by vm.geocoding.collectAsStateWithLifecycle()
     var detail by remember { mutableStateOf<PlaceItem?>(null) }
     val items = with(vm.repo) { list.map { (m, d) -> m.toItem(d) } }
 
@@ -45,10 +48,22 @@ fun MyPlacesScreen(vm: MainViewModel) {
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 100.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            item { Text("Quán của tôi", fontSize = 26.sp, fontWeight = FontWeight.Bold, color = C.Text) }
+            item {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("Quán của tôi", fontSize = 26.sp, fontWeight = FontWeight.Bold, color = C.Text, modifier = Modifier.weight(1f))
+                    Pill("Nhập từ text", selected = false) { showImport = true }
+                }
+            }
             item { Text("${items.size} quán tự thêm · gần nhất trước", fontSize = 12.sp, color = C.Sub) }
+            geocoding?.let { (done, total) ->
+                item { InfoBox("Đang tìm tọa độ $done/$total quán…", "Dừng") { vm.stopGeocode() } }
+            }
+            val missing = items.count { it.lat == null }
+            if (geocoding == null && missing > 0) item {
+                InfoBox("$missing quán chưa có tọa độ", "Tìm tọa độ") { vm.geocodeMissing() }
+            }
             if (items.isEmpty()) item {
-                Text("Chưa có quán nào. Bấm + để thêm quán Google không hiển thị.", color = C.Sub, modifier = Modifier.padding(vertical = 24.dp))
+                Text("Chưa có quán nào. Bấm + để thêm quán bạn biết mà các nguồn không có.", color = C.Sub, modifier = Modifier.padding(vertical = 24.dp))
             }
             items(items, key = { it.key }) { p ->
                 PlaceCard(p, onClick = { Intents.navigate(context, p) }, onLongClick = { detail = p })
@@ -61,5 +76,6 @@ fun MyPlacesScreen(vm: MainViewModel) {
         ) { Icon(Icons.Filled.Add, "Thêm quán", tint = Color.White) }
     }
     if (showAdd) ManualPlaceDialog(vm, null) { showAdd = false }
+    if (showImport) ImportDialog(vm) { showImport = false }
     detail?.let { PlaceDetailSheet(vm, it) { detail = null } }
 }

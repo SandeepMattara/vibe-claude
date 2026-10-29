@@ -5,7 +5,6 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 import com.hung.vibefood.data.PlaceItem
-import com.hung.vibefood.data.Source
 
 object Intents {
     /** Chỉ đường: theo tọa độ, hoặc theo chuỗi địa chỉ nếu quán chưa có tọa độ. */
@@ -22,8 +21,10 @@ object Intents {
     }
 
     fun openInMaps(context: Context, p: PlaceItem) {
-        val url = if (p.source == Source.GOOGLE)
-            "https://www.google.com/maps/search/?api=1&query=Google&query_place_id=${p.key}"
+        // Quán có id Google Maps (từ Apify) thì mở đúng trang quán; còn lại tìm theo tọa độ/địa chỉ
+        val gmapsId = p.externalIds.firstOrNull { it.startsWith("gmaps:") }?.removePrefix("gmaps:")
+        val url = if (gmapsId != null)
+            "https://www.google.com/maps/search/?api=1&query=${Uri.encode(p.name)}&query_place_id=$gmapsId"
         else "https://www.google.com/maps/search/?api=1&query=" +
             (if (p.lat != null) "${p.lat},${p.lng}" else Uri.encode(p.address))
         start(context, Intent(Intent.ACTION_VIEW, Uri.parse(url)))

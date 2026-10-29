@@ -1,11 +1,13 @@
 package com.hung.vibefood.data
 
-enum class Source(val label: String) { GOOGLE("Google"), MANUAL("Tự thêm") }
+enum class Source { API, MANUAL }
 
-/** Model hiển thị chung cho cả quán Google và quán tự thêm. */
+/** Model hiển thị chung cho quán lấy từ API và quán tự thêm — cùng một format. */
 data class PlaceItem(
     val source: Source,
-    /** place_id (Google) hoặc id dạng chuỗi (tự thêm). */
+    /** "Tự thêm" hoặc tên các nguồn, ví dụ "OSM · TomTom". */
+    val sourceLabel: String,
+    /** place_id (quán API) hoặc id dạng chuỗi (tự thêm). */
     val key: String,
     val name: String,
     val category: String,
@@ -24,4 +26,5 @@ data class PlaceItem(
     val isNew: Boolean = false,
     val lastUpdated: Long? = null,
     val sortScore: Double = 0.0,
+    val externalIds: List<String> = emptyList(),
 )

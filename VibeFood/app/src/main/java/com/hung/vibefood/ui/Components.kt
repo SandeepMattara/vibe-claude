@@ -44,8 +44,8 @@ fun Tag(text: String, bg: Color, fg: Color) {
 }
 
 @Composable
-fun SourceTag(source: Source) = when (source) {
-    Source.GOOGLE -> Tag("Google", C.GoogleBg, C.GoogleFg)
+fun SourceTag(p: PlaceItem) = when (p.source) {
+    Source.API -> Tag(p.sourceLabel, C.GoogleBg, C.GoogleFg)
     Source.MANUAL -> Tag("Tự thêm", C.ManualBg, C.ManualFg)
 }
 
@@ -82,7 +82,7 @@ fun PlaceCard(p: PlaceItem, onClick: () -> Unit, onLongClick: () -> Unit) {
         }
         Spacer(Modifier.height(6.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            SourceTag(p.source)
+            SourceTag(p)
             Spacer(Modifier.width(8.dp))
             Text(
                 buildAnnotatedString {
@@ -94,10 +94,15 @@ fun PlaceCard(p: PlaceItem, onClick: () -> Unit, onLongClick: () -> Unit) {
         }
         Spacer(Modifier.height(6.dp))
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            if (p.source == Source.GOOGLE) {
-                Icon(Icons.Filled.Star, null, tint = C.Star, modifier = Modifier.size(16.dp))
-                Text(p.ratingText, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = C.Text)
-                Text("(${p.ratingCount ?: 0})", fontSize = 13.sp, color = C.Sub)
+            if (p.source == Source.API) {
+                // Cùng format với quán tự thêm; có rating (từ Google Maps qua Apify) thì hiện thêm
+                if (p.rating != null) {
+                    Icon(Icons.Filled.Star, null, tint = C.Star, modifier = Modifier.size(16.dp))
+                    Text(p.ratingText, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = C.Text)
+                    Text("(${p.ratingCount ?: 0})", fontSize = 13.sp, color = C.Sub)
+                }
+                p.myScore?.let { Text("Điểm của tôi: $it/5", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = C.Sub2) }
+                if (p.rating == null && p.myScore == null) Text("Chưa có đánh giá", fontSize = 13.sp, color = C.Sub)
                 Spacer(Modifier.weight(1f))
                 p.lastUpdated?.let { Text(daysAgo(it), fontSize = 12.sp, color = C.Sub) }
             } else {

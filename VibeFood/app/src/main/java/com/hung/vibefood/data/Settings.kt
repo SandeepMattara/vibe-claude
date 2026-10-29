@@ -23,7 +23,13 @@ data class AppSettings(
     val cleanupDays: Int = 0,
     val geofenceEnabled: Boolean = false,
     val dailyLimit: Int = 30,
-    val apiKey: String = "",
+    val osmEnabled: Boolean = true,
+    val geoapifyKey: String = "",
+    val tomtomKey: String = "",
+    val foursquareKey: String = "",
+    val apifyToken: String = "",
+    /** Apify chậm (30–90 giây) và tốn credit → mặc định tắt dù đã có token. */
+    val apifyEnabled: Boolean = false,
 )
 
 class SettingsRepo(private val context: Context) {
@@ -35,7 +41,12 @@ class SettingsRepo(private val context: Context) {
         val cleanup = intPreferencesKey("cleanup_days")
         val geofence = booleanPreferencesKey("geofence")
         val dailyLimit = intPreferencesKey("daily_limit")
-        val apiKey = stringPreferencesKey("api_key")
+        val osm = booleanPreferencesKey("osm_enabled")
+        val geoapify = stringPreferencesKey("geoapify_key")
+        val tomtom = stringPreferencesKey("tomtom_key")
+        val foursquare = stringPreferencesKey("foursquare_key")
+        val apify = stringPreferencesKey("apify_token")
+        val apifyOn = booleanPreferencesKey("apify_enabled")
         val countDate = stringPreferencesKey("count_date")
         val count = intPreferencesKey("count")
     }
@@ -49,7 +60,12 @@ class SettingsRepo(private val context: Context) {
             cleanupDays = p[K.cleanup] ?: 0,
             geofenceEnabled = p[K.geofence] ?: false,
             dailyLimit = p[K.dailyLimit] ?: 30,
-            apiKey = p[K.apiKey] ?: "",
+            osmEnabled = p[K.osm] ?: true,
+            geoapifyKey = p[K.geoapify] ?: "",
+            tomtomKey = p[K.tomtom] ?: "",
+            foursquareKey = p[K.foursquare] ?: "",
+            apifyToken = p[K.apify] ?: "",
+            apifyEnabled = p[K.apifyOn] ?: false,
         )
     }
 
@@ -78,7 +94,12 @@ class SettingsRepo(private val context: Context) {
             p[K.cleanup] = s.cleanupDays
             p[K.geofence] = s.geofenceEnabled
             p[K.dailyLimit] = s.dailyLimit
-            p[K.apiKey] = s.apiKey
+            p[K.osm] = s.osmEnabled
+            p[K.geoapify] = s.geoapifyKey
+            p[K.tomtom] = s.tomtomKey
+            p[K.foursquare] = s.foursquareKey
+            p[K.apify] = s.apifyToken
+            p[K.apifyOn] = s.apifyEnabled
         }
     }
 

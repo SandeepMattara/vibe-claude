@@ -5,7 +5,6 @@ import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
-import androidx.room.Transaction
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 
@@ -30,26 +29,6 @@ interface PlaceDao {
     @Update
     suspend fun update(item: PlaceEntity)
 
-    /**
-     * Upsert giữ nguyên dữ liệu của tôi: is_favorite, my_note, my_score, first_seen,
-     * và category nếu tôi đã sửa tay.
-     */
-    @Transaction
-    suspend fun upsertFromGoogle(fresh: List<PlaceEntity>) {
-        if (fresh.isEmpty()) return
-        val old = byIds(fresh.map { it.placeId }).associateBy { it.placeId }
-        insertAll(fresh.map { f ->
-            val o = old[f.placeId] ?: return@map f
-            f.copy(
-                firstSeen = o.firstSeen,
-                isFavorite = o.isFavorite,
-                myNote = o.myNote,
-                myScore = o.myScore,
-                category = if (o.categoryEdited) o.category else f.category,
-                categoryEdited = o.categoryEdited,
-            )
-        })
-    }
 
     @Query("DELETE FROM places WHERE last_updated < :before AND is_favorite = 0")
     suspend fun deleteOlderThan(before: Long): Int

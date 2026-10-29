@@ -88,54 +88,25 @@ fun SettingsScreen(vm: MainViewModel) {
     ) {
         Text("Cài đặt", fontSize = 26.sp, fontWeight = FontWeight.Bold, color = C.Text)
 
-        Section("Google API key")
-        var keyText by remember(s.apiKey) { mutableStateOf(s.apiKey) }
-        var showKey by remember { mutableStateOf(false) }
-        OutlinedTextField(
-            keyText, { keyText = it.trim() }, label = { Text("API key (AIza…)") }, singleLine = true,
-            visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
-            modifier = Modifier.fillMaxWidth(),
-        )
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            TextButton(onClick = { showKey = !showKey }) { Text(if (showKey) "Ẩn" else "Hiện") }
-            Spacer(Modifier.weight(1f))
-            TextButton(onClick = { vm.updateSettings { it.copy(apiKey = keyText) }; vm.toast("Đã lưu API key") }, enabled = keyText != s.apiKey) {
-                Text("Lưu key", fontWeight = FontWeight.Bold)
-            }
-        }
+        Section("Nguồn dữ liệu")
         Text(
-            if (s.apiKey.isBlank()) "Để trống thì dùng key trong local.properties (nếu có)." else "Đang dùng key đã nhập.",
+            "Mỗi lần quét gọi song song mọi nguồn đang bật rồi gộp, bỏ trùng. Nguồn nào chưa có key thì bỏ qua.",
             fontSize = 12.sp, color = C.Sub,
         )
-        // Qua trang chọn tài khoản Google trước, rồi mới tới trang Cloud Console
-        fun open(url: String) = runCatching {
-            val chooser = "https://accounts.google.com/AccountChooser?continue=" + Uri.encode(url)
-            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(chooser)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        }
-        OutlinedButton(onClick = { open("https://console.cloud.google.com/google/maps-apis/credentials") }, modifier = Modifier.fillMaxWidth()) {
-            Text("Lấy key (Google Cloud)", color = C.Text)
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { open("https://console.cloud.google.com/apis/library/places.googleapis.com") }, modifier = Modifier.weight(1f)) {
-                Text("Bật Places (New)", color = C.Text, fontSize = 13.sp)
-            }
-            OutlinedButton(onClick = { open("https://console.cloud.google.com/apis/library/geocoding-backend.googleapis.com") }, modifier = Modifier.weight(1f)) {
-                Text("Bật Geocoding", color = C.Text, fontSize = 13.sp)
-            }
-        }
-        Text(
-            "Bước 1: Lấy key. Bước 2: bấm Enable ở 2 trang \"Bật…\" — Places để quét quán, Geocoding để đổi địa chỉ quán tự thêm ra tọa độ. Chưa bật thì key báo lỗi 403.",
-            fontSize = 12.sp, color = C.Sub,
-        )
-        TextButton(onClick = { open("https://console.cloud.google.com/apis/api/places.googleapis.com/quotas") }) {
-            Text("Đặt quota Places (~30/ngày)")
-        }
-        Text(
-            "Khi giới hạn key theo Android app: package com.hung.vibefood, SHA-1 91:81:E7:48:FF:9C:F0:F8:AF:13:1F:D0:F3:CE:B1:58:40:72:AE:BD",
-            fontSize = 12.sp, color = C.Sub,
-        )
+        SourceRow("OpenStreetMap", "Miễn phí, không cần key. Không có rating.", null, null, s.osmEnabled,
+            onToggle = { on -> vm.updateSettings { it.copy(osmEnabled = on) } })
+        SourceRow("Geoapify", "3.000 credit/ngày, không cần thẻ.", s.geoapifyKey, "https://myprojects.geoapify.com/",
+            onKey = { k -> vm.updateSettings { it.copy(geoapifyKey = k) } })
+        SourceRow("TomTom", "2.500 request/ngày, không cần thẻ.", s.tomtomKey, "https://developer.tomtom.com/user/me/apps",
+            onKey = { k -> vm.updateSettings { it.copy(tomtomKey = k) } })
+        SourceRow("Foursquare", "Có hạn mức miễn phí (Pro endpoints).", s.foursquareKey, "https://foursquare.com/developers/home",
+            onKey = { k -> vm.updateSettings { it.copy(foursquareKey = k) } })
+        SourceRow("Apify · Google Maps", "Có rating + số đánh giá. ~\$0,004/quán, free \$5/tháng. Chậm 30–90 giây.",
+            s.apifyToken, "https://console.apify.com/settings/integrations", s.apifyEnabled,
+            onKey = { k -> vm.updateSettings { it.copy(apifyToken = k) } },
+            onToggle = { on -> vm.updateSettings { it.copy(apifyEnabled = on) } })
 
-        Section("Ngưỡng lọc quán Google")
+        Section("Ngưỡng lọc theo rating")
         Text("Rating tối thiểu: ${"%.1f".format(s.minRating)}", color = C.Sub2)
         Slider(
             value = s.minRating.toFloat(), valueRange = 0f..5f, steps = 49,
@@ -146,13 +117,13 @@ fun SettingsScreen(vm: MainViewModel) {
             value = s.minReviews.toFloat(), valueRange = 0f..1000f,
             onValueChange = { v -> vm.updateSettings { it.copy(minReviews = (v / 10).toInt() * 10) } },
         )
-        Text("Quán tự thêm và quán yêu thích luôn hiện, không bị ngưỡng này lọc.", fontSize = 12.sp, color = C.Sub)
+        Text("Chỉ áp dụng cho quán có rating (từ Apify). Quán chưa có rating, quán tự thêm và quán yêu thích luôn hiện.", fontSize = 12.sp, color = C.Sub)
 
         Section("Giới hạn lượt quét mỗi ngày")
         NumberField(s.dailyLimit, "Lượt / ngày") { n -> vm.updateSettings { it.copy(dailyLimit = n.coerceAtLeast(1)) } }
 
         Section("Danh sách loại món")
-        Text("Quán ăn, Cafe, Tiệm bánh dùng Nearby Search; các món khác dùng Text Search.", fontSize = 12.sp, color = C.Sub)
+        Text("Quán ăn, Cafe, Tiệm bánh tìm theo loại; các món khác tìm theo tên quán.", fontSize = 12.sp, color = C.Sub)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             s.categories.forEach { c ->
                 InputChip(
@@ -191,9 +162,9 @@ fun SettingsScreen(vm: MainViewModel) {
         }
 
         Section("Dữ liệu")
-        Text("Đang lưu $googleCount quán Google trong máy.", color = C.Sub2)
+        Text("Đang lưu $googleCount quán lấy từ API trong máy.", color = C.Sub2)
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Tự xóa quán Google không cập nhật quá N ngày (0 = tắt; giữ quán yêu thích)", fontSize = 13.sp, color = C.Sub2, modifier = Modifier.weight(1f))
+            Text("Tự xóa quán API không cập nhật quá N ngày (0 = tắt; giữ quán yêu thích)", fontSize = 13.sp, color = C.Sub2, modifier = Modifier.weight(1f))
         }
         NumberField(s.cleanupDays, "Số ngày") { n ->
             vm.updateSettings { it.copy(cleanupDays = n.coerceAtLeast(0)) }
@@ -209,7 +180,7 @@ fun SettingsScreen(vm: MainViewModel) {
     if (confirmWipe) AlertDialog(
         onDismissRequest = { confirmWipe = false },
         title = { Text("Xóa toàn bộ dữ liệu?") },
-        text = { Text("Xóa hết quán Google, lịch sử quét và CẢ quán tự thêm. Không hoàn tác được.") },
+        text = { Text("Xóa hết quán lấy từ API, lịch sử quét và CẢ quán tự thêm. Không hoàn tác được.") },
         confirmButton = { TextButton(onClick = { vm.wipeDatabase(); confirmWipe = false }) { Text("Xóa hết", color = C.Accent) } },
         dismissButton = { TextButton(onClick = { confirmWipe = false }) { Text("Hủy") } },
     )
@@ -292,7 +263,7 @@ private fun PrescanDialog(vm: MainViewModel, onDismiss: () -> Unit) {
                 }
                 HorizontalDivider()
                 Text("Ước tính: $requests request", fontWeight = FontWeight.Bold, color = C.Accent)
-                Text("Nhớ nâng tạm quota trên Google Cloud nếu vượt 30/ngày.", fontSize = 12.sp, color = C.Sub)
+                Text("Mỗi request gọi mọi nguồn đang bật; Apify tính tiền theo số quán.", fontSize = 12.sp, color = C.Sub)
             }
         },
         confirmButton = {
@@ -308,7 +279,7 @@ private fun PrescanDialog(vm: MainViewModel, onDismiss: () -> Unit) {
     if (confirm) AlertDialog(
         onDismissRequest = { confirm = false },
         title = { Text("Gọi $requests request?") },
-        text = { Text("Mỗi request tính vào hạn mức Places API. Có thể dừng giữa chừng.") },
+        text = { Text("Mỗi request gọi mọi nguồn đang bật và tính vào hạn mức của từng nguồn. Có thể dừng giữa chừng.") },
         confirmButton = {
             TextButton(onClick = {
                 confirm = false
@@ -317,4 +288,45 @@ private fun PrescanDialog(vm: MainViewModel, onDismiss: () -> Unit) {
         },
         dismissButton = { TextButton(onClick = { confirm = false }) { Text("Hủy") } },
     )
+}
+
+@Composable
+private fun SourceRow(
+    title: String, info: String, key: String?, keyUrl: String?, enabled: Boolean? = null,
+    onKey: (String) -> Unit = {}, onToggle: (Boolean) -> Unit = {},
+) {
+    val context = LocalContext.current
+    var text by remember(key) { mutableStateOf(key.orEmpty()) }
+    var show by remember { mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(title, fontWeight = FontWeight.SemiBold, color = C.Text)
+                Text(info, fontSize = 12.sp, color = C.Sub)
+            }
+            when {
+                enabled != null -> Switch(checked = enabled, onCheckedChange = onToggle)
+                key.isNullOrBlank() -> Text("chưa có key", fontSize = 12.sp, color = C.Sub)
+                else -> Text("đang bật", fontSize = 12.sp, color = C.NewFg, fontWeight = FontWeight.Bold)
+            }
+        }
+        if (key != null) {
+            OutlinedTextField(
+                text, { text = it.trim() }, label = { Text("Key / token") }, singleLine = true,
+                visualTransformation = if (show) VisualTransformation.None else PasswordVisualTransformation(),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                keyUrl?.let { url ->
+                    TextButton(onClick = {
+                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+                    }) { Text("Lấy key") }
+                }
+                TextButton(onClick = { show = !show }) { Text(if (show) "Ẩn" else "Hiện") }
+                Spacer(Modifier.weight(1f))
+                TextButton(onClick = { onKey(text) }, enabled = text != key) { Text("Lưu", fontWeight = FontWeight.Bold) }
+            }
+        }
+        HorizontalDivider(color = C.CardBorder)
+    }
 }

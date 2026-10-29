@@ -4,27 +4,37 @@ import android.content.Context
 import android.location.Geocoder
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import com.hung.vibefood.net.ApiPlace
+import com.hung.vibefood.net.ApifyProvider
+import com.hung.vibefood.net.FoursquareProvider
 import com.hung.vibefood.net.GeoResult
-import com.hung.vibefood.net.GoogleApi
+import com.hung.vibefood.net.GeoapifyProvider
+import com.hung.vibefood.net.NominatimGeocoder
+import com.hung.vibefood.net.OsmProvider
+import com.hung.vibefood.net.PlaceProvider
+import com.hung.vibefood.net.TomTomProvider
 import com.hung.vibefood.util.Geo
+import com.hung.vibefood.util.normalizeVi
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import java.util.Locale
 
 sealed interface ScanOutcome {
-    /** Đã gọi API [requests] lần, có [newPlaces] quán mới. */
-    data class Done(val requests: Int, val newPlaces: Int) : ScanOutcome
+    /** Đã quét [requests] loại, có [newPlaces] quán mới; [perSource] = số quán/lỗi theo từng nguồn. */
+    data class Done(val requests: Int, val newPlaces: Int, val perSource: String) : ScanOutcome
     /** Không cần gọi: đã quét cùng bộ lọc trong vòng 300 m. */
     data object NearPrevious : ScanOutcome
     data class Offline(val reason: String) : ScanOutcome
     data object LimitReached : ScanOutcome
-    data object NoApiKey : ScanOutcome
+    data object NoProvider : ScanOutcome
 }
 
 class Repository(
     private val context: Context,
     val db: AppDatabase,
-    val api: GoogleApi,
     val settings: SettingsRepo,
 ) {
     companion object {
@@ -60,55 +70,116 @@ class Repository(
             it.radiusM >= radiusM && Geo.distance(lat, lng, it.lat, it.lng) <= RESCAN_DISTANCE_M
         }
 
+    /** Các nguồn đang bật (có key). */
+    fun providers(s: AppSettings): List<PlaceProvider> = buildList {
+        if (s.osmEnabled) add(OsmProvider())
+        if (s.geoapifyKey.isNotBlank()) add(GeoapifyProvider(s.geoapifyKey.trim()))
+        if (s.tomtomKey.isNotBlank()) add(TomTomProvider(s.tomtomKey.trim()))
+        if (s.foursquareKey.isNotBlank()) add(FoursquareProvider(s.foursquareKey.trim()))
+        if (s.apifyEnabled && s.apifyToken.isNotBlank()) add(ApifyProvider(s.apifyToken.trim()))
+    }
+
     /**
-     * Quét các bộ lọc cần thiết tại vị trí hiện tại. Mỗi loại một request, không thử lại.
-     * Lỗi/timeout/mất mạng → [ScanOutcome.Offline], dữ liệu đã có trong DB vẫn dùng được.
+     * Quét các bộ lọc cần thiết tại vị trí hiện tại: mỗi loại gọi song song mọi nguồn đang bật
+     * (mỗi nguồn 1 request, không thử lại), gộp kết quả, bỏ trùng.
+     * Tất cả nguồn đều lỗi/timeout/mất mạng → [ScanOutcome.Offline], dữ liệu trong DB vẫn dùng được.
      */
     suspend fun scan(chip: String, lat: Double, lng: Double, radiusM: Int, force: Boolean = false): ScanOutcome =
         withContext(Dispatchers.IO) {
-            if (!api.hasKey) return@withContext ScanOutcome.NoApiKey
             if (!isOnline()) return@withContext ScanOutcome.Offline("Không có mạng")
             val s = settings.current()
+            val providers = providers(s)
+            if (providers.isEmpty()) return@withContext ScanOutcome.NoProvider
             val todo = filtersFor(chip, s.categories).filter { force || !scannedNear(it, lat, lng, radiusM) }
             if (todo.isEmpty()) return@withContext ScanOutcome.NearPrevious
             if (settings.todayCountNow() + todo.size > s.dailyLimit) return@withContext ScanOutcome.LimitReached
-            var requests = 0
             var newPlaces = 0
-            try {
-                for (f in todo) {
-                    requests++
-                    newPlaces += scanOne(f, lat, lng, radiusM, s.categories)
-                }
-            } catch (e: Exception) {
-                return@withContext ScanOutcome.Offline(e.message ?: e.javaClass.simpleName)
-            } finally {
-                settings.addRequests(requests)
+            val stats = linkedMapOf<String, String>()
+            var anyOk = false
+            var lastError = ""
+            for (f in todo) {
+                val r = scanOne(f, lat, lng, radiusM, s.categories, providers)
+                newPlaces += r.newPlaces
+                r.perSource.forEach { (k, v) -> stats[k] = v }
+                if (r.anyOk) anyOk = true else lastError = r.perSource.values.joinToString()
             }
-            ScanOutcome.Done(requests, newPlaces)
+            settings.addRequests(todo.size)
+            if (!anyOk) return@withContext ScanOutcome.Offline(lastError.ifBlank { "Lỗi mạng" })
+            ScanOutcome.Done(todo.size, newPlaces, stats.entries.joinToString(" · ") { "${it.key} ${it.value}" })
         }
 
-    /** Gọi đúng 1 request cho [filter], upsert vào DB, ghi scan_log. Trả về số quán mới. */
-    suspend fun scanOne(filter: String, lat: Double, lng: Double, radiusM: Int, categories: List<String>): Int {
-        val generic = Categories.generic[filter]
-        val results = if (generic != null) {
-            api.nearby(lat, lng, radiusM, generic)
-        } else {
-            // Text Search chỉ "ưu tiên" vùng → tự loại quán ngoài bán kính.
-            api.text(filter, lat, lng, radiusM).filter { Geo.distance(lat, lng, it.lat, it.lng) <= radiusM }
-        }
+    data class ScanResult(val newPlaces: Int, val anyOk: Boolean, val perSource: Map<String, String>)
+
+    /** Một loại, mọi nguồn song song → gộp vào DB, ghi scan_log nếu có ít nhất một nguồn thành công. */
+    suspend fun scanOne(
+        filter: String, lat: Double, lng: Double, radiusM: Int,
+        categories: List<String>, providers: List<PlaceProvider>,
+    ): ScanResult = coroutineScope {
+        val results = providers.map { p ->
+            async(Dispatchers.IO) {
+                p.name to runCatching {
+                    // Nguồn chỉ "ưu tiên" vùng → tự loại quán ngoài bán kính
+                    p.search(filter, lat, lng, radiusM).filter { Geo.distance(lat, lng, it.lat, it.lng) <= radiusM }
+                }
+            }
+        }.awaitAll()
+        val ok = results.mapNotNull { (_, r) -> r.getOrNull() }.flatten()
+        val per = results.associate { (n, r) -> n to (r.getOrNull()?.size?.toString() ?: "lỗi") }
+        if (results.none { it.second.isSuccess }) return@coroutineScope ScanResult(0, false, per)
         val now = System.currentTimeMillis()
-        val existing = db.places().byIds(results.map { it.id }).map { it.placeId }.toSet()
-        db.places().upsertFromGoogle(results.map { g ->
-            PlaceEntity(
-                placeId = g.id, name = g.name, address = g.address, lat = g.lat, lng = g.lng,
-                rating = g.rating, userRatingCount = g.ratingCount, phone = g.phone,
-                googleTypes = g.types.joinToString(","),
-                category = Categories.assign(filter, g.name, g.primaryType, g.types, categories),
-                firstSeen = now, lastUpdated = now,
-            )
-        })
+        val added = merge(ok, filter, categories, lat, lng, radiusM, now)
         db.scanLog().insert(ScanLog(lat = lat, lng = lng, radiusM = radiusM, filter = filter, scannedAt = now))
-        return results.count { it.id !in existing }
+        ScanResult(added, true, per)
+    }
+
+    private fun simpleName(s: String) = s.normalizeVi().replace(Regex("[^a-z0-9]"), "")
+
+    /** Cùng quán nếu trùng id ngoài, hoặc tên gần giống và cách nhau < 80 m. */
+    private fun same(e: PlaceEntity, g: ApiPlace): Boolean {
+        if (g.id in e.externalIds.split(',')) return true
+        if (Geo.distance(e.lat, e.lng, g.lat, g.lng) > 80) return false
+        val a = simpleName(e.name); val b = simpleName(g.name)
+        return a == b || (minOf(a.length, b.length) >= 4 && (a.contains(b) || b.contains(a)))
+    }
+
+    /**
+     * Gộp kết quả nhiều nguồn vào bảng places. Quán đã có thì bổ sung trường còn thiếu,
+     * cập nhật rating mới, KHÔNG ghi đè yêu thích/ghi chú/điểm và loại đã sửa tay. Trả về số quán mới.
+     */
+    private suspend fun merge(
+        incoming: List<ApiPlace>, filter: String, categories: List<String>,
+        lat: Double, lng: Double, radiusM: Int, now: Long,
+    ): Int {
+        val b = Geo.box(lat, lng, radiusM + 200.0)
+        val pool = db.places().inBox(b.minLat, b.maxLat, b.minLng, b.maxLng).associateBy { it.placeId }.toMutableMap()
+        var added = 0
+        // Nguồn có rating (Apify) xử lý trước để bản gộp lấy tên/địa chỉ Google Maps
+        for (g in incoming.sortedByDescending { it.rating != null }) {
+            val e = pool.values.firstOrNull { same(it, g) }
+            if (e == null) {
+                added++
+                pool[g.id] = PlaceEntity(
+                    placeId = g.id, name = g.name, address = g.address, lat = g.lat, lng = g.lng,
+                    rating = g.rating, userRatingCount = g.ratingCount, phone = g.phone,
+                    types = g.types.joinToString(","), sources = g.source, externalIds = g.id,
+                    category = Categories.assign(filter, g.name, g.types.firstOrNull(), g.types, categories),
+                    firstSeen = now, lastUpdated = now,
+                )
+            } else {
+                pool[e.placeId] = e.copy(
+                    address = e.address.ifBlank { g.address },
+                    phone = e.phone ?: g.phone,
+                    rating = g.rating ?: e.rating,
+                    userRatingCount = g.ratingCount ?: e.userRatingCount,
+                    types = (e.types.split(',') + g.types).filter { it.isNotBlank() }.distinct().joinToString(","),
+                    sources = (e.sources.split(',') + g.source).filter { it.isNotBlank() }.distinct().joinToString(","),
+                    externalIds = (e.externalIds.split(',') + g.id).distinct().joinToString(","),
+                    lastUpdated = now,
+                )
+            }
+        }
+        db.places().insertAll(pool.values.filter { it.lastUpdated == now })
+        return added
     }
 
     // ---------- Đọc / lọc (dùng chung cho online và offline) ----------
@@ -125,7 +196,9 @@ class Repository(
             db.places().inBox(b.minLat, b.maxLat, b.minLng, b.maxLng).forEach { p ->
                 val d = Geo.distance(q.lat, q.lng, p.lat, p.lng)
                 if (d > q.radiusM || !Categories.matches(q.chip, p.category, p.name)) return@forEach
-                val pass = (p.rating ?: 0.0) >= q.minRating && (p.userRatingCount ?: 0) >= q.minReviews
+                // Đa số nguồn miễn phí không có rating → chỉ lọc ngưỡng khi quán có rating
+                val pass = p.rating == null ||
+                    p.rating >= q.minRating && (p.userRatingCount ?: 0) >= q.minReviews
                 if (q.applyThreshold && !pass && !p.isFavorite) return@forEach
                 out += p.toItem(d, latestScan)
             }
@@ -149,16 +222,17 @@ class Repository(
     }
 
     fun PlaceEntity.toItem(distance: Double?, latestScan: Long?) = PlaceItem(
-        source = Source.GOOGLE, key = placeId, name = name, category = category, address = address,
+        source = Source.API, sourceLabel = sources.split(',').joinToString(" · "), key = placeId, name = name, category = category, address = address,
         lat = lat, lng = lng, distance = distance,
-        ratingText = rating?.let { "%.1f".format(it).replace('.', ',') } ?: "–",
+        ratingText = rating?.let { "%.1f".format(it).replace('.', ',') } ?: "Chưa có đánh giá",
         rating = rating, ratingCount = userRatingCount, myScore = myScore, note = myNote, phone = phone,
         isFavorite = isFavorite, isNew = latestScan != null && firstSeen >= latestScan,
-        lastUpdated = lastUpdated, sortScore = score(rating, userRatingCount),
+        externalIds = externalIds.split(','),
+        lastUpdated = lastUpdated, sortScore = myScore?.toDouble() ?: score(rating, userRatingCount),
     )
 
     fun ManualPlace.toItem(distance: Double?) = PlaceItem(
-        source = Source.MANUAL, key = id.toString(), name = name, category = category, address = address,
+        source = Source.MANUAL, sourceLabel = "Tự thêm", key = id.toString(), name = name, category = category, address = address,
         lat = lat, lng = lng, distance = distance,
         ratingText = myScore?.let { "Điểm của tôi: $it/5" } ?: "Chưa chấm điểm",
         myScore = myScore, note = note, phone = phone,
@@ -167,12 +241,12 @@ class Repository(
 
     // ---------- Geocoding ----------
 
-    /** Google Geocoding trước, lỗi/không có key thì dùng Android Geocoder. */
+    private val nominatim = NominatimGeocoder()
+
+    /** Nominatim (OSM, miễn phí) trước, không ra thì dùng Android Geocoder. */
     @Suppress("DEPRECATION")
     suspend fun geocode(address: String): GeoResult? = withContext(Dispatchers.IO) {
-        if (api.hasKey && isOnline()) {
-            runCatching { api.geocode(address) }.getOrNull()?.let { return@withContext it }
-        }
+        if (isOnline()) runCatching { nominatim.geocode(address) }.getOrNull()?.let { return@withContext it }
         runCatching {
             Geocoder(context, Locale("vi", "VN")).getFromLocationName(address, 1)?.firstOrNull()?.let {
                 GeoResult(it.getAddressLine(0) ?: address, it.latitude, it.longitude)

@@ -23,6 +23,7 @@ object C {
     val Star = Color(0xFFC8860A)
     val GoogleBg = Color(0xFFE6EEF7); val GoogleFg = Color(0xFF1D4E89)
     val ManualBg = Color(0xFFF8E4D9); val ManualFg = Color(0xFF8A3516)
+    val OsmBg = Color(0xFFEDE7F6); val OsmFg = Color(0xFF4A2F7A)
     val NewBg = Color(0xFFE3F1E6); val NewFg = Color(0xFF1F5A32)
     val OfflineBg = Color(0xFFF3E6C8); val OfflineFg = Color(0xFF6A4B0B)
 }
