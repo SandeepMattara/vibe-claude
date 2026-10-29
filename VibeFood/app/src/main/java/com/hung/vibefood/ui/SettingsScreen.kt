@@ -107,8 +107,10 @@ fun SettingsScreen(vm: MainViewModel) {
             if (s.apiKey.isBlank()) "Để trống thì dùng key trong local.properties (nếu có)." else "Đang dùng key đã nhập.",
             fontSize = 12.sp, color = C.Sub,
         )
+        // Qua trang chọn tài khoản Google trước, rồi mới tới trang Cloud Console
         fun open(url: String) = runCatching {
-            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            val chooser = "https://accounts.google.com/AccountChooser?continue=" + Uri.encode(url)
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(chooser)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }
         OutlinedButton(onClick = { open("https://console.cloud.google.com/google/maps-apis/credentials") }, modifier = Modifier.fillMaxWidth()) {
             Text("Lấy key (Google Cloud)", color = C.Text)
@@ -121,6 +123,10 @@ fun SettingsScreen(vm: MainViewModel) {
                 Text("Bật Geocoding", color = C.Text, fontSize = 13.sp)
             }
         }
+        Text(
+            "Bước 1: Lấy key. Bước 2: bấm Enable ở 2 trang \"Bật…\" — Places để quét quán, Geocoding để đổi địa chỉ quán tự thêm ra tọa độ. Chưa bật thì key báo lỗi 403.",
+            fontSize = 12.sp, color = C.Sub,
+        )
         TextButton(onClick = { open("https://console.cloud.google.com/apis/api/places.googleapis.com/quotas") }) {
             Text("Đặt quota Places (~30/ngày)")
         }
