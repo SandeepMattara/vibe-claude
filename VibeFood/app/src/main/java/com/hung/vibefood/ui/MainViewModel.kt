@@ -274,6 +274,28 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun stopGeocode() { geocodeJob?.cancel(); _geocoding.value = null }
 
+    /**
+     * Danh sách quán đóng gói sẵn trong app (assets/seed_places.json): nạp khi cài lên máy mới,
+     * và nạp lại mỗi khi bản build có danh sách mới. Quán đã có (trùng tên + địa chỉ) thì giữ nguyên,
+     * chỉ bổ sung tọa độ nếu máy chưa có.
+     */
+    private suspend fun seedIfNeeded() {
+        val ctx = getApplication<Application>()
+        val text = runCatching { ctx.assets.open("seed_places.json").bufferedReader().use { it.readText() } }.getOrNull() ?: return
+        val prefs = ctx.getSharedPreferences("seed", android.content.Context.MODE_PRIVATE)
+        val version = text.hashCode().toString()
+        if (prefs.getString("version", null) == version) return
+        val drafts = Importer.parse(text)
+        val existing = repo.db.manual().allOnce().associateBy { key(it.name, it.address) }
+        for (d in drafts) {
+            val e = existing[key(d.name, d.address)] ?: continue
+            if (e.lat == null && d.lat != null) repo.db.manual().update(e.copy(lat = d.lat, lng = d.lng))
+        }
+        val added = importDrafts(drafts, geocode = false)
+        prefs.edit().putString("version", version).apply()
+        if (added > 0) toast("Đã nạp sẵn $added quán")
+    }
+
     /** File .json/.txt đặt vào thư mục import của app (qua adb) sẽ được tự nhập khi mở app. */
     private suspend fun importInbox() {
         val dir = java.io.File(getApplication<Application>().filesDir, "import")
@@ -410,6 +432,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     // Đặt cuối class: chạy sau khi mọi thuộc tính (geoPrefs…) đã khởi tạo xong
     init {
         viewModelScope.launch {
+            seedIfNeeded()
             importInbox()
             // Lần tìm tọa độ trước bị dừng (tắt app, cài lại…) → tự chạy tiếp phần còn lại
             if (repo.isOnline()) geocodeMissing(quiet = true)
