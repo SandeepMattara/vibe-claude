@@ -240,6 +240,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val dir = java.io.File(getApplication<Application>().filesDir, "import")
         val files = dir.listFiles()?.filter { it.isFile } ?: return
         var total = 0
+        // File tên "replace-…" thay toàn bộ danh sách quán tự thêm hiện có
+        if (files.any { it.name.startsWith("replace-") }) repo.db.manual().deleteAll()
         for (f in files) {
             total += importDrafts(Importer.parse(f.readText()), geocode = false)
             f.delete()
@@ -247,6 +249,36 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         if (files.isNotEmpty()) {
             toast("Đã nhập $total quán từ file")
             geocodeMissing()
+        }
+    }
+
+    // ---------- Hỏi Gemini ----------
+
+    /** Câu hỏi gửi Gemini: yêu cầu của tôi + vị trí + các quán gần đây đang có trong máy. */
+    fun geminiPrompt(query: String): String {
+        val u = _ui.value
+        val list = u.items.ifEmpty {
+            myPlaces.value.map { (m, d) -> with(repo) { m.toItem(d) } }
+        }.take(30)
+        return buildString {
+            appendLine(query.trim().ifBlank { "Tìm quán ngon gần đây" })
+            appendLine()
+            u.location?.let { appendLine("Vị trí của tôi: ${"%.5f".format(it.lat)}, ${"%.5f".format(it.lng)} (bán kính ${settings.value.radiusM} m).") }
+            if (list.isNotEmpty()) {
+                appendLine("Danh sách quán tôi đã lưu quanh đây:")
+                list.forEachIndexed { i, p ->
+                    val extra = listOfNotNull(
+                        p.distance?.let { Geo.formatDistance(it) },
+                        p.rating?.let { "★${p.ratingText} (${p.ratingCount ?: 0})" },
+                        p.myScore?.let { "điểm của tôi $it/5" },
+                        p.note,
+                    ).joinToString(", ")
+                    appendLine("${i + 1}. ${p.name} — ${p.category} — ${p.address}" + if (extra.isNotEmpty()) " [$extra]" else "")
+                }
+            }
+            appendLine()
+            append("Hãy trả lời bằng tiếng Việt, gợi ý 5 quán phù hợp nhất với yêu cầu, mỗi quán kèm lý do ngắn và khoảng cách. ")
+            append("Ưu tiên quán trong danh sách; có thể bổ sung quán nổi tiếng khác bạn biết quanh vị trí này.")
         }
     }
 

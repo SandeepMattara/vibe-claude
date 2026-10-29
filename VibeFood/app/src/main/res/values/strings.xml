@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Quán Ngon Quanh Đây</string>
+    <string name="gemini_auto_label">Quán Ngon – tự dán và gửi vào Gemini</string>
+    <string name="gemini_auto_desc">Chỉ hoạt động trong khoảng 40 giây sau khi bạn bấm \"Hỏi Gemini\" trong Quán Ngon Quanh Đây, và chỉ với cửa sổ của app Google/Gemini: tự dán câu hỏi vào ô chat rồi bấm Gửi. Không lưu, không ghi nhật ký và không gửi đi nội dung màn hình. Có thể tắt bất cứ lúc nào trong Cài đặt → Trợ năng.</string>
 </resources>

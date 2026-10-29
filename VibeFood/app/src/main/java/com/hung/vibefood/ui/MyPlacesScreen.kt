@@ -66,7 +66,7 @@ fun MyPlacesScreen(vm: MainViewModel) {
                 Text("Chưa có quán nào. Bấm + để thêm quán bạn biết mà các nguồn không có.", color = C.Sub, modifier = Modifier.padding(vertical = 24.dp))
             }
             items(items, key = { it.key }) { p ->
-                PlaceCard(p, onClick = { Intents.navigate(context, p) }, onLongClick = { detail = p })
+                PlaceCard(p, onClick = { Intents.openPlace(context, p) }, onLongClick = { detail = p })
             }
         }
         Box(

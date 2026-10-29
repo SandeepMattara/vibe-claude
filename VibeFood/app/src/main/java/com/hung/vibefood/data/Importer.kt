@@ -25,9 +25,9 @@ object Importer {
         val text = raw.trim().removePrefix("```json").removePrefix("```").removeSuffix("```").trim()
         if (text.startsWith("[") || text.startsWith("{")) runCatching { return fromJson(text) }
         val lines = text.lines().filter { it.isNotBlank() }
-        if (lines.count { '\t' in it } >= lines.size / 2 && lines.isNotEmpty()) return fromTable(lines.map { it.split('\t') })
+        if (lines.count { '\t' in it } >= lines.size / 2 && lines.isNotEmpty()) return fromTable(splitDelimited(text, '\t'))
         if (lines.size > 1 && lines.count { it.count { c -> c == ',' } >= 2 } >= lines.size * 0.8) {
-            val rows = lines.map(::splitCsv)
+            val rows = splitDelimited(text, ',')
             if (header(rows.first()) != null) return fromTable(rows)
         }
         return fromFreeText(text)
@@ -35,12 +35,14 @@ object Importer {
 
     // ---------- Khóa / tên cột → trường ----------
 
-    private enum class F { NAME, DISH, KIND, ADDRESS, DISTRICT, CITY, PHONE, LAT, LNG, NOTE, SCORE }
+    private enum class F { NAME, DISH, KIND, ADDRESS, DISTRICT, CITY, PHONE, LAT, LNG, NOTE, SCORE, HOURS, PRICE }
 
     private fun field(key: String): F? {
         val k = key.normalizeVi().replace(Regex("[^a-z ]"), " ").replace(Regex("\\s+"), " ").trim()
         return when {
             k in setOf("stt", "id", "no", "index") -> null
+            k.contains("gio mo") || k.contains("gio") || k.contains("hours") || k.contains("opening") -> F.HOURS
+            k.contains("gia") && !k.contains("dia") || k.contains("price") -> F.PRICE
             k.contains("phan loai") || k == "type" || k == "kind" || k == "group" -> F.KIND
             k.contains("ten mon") || k == "mon" || k.contains("mon an") || k == "dish" || k.contains("category") || k == "loai" -> F.DISH
             k.contains("ten quan") || k == "name" || k == "title" || k == "ten" || k.contains("quan an") || k == "place" -> F.NAME
@@ -56,24 +58,48 @@ object Importer {
         }
     }
 
+    private val coordRe = Regex("!3d(-?\\d+\\.\\d+)!4d(-?\\d+\\.\\d+)|@(-?\\d+\\.\\d+),(-?\\d+\\.\\d+)")
+
     private fun build(values: Map<F, String>): Draft? {
-        fun v(f: F) = values[f]?.trim()?.takeIf { it.isNotEmpty() && it != "null" }
-        val name = v(F.NAME) ?: return null
-        val address = listOfNotNull(v(F.ADDRESS), v(F.DISTRICT), v(F.CITY))
+        fun v(f: F) = values[f]?.trim()?.trim('"')?.trim()?.replace(Regex("\\s*\\n\\s*"), "\n")?.takeIf { it.isNotEmpty() && it != "null" }
+        val name = v(F.NAME)?.replace('\n', ' ') ?: return null
+        // Ô ghi chú lẫn vào cột tên (đoạn văn dài) → bỏ qua
+        if (name.length > 100) return null
+        var rawAddr = v(F.ADDRESS)
+        var lat = v(F.LAT)?.replace(',', '.')?.toDoubleOrNull()
+        var lng = v(F.LNG)?.replace(',', '.')?.toDoubleOrNull()
+        // Địa chỉ là link Google Maps → lấy tọa độ trong link
+        if (rawAddr != null && rawAddr.startsWith("http")) {
+            coordRe.findAll(rawAddr).lastOrNull()?.let { m ->
+                val g = m.groupValues
+                lat = (g[1].ifEmpty { g[3] }).toDoubleOrNull(); lng = (g[2].ifEmpty { g[4] }).toDoubleOrNull()
+            }
+            rawAddr = null
+        }
+        // Nhiều chi nhánh (mỗi dòng một địa chỉ) → dòng đầu là địa chỉ, còn lại vào ghi chú
+        val addrLines = rawAddr?.lines()?.map { it.replace(Regex("^[\\s▪️📍•-]+"), "").trim() }?.filter { it.isNotEmpty() }.orEmpty()
+        val branches = addrLines.drop(1)
+        val address = listOfNotNull(addrLines.firstOrNull()?.trimEnd(',', ' '), v(F.DISTRICT), v(F.CITY))
             .fold(listOf<String>()) { acc, part ->
                 // Bỏ phần lặp (ví dụ địa chỉ đã có sẵn "Quận 4")
                 if (acc.any { it.normalizeVi().contains(part.normalizeVi()) }) acc else acc + part
             }.joinToString(", ")
-        val dish = v(F.DISH)
+        val dish = v(F.DISH)?.replace('\n', ' ')
         val kind = v(F.KIND)
         return Draft(
             name = name,
             address = address,
             phone = v(F.PHONE),
             category = dish ?: kind ?: "Quán ăn",
-            lat = v(F.LAT)?.replace(',', '.')?.toDoubleOrNull(),
-            lng = v(F.LNG)?.replace(',', '.')?.toDoubleOrNull(),
-            note = listOfNotNull(kind?.takeIf { dish != null }, v(F.NOTE)).joinToString(" · ").ifBlank { null },
+            lat = lat,
+            lng = lng,
+            note = listOfNotNull(
+                kind?.takeIf { dish != null },
+                v(F.HOURS)?.let { "Giờ: ${it.replace('\n', ' ')}" },
+                v(F.PRICE)?.let { "Giá: ${it.replace('\n', ' ')}" },
+                v(F.NOTE)?.replace('\n', ' '),
+                branches.takeIf { it.isNotEmpty() }?.let { "Chi nhánh khác: ${it.joinToString("; ")}" },
+            ).joinToString(" · ").ifBlank { null },
             score = v(F.SCORE)?.replace(',', '.')?.toDoubleOrNull()?.let { Math.round(it).toInt().coerceIn(1, 5) },
         )
     }
@@ -122,7 +148,18 @@ object Importer {
     private fun fromTable(rows: List<List<String>>): List<Draft> {
         val h = header(rows.first())
         val cols = h ?: defaultColumns(rows.first().size)
-        val body = if (h != null) rows.drop(1) else rows
+        var body = if (h != null) rows.drop(1) else rows
+        // Có cột STT: dòng không có STT là phần tràn của ô xuống dòng (không bọc "…") → nối lại vào dòng trước
+        if (rows.first().firstOrNull()?.normalizeVi()?.trim() == "stt") {
+            val merged = mutableListOf<List<String>>()
+            for (r in body) {
+                val prev = merged.lastOrNull()
+                if (r.first().isBlank() && prev != null) {
+                    merged[merged.lastIndex] = prev.dropLast(1) + (prev.last() + "\n" + r.first()) + r.drop(1)
+                } else merged += r
+            }
+            body = merged
+        }
         return body.mapNotNull { r -> build(cols.mapNotNull { (i, f) -> r.getOrNull(i)?.let { f to it } }.toMap()) }
     }
 
@@ -132,15 +169,32 @@ object Importer {
         return order.take(n).withIndex().associate { it.index to it.value }
     }
 
-    private fun splitCsv(line: String): List<String> {
-        val out = mutableListOf<String>(); val sb = StringBuilder(); var q = false
-        for (c in line) when {
-            c == '"' -> q = !q
-            c == ',' && !q -> { out += sb.toString(); sb.clear() }
-            else -> sb.append(c)
+    /**
+     * Tách bảng copy từ Sheets/Excel/CSV: ô có xuống dòng được bọc trong "…", dấu " trong ô viết là "".
+     * Dòng trống hoàn toàn bị bỏ.
+     */
+    private fun splitDelimited(text: String, sep: Char): List<List<String>> {
+        val rows = mutableListOf<List<String>>()
+        var row = mutableListOf<String>()
+        val cell = StringBuilder()
+        var q = false
+        var i = 0
+        fun endRow() { row += cell.toString(); cell.clear(); if (row.any { it.isNotBlank() }) rows += row; row = mutableListOf() }
+        while (i < text.length) {
+            val c = text[i]
+            when {
+                q && c == '"' && text.getOrNull(i + 1) == '"' -> { cell.append('"'); i++ }
+                q && c == '"' -> q = false
+                !q && c == '"' && cell.isEmpty() -> q = true
+                !q && c == sep -> { row += cell.toString(); cell.clear() }
+                !q && c == '\r' -> Unit
+                !q && c == '\n' -> endRow()
+                else -> cell.append(c)
+            }
+            i++
         }
-        out += sb.toString()
-        return out
+        endRow()
+        return rows
     }
 
     // ---------- Text tự do ----------

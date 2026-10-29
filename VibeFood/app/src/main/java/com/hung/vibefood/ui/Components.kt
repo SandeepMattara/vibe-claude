@@ -54,7 +54,7 @@ private fun daysAgo(ts: Long): String {
     return if (d <= 0) "cập nhật hôm nay" else "cập nhật $d ngày trước"
 }
 
-/** Thẻ quán: bấm = chỉ đường, nhấn giữ = mở chi tiết. */
+/** Thẻ quán: bấm = mở Google Maps, nhấn giữ = mở chi tiết. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun PlaceCard(p: PlaceItem, onClick: () -> Unit, onLongClick: () -> Unit) {

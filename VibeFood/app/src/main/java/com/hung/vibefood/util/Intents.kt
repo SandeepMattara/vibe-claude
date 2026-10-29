@@ -20,6 +20,20 @@ object Intents {
         Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/maps/dir/?api=1&destination=$q"))
     }
 
+    /** Mở thẳng trang quán trong app Google Maps (tìm theo tên + địa chỉ, hoặc id Google Maps nếu có). */
+    fun openPlace(context: Context, p: PlaceItem) {
+        val gmapsId = p.externalIds.firstOrNull { it.startsWith("gmaps:") }?.removePrefix("gmaps:")
+        val query = listOf(p.name, p.address).filter { it.isNotBlank() }.joinToString(", ")
+        val uri = when {
+            gmapsId != null -> "https://www.google.com/maps/search/?api=1&query=${Uri.encode(p.name)}&query_place_id=$gmapsId"
+            p.lat != null && p.lng != null -> "geo:${p.lat},${p.lng}?q=${Uri.encode(query)}"
+            else -> "geo:0,0?q=${Uri.encode(query)}"
+        }
+        start(context, Intent(Intent.ACTION_VIEW, Uri.parse(uri)).setPackage("com.google.android.apps.maps")) {
+            Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/maps/search/?api=1&query=${Uri.encode(query)}"))
+        }
+    }
+
     fun openInMaps(context: Context, p: PlaceItem) {
         // Quán có id Google Maps (từ Apify) thì mở đúng trang quán; còn lại tìm theo tọa độ/địa chỉ
         val gmapsId = p.externalIds.firstOrNull { it.startsWith("gmaps:") }?.removePrefix("gmaps:")

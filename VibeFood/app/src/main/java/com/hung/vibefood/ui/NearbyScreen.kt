@@ -63,6 +63,7 @@ fun NearbyScreen(vm: MainViewModel, ui: UiState, onRequestLocation: () -> Unit) 
     val snackbar = remember { SnackbarHostState() }
     var showRadius by remember { mutableStateOf(false) }
     var showAdd by remember { mutableStateOf(false) }
+    var showGemini by remember { mutableStateOf(false) }
     var detail by remember { mutableStateOf<PlaceItem?>(null) }
 
     LaunchedEffect(ui.message) {
@@ -71,7 +72,7 @@ fun NearbyScreen(vm: MainViewModel, ui: UiState, onRequestLocation: () -> Unit) 
 
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
-            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 160.dp),
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 220.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             item {
@@ -117,12 +118,19 @@ fun NearbyScreen(vm: MainViewModel, ui: UiState, onRequestLocation: () -> Unit) 
                 )
             }
             items(ui.items, key = { "${it.source}-${it.key}" }) { p ->
-                PlaceCard(p, onClick = { Intents.navigate(context, p) }, onLongClick = { detail = p })
+                PlaceCard(p, onClick = { Intents.openPlace(context, p) }, onLongClick = { detail = p })
             }
             if (ui.items.isNotEmpty()) item {
-                Text("Bấm để chỉ đường · Nhấn giữ để xem chi tiết", fontSize = 12.sp, color = C.Sub, modifier = Modifier.padding(top = 4.dp))
+                Text("Bấm để mở Google Maps · Nhấn giữ để xem chi tiết, chỉ đường", fontSize = 12.sp, color = C.Sub, modifier = Modifier.padding(top = 4.dp))
             }
         }
+
+        // Nút Gemini nổi, ngay trên nút "+"
+        Box(
+            Modifier.align(Alignment.BottomEnd).padding(end = 20.dp, bottom = 20.dp + 56.dp + 12.dp)
+                .size(56.dp).clip(CircleShape).background(C.Accent).clickable { showGemini = true },
+            contentAlignment = Alignment.Center,
+        ) { Text("✦", color = Color.White, fontSize = 24.sp) }
 
         Box(
             Modifier.align(Alignment.BottomEnd).padding(end = 20.dp, bottom = 20.dp) // 92dp tính từ đáy màn hình, gồm thanh tab 72dp
@@ -139,6 +147,7 @@ fun NearbyScreen(vm: MainViewModel, ui: UiState, onRequestLocation: () -> Unit) 
     }
     if (showAdd) ManualPlaceDialog(vm, initial = null, defaultCategory = ui.chip.takeIf { it != Categories.ALL }) { showAdd = false }
     detail?.let { PlaceDetailSheet(vm, it) { detail = null } }
+    if (showGemini) GeminiPopup(vm) { showGemini = false }
 }
 
 @Composable
