@@ -42,7 +42,12 @@ fun MyPlacesScreen(vm: MainViewModel) {
     val geocoding by vm.geocoding.collectAsStateWithLifecycle()
     val failed by vm.geocodeFailed.collectAsStateWithLifecycle()
     var detail by remember { mutableStateOf<PlaceItem?>(null) }
-    val items = with(vm.repo) { list.map { (m, d) -> m.toItem(d) } }
+    // Chế độ "cần sửa": chỉ hiện quán chưa có tọa độ, bấm vào là mở form sửa
+    var fixMode by remember { mutableStateOf(false) }
+    var editing by remember { mutableStateOf<com.hung.vibefood.data.ManualPlace?>(null) }
+    val allItems = with(vm.repo) { list.map { (m, d) -> m.toItem(d) } }
+    val byKey = list.associate { (m, _) -> m.id.toString() to m }
+    val items = if (fixMode) allItems.filter { it.lat == null }.sortedBy { it.address.isNotBlank() } else allItems
 
     Box(Modifier.fillMaxSize()) {
         LazyColumn(
@@ -55,31 +60,33 @@ fun MyPlacesScreen(vm: MainViewModel) {
                     Pill("Nhập từ text", selected = false) { showImport = true }
                 }
             }
-            item { Text("${items.size} quán tự thêm · gần nhất trước", fontSize = 12.sp, color = C.Sub) }
+            if (fixMode) item {
+                InfoBox("${items.size} quán chưa có tọa độ — bấm vào quán để sửa địa chỉ", "Xong") { fixMode = false }
+            } else item { Text("${items.size} quán tự thêm · gần nhất trước", fontSize = 12.sp, color = C.Sub) }
             geocoding?.let { (done, total) ->
                 item { InfoBox("Đang tìm tọa độ $done/$total quán…", "Dừng") { vm.stopGeocode() } }
             }
             // Quán không có địa chỉ thì không tìm tọa độ được → tách riêng
-            val noAddress = items.count { it.lat == null && it.address.isBlank() }
-            val missing = items.count { it.lat == null && it.address.isNotBlank() }
-            if (geocoding == null && missing > failed) item {
+            val noAddress = allItems.count { it.lat == null && it.address.isBlank() }
+            val missing = allItems.count { it.lat == null && it.address.isNotBlank() }
+            if (!fixMode && geocoding == null && missing > failed) item {
                 InfoBox("${missing - failed} quán chưa có tọa độ", "Tìm tọa độ") { vm.geocodeMissing() }
             }
-            if (noAddress > 0) item {
-                Text("$noAddress quán không có địa chỉ — nhấn giữ quán để sửa địa chỉ hoặc dùng vị trí hiện tại",
-                    fontSize = 12.sp, color = C.Sub)
+            if (!fixMode && noAddress > 0) item {
+                InfoBox("$noAddress quán không có địa chỉ", "Sửa") { fixMode = true }
             }
-            if (geocoding == null && failed > 0) item {
-                InfoBox("$failed quán không tìm được tọa độ (sửa địa chỉ hoặc dùng vị trí hiện tại)", "Thử lại") {
-                    vm.geocodeMissing(retryFailed = true)
-                }
+            if (!fixMode && geocoding == null && failed > 0) item {
+                InfoBox("$failed quán không tìm được tọa độ", "Sửa") { fixMode = true }
+            }
+            if (fixMode && failed > 0 && geocoding == null) item {
+                InfoBox("Sửa địa chỉ xong thì quán tự được tìm lại tọa độ", "Tìm lại") { vm.geocodeMissing(retryFailed = true) }
             }
             if (items.isEmpty()) item {
                 Text("Chưa có quán nào. Bấm + để thêm quán bạn biết mà các nguồn không có.", color = C.Sub, modifier = Modifier.padding(vertical = 24.dp))
             }
             items(items, key = { it.key }) { p ->
                 PlaceCard(
-                    p, onClick = { Intents.openPlace(context, p) }, onLongClick = { detail = p },
+                    p, onClick = { if (fixMode) editing = byKey[p.key] else Intents.openPlace(context, p) }, onLongClick = { detail = p },
                     onAskGemini = { if (!askGemini(context, vm, vm.placeReviewPrompt(p))) vm.toast("Không mở được Gemini nổi — câu hỏi đã được chép") },
                 )
             }
@@ -92,5 +99,6 @@ fun MyPlacesScreen(vm: MainViewModel) {
     }
     if (showAdd) ManualPlaceDialog(vm, null) { showAdd = false }
     if (showImport) ImportDialog(vm) { showImport = false }
+    editing?.let { ManualPlaceDialog(vm, it) { editing = null } }
     detail?.let { PlaceDetailSheet(vm, it) { detail = null } }
 }

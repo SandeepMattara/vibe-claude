@@ -194,6 +194,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     fun saveManual(p: ManualPlace) = viewModelScope.launch {
         if (p.id == 0L) repo.db.manual().insert(p) else repo.db.manual().update(p)
         toast("Đã lưu ${p.name}")
+        // Lưu mà chưa có tọa độ (vd vừa sửa địa chỉ) → tự tìm tọa độ cho quán đó
+        if (p.lat == null && p.address.isNotBlank()) geocodeMissing(quiet = true)
     }
 
     fun deleteManual(p: ManualPlace) = viewModelScope.launch { repo.db.manual().delete(p) }
