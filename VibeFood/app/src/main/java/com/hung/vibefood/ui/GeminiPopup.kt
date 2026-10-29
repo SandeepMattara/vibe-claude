@@ -59,16 +59,8 @@ fun GeminiPopup(vm: MainViewModel, onDismiss: () -> Unit) {
             else error = "Không bật được Gemini nổi (cần app Google/Gemini là trợ lý mặc định)."
             return
         }
-        GeminiFloat.copyToClipboard(ctx, vm.geminiPrompt(q))
-        val auto = GeminiBridge.ensureEnabled(ctx)
-        if (auto) GeminiBridge.arm()
-        if (GeminiFloat.openSession()) {
-            if (!auto) vm.toast("Đã chép câu hỏi — nhấn giữ ô chat của Gemini rồi Dán")
-            onDismiss()
-        } else {
-            if (auto) GeminiBridge.cancel()
-            error = "Không bật được Gemini nổi (cần app Google/Gemini là trợ lý mặc định). Câu hỏi đã được chép, có thể mở Gemini và dán."
-        }
+        if (askGemini(ctx, vm, vm.geminiPrompt(q))) onDismiss()
+        else error = "Không bật được Gemini nổi (cần app Google/Gemini là trợ lý mặc định). Câu hỏi đã được chép, có thể mở Gemini và dán."
     }
 
     ModalBottomSheet(onDismissRequest = onDismiss, containerColor = C.Bg) {
@@ -103,6 +95,23 @@ fun GeminiPopup(vm: MainViewModel, onDismiss: () -> Unit) {
     if (askEnable) AutoPasteDialog { askEnable = false }
 }
 
+
+/**
+ * Chép [prompt] vào clipboard, mở Gemini nổi; dịch vụ Trợ năng (nếu bật) tự dán và bấm Gửi.
+ * Trả false nếu không mở được Gemini nổi (câu hỏi vẫn nằm trong clipboard).
+ */
+fun askGemini(ctx: android.content.Context, vm: MainViewModel, prompt: String): Boolean {
+    GeminiFloat.prewarm(ctx)
+    GeminiFloat.copyToClipboard(ctx, prompt)
+    val auto = GeminiBridge.ensureEnabled(ctx)
+    if (auto) GeminiBridge.arm()
+    if (GeminiFloat.openSession()) {
+        if (!auto) vm.toast("Đã chép câu hỏi — nhấn giữ ô chat của Gemini rồi Dán")
+        return true
+    }
+    if (auto) GeminiBridge.cancel()
+    return false
+}
 
 /** Dòng kiểm tra quyền tự dán + nút Bật (thử tự bật bằng quyền WRITE_SECURE_SETTINGS như LeicaLook). */
 @Composable

@@ -59,9 +59,15 @@ fun MyPlacesScreen(vm: MainViewModel) {
             geocoding?.let { (done, total) ->
                 item { InfoBox("Đang tìm tọa độ $done/$total quán…", "Dừng") { vm.stopGeocode() } }
             }
-            val missing = items.count { it.lat == null }
+            // Quán không có địa chỉ thì không tìm tọa độ được → tách riêng
+            val noAddress = items.count { it.lat == null && it.address.isBlank() }
+            val missing = items.count { it.lat == null && it.address.isNotBlank() }
             if (geocoding == null && missing > failed) item {
                 InfoBox("${missing - failed} quán chưa có tọa độ", "Tìm tọa độ") { vm.geocodeMissing() }
+            }
+            if (noAddress > 0) item {
+                Text("$noAddress quán không có địa chỉ — nhấn giữ quán để sửa địa chỉ hoặc dùng vị trí hiện tại",
+                    fontSize = 12.sp, color = C.Sub)
             }
             if (geocoding == null && failed > 0) item {
                 InfoBox("$failed quán không tìm được tọa độ (sửa địa chỉ hoặc dùng vị trí hiện tại)", "Thử lại") {
@@ -72,7 +78,10 @@ fun MyPlacesScreen(vm: MainViewModel) {
                 Text("Chưa có quán nào. Bấm + để thêm quán bạn biết mà các nguồn không có.", color = C.Sub, modifier = Modifier.padding(vertical = 24.dp))
             }
             items(items, key = { it.key }) { p ->
-                PlaceCard(p, onClick = { Intents.openPlace(context, p) }, onLongClick = { detail = p })
+                PlaceCard(
+                    p, onClick = { Intents.openPlace(context, p) }, onLongClick = { detail = p },
+                    onAskGemini = { if (!askGemini(context, vm, vm.placeReviewPrompt(p))) vm.toast("Không mở được Gemini nổi — câu hỏi đã được chép") },
+                )
             }
         }
         Box(

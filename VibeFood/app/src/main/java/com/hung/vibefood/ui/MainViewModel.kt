@@ -319,6 +319,20 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Câu hỏi review một quán cụ thể. */
+    fun placeReviewPrompt(p: PlaceItem): String = buildString {
+        appendLine("Review giúp tôi quán này ở TP.HCM:")
+        appendLine("- Tên: ${p.name}")
+        if (p.address.isNotBlank()) appendLine("- Địa chỉ: ${p.address}")
+        appendLine("- Món: ${p.category}")
+        p.phone?.let { appendLine("- SĐT: $it") }
+        p.rating?.let { appendLine("- Google Maps: ★${p.ratingText} (${p.ratingCount ?: 0} đánh giá)") }
+        p.note?.takeIf { it.isNotBlank() }?.let { appendLine("- Ghi chú của tôi: $it") }
+        appendLine()
+        append("Trả lời ngắn gọn bằng tiếng Việt: quán có ngon không, người ta khen/chê gì, giá khoảng bao nhiêu, ")
+        append("giờ mở cửa, nên gọi món gì, có đáng đi không. Nếu không chắc thông tin thì nói rõ.")
+    }
+
     // ---------- Quét sẵn khu vực ----------
 
     fun prescanPoints(center: LatLng, areaM: Int) = Geo.grid(center.lat, center.lng, areaM.toDouble())

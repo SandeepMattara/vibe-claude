@@ -128,7 +128,10 @@ fun NearbyScreen(vm: MainViewModel, ui: UiState, onRequestLocation: () -> Unit) 
                 )
             }
             items(ui.items, key = { "${it.source}-${it.key}" }) { p ->
-                PlaceCard(p, onClick = { Intents.openPlace(context, p) }, onLongClick = { detail = p })
+                PlaceCard(
+                    p, onClick = { Intents.openPlace(context, p) }, onLongClick = { detail = p },
+                    onAskGemini = { if (!askGemini(context, vm, vm.placeReviewPrompt(p))) vm.toast("Không mở được Gemini nổi — câu hỏi đã được chép") },
+                )
             }
             if (ui.items.isNotEmpty()) item {
                 Text("Bấm để mở Google Maps · Nhấn giữ để xem chi tiết, chỉ đường", fontSize = 12.sp, color = C.Sub, modifier = Modifier.padding(top = 4.dp))

@@ -3,6 +3,7 @@ package com.hung.vibefood.ui
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -57,7 +58,7 @@ private fun daysAgo(ts: Long): String {
 /** Thẻ quán: bấm = mở Google Maps, nhấn giữ = mở chi tiết. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun PlaceCard(p: PlaceItem, onClick: () -> Unit, onLongClick: () -> Unit) {
+fun PlaceCard(p: PlaceItem, onClick: () -> Unit, onLongClick: () -> Unit, onAskGemini: (() -> Unit)? = null) {
     val shape = RoundedCornerShape(14.dp)
     Column(
         Modifier.fillMaxWidth().clip(shape).background(C.Card).border(1.dp, C.CardBorder, shape)
@@ -105,14 +106,27 @@ fun PlaceCard(p: PlaceItem, onClick: () -> Unit, onLongClick: () -> Unit) {
                 if (p.rating == null && p.myScore == null) Text("Chưa có đánh giá", fontSize = 13.sp, color = C.Sub)
                 Spacer(Modifier.weight(1f))
                 p.lastUpdated?.let { Text(daysAgo(it), fontSize = 12.sp, color = C.Sub) }
+                onAskGemini?.let { GeminiChip(it) }
             } else {
                 Text(p.ratingText, fontSize = 13.sp, fontWeight = FontWeight.Medium, color = C.Sub2)
                 p.note?.takeIf { it.isNotBlank() }?.let {
-                    Text(" · $it", fontSize = 13.sp, color = C.Sub, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(" · $it", fontSize = 13.sp, color = C.Sub, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
                 }
+                Spacer(Modifier.weight(1f))
+                onAskGemini?.let { GeminiChip(it) }
             }
         }
     }
 }
 
 fun minutesAgo(ts: Long?) = ts?.let { timeAgo(it) } ?: "chưa quét"
+
+/** Nút nhỏ "✦ Hỏi" trên thẻ quán: nhờ Gemini review quán. */
+@Composable
+private fun GeminiChip(onClick: () -> Unit) {
+    Text(
+        "✦ Hỏi", fontSize = 12.sp, fontWeight = FontWeight.Bold, color = C.Accent,
+        modifier = Modifier.padding(start = 8.dp).clip(RoundedCornerShape(12.dp)).background(C.ManualBg)
+            .clickable(onClick = onClick).padding(horizontal = 10.dp, vertical = 4.dp),
+    )
+}
