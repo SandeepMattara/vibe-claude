@@ -5,7 +5,7 @@ enum class Source { API, MANUAL }
 /** Model hiển thị chung cho quán lấy từ API và quán tự thêm — cùng một format. */
 data class PlaceItem(
     val source: Source,
-    /** "Tự thêm" hoặc tên các nguồn, ví dụ "OSM · TomTom". */
+    /** "Tự thêm" hoặc tên các nguồn, ví dụ "OSM · Geoapify". */
     val sourceLabel: String,
     /** place_id (quán API) hoặc id dạng chuỗi (tự thêm). */
     val key: String,

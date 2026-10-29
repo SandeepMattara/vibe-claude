@@ -25,7 +25,6 @@ data class AppSettings(
     val dailyLimit: Int = 30,
     val osmEnabled: Boolean = true,
     val geoapifyKey: String = "",
-    val tomtomKey: String = "",
     val foursquareKey: String = "",
     val apifyToken: String = "",
     /** Apify chậm (30–90 giây) và tốn credit → mặc định tắt dù đã có token. */
@@ -43,7 +42,6 @@ class SettingsRepo(private val context: Context) {
         val dailyLimit = intPreferencesKey("daily_limit")
         val osm = booleanPreferencesKey("osm_enabled")
         val geoapify = stringPreferencesKey("geoapify_key")
-        val tomtom = stringPreferencesKey("tomtom_key")
         val foursquare = stringPreferencesKey("foursquare_key")
         val apify = stringPreferencesKey("apify_token")
         val apifyOn = booleanPreferencesKey("apify_enabled")
@@ -62,7 +60,6 @@ class SettingsRepo(private val context: Context) {
             dailyLimit = p[K.dailyLimit] ?: 30,
             osmEnabled = p[K.osm] ?: true,
             geoapifyKey = p[K.geoapify] ?: "",
-            tomtomKey = p[K.tomtom] ?: "",
             foursquareKey = p[K.foursquare] ?: "",
             apifyToken = p[K.apify] ?: "",
             apifyEnabled = p[K.apifyOn] ?: false,
@@ -96,7 +93,6 @@ class SettingsRepo(private val context: Context) {
             p[K.dailyLimit] = s.dailyLimit
             p[K.osm] = s.osmEnabled
             p[K.geoapify] = s.geoapifyKey
-            p[K.tomtom] = s.tomtomKey
             p[K.foursquare] = s.foursquareKey
             p[K.apify] = s.apifyToken
             p[K.apifyOn] = s.apifyEnabled

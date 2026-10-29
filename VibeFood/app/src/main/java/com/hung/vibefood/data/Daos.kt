@@ -14,6 +14,9 @@ interface PlaceDao {
     @Query("SELECT * FROM places WHERE lat BETWEEN :minLat AND :maxLat AND lng BETWEEN :minLng AND :maxLng")
     suspend fun inBox(minLat: Double, maxLat: Double, minLng: Double, maxLng: Double): List<PlaceEntity>
 
+    @Query("SELECT * FROM places ORDER BY name")
+    suspend fun all(): List<PlaceEntity>
+
     @Query("SELECT * FROM places WHERE is_favorite = 1")
     suspend fun favorites(): List<PlaceEntity>
 

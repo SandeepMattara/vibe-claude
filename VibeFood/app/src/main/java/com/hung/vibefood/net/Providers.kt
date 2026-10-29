@@ -128,35 +128,7 @@ class GeoapifyProvider(private val key: String) : PlaceProvider {
     }
 }
 
-// ---------------- 3. TomTom Search — 2.500 request/ngày, không cần thẻ ----------------
-
-class TomTomProvider(private val key: String) : PlaceProvider {
-    override val name = "TomTom"
-    private val http = httpClient()
-    private val generic = mapOf("Quán ăn" to "restaurant", "Cafe" to "café", "Tiệm bánh" to "bakery")
-
-    override fun search(filter: String, lat: Double, lng: Double, radiusM: Int): List<ApiPlace> {
-        val path = generic[filter]?.let { "categorySearch/${enc(it)}" } ?: "poiSearch/${enc(filter)}"
-        val url = "https://api.tomtom.com/search/2/$path.json?key=${enc(key)}&lat=$lat&lon=$lng" +
-            "&radius=$radiusM&limit=20&language=vi-VN&countrySet=VN"
-        val arr = JSONObject(http.json(Request.Builder().url(url).build(), name)).optJSONArray("results") ?: JSONArray()
-        return (0 until arr.length()).mapNotNull { i ->
-            val r = arr.getJSONObject(i)
-            val poi = r.optJSONObject("poi") ?: return@mapNotNull null
-            val pos = r.getJSONObject("position")
-            ApiPlace(
-                id = "tomtom:${r.getString("id")}", source = name,
-                name = poi.str("name") ?: return@mapNotNull null,
-                address = r.optJSONObject("address")?.str("freeformAddress").orEmpty(),
-                lat = pos.getDouble("lat"), lng = pos.getDouble("lon"),
-                phone = poi.str("phone"),
-                types = poi.optJSONArray("categories")?.let { a -> (0 until a.length()).map { a.getString(it) } } ?: emptyList(),
-            )
-        }
-    }
-}
-
-// ---------------- 4. Foursquare Places — có hạn mức miễn phí, cần key ----------------
+// ---------------- 3. Foursquare Places — có hạn mức miễn phí, cần key ----------------
 
 class FoursquareProvider(private val key: String) : PlaceProvider {
     override val name = "Foursquare"
@@ -189,7 +161,7 @@ class FoursquareProvider(private val key: String) : PlaceProvider {
     }
 }
 
-// ---------------- 5. Apify Google Maps Scraper — có rating, tốn credit, chậm ----------------
+// ---------------- 4. Apify Google Maps Scraper — có rating, tốn credit, chậm ----------------
 
 /**
  * Chạy actor compass/crawler-google-places và đợi kết quả (run-sync).

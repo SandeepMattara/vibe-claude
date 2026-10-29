@@ -111,6 +111,16 @@ fun NearbyScreen(vm: MainViewModel, ui: UiState, onRequestLocation: () -> Unit) 
                     }
                 }
             }
+            // Lọc theo nguồn + số quán mỗi nguồn, để xem nguồn nào cho kết quả tốt
+            val counts = ui.allItems.flatMap { it.sourceLabel.split(" · ") }.groupingBy { it }.eachCount()
+            if (counts.size > 1 || ui.sourceFilter != null) item {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    item { SmallPill("Mọi nguồn (${ui.allItems.size})", ui.sourceFilter == null) { vm.selectSource(null) } }
+                    items(counts.entries.sortedByDescending { it.value }.toList()) { (src, n) ->
+                        SmallPill("$src ($n)", ui.sourceFilter == src) { vm.selectSource(src) }
+                    }
+                }
+            }
             if (ui.items.isEmpty()) item {
                 Text(
                     if (ui.location == null) "Đang chờ vị trí…" else "Chưa có quán nào phù hợp. Thử quét, tăng bán kính hoặc hạ ngưỡng rating trong Cài đặt.",
@@ -162,6 +172,18 @@ fun Pill(text: String, selected: Boolean, onClick: () -> Unit) {
     ) {
         Text(text, fontSize = 14.sp, color = if (selected) C.Bg else C.Text, fontWeight = FontWeight.Medium)
     }
+}
+
+@Composable
+fun SmallPill(text: String, selected: Boolean, onClick: () -> Unit) {
+    val shape = RoundedCornerShape(16.dp)
+    Box(
+        Modifier.height(32.dp).clip(shape)
+            .background(if (selected) C.GoogleFg else C.Card)
+            .then(if (selected) Modifier else Modifier.border(1.dp, C.ChipBorder, shape))
+            .clickable(onClick = onClick).padding(horizontal = 12.dp),
+        contentAlignment = Alignment.Center,
+    ) { Text(text, fontSize = 12.sp, color = if (selected) Color.White else C.Sub2, fontWeight = FontWeight.Medium) }
 }
 
 @Composable

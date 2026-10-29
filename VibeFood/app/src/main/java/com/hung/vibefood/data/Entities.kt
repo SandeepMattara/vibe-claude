@@ -6,7 +6,7 @@ import androidx.room.Index
 import androidx.room.PrimaryKey
 
 /**
- * Quán lấy từ các nguồn API (OSM, Geoapify, TomTom, Foursquare, Apify), đã gộp trùng.
+ * Quán lấy từ các nguồn API (OSM, Geoapify, Foursquare, Apify), đã gộp trùng.
  * Các trường "của tôi" không bao giờ bị lần quét ghi đè.
  */
 @Entity(tableName = "places", indices = [Index("lat"), Index("lng")])
@@ -21,7 +21,7 @@ data class PlaceEntity(
     val phone: String?,
     /** Các loại thô từ nguồn, nối bằng dấu phẩy. */
     val types: String,
-    /** Tên các nguồn đã thấy quán này, ví dụ "OSM,TomTom". */
+    /** Tên các nguồn đã thấy quán này, ví dụ "OSM,Geoapify". */
     val sources: String,
     /** Mọi id ngoài của quán (để gộp trùng giữa các nguồn), nối bằng dấu phẩy. */
     @ColumnInfo(name = "external_ids") val externalIds: String,

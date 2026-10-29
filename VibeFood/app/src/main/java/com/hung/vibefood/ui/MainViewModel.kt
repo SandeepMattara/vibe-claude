@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.hung.vibefood.VibeFoodApp
 import com.hung.vibefood.data.AppSettings
+import com.hung.vibefood.data.Exporter
 import com.hung.vibefood.data.Importer
 import com.hung.vibefood.util.normalizeVi
 import kotlinx.coroutines.delay
@@ -34,6 +35,10 @@ data class UiState(
     val locationDenied: Boolean = false,
     val locating: Boolean = false,
     val chip: String = Categories.ALL,
+    /** Lọc theo nguồn: null = tất cả, "Tự thêm", hoặc tên nguồn API. */
+    val sourceFilter: String? = null,
+    /** Toàn bộ kết quả trước khi lọc theo nguồn (để đếm số quán mỗi nguồn). */
+    val allItems: List<PlaceItem> = emptyList(),
     val items: List<PlaceItem> = emptyList(),
     val offline: Boolean = false,
     val scanning: Boolean = false,
@@ -115,6 +120,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     // ---------- Danh sách ----------
 
+    fun selectSource(source: String?) =
+        _ui.update { it.copy(sourceFilter = source, items = filterSource(it.allItems, source)) }
+
+    private fun filterSource(items: List<PlaceItem>, source: String?) =
+        if (source == null) items else items.filter { source in it.sourceLabel.split(" · ") }
+
     fun selectChip(chip: String) {
         _ui.update { it.copy(chip = chip) }
         refresh()
@@ -128,7 +139,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 Repository.Query(u.location?.lat, u.location?.lng, s.radiusM, u.chip, s.minRating, s.minReviews),
                 latestScan.value,
             )
-            _ui.update { it.copy(items = items, offline = it.offline || !repo.isOnline()) }
+            _ui.update { it.copy(allItems = items, items = filterSource(items, it.sourceFilter), offline = it.offline || !repo.isOnline()) }
         }
     }
 
@@ -343,10 +354,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         else Geofences.clear(ctx)
     }
 
-    fun wipeDatabase() = viewModelScope.launch {
-        repo.wipeAll()
-        toast("Đã xóa toàn bộ dữ liệu")
-        refresh()
+    /** Chuỗi xuất database: JSON hoặc bảng Tab; [withApi] = kèm quán lấy từ API. */
+    suspend fun exportText(json: Boolean, withApi: Boolean): Pair<String, Int> {
+        val rows = Exporter.rows(repo.db.manual().allOnce(), if (withApi) repo.db.places().all() else emptyList())
+        return (if (json) Exporter.json(rows) else Exporter.table(rows)) to rows.size
     }
 
     fun cleanupNow() = viewModelScope.launch {

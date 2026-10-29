@@ -12,7 +12,6 @@ import com.hung.vibefood.net.GeoapifyProvider
 import com.hung.vibefood.net.NominatimGeocoder
 import com.hung.vibefood.net.OsmProvider
 import com.hung.vibefood.net.PlaceProvider
-import com.hung.vibefood.net.TomTomProvider
 import com.hung.vibefood.util.Geo
 import com.hung.vibefood.util.normalizeVi
 import kotlinx.coroutines.Dispatchers
@@ -74,7 +73,6 @@ class Repository(
     fun providers(s: AppSettings): List<PlaceProvider> = buildList {
         if (s.osmEnabled) add(OsmProvider())
         if (s.geoapifyKey.isNotBlank()) add(GeoapifyProvider(s.geoapifyKey.trim()))
-        if (s.tomtomKey.isNotBlank()) add(TomTomProvider(s.tomtomKey.trim()))
         if (s.foursquareKey.isNotBlank()) add(FoursquareProvider(s.foursquareKey.trim()))
         if (s.apifyEnabled && s.apifyToken.isNotBlank()) add(ApifyProvider(s.apifyToken.trim()))
     }
@@ -259,11 +257,5 @@ class Repository(
     suspend fun cleanupOld(days: Int) {
         if (days <= 0) return
         db.places().deleteOlderThan(System.currentTimeMillis() - days * 86_400_000L)
-    }
-
-    suspend fun wipeAll() = withContext(Dispatchers.IO) {
-        db.places().deleteAll()
-        db.scanLog().deleteAll()
-        db.manual().deleteAll()
     }
 }

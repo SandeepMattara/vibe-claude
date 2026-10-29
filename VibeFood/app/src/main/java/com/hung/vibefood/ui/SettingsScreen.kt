@@ -1,6 +1,9 @@
 package com.hung.vibefood.ui
 
 import android.Manifest
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -69,7 +72,6 @@ fun SettingsScreen(vm: MainViewModel) {
     val googleCount by vm.googleCount.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var newCat by remember { mutableStateOf("") }
-    var confirmWipe by remember { mutableStateOf(false) }
     var showPrescan by remember { mutableStateOf(false) }
 
     // Geofencing cần quyền vị trí nền (Android 10+) và quyền thông báo (Android 13+)
@@ -97,8 +99,6 @@ fun SettingsScreen(vm: MainViewModel) {
             onToggle = { on -> vm.updateSettings { it.copy(osmEnabled = on) } })
         SourceRow("Geoapify", "3.000 credit/ngày, không cần thẻ.", s.geoapifyKey, "https://myprojects.geoapify.com/",
             onKey = { k -> vm.updateSettings { it.copy(geoapifyKey = k) } })
-        SourceRow("TomTom", "2.500 request/ngày, không cần thẻ.", s.tomtomKey, "https://developer.tomtom.com/user/me/apps",
-            onKey = { k -> vm.updateSettings { it.copy(tomtomKey = k) } })
         SourceRow("Foursquare", "Có hạn mức miễn phí (Pro endpoints).", s.foursquareKey, "https://foursquare.com/developers/home",
             onKey = { k -> vm.updateSettings { it.copy(foursquareKey = k) } })
         SourceRow("Apify · Google Maps", "Có rating + số đánh giá. ~\$0,004/quán, free \$5/tháng. Chậm 30–90 giây.",
@@ -170,20 +170,10 @@ fun SettingsScreen(vm: MainViewModel) {
             vm.updateSettings { it.copy(cleanupDays = n.coerceAtLeast(0)) }
         }
         if (s.cleanupDays > 0) TextButton(onClick = { vm.cleanupNow() }) { Text("Dọn ngay") }
-        Button(
-            onClick = { confirmWipe = true },
-            colors = ButtonDefaults.buttonColors(containerColor = C.Accent),
-        ) { Text("Xóa toàn bộ database") }
+        ExportSection(vm)
         Spacer(Modifier.height(24.dp))
     }
 
-    if (confirmWipe) AlertDialog(
-        onDismissRequest = { confirmWipe = false },
-        title = { Text("Xóa toàn bộ dữ liệu?") },
-        text = { Text("Xóa hết quán lấy từ API, lịch sử quét và CẢ quán tự thêm. Không hoàn tác được.") },
-        confirmButton = { TextButton(onClick = { vm.wipeDatabase(); confirmWipe = false }) { Text("Xóa hết", color = C.Accent) } },
-        dismissButton = { TextButton(onClick = { confirmWipe = false }) { Text("Hủy") } },
-    )
     if (showPrescan) PrescanDialog(vm) { showPrescan = false }
 }
 
@@ -328,5 +318,36 @@ private fun SourceRow(
             }
         }
         HorizontalDivider(color = C.CardBorder)
+    }
+}
+
+/** Xuất database ra JSON / bảng để dán sang máy khác (Quán của tôi → Nhập từ text). */
+@Composable
+private fun ExportSection(vm: MainViewModel) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var withApi by remember { mutableStateOf(false) }
+
+    fun export(json: Boolean) = scope.launch {
+        val (text, n) = vm.exportText(json, withApi)
+        val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        runCatching { cm.setPrimaryClip(ClipData.newPlainText("VibeFood export", text)) }
+        val send = Intent(Intent.ACTION_SEND).setType("text/plain")
+            .putExtra(Intent.EXTRA_SUBJECT, "Quán Ngon – $n quán")
+            .putExtra(Intent.EXTRA_TEXT, text)
+        runCatching { context.startActivity(Intent.createChooser(send, "Gửi $n quán").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+        vm.toast("Đã chép $n quán vào bộ nhớ tạm")
+    }
+
+    Section("Xuất dữ liệu")
+    Text("Chép vào bộ nhớ tạm và mở bảng chia sẻ (Zalo, Gmail, Drive…). Bên máy kia: Quán của tôi → Nhập từ text → Dán.",
+        fontSize = 12.sp, color = C.Sub)
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        androidx.compose.material3.Checkbox(withApi, { withApi = it })
+        Text("Kèm quán lấy từ API (mặc định chỉ quán tự thêm)", fontSize = 13.sp, color = C.Sub2)
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedButton(onClick = { export(true) }, modifier = Modifier.weight(1f)) { Text("Xuất JSON", color = C.Text) }
+        OutlinedButton(onClick = { export(false) }, modifier = Modifier.weight(1f)) { Text("Xuất bảng (text)", color = C.Text) }
     }
 }

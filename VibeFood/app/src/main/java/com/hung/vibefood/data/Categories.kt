@@ -28,7 +28,7 @@ object Categories {
         "Quán ăn" to listOf("restaurant", "fast_food", "food", "nha hang", "quan an", "catering"),
     )
 
-    /** Chuyển loại thô của nguồn (OSM/Geoapify/TomTom/Foursquare/Google Maps) sang tên tiếng Việt. */
+    /** Chuyển loại thô của nguồn (OSM/Geoapify/Foursquare/Google Maps) sang tên tiếng Việt. */
     fun fromTypes(primary: String?, types: List<String>): String {
         val all = (listOfNotNull(primary) + types).map { it.normalizeVi() }
         for ((label, words) in typeWords) if (all.any { t -> words.any { t.contains(it) } }) return label
