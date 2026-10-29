@@ -43,6 +43,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -83,6 +85,26 @@ fun SettingsScreen(vm: MainViewModel) {
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Text("Cài đặt", fontSize = 26.sp, fontWeight = FontWeight.Bold, color = C.Text)
+
+        Section("Google API key")
+        var keyText by remember(s.apiKey) { mutableStateOf(s.apiKey) }
+        var showKey by remember { mutableStateOf(false) }
+        OutlinedTextField(
+            keyText, { keyText = it.trim() }, label = { Text("API key (AIza…)") }, singleLine = true,
+            visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
+            modifier = Modifier.fillMaxWidth(),
+        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            TextButton(onClick = { showKey = !showKey }) { Text(if (showKey) "Ẩn" else "Hiện") }
+            Spacer(Modifier.weight(1f))
+            TextButton(onClick = { vm.updateSettings { it.copy(apiKey = keyText) }; vm.toast("Đã lưu API key") }, enabled = keyText != s.apiKey) {
+                Text("Lưu key", fontWeight = FontWeight.Bold)
+            }
+        }
+        Text(
+            if (s.apiKey.isBlank()) "Để trống thì dùng key trong local.properties (nếu có)." else "Đang dùng key đã nhập.",
+            fontSize = 12.sp, color = C.Sub,
+        )
 
         Section("Ngưỡng lọc quán Google")
         Text("Rating tối thiểu: ${"%.1f".format(s.minRating)}", color = C.Sub2)

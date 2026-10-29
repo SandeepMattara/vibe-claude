@@ -23,6 +23,7 @@ data class AppSettings(
     val cleanupDays: Int = 0,
     val geofenceEnabled: Boolean = false,
     val dailyLimit: Int = 30,
+    val apiKey: String = "",
 )
 
 class SettingsRepo(private val context: Context) {
@@ -34,6 +35,7 @@ class SettingsRepo(private val context: Context) {
         val cleanup = intPreferencesKey("cleanup_days")
         val geofence = booleanPreferencesKey("geofence")
         val dailyLimit = intPreferencesKey("daily_limit")
+        val apiKey = stringPreferencesKey("api_key")
         val countDate = stringPreferencesKey("count_date")
         val count = intPreferencesKey("count")
     }
@@ -47,6 +49,7 @@ class SettingsRepo(private val context: Context) {
             cleanupDays = p[K.cleanup] ?: 0,
             geofenceEnabled = p[K.geofence] ?: false,
             dailyLimit = p[K.dailyLimit] ?: 30,
+            apiKey = p[K.apiKey] ?: "",
         )
     }
 
@@ -75,6 +78,7 @@ class SettingsRepo(private val context: Context) {
             p[K.cleanup] = s.cleanupDays
             p[K.geofence] = s.geofenceEnabled
             p[K.dailyLimit] = s.dailyLimit
+            p[K.apiKey] = s.apiKey
         }
     }
 

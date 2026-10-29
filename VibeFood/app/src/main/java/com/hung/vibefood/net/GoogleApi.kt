@@ -36,7 +36,9 @@ class ApiException(message: String) : Exception(message)
  * Quá 8 giây là hủy (callTimeout), không tự thử lại.
  */
 class GoogleApi(context: Context) {
-    private val key = BuildConfig.MAPS_API_KEY
+    /** Key nhập trong Cài đặt; để trống thì dùng key trong local.properties. */
+    @Volatile var userKey: String = ""
+    private val key get() = userKey.trim().ifBlank { BuildConfig.MAPS_API_KEY }
     private val pkg = context.packageName
     private val sha1 = signingSha1(context)
 
