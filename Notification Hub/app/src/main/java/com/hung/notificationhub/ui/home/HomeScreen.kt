@@ -23,10 +23,14 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Done
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.List
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Badge
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -46,7 +50,10 @@ import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -81,6 +88,9 @@ fun HomeScreen(
     val context = LocalContext.current
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    var confirmClear by remember { mutableStateOf(false) }
+    // App đang thu gọn (bấm vào tên app để xổ/thu)
+    var collapsed by rememberSaveable { mutableStateOf(setOf<String>()) }
 
     // Android 13+: xin quyền hiện notification để có số badge trên icon app
     val notifPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -112,6 +122,7 @@ fun HomeScreen(
                 actions = {
                     IconButton(onClick = onOpenSummary) { Icon(Icons.Default.Info, "Tóm tắt") }
                     IconButton(onClick = vm::markAllRead) { Icon(Icons.Default.Done, "Đọc hết") }
+                    IconButton(onClick = { confirmClear = true }) { Icon(Icons.Default.Delete, "Xoá tất cả") }
                     IconButton(onClick = onOpenApps) {
                         @Suppress("DEPRECATION") Icon(Icons.Default.List, "Chọn app")
                     }
@@ -151,12 +162,27 @@ fun HomeScreen(
                 }
             }
             state.groups.forEach { appGroup ->
-                item(key = "h_${appGroup.packageName}") { AppHeader(appGroup) }
-                items(appGroup.conversations, key = { "c_${it.packageName}_${it.title}" }) { conv ->
+                val isCollapsed = appGroup.packageName in collapsed
+                item(key = "h_${appGroup.packageName}") {
+                    AppHeader(appGroup, expanded = !isCollapsed) {
+                        collapsed = if (isCollapsed) collapsed - appGroup.packageName else collapsed + appGroup.packageName
+                    }
+                }
+                if (!isCollapsed) items(appGroup.conversations, key = { "c_${it.packageName}_${it.title}" }) { conv ->
                     SwipeToReadRow(conv, onClick = { open(conv) }, onMarkRead = { vm.markRead(conv) })
                 }
             }
         }
+    }
+
+    if (confirmClear) {
+        AlertDialog(
+            onDismissRequest = { confirmClear = false },
+            title = { Text("Xoá tất cả thông báo?") },
+            text = { Text("Toàn bộ thông báo đã lưu và tóm tắt sẽ bị xoá. Danh sách app được chọn và cài đặt vẫn giữ.") },
+            confirmButton = { TextButton(onClick = { vm.clearAll(); confirmClear = false }) { Text("Xoá") } },
+            dismissButton = { TextButton(onClick = { confirmClear = false }) { Text("Huỷ") } },
+        )
     }
 }
 
@@ -194,14 +220,18 @@ private fun FilterRow(state: HomeUiState, onSelectApp: (String?) -> Unit, onUnre
 }
 
 @Composable
-private fun AppHeader(group: AppGroup) {
+private fun AppHeader(group: AppGroup, expanded: Boolean, onToggle: () -> Unit) {
     val context = LocalContext.current
     val icon = remember(group.packageName) { context.hubApp.installedApps.iconOf(group.packageName) }
-    Row(Modifier.padding(top = 12.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        Modifier.fillMaxWidth().clickable(onClick = onToggle).padding(top = 12.dp, bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
         AppIcon(icon, 24.dp)
         Spacer(Modifier.width(8.dp))
         Text(group.appLabel, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
         if (group.unreadCount > 0) Badge { Text("${group.unreadCount}") }
+        Icon(if (expanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown, if (expanded) "Thu gọn" else "Mở rộng")
     }
 }
 

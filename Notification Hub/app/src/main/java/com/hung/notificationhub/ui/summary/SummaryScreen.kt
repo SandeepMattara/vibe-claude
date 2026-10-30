@@ -1,6 +1,7 @@
 package com.hung.notificationhub.ui.summary
 
 import android.text.format.DateUtils
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.DropdownMenu
@@ -25,6 +26,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -48,6 +51,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -77,6 +81,7 @@ fun SummaryScreen(
     val startedAt by vm.startedAt.collectAsStateWithLifecycle()
     val status by vm.status.collectAsStateWithLifecycle()
     var confirmClear by remember { mutableStateOf(false) }
+    var collapsed by rememberSaveable { mutableStateOf(setOf<String>()) }
     val context = LocalContext.current
     val aiApps = remember { AiAppSharer.installed(context) }
     val snackbar = remember { SnackbarHostState() }
@@ -145,8 +150,13 @@ fun SummaryScreen(
                 item { Text(if (state.query.isBlank()) "Không có tin nào." else "Không có ai khớp \"${state.query}\".", Modifier.padding(24.dp)) }
             }
             items(state.apps, key = { it.packageName }) { app ->
+                val isCollapsed = app.packageName in collapsed
                 AppCard(
                     app,
+                    expanded = !isCollapsed,
+                    onToggle = {
+                        collapsed = if (isCollapsed) collapsed - app.packageName else collapsed + app.packageName
+                    },
                     aiApps = aiApps,
                     onAskApp = { ai ->
                         share(ai, AiAppSharer.promptForApp(context, app.appLabel, vm.messagesOf(app.packageName)))
@@ -278,6 +288,8 @@ private fun AskAiButton(aiApps: List<AiApp>, onAsk: (AiApp) -> Unit) {
 @Composable
 private fun AppCard(
     app: AppSummary,
+    expanded: Boolean,
+    onToggle: () -> Unit,
     aiApps: List<AiApp>,
     onAskApp: (AiApp) -> Unit,
     onAskPerson: (PersonSummary, AiApp) -> Unit,
@@ -286,11 +298,15 @@ private fun AppCard(
     val icon = remember(app.packageName) { context.hubApp.installedApps.iconOf(app.packageName) }
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(12.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.clickable(onClick = onToggle), verticalAlignment = Alignment.CenterVertically) {
                 AppIcon(icon, 28.dp)
                 Spacer(Modifier.width(8.dp))
                 Text(app.appLabel, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                 AskAiButton(aiApps, onAskApp)
+                Icon(
+                    if (expanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+                    if (expanded) "Thu gọn" else "Mở rộng",
+                )
             }
             Text(
                 "Tổng ${app.total} · Đã đọc ${app.read} · Chưa đọc ${app.unread}",
@@ -298,11 +314,11 @@ private fun AppCard(
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.padding(top = 4.dp, bottom = 4.dp),
             )
-            app.people.forEachIndexed { i, person ->
+            if (expanded) app.people.forEachIndexed { i, person ->
                 if (i > 0) HorizontalDivider(Modifier.padding(vertical = 6.dp))
                 PersonRow(person) { AskAiButton(aiApps) { ai -> onAskPerson(person, ai) } }
             }
-            if (app.people.isEmpty()) {
+            if (expanded && app.people.isEmpty()) {
                 Text("Không có tin chưa đọc.", style = MaterialTheme.typography.bodySmall)
             }
         }

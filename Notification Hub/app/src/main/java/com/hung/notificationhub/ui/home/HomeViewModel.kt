@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.hung.notificationhub.NotificationHubApp
 import com.hung.notificationhub.data.NotificationEntity
+import com.hung.notificationhub.service.PendingIntentStore
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -35,7 +36,7 @@ data class HomeUiState(
     val totalUnread: Int = 0,
 )
 
-class HomeViewModel(app: NotificationHubApp) : ViewModel() {
+class HomeViewModel(private val app: NotificationHubApp) : ViewModel() {
 
     private val repo = app.notifications
 
@@ -52,6 +53,15 @@ class HomeViewModel(app: NotificationHubApp) : ViewModel() {
 
     fun markRead(group: ConversationGroup) {
         viewModelScope.launch { repo.markConversationRead(group.packageName, group.title) }
+    }
+
+    /** Xoá toàn bộ thông báo đã lưu (cả cache tóm tắt và PendingIntent trong RAM). */
+    fun clearAll() {
+        viewModelScope.launch {
+            repo.deleteAll()
+            app.summaries.deleteAll()
+            PendingIntentStore.clear()
+        }
     }
 
     fun markAllRead() {
