@@ -118,7 +118,7 @@ fun HomeScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(if (state.totalUnread > 0) "Hub (${state.totalUnread})" else "Notification Hub") },
+                title = { Text("Hub (${state.totalCount})", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 actions = {
                     IconButton(onClick = onOpenSummary) { Icon(Icons.Default.Info, "Tóm tắt") }
                     IconButton(onClick = vm::markAllRead) { Icon(Icons.Default.Done, "Đọc hết") }

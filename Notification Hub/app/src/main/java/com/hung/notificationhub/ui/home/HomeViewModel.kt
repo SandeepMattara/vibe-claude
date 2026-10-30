@@ -34,6 +34,7 @@ data class HomeUiState(
     val selectedApp: String? = null,
     val unreadOnly: Boolean = false,
     val totalUnread: Int = 0,
+    val totalCount: Int = 0,
 )
 
 class HomeViewModel(private val app: NotificationHubApp) : ViewModel() {
@@ -100,6 +101,7 @@ class HomeViewModel(private val app: NotificationHubApp) : ViewModel() {
             selectedApp = appFilter,
             unreadOnly = onlyUnread,
             totalUnread = all.count { !it.isRead },
+            totalCount = all.size,
         )
     }
 }
