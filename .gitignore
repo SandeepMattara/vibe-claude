@@ -23,3 +23,13 @@ Leica App/LeicaLook/app/src/main/assets/models/
 # --- Tài liệu/ảnh tham khảo không commit ---
 Leica App/Bảng Màu Vivo/
 Leica App/Leica.rtf
+
+# --- SaigonRide: dữ liệu OSM thô (tải lại bằng tools/fetch_osm.py) ---
+SaigonRide/data_raw/
+
+# --- Chứng chỉ ký app: TUYỆT ĐỐI không commit ---
+*.p12
+*.p8
+*.mobileprovision
+*.cer
+khoacert-password.txt

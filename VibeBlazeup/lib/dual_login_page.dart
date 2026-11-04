@@ -20,9 +20,12 @@ class _DualLoginPageState extends State<DualLoginPage> {
       text: DualApp.sessions
           .map((s) => s.email)
           .firstWhere((e) => e.isNotEmpty, orElse: () => ''));
-  final _pass1 = TextEditingController();
-  final _pass2 = TextEditingController();
+  late final _pass1 =
+      TextEditingController(text: DualApp.sessions[0].savedPassword);
+  late final _pass2 =
+      TextEditingController(text: DualApp.sessions[1].savedPassword);
   bool _samePass = false;
+  bool _showPass = true;
 
   List<PhoneOtpTenantOption> _tenants = [];
   PhoneOtpTenantOption? _tenant1;
@@ -41,6 +44,9 @@ class _DualLoginPageState extends State<DualLoginPage> {
     // Đã có phiên lưu sẵn → vào thẳng.
     if (DualApp.loggedIn.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _enter());
+    } else if (_email.text.isNotEmpty) {
+      // Có email đã lưu → tự tải tenant, pass đã điền sẵn chỉ cần bấm login.
+      WidgetsBinding.instance.addPostFrameCallback((_) => _continue());
     }
   }
 
@@ -252,11 +258,18 @@ class _DualLoginPageState extends State<DualLoginPage> {
                         child: TextField(
                           controller: password,
                           enabled: passwordEnabled,
-                          obscureText: true,
+                          obscureText: !_showPass,
                           decoration: InputDecoration(
                               labelText: passwordEnabled
                                   ? 'Password'
-                                  : 'Dùng pass tenant 1'),
+                                  : 'Dùng pass tenant 1',
+                              suffixIcon: IconButton(
+                                icon: Icon(_showPass
+                                    ? Icons.visibility_off
+                                    : Icons.visibility),
+                                onPressed: () =>
+                                    setState(() => _showPass = !_showPass),
+                              )),
                         ),
                       ),
                       const SizedBox(width: 8),

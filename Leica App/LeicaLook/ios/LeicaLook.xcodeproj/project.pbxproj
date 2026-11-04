@@ -1,0 +1,550 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0242FE774BBFDF67F952F807 /* NameGroupSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E99024E33C4A590C425BEBCA /* NameGroupSheet.swift */; };
+		1360A2CA7C730FFFE9E8EE67 /* AdManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12770B3AF989BEE743E90131 /* AdManager.swift */; };
+		1EC31D6292A904B0E2545179 /* builtin_vivo.json in Resources */ = {isa = PBXBuildFile; fileRef = C2F7D4F968563A11D3DDD39F /* builtin_vivo.json */; };
+		2000BBC14FA84E2EE312CE09 /* GoogleUserMessagingPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = 90C6CFDDEDBD118FD69051A7 /* GoogleUserMessagingPlatform */; };
+		27773D3EE36B0439D62061E0 /* ExtraFilters.swift in Sources */ = {isa = PBXBuildFile; fileRef = B98C0D7A8058E02DA0ACAB78 /* ExtraFilters.swift */; };
+		2BE7FB58BF3C702C182634DD /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DEDD6BDA3DC2C3EAA55F113F /* Assets.xcassets */; };
+		2D0C7CD679758A27DA257E5A /* PhotoIO.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EAA33BDFA4A92881B2E7C4C /* PhotoIO.swift */; };
+		34325C207049BBB49024DD5F /* StudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F74BF1CFDD93BBFDCEAE5EE /* StudioView.swift */; };
+		3C035F59103AE4B75BD36C11 /* FilterParams.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F7B1A47E4B5964A77646549 /* FilterParams.swift */; };
+		3C7DA3C5EEFFF9943AFA94A3 /* FilterEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 620010D682EF80965E0CBE5C /* FilterEngine.swift */; };
+		3C8E1324FE097749269B6D0F /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBB34397F3398AAAEED4363C /* SettingsView.swift */; };
+		4736041E082BC22AF63F43F5 /* CurveMath.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2519BA52DB719208D6DBEA64 /* CurveMath.swift */; };
+		47CDB2443F30E9C08352C2B2 /* Codecs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F187F21E1FD0A9B80646B43 /* Codecs.swift */; };
+		4DEFB74EEDC9421A81098B7E /* FilterStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAF0A2FE0D40B2A37F9A18FC /* FilterStore.swift */; };
+		5239C3730A376BDA74F9D12C /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = DED204AB9093BBBA1AB98824 /* Theme.swift */; };
+		622287FE37C62A6FDDFB5A17 /* ColorLUT.swift in Sources */ = {isa = PBXBuildFile; fileRef = 723291412AFAD17E56D7F378 /* ColorLUT.swift */; };
+		6A34335B8D0742B649854E7B /* FullScreenPreview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99A4D2D3894B0542919C2C1F /* FullScreenPreview.swift */; };
+		6CB56FC2ECC360B51072CED8 /* DebugHooks.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B4749F188F8F8D323892896 /* DebugHooks.swift */; };
+		8675D3FC96B32CB35A18A3EF /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88D33B08256BD4BC12B04E1A /* LibraryView.swift */; };
+		8EC5FDDD3E287851C82F0508 /* AdViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11E26CEC602FD28779F3EDBA /* AdViews.swift */; };
+		988688D32F6459368FE3D8AC /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 531F89A7A8127D552CD69ACD /* GoogleMobileAds */; };
+		A1E1A4BE4CBCCE529B861392 /* TuneSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 49B2BAC12BDDF5CE71432A6A /* TuneSheet.swift */; };
+		AD7C2AB5E7D2D0C733684A6F /* Aesthetics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85F9C47E71357987D444C462 /* Aesthetics.swift */; };
+		AF385DCE3D64991B83EF0CCA /* Lang.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C29E66BF51B7A81A449A173 /* Lang.swift */; };
+		BE8A635EE3CE85A405533784 /* AdConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 858479D122D865BAEBBA9830 /* AdConfig.swift */; };
+		BECD8E9235DB633AEF23D07B /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 0BA12398BE03BF370B439374 /* Localizable.strings */; };
+		C8CDC5658F4F8BE1C554D0E0 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 977F92C38CCD22DC56130A67 /* InfoPlist.strings */; };
+		D8971FF2634506035726451B /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9579B396DBBFDD71A6CAE531 /* AppModel.swift */; };
+		E7582CF629308BE8AC8C1B1A /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCDB5899DB4766921ED3DDB1 /* RootView.swift */; };
+		FFF61E37700C79F47DFF8A9B /* LeicaLookApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12C82C113696B6C31B2D02E4 /* LeicaLookApp.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		11E26CEC602FD28779F3EDBA /* AdViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdViews.swift; sourceTree = "<group>"; };
+		12770B3AF989BEE743E90131 /* AdManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdManager.swift; sourceTree = "<group>"; };
+		12C82C113696B6C31B2D02E4 /* LeicaLookApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LeicaLookApp.swift; sourceTree = "<group>"; };
+		1B4749F188F8F8D323892896 /* DebugHooks.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugHooks.swift; sourceTree = "<group>"; };
+		2129ACA644873566A78E7D56 /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = vi.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		2519BA52DB719208D6DBEA64 /* CurveMath.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CurveMath.swift; sourceTree = "<group>"; };
+		29AB11286EE7B58BC6AA623B /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		497E1F4D33D0CB63354834AE /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		49B2BAC12BDDF5CE71432A6A /* TuneSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TuneSheet.swift; sourceTree = "<group>"; };
+		620010D682EF80965E0CBE5C /* FilterEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterEngine.swift; sourceTree = "<group>"; };
+		723291412AFAD17E56D7F378 /* ColorLUT.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorLUT.swift; sourceTree = "<group>"; };
+		7C29E66BF51B7A81A449A173 /* Lang.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Lang.swift; sourceTree = "<group>"; };
+		7EAA33BDFA4A92881B2E7C4C /* PhotoIO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoIO.swift; sourceTree = "<group>"; };
+		7F7B1A47E4B5964A77646549 /* FilterParams.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterParams.swift; sourceTree = "<group>"; };
+		858479D122D865BAEBBA9830 /* AdConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdConfig.swift; sourceTree = "<group>"; };
+		85F9C47E71357987D444C462 /* Aesthetics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Aesthetics.swift; sourceTree = "<group>"; };
+		88D33B08256BD4BC12B04E1A /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		8F74BF1CFDD93BBFDCEAE5EE /* StudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioView.swift; sourceTree = "<group>"; };
+		93F2AFB371E8BDD31A0AEA6A /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = vi.lproj/Localizable.strings; sourceTree = "<group>"; };
+		9579B396DBBFDD71A6CAE531 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		99A4D2D3894B0542919C2C1F /* FullScreenPreview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullScreenPreview.swift; sourceTree = "<group>"; };
+		9F187F21E1FD0A9B80646B43 /* Codecs.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Codecs.swift; sourceTree = "<group>"; };
+		B98C0D7A8058E02DA0ACAB78 /* ExtraFilters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExtraFilters.swift; sourceTree = "<group>"; };
+		BB2FECF12ED25E8EE020A031 /* LeicaLook.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LeicaLook.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BBB34397F3398AAAEED4363C /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		BCDB5899DB4766921ED3DDB1 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		C2F7D4F968563A11D3DDD39F /* builtin_vivo.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = builtin_vivo.json; sourceTree = "<group>"; };
+		DAF0A2FE0D40B2A37F9A18FC /* FilterStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterStore.swift; sourceTree = "<group>"; };
+		DED204AB9093BBBA1AB98824 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		DEDD6BDA3DC2C3EAA55F113F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E99024E33C4A590C425BEBCA /* NameGroupSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NameGroupSheet.swift; sourceTree = "<group>"; };
+		F2B1CE1976B10A1E6CC77FFD /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		937BA49A958DE3410138C3FA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				988688D32F6459368FE3D8AC /* GoogleMobileAds in Frameworks */,
+				2000BBC14FA84E2EE312CE09 /* GoogleUserMessagingPlatform in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		1CC1E1E1D2346A04C28FDF7B /* Engine */ = {
+			isa = PBXGroup;
+			children = (
+				85F9C47E71357987D444C462 /* Aesthetics.swift */,
+				723291412AFAD17E56D7F378 /* ColorLUT.swift */,
+				2519BA52DB719208D6DBEA64 /* CurveMath.swift */,
+				620010D682EF80965E0CBE5C /* FilterEngine.swift */,
+			);
+			path = Engine;
+			sourceTree = "<group>";
+		};
+		374885A893380FC6D09A90E0 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				7F7B1A47E4B5964A77646549 /* FilterParams.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		38AE67178EC789917BB8820B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BB2FECF12ED25E8EE020A031 /* LeicaLook.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3BDC0DD621B5632721E2AFEC /* Imaging */ = {
+			isa = PBXGroup;
+			children = (
+				7EAA33BDFA4A92881B2E7C4C /* PhotoIO.swift */,
+			);
+			path = Imaging;
+			sourceTree = "<group>";
+		};
+		520FCA78B8E066EF58567710 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				9F187F21E1FD0A9B80646B43 /* Codecs.swift */,
+				B98C0D7A8058E02DA0ACAB78 /* ExtraFilters.swift */,
+				DAF0A2FE0D40B2A37F9A18FC /* FilterStore.swift */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		7EAA0961C3918A02F4216E45 = {
+			isa = PBXGroup;
+			children = (
+				8B72E0B0B57AB79D592F0A9D /* LeicaLook */,
+				38AE67178EC789917BB8820B /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		89C8D6ACF9CEF831E5518BB5 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				DEDD6BDA3DC2C3EAA55F113F /* Assets.xcassets */,
+				C2F7D4F968563A11D3DDD39F /* builtin_vivo.json */,
+				497E1F4D33D0CB63354834AE /* Info.plist */,
+				977F92C38CCD22DC56130A67 /* InfoPlist.strings */,
+				0BA12398BE03BF370B439374 /* Localizable.strings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		8B72E0B0B57AB79D592F0A9D /* LeicaLook */ = {
+			isa = PBXGroup;
+			children = (
+				950E7800D35905EFE8BBE0B4 /* App */,
+				520FCA78B8E066EF58567710 /* Data */,
+				1CC1E1E1D2346A04C28FDF7B /* Engine */,
+				3BDC0DD621B5632721E2AFEC /* Imaging */,
+				374885A893380FC6D09A90E0 /* Model */,
+				89C8D6ACF9CEF831E5518BB5 /* Resources */,
+				8EEB8C92EC553EE8633E35C1 /* UI */,
+			);
+			path = LeicaLook;
+			sourceTree = "<group>";
+		};
+		8EEB8C92EC553EE8633E35C1 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				11E26CEC602FD28779F3EDBA /* AdViews.swift */,
+				99A4D2D3894B0542919C2C1F /* FullScreenPreview.swift */,
+				88D33B08256BD4BC12B04E1A /* LibraryView.swift */,
+				E99024E33C4A590C425BEBCA /* NameGroupSheet.swift */,
+				BCDB5899DB4766921ED3DDB1 /* RootView.swift */,
+				BBB34397F3398AAAEED4363C /* SettingsView.swift */,
+				8F74BF1CFDD93BBFDCEAE5EE /* StudioView.swift */,
+				DED204AB9093BBBA1AB98824 /* Theme.swift */,
+				49B2BAC12BDDF5CE71432A6A /* TuneSheet.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		950E7800D35905EFE8BBE0B4 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				858479D122D865BAEBBA9830 /* AdConfig.swift */,
+				12770B3AF989BEE743E90131 /* AdManager.swift */,
+				9579B396DBBFDD71A6CAE531 /* AppModel.swift */,
+				1B4749F188F8F8D323892896 /* DebugHooks.swift */,
+				7C29E66BF51B7A81A449A173 /* Lang.swift */,
+				12C82C113696B6C31B2D02E4 /* LeicaLookApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A39CBF87BC366350B2D6F33E /* LeicaLook */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 844348627778B62A8886FCB9 /* Build configuration list for PBXNativeTarget "LeicaLook" */;
+			buildPhases = (
+				C0380CB08A486476FDCE8184 /* Sources */,
+				E67B90A7DA08D01A279A3776 /* Resources */,
+				937BA49A958DE3410138C3FA /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LeicaLook;
+			packageProductDependencies = (
+				531F89A7A8127D552CD69ACD /* GoogleMobileAds */,
+				90C6CFDDEDBD118FD69051A7 /* GoogleUserMessagingPlatform */,
+			);
+			productName = LeicaLook;
+			productReference = BB2FECF12ED25E8EE020A031 /* LeicaLook.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		7420F97F055C9B47CF207CD9 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					A39CBF87BC366350B2D6F33E = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = C87CE9B01160631B8A60DB33 /* Build configuration list for PBXProject "LeicaLook" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				vi,
+			);
+			mainGroup = 7EAA0961C3918A02F4216E45;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				D632E4DC889E2828AA888C77 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+				6DC0550C89010914CE3A834A /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 38AE67178EC789917BB8820B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A39CBF87BC366350B2D6F33E /* LeicaLook */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E67B90A7DA08D01A279A3776 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				2BE7FB58BF3C702C182634DD /* Assets.xcassets in Resources */,
+				C8CDC5658F4F8BE1C554D0E0 /* InfoPlist.strings in Resources */,
+				BECD8E9235DB633AEF23D07B /* Localizable.strings in Resources */,
+				1EC31D6292A904B0E2545179 /* builtin_vivo.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C0380CB08A486476FDCE8184 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BE8A635EE3CE85A405533784 /* AdConfig.swift in Sources */,
+				1360A2CA7C730FFFE9E8EE67 /* AdManager.swift in Sources */,
+				8EC5FDDD3E287851C82F0508 /* AdViews.swift in Sources */,
+				AD7C2AB5E7D2D0C733684A6F /* Aesthetics.swift in Sources */,
+				D8971FF2634506035726451B /* AppModel.swift in Sources */,
+				47CDB2443F30E9C08352C2B2 /* Codecs.swift in Sources */,
+				622287FE37C62A6FDDFB5A17 /* ColorLUT.swift in Sources */,
+				4736041E082BC22AF63F43F5 /* CurveMath.swift in Sources */,
+				6CB56FC2ECC360B51072CED8 /* DebugHooks.swift in Sources */,
+				27773D3EE36B0439D62061E0 /* ExtraFilters.swift in Sources */,
+				3C7DA3C5EEFFF9943AFA94A3 /* FilterEngine.swift in Sources */,
+				3C035F59103AE4B75BD36C11 /* FilterParams.swift in Sources */,
+				4DEFB74EEDC9421A81098B7E /* FilterStore.swift in Sources */,
+				6A34335B8D0742B649854E7B /* FullScreenPreview.swift in Sources */,
+				AF385DCE3D64991B83EF0CCA /* Lang.swift in Sources */,
+				FFF61E37700C79F47DFF8A9B /* LeicaLookApp.swift in Sources */,
+				8675D3FC96B32CB35A18A3EF /* LibraryView.swift in Sources */,
+				0242FE774BBFDF67F952F807 /* NameGroupSheet.swift in Sources */,
+				2D0C7CD679758A27DA257E5A /* PhotoIO.swift in Sources */,
+				E7582CF629308BE8AC8C1B1A /* RootView.swift in Sources */,
+				3C8E1324FE097749269B6D0F /* SettingsView.swift in Sources */,
+				34325C207049BBB49024DD5F /* StudioView.swift in Sources */,
+				5239C3730A376BDA74F9D12C /* Theme.swift in Sources */,
+				A1E1A4BE4CBCCE529B861392 /* TuneSheet.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXVariantGroup section */
+		0BA12398BE03BF370B439374 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				29AB11286EE7B58BC6AA623B /* en */,
+				93F2AFB371E8BDD31A0AEA6A /* vi */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		977F92C38CCD22DC56130A67 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				F2B1CE1976B10A1E6CC77FFD /* en */,
+				2129ACA644873566A78E7D56 /* vi */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		55EF07804B178FCF87D398B7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 5;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		7E0988E0F37DD82D073D514F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ADMOB_APP_ID = "ca-app-pub-3940256099942544~1458002511";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GCC_OPTIMIZATION_LEVEL = s;
+				INFOPLIST_FILE = LeicaLook/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hdc.leicalook;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8A1651A53D1E58B95F2AA3F0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 5;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		CF81A9D55F7EF17ABFD190B4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ADMOB_APP_ID = "ca-app-pub-7762530541942691~7467182541";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GCC_OPTIMIZATION_LEVEL = s;
+				INFOPLIST_FILE = LeicaLook/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.hdc.leicalook;
+				SDKROOT = iphoneos;
+				SWIFT_OPTIMIZATION_LEVEL = "-Ounchecked";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		844348627778B62A8886FCB9 /* Build configuration list for PBXNativeTarget "LeicaLook" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7E0988E0F37DD82D073D514F /* Debug */,
+				CF81A9D55F7EF17ABFD190B4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C87CE9B01160631B8A60DB33 /* Build configuration list for PBXProject "LeicaLook" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				55EF07804B178FCF87D398B7 /* Debug */,
+				8A1651A53D1E58B95F2AA3F0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		6DC0550C89010914CE3A834A /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-user-messaging-platform";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.0.0;
+			};
+		};
+		D632E4DC889E2828AA888C77 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		531F89A7A8127D552CD69ACD /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = D632E4DC889E2828AA888C77 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
+			productName = GoogleMobileAds;
+		};
+		90C6CFDDEDBD118FD69051A7 /* GoogleUserMessagingPlatform */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6DC0550C89010914CE3A834A /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */;
+			productName = GoogleUserMessagingPlatform;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 7420F97F055C9B47CF207CD9 /* Project object */;
+}

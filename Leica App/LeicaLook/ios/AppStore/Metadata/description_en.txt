@@ -1,0 +1,28 @@
+Leica Look gives your phone photos the color depth of film in a single tap. Everything is processed on your device — your photos are never uploaded.
+
+★ 140+ BUILT-IN FILTERS
+12 style groups: classic, color film, black & white, cinematic, portrait, food, travel, indoor, outdoor… Every filter previews live on your own photo.
+
+★ THE BEST FILTERS FOR YOUR PHOTO
+After you pick a photo, the app scores every filter on that exact picture and suggests the top 10 — balanced exposure, contrast, color and tone.
+
+★ BUILD FILTERS FROM LIGHTROOM SETTINGS
+Screenshot Lightroom's Edit panel (Vietnamese or English). The app reads the text on-device and builds a similar filter: exposure, contrast, highlights/shadows, vibrance, HSL color mixer, curves and more. Pick several screenshots to merge them. (The result is approximate because every editor renders color slightly differently.)
+
+★ FINE-TUNE EVERY PARAMETER
+Tone, Exposure, Warmth, Tint, Highlights, Shadows, Whites, Blacks, Vibrance, Saturation, Sharpness, Texture, Clarity, Dehaze, Vignette, film grain, 8-color HSL mixer, Color Grading, RGB point curves, Calibration… with live preview while you drag.
+
+★ EXPORTS KEEP FULL RESOLUTION
+Filters are applied to your original at full resolution — no downscaling, no blur. Save as JPEG, HEIC or PNG, and choose whether to keep or strip GPS and EXIF.
+
+★ HANDY EXTRAS
+• Hold to see the original, pinch to zoom
+• 0–100% strength slider
+• Favorites, custom groups, filter search
+• Share filters by code or QR, scan QR with the camera
+• Backup and restore your filters
+
+PRIVACY
+Editing and reading Lightroom settings happen entirely on your device. The app shows Google AdMob ads; you can watch a short video to hide the banner for a while.
+
+Leica Look is an independent app and is not affiliated with or sponsored by Adobe, Leica Camera AG, Fujifilm, Kodak, Ricoh or vivo. Brand names are used only to describe reference color styles.

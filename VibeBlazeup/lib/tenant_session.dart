@@ -164,6 +164,8 @@ class TenantSession {
 
   String get tenantId => _tenantId;
 
+  String get savedPassword => _password;
+
   bool get hasSavedCredentials => email.isNotEmpty && _password.isNotEmpty;
 
   /// Login lại bằng email/password đã lưu; BE bắt chọn tenant thì tự chọn
@@ -308,6 +310,7 @@ class TenantSession {
       tenantName = map['tenantName'] ?? '';
       email = map['email'] ?? '';
       _password = map['password'] ?? '';
+      _rememberPassword = _password.isNotEmpty;
       _tenantId = map['tenantId'] ?? '';
       if (map['token'] is Map) {
         userLogin.dataToken =
@@ -315,7 +318,7 @@ class TenantSession {
       }
       if (isLoggedIn) {
         await loadUserInfo();
-      } else {
+      } else if (map['token'] is Map) {
         await quickLogin();
       }
     } catch (_) {
@@ -324,14 +327,12 @@ class TenantSession {
     }
   }
 
-  /// Xoá sạch token + mật khẩu đã lưu của tenant này.
+  /// Thoát tenant này: xoá token nhưng giữ email/pass (nếu nhớ mật khẩu) để
+  /// lần sau ô login điền sẵn.
   Future<void> logout() async {
     userLogin.dataToken = null;
     userLogin.data = null;
-    tenantName = '';
-    email = '';
-    _password = '';
-    _tenantId = '';
-    await _storage.delete(key: _storageKey);
+    if (!_rememberPassword) _password = '';
+    await _save();
   }
 }

@@ -1,0 +1,36 @@
+    // ------------------------------------------------------------ nhập filter
+
+    /// Một hoặc nhiều ảnh chụp bảng "Chỉnh sửa" của Lightroom -> filter (OCR trên máy, gộp kết quả).
+    func importLightroom(_ datas: [Data]) {
+        working = L("Đang đọc thông số Lightroom…")
+        Task {
+            let result: LightroomImport.Result? = await Task.detached(priority: .userInitiated) {
+                var merged: LightroomImport.Result?
+                for d in datas {
+                    guard let cg = PhotoIO.decode(d, maxSide: 3000) else { continue }
+                    let r = LightroomImport.withCurves(LightroomImport.recognize(cg), cg)
+                    guard let r = r else { continue }
+                    if let m = merged { merged = LightroomImport.Result(params: m.params.merged(with: r.params), rows: m.rows + r.rows) }
+                    else { merged = r }
+                }
+                return merged
+            }.value
+            working = nil
+            guard let r = result else { message = L("Không tìm thấy thông số Lightroom trong ảnh. Hãy chụp rõ bảng “Chỉnh sửa”."); return }
+            let ign = r.rows.filter { $0.status == .ignored }.count
+            let note = L("Đọc \(r.rows.count) dòng: \(r.usedCount) dòng được áp dụng") + (ign > 0 ? L(", \(ign) dòng bị bỏ qua") : "") +
+                L(". Kiểm tra từng dòng bên dưới; Lightroom và app tính màu hơi khác nhau nên kết quả là gần đúng.")
+            pending = PendingImport(name: "Lightroom Preset", params: r.params, note: note, defaultGroup: Groups.lightroom, rows: r.rows)
+        }
+    }
+
+    func confirmImport(name: String, group grp: String) {
+        guard let p = pending else { return }
+        let item = store.addUser(name: name, group: grp, params: p.params)
+        pending = nil
+        selectedId = item.id; edit = nil; group = item.group
+        message = L("Đã thêm filter “\(item.name)”")
+        requestRender()
+        if hasPhoto { tab = 0 }
+    }
+

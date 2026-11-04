@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Leica Look";
+"NSPhotoLibraryAddUsageDescription" = "Allows saving filtered photos to your photo library.";
+"NSPhotoLibraryUsageDescription" = "Allows choosing photos from your library to apply filters.";
+"NSUserTrackingUsageDescription" = "Allows showing ads that are more relevant to you. Your photos and filters are never shared.";

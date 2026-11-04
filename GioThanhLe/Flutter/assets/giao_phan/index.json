@@ -1,0 +1,164 @@
+[
+  {
+    "id": "ba-ria",
+    "ten": "Giáo phận Bà Rịa",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "bac-ninh",
+    "ten": "Giáo phận Bắc Ninh",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "ban-me-thuot",
+    "ten": "Giáo phận Ban Mê Thuột",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "bui-chu",
+    "ten": "Giáo phận Bùi Chu",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "can-tho",
+    "ten": "Giáo phận Cần Thơ",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "da-lat",
+    "ten": "Giáo phận Đà Lạt",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "da-nang",
+    "ten": "Giáo phận Đà Nẵng",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "ha-noi",
+    "ten": "Tổng Giáo phận Hà Nội",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "ha-tinh",
+    "ten": "Giáo phận Hà Tĩnh",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "hai-phong",
+    "ten": "Giáo phận Hải Phòng",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "hue",
+    "ten": "Tổng Giáo phận Huế",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "hung-hoa",
+    "ten": "Giáo phận Hưng Hóa",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "kon-tum",
+    "ten": "Giáo phận Kon Tum",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "lang-son-va-cao-bang",
+    "ten": "Giáo phận Lạng Sơn và Cao Bằng",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "long-xuyen",
+    "ten": "Giáo phận Long Xuyên",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "my-tho",
+    "ten": "Giáo phận Mỹ Tho",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "nha-trang",
+    "ten": "Giáo phận Nha Trang",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "phan-thiet",
+    "ten": "Giáo phận Phan Thiết",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "phat-diem",
+    "ten": "Giáo phận Phát Diệm",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "phu-cuong",
+    "ten": "Giáo phận Phú Cường",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "qui-nhon",
+    "ten": "Giáo phận Qui Nhơn",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "saigon",
+    "ten": "Tổng Giáo phận Sài Gòn",
+    "khu_vuc": "TP. Hồ Chí Minh",
+    "nguon": "tgpsaigon.net"
+  },
+  {
+    "id": "thai-binh",
+    "ten": "Giáo phận Thái Bình",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "thanh-hoa",
+    "ten": "Giáo phận Thanh Hóa",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "vinh",
+    "ten": "Giáo phận Vinh",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "vinh-long",
+    "ten": "Giáo phận Vĩnh Long",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  },
+  {
+    "id": "xuan-loc",
+    "ten": "Giáo phận Xuân Lộc",
+    "khu_vuc": "",
+    "nguon": "netdepconggiao.com"
+  }
+]

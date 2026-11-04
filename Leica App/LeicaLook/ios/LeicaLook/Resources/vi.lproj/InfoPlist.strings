@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Leica Look";
+"NSPhotoLibraryAddUsageDescription" = "Cho phép lưu ảnh đã áp filter vào thư viện ảnh của bạn.";
+"NSPhotoLibraryUsageDescription" = "Cho phép chọn ảnh từ thư viện để áp filter.";
+"NSUserTrackingUsageDescription" = "Cho phép hiển thị quảng cáo phù hợp hơn với bạn. Ảnh và filter của bạn không bao giờ được chia sẻ.";

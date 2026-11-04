@@ -1,0 +1,2 @@
+Mã tính năng "Tạo filter từ thông số Lightroom" (OCR Apple Vision, đọc đồ thị đường cong, hướng dẫn có hình) được gỡ khỏi bản iOS ngày 2026-11-03 theo yêu cầu.
+Không biên dịch, không đóng gói. Muốn khôi phục: chép lại `Analyze/*`, `UI/CreateView.swift`, các `*.imageset` vào dự án, thêm tab thứ ba trong RootView và phần "nhập filter" từ `AppModel_import_section.swift.txt`, thêm lại `NSCameraUsageDescription` vào Info.plist.
