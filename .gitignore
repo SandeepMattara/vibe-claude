@@ -33,3 +33,9 @@ SaigonRide/data_raw/
 *.mobileprovision
 *.cer
 khoacert-password.txt
+
+# --- GioThanhLe: cache trang thô khi crawl (tải lại bằng crawl_netdep.py), bản build ---
+GioThanhLe/data/netdep_cache/
+GioThanhLe/release/
+Leica App/LeicaLook/ios/build*/
+**/DerivedData/
