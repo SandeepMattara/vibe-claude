@@ -1,4 +1,4 @@
-package com.giothanhle.gio_thanh_le
+package com.hdc.thanhle
 
 import io.flutter.embedding.android.FlutterActivity
 

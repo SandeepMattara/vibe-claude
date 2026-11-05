@@ -39,3 +39,8 @@ GioThanhLe/data/netdep_cache/
 GioThanhLe/release/
 Leica App/LeicaLook/ios/build*/
 **/DerivedData/
+
+__pycache__/
+___Key/
+GioThanhLe/appstore/raw/
+GioThanhLe/appstore/raw-ipad/

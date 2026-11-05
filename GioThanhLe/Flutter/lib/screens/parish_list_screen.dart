@@ -91,6 +91,22 @@ class _ParishListScreenState extends State<ParishListScreen> {
   }
 
   Future<String?> _locate() async {
+    if (kScreenshotMode) {
+      // Ảnh store: cố định ở Nhà thờ Đức Bà Sài Gòn.
+      _pos = Position(
+        latitude: 10.7798,
+        longitude: 106.6990,
+        timestamp: DateTime.now(),
+        accuracy: 10,
+        altitude: 0,
+        altitudeAccuracy: 0,
+        heading: 0,
+        headingAccuracy: 0,
+        speed: 0,
+        speedAccuracy: 0,
+      );
+      return null;
+    }
     if (!await Geolocator.isLocationServiceEnabled()) {
       return 'Vui lòng bật dịch vụ vị trí (GPS)';
     }

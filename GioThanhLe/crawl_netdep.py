@@ -68,6 +68,12 @@ def parse(url, page):
         key = DAYS.get(label)
         if key:
             gio_le[key] = re.findall(r'T\d\d:\d\d:\d\d[^"]*">(\d\d:\d\d)</time>', row)
+    lat = float(coord.group(1)) if coord else None
+    lng = float(coord.group(2)) if coord else None
+    # Web dùng 10.78,106.699 (trung tâm Sài Gòn) làm toạ độ mặc định khi chưa có
+    # vị trí thật -> coi như không có toạ độ.
+    if lat is not None and abs(lat - 10.78) < 0.001 and abs(lng - 106.699) < 0.001:
+        lat = lng = None
     return {
         "giao_phan_id": dio.group(1) if dio else None,
         "giao_phan": clean(dio.group(2)) if dio else None,
@@ -78,8 +84,8 @@ def parse(url, page):
         "url": url,
         "dia_chi": clean(re.sub(r"<a .*", "", addr_html, flags=re.S)),
         "gio_le": gio_le,
-        "lat": float(coord.group(1)) if coord else None,
-        "lng": float(coord.group(2)) if coord else None,
+        "lat": lat,
+        "lng": lng,
     }
 
 

@@ -2,6 +2,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
+/// Công tắc quảng cáo: false = không khởi tạo AdMob, không hiện banner.
+const kAdsEnabled = false;
+
+/// Bật khi chụp screenshot cho store (--dart-define=SCREENSHOT=true).
+const kScreenshotMode = bool.fromEnvironment('SCREENSHOT');
+
 /// Ad unit ID. Bản debug dùng ID test của Google để tránh vi phạm chính sách
 /// AdMob khi tự xem/bấm quảng cáo của mình.
 class AdIds {
@@ -32,7 +38,7 @@ class _BannerAdViewState extends State<BannerAdView> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (_ad == null) _load();
+    if (_ad == null && kAdsEnabled && !kScreenshotMode) _load();
   }
 
   Future<void> _load() async {
