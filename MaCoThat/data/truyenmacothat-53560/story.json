@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "53560",
+ "url": "https://truyenmacothat.net/truyen/chuyen-ma-o-nha-ngoai-tac-gia-mit-to-siro-mr-siro/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Chuyện Ma Ở nhà Ngoại – Tác Giả Mr Trần – “mít tờ sirô” ( MR Siro )",
+ "author": null,
+ "description": "Chuyện có thật do chính em chứng kiến và những người lớn tuổi kể lại! Văn chương của em nó không được hay,có gì mong các thím thông cảm! Chuyện 1: Quê em ở tây ninh,trước nhà em có 1…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2015-03-30T20:32:42",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:10:08+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 5433
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 5401
+  }
+ ]
+}

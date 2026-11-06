@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51625",
+ "url": "https://truyenmacothat.net/truyen/bua-chu-vung-tay-bac-tac-gia-nguoi-khan-den/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Bùa chú vùng Tây Bắc – Tác Giả Người Khăn Đen",
+ "author": null,
+ "description": "Phần đầu: Một chuyến đi Mở đầu mình nói trước :Lâu ko viết sợ mọi ng quên tên 🙂 trong truyện này có những tình tiết hư cấu,chỉ có cốt truyện là thật.với lại lần đầu viết thể loại này…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-06-19T21:59:46",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:05:28+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 10684
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 4469
+  }
+ ]
+}

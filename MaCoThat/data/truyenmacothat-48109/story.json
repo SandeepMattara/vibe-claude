@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48109",
+ "url": "https://truyenmacothat.net/truyen/vong-nam-chet-duoi-o-song-da-do-tac-gia-tim-lai-mot-nua/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Vong nam chết đuối ở sông Đa Độ – Tác Giả  Tìm Lại Một Nửa",
+ "author": null,
+ "description": "Bản Điện :#HOÀNG THIÊN CÁT #(Vong nam chết đuối ở sông Đa Độ) ” Bị ma dắt ” ○○○○○ Tôi vừa về đến cổng thì chuông điện thoại reo, xem ra là thầy gọi đến.",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2020-09-16T13:28:48",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T06:41:33+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 4592
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 6299
+  }
+ ]
+}

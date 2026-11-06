@@ -1,0 +1,41 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51419",
+ "url": "https://truyenmacothat.net/truyen/o-tro-tac-gia-bao-tran/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Ở TRỌ – Tác Giả  Bảo Trân",
+ "author": null,
+ "description": "Truyện : Trạng thái: Hoàn thành Số phần : 4 Tác giả: Bảo Trân (link fb: PHẦN 1: Thuê nhà",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-08-24T09:50:42",
+ "chapterCount": 4,
+ "crawledAt": "2026-11-06T07:04:32+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 5959
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 5953
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 7173
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 5991
+  }
+ ]
+}

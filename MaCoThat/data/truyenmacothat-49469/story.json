@@ -1,0 +1,41 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "49469",
+ "url": "https://truyenmacothat.net/truyen/tieng-ru-tac-gia-joker/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Tiếng ru – Tác Giả Joker ( Update Chap 4) END",
+ "author": null,
+ "description": "“Ầu ơ , gió mùa thu mẹ ru con ngủ Năm canh dài thức đũ năm canh” Khúc hát ru con thì không ai mà không biết , cũng không quá xa lạ với mõi chúng ta , nhưng đó…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2018-10-14T22:03:01",
+ "chapterCount": 4,
+ "crawledAt": "2026-11-06T06:51:44+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 5233
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 5196
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 13381
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 17068
+  }
+ ]
+}

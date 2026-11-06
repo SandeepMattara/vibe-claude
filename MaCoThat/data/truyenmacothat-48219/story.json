@@ -1,0 +1,41 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48219",
+ "url": "https://truyenmacothat.net/truyen/cay-da-u-toi-tac-gia-dao-thi-tuyet-nhung/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "CÂY ĐA U TỐI – Tác Giả Đào Thị Tuyết Nhung.",
+ "author": null,
+ "description": "P1 Mùa hè năm nay, tôi được về quê ngoại chơi. Xe đi mất 1 ngày thì về đến bến. Gia đình chúng tôi bắt taxi vào trong nhà ngoại. Tôi thấy tâm hồn mình thanh thản khi nhìn ra…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2020-07-18T21:50:31",
+ "chapterCount": 4,
+ "crawledAt": "2026-11-06T06:41:58+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 7949
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 9207
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 7678
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 6767
+  }
+ ]
+}

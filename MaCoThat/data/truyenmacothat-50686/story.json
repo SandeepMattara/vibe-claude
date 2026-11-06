@@ -1,0 +1,71 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "50686",
+ "url": "https://truyenmacothat.net/truyen/cau-chuyen-bai-tha-ma-full-tac-gia-tran-nhut-phi/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Câu Chuyện Bãi Tha Ma Full – Tác Giả Trần Nhựt Phí",
+ "author": null,
+ "description": "Tôi là Mã Á Lệ. Tôi năm nay 17 tuổi. Tôi sống cùng hai em gái tên là Mã Áng, nhỏ hơn tôi một năm tuổi và em út tên là Mã Ánh năm nay 9 tuổi. Chúng tôi sống…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2017-05-17T20:13:55",
+ "chapterCount": 9,
+ "crawledAt": "2026-11-06T06:59:16+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 3687
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 2480
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 3394
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 2827
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 2664
+  },
+  {
+   "index": 6,
+   "title": "Chương 6",
+   "file": "chapters/0006.json",
+   "chars": 2445
+  },
+  {
+   "index": 7,
+   "title": "Chương 7",
+   "file": "chapters/0007.json",
+   "chars": 2663
+  },
+  {
+   "index": 8,
+   "title": "Chương 8",
+   "file": "chapters/0008.json",
+   "chars": 2626
+  },
+  {
+   "index": 9,
+   "title": "Chương 9",
+   "file": "chapters/0009.json",
+   "chars": 2663
+  }
+ ]
+}

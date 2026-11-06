@@ -1,0 +1,53 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "50257",
+ "url": "https://truyenmacothat.net/truyen/phap-su-doi-thu-8-phan-i-tac-gia-tran-gia/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Pháp sư đời thứ 8   (phần I) – Tác Giả Trần Gia ( Updated )",
+ "author": null,
+ "description": "Trong suốt 18 năm , giờ tôi mới biết dòng họ tôi hành nghề thầy pháp (pháp sư : trấn yểm , gọi ma , luyện âm binh… ) ! vào lúc ăn cơm tôi vô tình hỏi bố tôi…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2017-10-19T20:40:02",
+ "chapterCount": 6,
+ "crawledAt": "2026-11-06T06:56:59+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 4561
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 7949
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 8516
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 9561
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 6977
+  },
+  {
+   "index": 6,
+   "title": "Chương 6",
+   "file": "chapters/0006.json",
+   "chars": 11455
+  }
+ ]
+}

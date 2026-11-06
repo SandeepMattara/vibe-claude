@@ -24,8 +24,16 @@ for d in sorted(p for p in SRC.iterdir() if (p / "story.json").exists()):
     shutil.copytree(d, DST / d.name)
     s = json.loads((d / "story.json").read_text("utf-8"))
     index.append({k: s.get(k) for k in (
-        "source", "sourceId", "title", "author", "cover", "tags",
-        "completed", "chapterCount", "crawledAt")} | {"dir": d.name})
+        "source", "sourceId", "collection", "title", "author", "cover", "tags",
+        "completed", "chapterCount", "publishedAt", "crawledAt")}
+        | {"dir": d.name, "chars": sum(c.get("chars", 0) for c in s["chapters"])})
+
+# Danh sách truyện MP3 (crawl_nghetruyenma.py) -> app/assets/audio/
+AUDIO = APP / "assets" / "audio"
+if (SRC / "audio").exists():
+    if AUDIO.exists():
+        shutil.rmtree(AUDIO)
+    shutil.copytree(SRC / "audio", AUDIO)
 
 (DST / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1), "utf-8")
 

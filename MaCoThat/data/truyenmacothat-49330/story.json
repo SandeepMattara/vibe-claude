@@ -1,0 +1,47 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "49330",
+ "url": "https://truyenmacothat.net/truyen/an-nam-ki-truyen-tac-gia-tran-van/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "An Nam kì truyện – Tác Giả Trần Văn ( Update Chương 5 )",
+ "author": null,
+ "description": "Chương 1 : Kì lạ đứa trẻ 1 Phía bắc giữa cánh rừng già lâu năm, ngày đỉnh núi có một ngôi đạo quán nhỏ . Một bóng người mặc chiếc áo mưa bằng lá cọ rách nát cầm thêm…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2019-01-04T12:16:24",
+ "chapterCount": 5,
+ "crawledAt": "2026-11-06T06:47:51+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 4394
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 4510
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 4606
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 3321
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 4216
+  }
+ ]
+}

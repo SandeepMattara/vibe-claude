@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../ads.dart';
+import '../favorites.dart';
 import '../models.dart';
 import 'library_screen.dart';
 import 'reader_screen.dart';
@@ -62,7 +64,28 @@ class _StoryScreenState extends State<StoryScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Mục lục')),
+      bottomNavigationBar: const BannerAdView(),
+      appBar: AppBar(
+        title: const Text('Mục lục'),
+        actions: [
+          ListenableBuilder(
+            listenable: Favorites.instance,
+            builder: (_, _) {
+              final fav = Favorites.instance.has('story:${widget.story.dir}');
+              return IconButton(
+                tooltip: fav ? 'Bỏ yêu thích' : 'Yêu thích',
+                icon: Icon(
+                  fav ? Icons.favorite : Icons.favorite_border,
+                  color: fav ? Theme.of(context).colorScheme.primary : null,
+                ),
+                onPressed: () => Favorites.instance.toggle(
+                  Favorite.story(widget.story.dir, widget.story.title),
+                ),
+              );
+            },
+          ),
+        ],
+      ),
       body: FutureBuilder<StoryDetail>(
         future: _future,
         builder: (context, snap) {

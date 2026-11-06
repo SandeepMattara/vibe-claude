@@ -1,0 +1,23 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "47724",
+ "url": "https://truyenmacothat.net/truyen/ngoi-nha-hoang-2/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "ngôi nhà hoang",
+ "author": null,
+ "description": "NGÔI NHÀ HOANG Truyện Trần Quang Lộc Cuộc kháng chiến chống ngoại xâm ngày càng diễn ra ác liệt trên các tỉnh thành miền Nam. Quê tôi, ngôi làng nhỏ nằm dọc dòng sông Cái cũng cùng chung số…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2021-10-07T23:57:14",
+ "chapterCount": 1,
+ "crawledAt": "2026-11-06T06:40:03+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "ngôi nhà hoang",
+   "file": "chapters/0001.json",
+   "chars": 21274
+  }
+ ]
+}

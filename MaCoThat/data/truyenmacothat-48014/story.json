@@ -1,0 +1,23 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48014",
+ "url": "https://truyenmacothat.net/truyen/chuyen-minh-nghe-ke-lai-tac-gia-thongbaolien/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Chuyện Mình Nghe Kể Lại – Tác Giả ThongBaoLien",
+ "author": null,
+ "description": "Chuyện này mình được nghe từ một người quen bên nước ngoài kể lại Câu chuyện xảy ra vào trước giải phóng. Gia đình bà Út Chi rất là khá giả với nghề làm và bỏ mối các loại bánh…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2020-11-14T01:01:27",
+ "chapterCount": 1,
+ "crawledAt": "2026-11-06T06:41:11+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chuyện Mình Nghe Kể Lại – Tác Giả ThongBaoLien",
+   "file": "chapters/0001.json",
+   "chars": 7411
+  }
+ ]
+}

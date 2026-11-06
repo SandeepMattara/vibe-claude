@@ -1,0 +1,53 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51323",
+ "url": "https://truyenmacothat.net/truyen/bong-ai-thap-thoang-tac-gia-nhac-si-minh-anh/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Bóng Ai Thấp Thoáng – Tác Giả Nhạc Sĩ Minh Anh",
+ "author": null,
+ "description": "Phần 1 Lâu lắm mới lại có dịp về thăm gia đình cô dượng ở miệt Cà Mau,Nhi phấn khích lắm vì chẳng mấy khi được đi xa khỏi cái thành phố ồn ào và đầy bụi bặm này. Nhi…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-10-15T19:52:45",
+ "chapterCount": 6,
+ "crawledAt": "2026-11-06T07:03:56+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 2762
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 3934
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 2923
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 4874
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 2966
+  },
+  {
+   "index": 6,
+   "title": "Chương 6",
+   "file": "chapters/0006.json",
+   "chars": 2461
+  }
+ ]
+}

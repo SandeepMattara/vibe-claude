@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51397",
+ "url": "https://truyenmacothat.net/truyen/nhung-cau-chuyen-co-that-xoay-quanh-ve-ban-than-minh-tac-gia-pham-moc-tra/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "những câu chuyện có thật xoay quanh về bản thân mình – Tác giả. Phạm mộc trà.",
+ "author": null,
+ "description": "Từ khi còn bé cho đến khi học lớp 10. Mình chưa bao h biết sợ ma hay là nhìn thấy ma. Thời gian cứ trôi êm đềm cho đến khi năm học lớp 12. Hôm đấy mình đi học…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-09-05T23:13:47",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:04:21+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 3860
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 3754
+  }
+ ]
+}

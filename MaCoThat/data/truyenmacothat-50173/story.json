@@ -1,0 +1,41 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "50173",
+ "url": "https://truyenmacothat.net/truyen/phap-su-doi-thu-8-phan-2-su-trai-nghiem-cua-thuat-si-tac-gia-tran-gia/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Pháp sư đời thứ 8 (phần 2 : Sự trải nghiệm của thuật sĩ ) – Tác Giả Trần Gia",
+ "author": null,
+ "description": "Truyện chưa kể : Nghe được thuyết lại thì đời cụ ông xưa , thì hay ngao du đi đây đi đó ẩn mình dưới cái gọi : thầy phong thủy , đa phần là muốn trải nghiệm sự đời…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2017-11-17T19:53:52",
+ "chapterCount": 4,
+ "crawledAt": "2026-11-06T06:56:29+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 2267
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 8050
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 8609
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 7601
+  }
+ ]
+}

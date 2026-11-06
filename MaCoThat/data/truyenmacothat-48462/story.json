@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48462",
+ "url": "https://truyenmacothat.net/truyen/truyen-ngan-kinh-di-lay-chong-dai-loan-tac-gia-dao-thi-tuyet-nhung/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Truyện ngắn Kinh dị : LẤY CHỒNG ĐÀI LOAN – Tác Giả Đào Thị Tuyết Nhung ( Update Phần 2 )",
+ "author": null,
+ "description": "Phần 1 *.ĐTTN.* “ Mẹ mày, mày có trả tiền cho tao không hả?” – tiếng thằng Bảy Búa vang lên. “ Dạ, dạ… anh Bảy thong thả cho em vài ngày nữa ! Em bán được mảnh ruộng em…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2020-04-22T11:07:28",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T06:43:10+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 8453
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 12859
+  }
+ ]
+}

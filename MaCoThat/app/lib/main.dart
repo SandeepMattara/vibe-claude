@@ -1,8 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 
+import 'ads.dart';
+import 'audio.dart';
 import 'screens/library_screen.dart';
 
-void main() => runApp(const MaCoThatApp());
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  if (kAdsEnabled) MobileAds.instance.initialize();
+  await AudioController.init();
+  runApp(const MaCoThatApp());
+}
 
 // Cùng tông với app Giờ Thánh Lễ; tiêu đề căn trái cả trên iOS.
 const _seed = Color(0xFF8B1E3F);

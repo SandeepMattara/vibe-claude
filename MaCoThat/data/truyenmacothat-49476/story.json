@@ -1,0 +1,77 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "49476",
+ "url": "https://truyenmacothat.net/truyen/truyen-ma-o-que-em-tac-gia-lee-t-a/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Truyện ma ở quê em !!! – Tác Giả Lee T.A ( Cập Nhật Mới Nhất )",
+ "author": null,
+ "description": "Phần I : Cái Giếng Lần đầu đăng truyện mong mọi người ủng hộ. 1.1 Cái giếng. Nhà ông T có một cái giếng nước ở bên phía trái cái vườn. Cái giếng này có từ lâu lắm rồi nhưng…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2018-10-14T18:03:26",
+ "chapterCount": 10,
+ "crawledAt": "2026-11-06T06:52:08+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 3565
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 4081
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 7270
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 12421
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 14827
+  },
+  {
+   "index": 6,
+   "title": "Chương 6",
+   "file": "chapters/0006.json",
+   "chars": 5579
+  },
+  {
+   "index": 7,
+   "title": "Chương 7",
+   "file": "chapters/0007.json",
+   "chars": 6189
+  },
+  {
+   "index": 8,
+   "title": "Chương 8",
+   "file": "chapters/0008.json",
+   "chars": 7126
+  },
+  {
+   "index": 9,
+   "title": "Chương 9",
+   "file": "chapters/0009.json",
+   "chars": 7891
+  },
+  {
+   "index": 10,
+   "title": "Chương 10",
+   "file": "chapters/0010.json",
+   "chars": 7630
+  }
+ ]
+}

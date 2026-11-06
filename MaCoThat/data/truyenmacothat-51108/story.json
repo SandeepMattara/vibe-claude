@@ -1,0 +1,53 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51108",
+ "url": "https://truyenmacothat.net/truyen/truyen-ma-nui-cam-tac-gia-van-ho/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Truyện ma núi cấm – Tác Giả Văn hổ",
+ "author": null,
+ "description": "Lâu rồi chưa up truyện nhỉ, các bạn còn nhớ tôi không, khỏi nói cũng biết là không nhớ rồi 🙂 Hôm nay chủ nhật rãnh rỗi lại có chuyện up lên cho bà con xem phát, vào chuyện thôi…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-12-23T20:12:01",
+ "chapterCount": 6,
+ "crawledAt": "2026-11-06T07:02:04+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 5924
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 4705
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 3840
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 5537
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 4235
+  },
+  {
+   "index": 6,
+   "title": "Chương 6",
+   "file": "chapters/0006.json",
+   "chars": 4857
+  }
+ ]
+}

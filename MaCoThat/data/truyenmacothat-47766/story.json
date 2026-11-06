@@ -1,0 +1,23 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "47766",
+ "url": "https://truyenmacothat.net/truyen/ma-da-bao-oan/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Ma Da Báo Oán",
+ "author": null,
+ "description": "tôi tên Trang,năm nay là một cái thời điểm khá quan trọng,cái thời điểm mà tôi phải đi xa căn nhà của mình đi học đại học,tôi phải học 1 ngôi trường rất xa nhà mình,phải thuê 1 căn nhà…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2021-06-17T11:15:21",
+ "chapterCount": 1,
+ "crawledAt": "2026-11-06T06:40:19+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Ma Da Báo Oán",
+   "file": "chapters/0001.json",
+   "chars": 12442
+  }
+ ]
+}

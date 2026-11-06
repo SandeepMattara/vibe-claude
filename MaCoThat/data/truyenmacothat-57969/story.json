@@ -1,0 +1,35 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "57969",
+ "url": "https://truyenmacothat.net/truyen/tieng-goi-me-oi-trong-bui-ram-va-dem-kinh-hoang-tai-can-bungalow-cuoi-day/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Tiếng gọi “Mẹ ơi” trong bụi rậm và đêm kinh hoàng tại căn bungalow cuối dãy",
+ "author": null,
+ "description": "[Tâm linh] Giả ma dọa bạn ở resort, nhưng thứ bọn nó nhìn thấy lại không phải tôi Chào các bác trên VOZ. Nghĩ đi nghĩ lại mãi em mới dám gõ những dòng này để chia sẻ về một…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2026-08-15T23:33:25",
+ "chapterCount": 3,
+ "crawledAt": "2026-11-06T06:39:35+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 5565
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 5403
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 6796
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "52602",
+ "url": "https://truyenmacothat.net/truyen/ngoi-nha-ma-tac-gia%cc%89-heo-ngoc/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "NGÔI NHÀ MA .Tác giả Heo ngốc",
+ "author": null,
+ "description": "Chào mọi người tôi lần đầu tiên viết bài,chắc 1 điều rằng văn mình thì k hay và tuyệt đối đây là câu chuyện ma có thật 100% và người gặp chính là bản thân tôi. Trước khi bước vào…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2015-10-07T21:47:13",
+ "chapterCount": 3,
+ "crawledAt": "2026-11-06T07:07:59+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 8074
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 5668
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 8089
+  }
+ ]
+}

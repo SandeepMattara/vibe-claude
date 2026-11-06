@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../ads.dart';
 import '../models.dart';
 
 /// Nền đọc: theo app, giấy ngà, đen (đọc đêm).
@@ -96,7 +97,6 @@ class _ReaderScreenState extends State<ReaderScreen> {
     _ready = true;
     _onScroll();
   }
-
 
   void _jumpTo(double at) {
     if (!_scroll.hasClients) return;
@@ -367,36 +367,44 @@ class _ReaderScreenState extends State<ReaderScreen> {
             )
           : null,
       bottomNavigationBar: SafeArea(
-        child: Container(
-          decoration: BoxDecoration(
-            color: bg,
-            border: Border(top: BorderSide(color: fg.withValues(alpha: 0.12))),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-          child: Row(
-            children: [
-              TextButton.icon(
-                icon: const Icon(Icons.chevron_left),
-                label: const Text('Trước'),
-                onPressed: hasPrev ? () => _goTo(_pos - 1) : null,
-              ),
-              Expanded(
-                child: Text(
-                  '${(_progress * 100).round()}%',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(color: fg.withValues(alpha: 0.6)),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              decoration: BoxDecoration(
+                color: bg,
+                border: Border(
+                  top: BorderSide(color: fg.withValues(alpha: 0.12)),
                 ),
               ),
-              Directionality(
-                textDirection: TextDirection.rtl,
-                child: TextButton.icon(
-                  icon: const Icon(Icons.chevron_left),
-                  label: const Text('Sau'),
-                  onPressed: hasNext ? () => _goTo(_pos + 1) : null,
-                ),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              child: Row(
+                children: [
+                  TextButton.icon(
+                    icon: const Icon(Icons.chevron_left),
+                    label: const Text('Trước'),
+                    onPressed: hasPrev ? () => _goTo(_pos - 1) : null,
+                  ),
+                  Expanded(
+                    child: Text(
+                      '${(_progress * 100).round()}%',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: fg.withValues(alpha: 0.6)),
+                    ),
+                  ),
+                  Directionality(
+                    textDirection: TextDirection.rtl,
+                    child: TextButton.icon(
+                      icon: const Icon(Icons.chevron_left),
+                      label: const Text('Sau'),
+                      onPressed: hasNext ? () => _goTo(_pos + 1) : null,
+                    ),
+                  ),
+                ],
               ),
-            ],
-          ),
+            ),
+            const BannerAdView(safeArea: false),
+          ],
         ),
       ),
     );

@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51218",
+ "url": "https://truyenmacothat.net/truyen/su-that-ve-cay-go-xua-tac-gia-tu-minh/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Sự thật về cây gỗ xưa  – Tác giả : Tử Minh",
+ "author": null,
+ "description": "Tác giả : Tử Minh Chương 1: Quá khứ Từ nhỏ đến lớn nó thiếu đi tình yêu thương của cha mẹ , Mới sinh ra ba mẹ nó đã lăn lội vào sài gòn làm ăn. Bỏ nó cho…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-11-08T12:38:25",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:03:14+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 2020
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 6079
+  }
+ ]
+}

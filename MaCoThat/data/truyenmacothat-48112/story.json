@@ -1,0 +1,71 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48112",
+ "url": "https://truyenmacothat.net/truyen/me-day-em-cach-an-thit-nguoi-tac-gia-dao-thi-tuyet-nhung/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "MẸ DẠY EM CÁCH ĂN THỊT NGƯỜI  – Tác Giả Đào Thị Tuyết Nhung ( Update Phần 9 )",
+ "author": null,
+ "description": "MẸ DẠY EM CÁCH ĂN THỊT NGƯỜI Phần 1 “ Cốc…cốc …cốc…” Tiếng đập cửa phòng khách sạn vang lên mỗi lúc 1 to, càng dồn dập và gấp gáp. Đứng bên ngoài là 1 người phụ nữ độ 35…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2020-09-16T13:12:32",
+ "chapterCount": 9,
+ "crawledAt": "2026-11-06T06:41:44+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 7445
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 5859
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 7617
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 7966
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 8275
+  },
+  {
+   "index": 6,
+   "title": "Chương 6",
+   "file": "chapters/0006.json",
+   "chars": 6923
+  },
+  {
+   "index": 7,
+   "title": "Chương 7",
+   "file": "chapters/0007.json",
+   "chars": 8001
+  },
+  {
+   "index": 8,
+   "title": "Chương 8",
+   "file": "chapters/0008.json",
+   "chars": 8144
+  },
+  {
+   "index": 9,
+   "title": "Chương 9",
+   "file": "chapters/0009.json",
+   "chars": 7063
+  }
+ ]
+}

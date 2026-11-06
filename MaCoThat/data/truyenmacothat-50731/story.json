@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "50731",
+ "url": "https://truyenmacothat.net/truyen/nha-tro-duong-ray-tac-gia-dinh-diep/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Nhà trọ đường ray – Tác Giả Đình Điệp",
+ "author": null,
+ "description": "Chào các bạn! Hôm nay tớ sẽ kể cho các bạn câu chuyện có thật xảy ra lúc tớ ở trọ học cấp 3. Mọi người tin hay không mình cũng không ép, tùy mỗi người mà.. Mở đầu tớ…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2017-05-05T20:10:49",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T06:59:28+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 6241
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 1693
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "52137",
+ "url": "https://truyenmacothat.net/truyen/ma-o-song-hong-tac-gia-nguoi-khan-den/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Ma ở sông Hồng – Tác Giả Người Khăn Đen",
+ "author": null,
+ "description": "Lời đầu tiên tác giả xin chào các bạn đọc , cảm ơn các bạn về sự nhiệt tình ủng hộ của các bạn ở 2 truyện trước.hôm nay Người Khăn Đen có câu truyện thứ 3 gửi tới các…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-01-20T22:13:23",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:07:05+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 4774
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 5208
+  }
+ ]
+}

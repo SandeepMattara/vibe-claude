@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "49149",
+ "url": "https://truyenmacothat.net/truyen/chet-di-song-lai-tac-gia-pham-quoc-dat/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "CHẾT ĐI SỐNG LẠI – Tác Giả Phạm Quốc Đạt",
+ "author": null,
+ "description": "CHẾT ĐI SỐNG LẠI Part 1 Chuyện là em sống ở rìa Biên Hòa, mỗi lần tụi bạn trong trung tâm thành phố rủ ăn chơi là em lại chạy hơn 20km để gặp tụi nó. Hôm qua chúng em…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2019-04-03T13:53:36",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T06:47:04+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 3907
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 2832
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51213",
+ "url": "https://truyenmacothat.net/truyen/dao-si-truyen-ki-tac-gia-huy-zippo/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Đạo sĩ truyền kì – Tác Giả Huy Zippo",
+ "author": null,
+ "description": "Chương 1: Giới thiệu^^ Xin chào tất cả mọi người lời đầu tiên mình xin gửi đến là chúc các bạn có một buổi online vui vẻ!! Thôi! Xin vô vấn đề chính và xin tự giới thiệu đôi chút…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-11-08T12:46:37",
+ "chapterCount": 4,
+ "crawledAt": "2026-11-06T07:03:19+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 1183
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 3829
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 2117
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 8827
+  }
+ ]
+}

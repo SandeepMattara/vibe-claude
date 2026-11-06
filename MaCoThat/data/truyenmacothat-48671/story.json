@@ -1,0 +1,41 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48671",
+ "url": "https://truyenmacothat.net/truyen/duyen-am-tac-gia-vu-ngoc-dong-update-chap-1/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Duyên âm  – Tác Giả Vũ Ngọc Đông ( Update Chap 4 )",
+ "author": null,
+ "description": "Chào các bác. Lâu rồi ko thấy page có truyện nào dài kì để ae hóng cho đỡ buồn, đó là động lực để tớ quyết tâm “cào phím” để cho ra đời DUYÊN ÂM. Do vừa viết vừa nghĩ…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2020-01-10T11:49:00",
+ "chapterCount": 4,
+ "crawledAt": "2026-11-06T06:44:40+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 2572
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 4208
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 4264
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 4718
+  }
+ ]
+}

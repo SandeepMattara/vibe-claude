@@ -1,0 +1,23 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "47686",
+ "url": "https://truyenmacothat.net/truyen/ma-da-o-xom-toi/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Ma da ở xóm tôi",
+ "author": null,
+ "description": "Đây là 1 câu chyện của chú mình từng trải qua từng chứng kiến . Lúc đó như mọi hôm chú mình đi đánh bắt cá hôm đó trời mưa lắc rắc từng hột mưa rơi xuống . Mỗi hôm…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2022-01-27T11:49:04",
+ "chapterCount": 1,
+ "crawledAt": "2026-11-06T06:39:56+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Ma da ở xóm tôi",
+   "file": "chapters/0001.json",
+   "chars": 1116
+  }
+ ]
+}

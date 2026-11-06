@@ -1,0 +1,35 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "59016",
+ "url": "https://truyenmacothat.net/truyen/manh-dat-2700m%c2%b2-cuoi-xom-va-nhung-chuyen-den-gio-nha-em-van-khong-ly-giai-duoc/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Mảnh đất 2700m² cuối xóm và những chuyện đến giờ nhà em vẫn không lý giải được",
+ "author": null,
+ "description": "Đang hè rảnh, em lại ngồi gom mấy chuyện kỳ lạ mà ngày xưa mẹ và các dì em kể thời còn sống ở quê cùng ông bà ngoại. Nhiều chuyện không có đầu có cuối, mà chỉ là những…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2026-09-17T22:25:49",
+ "chapterCount": 3,
+ "crawledAt": "2026-11-06T06:37:25+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 7447
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 7501
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 2616
+  }
+ ]
+}

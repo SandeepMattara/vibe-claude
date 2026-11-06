@@ -1,0 +1,53 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48562",
+ "url": "https://truyenmacothat.net/truyen/tam-linh-truyen-ky-tac-gia-nguyen-dinh-yen/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Tâm Linh truyền kỳ – Tác Giả nguyễn đình yên ( Update Chap Cuối )",
+ "author": null,
+ "description": "Chào mọi người, mình đọc truyện ở trang này khá nhiều rồi. Có tập truyện rất hay, có tập truyện thì cũng vừa vừa. Tuy mình là 1 người sợ ma nhưng thường đọc truyện ma thâu đêm tới sáng…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2020-03-08T11:14:00",
+ "chapterCount": 6,
+ "crawledAt": "2026-11-06T06:44:04+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 13659
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 10530
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 11523
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 10612
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 10298
+  },
+  {
+   "index": 6,
+   "title": "Chương 6",
+   "file": "chapters/0006.json",
+   "chars": 14263
+  }
+ ]
+}

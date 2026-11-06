@@ -1,0 +1,47 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "50544",
+ "url": "https://truyenmacothat.net/truyen/ben-dong-song-ma-chuong-2-tac-gia-vampire/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Bên Dòng Sông Mã – Chương 2 – Tác Giả VamPire",
+ "author": null,
+ "description": "Chap 1 Sau chuyến xe trong đầu tôi không thôi nghĩ về câu truyện đã được nghe , những điều huyền bí bên dòng Sông Mã cứ ám ảnh và luẩn quẩn trong xuy nghĩ của tôi . Trong những…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2017-07-07T12:59:21",
+ "chapterCount": 5,
+ "crawledAt": "2026-11-06T06:58:09+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 12828
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 21133
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 13941
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 17917
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 51490
+  }
+ ]
+}

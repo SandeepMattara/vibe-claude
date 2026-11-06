@@ -1,0 +1,47 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48517",
+ "url": "https://truyenmacothat.net/truyen/xom-tro-612-tac-gia-tran-ha-kieu-vy/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "XÓM TRỌ – 612 – Tác Giả ‎Trần Hà Kiều Vy ( END )",
+ "author": null,
+ "description": "XÓM TRỌ – 612 (Chap 1) Chuyện có thật thời sinh viên, tận mắt chứng kiến và cũng là nhân vật nhỏ xíu trong truyện luôn  Để đảm bảo quyền riêng tư của từng người nên tên nhân vật…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2020-03-28T10:48:29",
+ "chapterCount": 5,
+ "crawledAt": "2026-11-06T06:43:36+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 6602
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 9613
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 8264
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 8562
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 3798
+  }
+ ]
+}

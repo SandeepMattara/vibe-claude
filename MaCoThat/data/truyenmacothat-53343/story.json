@@ -1,0 +1,23 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "53343",
+ "url": "https://truyenmacothat.net/truyen/hai-co-gai-ma-le-thi-kim-hong/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Hai cô gái ma – Lê thị kim hồng",
+ "author": null,
+ "description": "Ở xóm quê cô Cúc có 1 câu chuyện lạ về 2 cô gái ma báo oán . Chuyện như sau : Có hôm rảnh , cô Cúc về thăm Bà Tư và ở lại chơi vài ngày . Nhà…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2015-05-13T22:19:30",
+ "chapterCount": 1,
+ "crawledAt": "2026-11-06T07:09:36+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Hai cô gái ma – Lê thị kim hồng",
+   "file": "chapters/0001.json",
+   "chars": 2172
+  }
+ ]
+}

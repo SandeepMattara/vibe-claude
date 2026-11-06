@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "50714",
+ "url": "https://truyenmacothat.net/truyen/am-binh-tac-gia-ngoc-huy/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Âm Binh – Tác Giả Ngọc Huy",
+ "author": null,
+ "description": "Hello everyone, hôm nay mình xin kể lại một câu truyện của mình khi còn nhỏ, khoảng lớp 5. Vì một câu truyện này khi mình còn nhỏ nhưng mỗi khoảng khắc những gì xảy ra mình đều nhớ rất…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2017-05-11T21:34:39",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T06:59:19+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 5474
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 6658
+  }
+ ]
+}

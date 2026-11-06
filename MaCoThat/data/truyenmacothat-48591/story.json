@@ -1,0 +1,35 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48591",
+ "url": "https://truyenmacothat.net/truyen/vong-quy-tren-cay-gao-tac-gia-t-g-namkun/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "VONG QUỶ TRÊN CÂY GẠO – Tác Giả T/g: Namkun",
+ "author": null,
+ "description": "VONG QUỶ TRÊN CÂY GẠO – P1 T/g: Namkun Roéttttttttttttttttttt!!!!! Vừa kéo xong 1 bi thuốc dài, nhấp vội ngụm nước chè, thằng Hảo ngả lưng xuống chiếc trường kỷ, mắt nhắm lại, trong đầu liên tưởng tới ngôi nhà…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2020-02-29T22:08:40",
+ "chapterCount": 3,
+ "crawledAt": "2026-11-06T06:44:13+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 9755
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 9985
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 10453
+  }
+ ]
+}

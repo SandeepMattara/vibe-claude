@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51728",
+ "url": "https://truyenmacothat.net/truyen/cau-chuyen-ve-nhung-giac-mo-tac-gia-coi/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Câu chuyện về những giấc mơ— tác giả Còi.",
+ "author": null,
+ "description": "Chào các bạn, mình khá thường xuyên theo dõi các mẩu truyện trong page. Hôm nay mình cũng xin góp vui 1,2 mẩu truyện. Truyện kể của mình ko ghê vì thực tế nhà mình ngoài bố ra thì chưa…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-05-30T00:05:22",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:05:51+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 3253
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 7079
+  }
+ ]
+}

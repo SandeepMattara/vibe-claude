@@ -1,0 +1,35 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "49306",
+ "url": "https://truyenmacothat.net/truyen/vong-tre-em-phan-1-tac-gia-vu-duong/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Vong trẻ em – Tác Giả Vũ Dưỡng ( Update Chap 3)",
+ "author": null,
+ "description": "Phần 1 Đêm tại kí túc xá. Trời về chiều, ánh hoàng hôn loe lóa chiếu qua tấm rèm cửa kí túc xá tầng 4, chỉ chốc lát nữa thôi là trời chuyển màu về đêm, bóng tối đã bắt…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2019-01-13T21:56:17",
+ "chapterCount": 3,
+ "crawledAt": "2026-11-06T06:47:42+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 3742
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 5842
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 12005
+  }
+ ]
+}

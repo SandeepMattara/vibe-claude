@@ -1,0 +1,77 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "47939",
+ "url": "https://truyenmacothat.net/truyen/do-si-d-nhan-tac-gia-gia-huy/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Đạo Sĩ Độ Nhân – Tác Giả Gia Huy ( Update Chương 9 )",
+ "author": null,
+ "description": "Chương 1: Khách quá giang Đang lướt Facebook thì thằng Phúc gọi đến nói rằng anh hai của nó vừa mới bị tai nạn giao thông đang trong cơn nguy kịch, bệnh viện cũng đã trả về, nên nó phải…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2021-01-05T04:13:14",
+ "chapterCount": 10,
+ "crawledAt": "2026-11-06T06:41:13+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 4677
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 4717
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 6788
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 5072
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 6425
+  },
+  {
+   "index": 6,
+   "title": "Chương 6",
+   "file": "chapters/0006.json",
+   "chars": 6630
+  },
+  {
+   "index": 7,
+   "title": "Chương 7",
+   "file": "chapters/0007.json",
+   "chars": 9629
+  },
+  {
+   "index": 8,
+   "title": "Chương 8",
+   "file": "chapters/0008.json",
+   "chars": 7045
+  },
+  {
+   "index": 9,
+   "title": "Chương 9",
+   "file": "chapters/0009.json",
+   "chars": 8343
+  },
+  {
+   "index": 10,
+   "title": "Chương 10",
+   "file": "chapters/0010.json",
+   "chars": 8343
+  }
+ ]
+}

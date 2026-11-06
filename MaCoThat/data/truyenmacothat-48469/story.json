@@ -1,0 +1,41 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48469",
+ "url": "https://truyenmacothat.net/truyen/ac-quy-da-nguoi-tac-gia-tho-bee/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Ác quỷ da người – Tác Giả Thỏ Bee",
+ "author": null,
+ "description": "Đây là câu chuyện có thật khi tôi tu học bên thái lan và có pháp danh là Arthit Sunan ….. Full Phần 1: Chiang Mai được mệnh danh là thiên đường du lịch của Thái Lan và cũng rất…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2020-04-18T22:16:12",
+ "chapterCount": 4,
+ "crawledAt": "2026-11-06T06:43:17+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 3442
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 4740
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 5569
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 5724
+  }
+ ]
+}

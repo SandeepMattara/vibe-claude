@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48414",
+ "url": "https://truyenmacothat.net/truyen/trom-mo-tac-gia-tran-hong-linh/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Trộm mộ – Tác Giả Trần Hồng Linh ( Update Chương 2 )",
+ "author": null,
+ "description": "Chương 1 Đùng…..đoàng….. Phập…..phập…… Tiếng sấm nổ bất ngờ kèm theo gió giật mạnh làm cho cửa sổ đạp vào nhau khiến cho tôi giật mình. Ngước lên nhìn đồng hồ mới có 9h 20′ tối. Rời khỏi bàn học,…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2020-05-10T22:21:21",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T06:42:48+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 6103
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 5591
+  }
+ ]
+}

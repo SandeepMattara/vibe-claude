@@ -1,0 +1,101 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "47688",
+ "url": "https://truyenmacothat.net/truyen/tam-linh-chia-se-nhung-mau-chuyen-tips-di-rung-rung-ta-nang-phan-dung-co-tam-linh-that-khong-2/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "[Tâm Linh] Chia sẻ những mẫu chuyện/tips đi rừng – Rừng Tà Năng Phan Dũng có tâm linh thật không?",
+ "author": null,
+ "description": "Tác Giả : Chó dọn rác ㅤ- VOZ Không tự nhiên ông bà ta có câu “ rừng thiên nước độc “, ở rừng tối xuống rất nhanh, + thêm không khí có độc nên sinh ra hoang tưởng, đợt…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2022-01-25T10:47:15",
+ "chapterCount": 14,
+ "crawledAt": "2026-11-06T06:40:17+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 2143
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 2246
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 2538
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 6529
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 6066
+  },
+  {
+   "index": 6,
+   "title": "Chương 6",
+   "file": "chapters/0006.json",
+   "chars": 4543
+  },
+  {
+   "index": 7,
+   "title": "Chương 7",
+   "file": "chapters/0007.json",
+   "chars": 6879
+  },
+  {
+   "index": 8,
+   "title": "Chương 8",
+   "file": "chapters/0008.json",
+   "chars": 4749
+  },
+  {
+   "index": 9,
+   "title": "Chương 9",
+   "file": "chapters/0009.json",
+   "chars": 5500
+  },
+  {
+   "index": 10,
+   "title": "Chương 10",
+   "file": "chapters/0010.json",
+   "chars": 4952
+  },
+  {
+   "index": 11,
+   "title": "Chương 11",
+   "file": "chapters/0011.json",
+   "chars": 5849
+  },
+  {
+   "index": 12,
+   "title": "Chương 12",
+   "file": "chapters/0012.json",
+   "chars": 8424
+  },
+  {
+   "index": 13,
+   "title": "Chương 13",
+   "file": "chapters/0013.json",
+   "chars": 7065
+  },
+  {
+   "index": 14,
+   "title": "Chương 14",
+   "file": "chapters/0014.json",
+   "chars": 9495
+  }
+ ]
+}

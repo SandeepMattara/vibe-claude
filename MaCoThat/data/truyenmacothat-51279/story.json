@@ -1,0 +1,95 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51279",
+ "url": "https://truyenmacothat.net/truyen/toi-la-dao-si-tac-gia-nguyen-diep/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Tôi là đạo sĩ – Tác Giả Nguyễn Điệp",
+ "author": null,
+ "description": "Chap 1: Nhân duyên đưa đẩy Mọi người có bao giờ tin có nghề đạo sĩ? Có lẽ thập kỉ trước thì các bạn còn tin chứ vào thời hiện đại này thì nghề đạo sĩ, thầy pháp thì toàn…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-10-20T21:43:19",
+ "chapterCount": 13,
+ "crawledAt": "2026-11-06T07:03:49+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 4502
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 4193
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 7851
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 7090
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 6098
+  },
+  {
+   "index": 6,
+   "title": "Chương 6",
+   "file": "chapters/0006.json",
+   "chars": 4140
+  },
+  {
+   "index": 7,
+   "title": "Chương 7",
+   "file": "chapters/0007.json",
+   "chars": 3534
+  },
+  {
+   "index": 8,
+   "title": "Chương 8",
+   "file": "chapters/0008.json",
+   "chars": 4633
+  },
+  {
+   "index": 9,
+   "title": "Chương 9",
+   "file": "chapters/0009.json",
+   "chars": 3869
+  },
+  {
+   "index": 10,
+   "title": "Chương 10",
+   "file": "chapters/0010.json",
+   "chars": 6151
+  },
+  {
+   "index": 11,
+   "title": "Chương 11",
+   "file": "chapters/0011.json",
+   "chars": 4922
+  },
+  {
+   "index": 12,
+   "title": "Chương 12",
+   "file": "chapters/0012.json",
+   "chars": 4309
+  },
+  {
+   "index": 13,
+   "title": "Chương 13",
+   "file": "chapters/0013.json",
+   "chars": 7965
+  }
+ ]
+}

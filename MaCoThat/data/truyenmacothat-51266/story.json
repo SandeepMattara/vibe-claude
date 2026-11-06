@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51266",
+ "url": "https://truyenmacothat.net/truyen/hoang-hon-va-dem-trang-tron-tac-gia-tu-minh/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Hoàng hôn và đêm trăng tròn – Tác giả :Tử Minh",
+ "author": null,
+ "description": "Tác giả :Tử Minh Chương 1 : Hoàng hôn và bóng quỷ Những năm 1860 của thế kỉ trước .Tại một vùng quê nghèo ở phía bắc .Mà ngày xưa nơi đây con được gọi với cái tên Hà Bắc…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-10-22T00:38:05",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:03:29+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 6292
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 3426
+  }
+ ]
+}

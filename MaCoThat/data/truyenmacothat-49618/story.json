@@ -1,0 +1,47 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "49618",
+ "url": "https://truyenmacothat.net/truyen/lieu-trai-hung-yen-tac-gia-thien-ly-doc-hanh/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Liêu trai Hưng Yên – Tác Giả Thiên lý độc hành ( Upate p.5 )",
+ "author": null,
+ "description": "Đọc truyện trên page cũng lâu rồi , cũng từng nghe được nhiều chuyện của mọi người đam mê về tâm linh nên hnay cuối tuần em dành thời gian post mấy chuyện mà em thấy hay hay cho mn…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2018-07-27T10:09:21",
+ "chapterCount": 5,
+ "crawledAt": "2026-11-06T06:54:15+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 12513
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 7624
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 8547
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 10634
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 11930
+  }
+ ]
+}

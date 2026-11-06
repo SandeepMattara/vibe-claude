@@ -1,0 +1,23 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "59062",
+ "url": "https://truyenmacothat.net/truyen/may-chuyen-la-em-tung-gap-o-que/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Mấy chuyện lạ em từng gặp ở quê",
+ "author": null,
+ "description": "Chuyện đầu tiên chắc xảy ra khoảng năm 2010. Hồi đó cả nhà em sống ở một thị trấn nhỏ vùng quê Hưng Yên, gần đê sông. Ba em dựng một xưởng nấu rượu ngay gần bờ đê, tầng một…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2026-09-22T00:09:33",
+ "chapterCount": 1,
+ "crawledAt": "2026-11-06T06:37:22+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Mấy chuyện lạ em từng gặp ở quê",
+   "file": "chapters/0001.json",
+   "chars": 5248
+  }
+ ]
+}

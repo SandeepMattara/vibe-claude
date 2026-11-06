@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "53293",
+ "url": "https://truyenmacothat.net/truyen/chuyen-ma-o-nha-em-tac-gia-vo-hit-le/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Chuyện Ma Ở Nhà Em – Tác Giả Vợ Hít Le",
+ "author": null,
+ "description": "Chào mọi người, hôm nay em xin kể câu chuyện mà chính nhà em trải qua. Văn em ko đc hay nên mong mọi người thông cảm. Chuyện là năm lớp 6 em phải chuyển lên Thị Xã để học,…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2015-05-20T21:01:05",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:09:30+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 3439
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 2405
+  }
+ ]
+}

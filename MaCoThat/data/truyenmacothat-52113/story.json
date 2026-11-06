@@ -1,0 +1,35 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "52113",
+ "url": "https://truyenmacothat.net/truyen/rung-thieng-nuoc-doc-tac-gia-dem-lanh/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Rừng Thiêng Nước Độc tác giả : Đêm Lạnh",
+ "author": null,
+ "description": "P1 . Được lệnh điều động từ công ty về Tuyên Quang chở gỗ cho nhà máy giấy an hoà nhanh chóng lái xe từ Lào Cai về tới nơi tôi ngỡ ngàng trước một nhà máy có quy mô…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-01-25T22:41:25",
+ "chapterCount": 3,
+ "crawledAt": "2026-11-06T07:07:03+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 6746
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 8390
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 7094
+  }
+ ]
+}

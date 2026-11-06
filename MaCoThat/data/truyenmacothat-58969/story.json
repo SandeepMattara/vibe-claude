@@ -1,0 +1,23 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "58969",
+ "url": "https://truyenmacothat.net/truyen/chuyen-duoc-nghe-ke/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Chuyện Được nghe kể",
+ "author": null,
+ "description": "Mọi người, em có nghe lại một câu chuyện cách đây khá lâu, tới giờ vẫn nhớ vì tình tiết vừa buồn vừa rợn. Chuyện kể về một anh quen một cô gái còn đang là sinh viên. Anh này…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2026-09-02T20:45:27",
+ "chapterCount": 1,
+ "crawledAt": "2026-11-06T06:39:26+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chuyện Được nghe kể",
+   "file": "chapters/0001.json",
+   "chars": 2912
+  }
+ ]
+}

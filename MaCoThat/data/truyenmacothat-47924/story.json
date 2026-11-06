@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "47924",
+ "url": "https://truyenmacothat.net/truyen/truyen-ma-co-that-do-ma-ke-tac-gia-archan-khun/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Truyện ma có thật do ma kể – Tác Giả Archan Khun",
+ "author": null,
+ "description": "Tập 1: con búp bê trong căn nhà hoang. Ngoài đầu hẻm nhà sư huynh tôi cứ qua 12h đêm là có 1 ông lão cụt chân đứng ngay góc tường gần 1 ngôi mộ hoang gần đó. Ông ấy…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2021-01-16T23:06:49",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T06:40:50+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 3055
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 2700
+  }
+ ]
+}

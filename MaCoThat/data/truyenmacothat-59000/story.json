@@ -1,0 +1,23 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "59000",
+ "url": "https://truyenmacothat.net/truyen/cau-chuyen-ve-cay-mit/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Câu chuyện về cây mít",
+ "author": null,
+ "description": "1. Trước cách nhà tui mấy căn, có 1 cây mít thật bự, có thể gọi là cây mít cổ thụ. Hồi nhỏ, tui thường nằm mơ một giấc mơ lặp đi lặp lại, trong mơ tui thấy tui đang…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2026-09-14T16:46:36",
+ "chapterCount": 1,
+ "crawledAt": "2026-11-06T06:39:24+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Câu chuyện về cây mít",
+   "file": "chapters/0001.json",
+   "chars": 1887
+  }
+ ]
+}

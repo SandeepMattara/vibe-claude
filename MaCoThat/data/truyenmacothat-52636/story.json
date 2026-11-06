@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "52636",
+ "url": "https://truyenmacothat.net/truyen/chuyen-vung-song-nuoc-tac-gia-khoi/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "chuyện vùng sông nước… – Tác Giả khói",
+ "author": null,
+ "description": "Sông nước miền tây hiền hòa,nhưng dưới dòng nước đục ấy là những chuyện huyền bí mà mình đã từnng chứng kiến… Hồi đó có lần mình theo ghe chở trái cây,sau khi tới bến,ghe neo vào,mấy anh em…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2015-10-04T22:26:14",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:08:04+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 5585
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 9650
+  }
+ ]
+}

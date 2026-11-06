@@ -1,0 +1,65 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "50767",
+ "url": "https://truyenmacothat.net/truyen/tieu-thuyet-lam-sao-de-tru-ta-tac-gia-mr-mystery/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Tiểu thuyết: Làm sao để trừ tà? – Tác Giả Mr.Mystery",
+ "author": null,
+ "description": "Lời nói đầu Xin chào các độc giả truyenmacothat.net, lần trước sau khi up thành công truyện ngắn: trải nghiệm kinh dị, mình cảm thấy vừa vui và cũng vừa buồn, vui vì các bạn đã đọc nó, khen nó…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2017-04-23T20:24:20",
+ "chapterCount": 8,
+ "crawledAt": "2026-11-06T06:59:45+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 7168
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 6763
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 4809
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 7073
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 4585
+  },
+  {
+   "index": 6,
+   "title": "Chương 6",
+   "file": "chapters/0006.json",
+   "chars": 5083
+  },
+  {
+   "index": 7,
+   "title": "Chương 7",
+   "file": "chapters/0007.json",
+   "chars": 5376
+  },
+  {
+   "index": 8,
+   "title": "Chương 8",
+   "file": "chapters/0008.json",
+   "chars": 6129
+  }
+ ]
+}

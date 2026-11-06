@@ -1,0 +1,53 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "50624",
+ "url": "https://truyenmacothat.net/truyen/tan-man-ky-tac-gia-tieu/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "TẢN MẠN KÝ – Tác Giả Tiếu",
+ "author": null,
+ "description": "Đầu tiên xin chào tất cả mọi người, mih theo dõi page đã lâu và cx muốn chia sẽ vài truyện ở quê, của mình và ở chung quanh mình. Đầu tiên kể chuyện phải bk địa điểm và thời…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2017-06-07T21:48:55",
+ "chapterCount": 6,
+ "crawledAt": "2026-11-06T06:58:45+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 2065
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 1633
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 4662
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 3606
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 2151
+  },
+  {
+   "index": 6,
+   "title": "Chương 6",
+   "file": "chapters/0006.json",
+   "chars": 5590
+  }
+ ]
+}

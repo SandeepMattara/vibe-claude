@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "52046",
+ "url": "https://truyenmacothat.net/truyen/ngoi-nha-ma-am-tac-gia-nguoi-khan-den/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Ngôi nhà ma ám – Tác Giả Người Khăn Đen",
+ "author": null,
+ "description": "Đang ấp ủ làm 1 truyện theo kiểu như “đạo sĩ tản mạn” mà chưa nghĩ ra cốt chuyện Biểu tượng cảm xúc smile tạm thời làm mấy truyện ngắn trước. Hôm nay mình xin kể câu chuyện mà mình…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-02-05T00:36:07",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:06:53+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 5305
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 4639
+  }
+ ]
+}

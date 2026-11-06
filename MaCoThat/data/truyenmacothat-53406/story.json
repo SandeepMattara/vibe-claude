@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "53406",
+ "url": "https://truyenmacothat.net/truyen/cay-o%cc%89i-nha-ban-tac-gia-ngo-the-nho/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Cây ổi nhà bạn. – Tác Giả Ngô Thế Nho",
+ "author": null,
+ "description": "Chuyện không có gì xảy ra nếu không chặt đi cây ổi lâu năm mà nhà thằng bạn m có… Cây ổi này không biết là do ai trồng hay tự mọc lên,từ thuở nhỏ m qua hay hái quả…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2015-04-30T15:15:18",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:09:49+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 3035
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 3958
+  }
+ ]
+}

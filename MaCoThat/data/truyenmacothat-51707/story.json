@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51707",
+ "url": "https://truyenmacothat.net/truyen/ma-ran-tac-gia-quy-gio/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Ma Rắn  (Tác Giả Quỷ Gió)",
+ "author": null,
+ "description": "Đây là truyện sảy ra với chính nhà bà ngoại mình Vào tháng 3 năm ngoái , sau khi làm 49 ngày cho bà ngoại xong , thì nhà ngoại mình xuất hiện một điều kỳ lạ là có một…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-06-07T22:17:03",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:05:40+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 2863
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 2723
+  }
+ ]
+}

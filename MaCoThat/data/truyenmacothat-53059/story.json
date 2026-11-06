@@ -1,0 +1,35 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "53059",
+ "url": "https://truyenmacothat.net/truyen/cau-chuyen-ve-trung-tang-va-ma-da-tac-gia-tamthanh-vo/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Câu chuyện về trùng tang và ma da – Tác Giả TamThành Võ",
+ "author": null,
+ "description": "chuyện 1: nguồng góc dòng sông ma da Chuyện xảy ra cách nhà mình khoảng 600 mét nếu tính theo đường lộ,còn nếu tính theo đường chim bay thì chỉ cách 250m và 1 con sông,con sông này là nơi…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2015-07-15T21:04:45",
+ "chapterCount": 3,
+ "crawledAt": "2026-11-06T07:08:57+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 2146
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 2932
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 3495
+  }
+ ]
+}

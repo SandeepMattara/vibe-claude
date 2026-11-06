@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51410",
+ "url": "https://truyenmacothat.net/truyen/tam-linh-tuoi-tho-va-su-ho-nghi-ky-quai-tac-gia-an-ha/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Tâm linh, tuổi thơ và sự hồ nghi kỳ quái… – Tác Giả An Hạ",
+ "author": null,
+ "description": "Chào các thiếm… Mị là một đứa đúng kiểu ựa truyện ma và gan lì cũng thuộc dạng nhất nhì trường. Sau đây, khi mị đã 16 tuổi và nhất là vào những đêm mất ngủ, các ký ức mơ…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-08-29T22:27:28",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:04:26+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 7671
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 6887
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "50844",
+ "url": "https://truyenmacothat.net/truyen/tu-truyen-noi-toi-tac-gia-cuoi-hip-mat/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Tự truyện: Nội Tôi – Tác Giả Cười Híp Mắt",
+ "author": null,
+ "description": "Đây là lần đầu tiên tôi viết truyện ma, cũng là mở đầu những câu chuyện tâm linh mà tôi cho rằng có thật, và từng trải qua, sau nhiều đêm suy nghĩ, hôm nay tôi quyết định thực hiện…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2017-03-30T10:02:48",
+ "chapterCount": 4,
+ "crawledAt": "2026-11-06T07:00:01+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 10102
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 4103
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 10401
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 9342
+  }
+ ]
+}

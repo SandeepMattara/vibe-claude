@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "53038",
+ "url": "https://truyenmacothat.net/truyen/ma-nhap-tac-gia-manh-thuong/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Ma nhập – tác giả Mạnh Thường",
+ "author": null,
+ "description": "Phần 1 Xin chào các bác, hôm nay em xin chia sẻ với các bác một câu chuyện hết sức lạ lùng, câu chuyện này có thật 100% do chính em chứng kiến. Em xin thuật lại bằng giọng văn…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2015-07-18T23:21:20",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:08:56+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 6974
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 10262
+  }
+ ]
+}

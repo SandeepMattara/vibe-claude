@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "52752",
+ "url": "https://truyenmacothat.net/truyen/ngoi-nha-ma-tac-gia-tran-trang/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Ngôi nhà ma – Tác Giả Trần Trang",
+ "author": null,
+ "description": "Bữa giờ bận rộn nên mình ko có time kể chuyện ma cho m.n nghe, hôm nay mình xin kể2 câu chuyện mà chính mình là người trải nghiệm trong 2 căn nhà mà chị mình thuê, m cũng ở…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2015-09-07T21:34:41",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:08:18+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 3864
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 13515
+  }
+ ]
+}

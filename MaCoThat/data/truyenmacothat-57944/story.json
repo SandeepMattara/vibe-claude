@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "57944",
+ "url": "https://truyenmacothat.net/truyen/nguoi-dan-ba-dung-ben-mieu-cu/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Người đàn bà đứng bên miếu cũ",
+ "author": null,
+ "description": "Mọi người, chuyện này là mẹ em kể lại nhiều lần. Bản thân em chưa từng gặp chuyện gì kiểu vậy nên cũng không dám khẳng định là thật hay chỉ là chuyện người xưa kể lại. Nhưng chuyện xảy…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2026-08-13T20:37:20",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T06:39:35+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 5167
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 8870
+  }
+ ]
+}

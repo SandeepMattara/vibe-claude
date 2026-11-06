@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51552",
+ "url": "https://truyenmacothat.net/truyen/series-nhung-cau-chuyen-ky-la-cua-toi-tac-gia-johan_liebert_1995/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Series những câu chuyện kỳ lạ của tôi – Tác Giả Johan_Liebert_1995",
+ "author": null,
+ "description": "Đọc truyện của web đã lâu, nay mình cũng xin góp vào một vài mẫu chuyện ngắn, đó là những câu chuyện đã xảy ra trong cuộc sống của mình. Lần đầu viết nên văn chương có thể sẽ không…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-07-10T22:23:08",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:05:15+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 4617
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 4842
+  }
+ ]
+}

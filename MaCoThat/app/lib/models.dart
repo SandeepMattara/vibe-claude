@@ -11,17 +11,27 @@ class Story {
   final String dir;
   final Map<String, dynamic> json;
 
-  /// Bỏ tiền tố kiểu "[TỔNG HỢP]" của nguồn.
-  String get title => (json['title'] ?? '')
-      .replaceFirst(RegExp(r'^\s*\[[^\]]*\]\s*'), '')
-      // Chỉ giữ tên chính, bỏ phần phụ đề sau " - ".
-      .split(RegExp(r'\s+-\s+'))
-      .first
-      .trim();
+  /// Wattpad: bỏ tiền tố "[TỔNG HỢP]" và phụ đề sau " - ", chỉ giữ tên chính.
+  String get title {
+    final t = (json['title'] ?? '') as String;
+    if (source != 'wattpad') return t.trim();
+    return t
+        .replaceFirst(RegExp(r'^\s*\[[^\]]*\]\s*'), '')
+        .split(RegExp(r'\s+-\s+'))
+        .first
+        .trim();
+  }
+
+  /// Nhóm truyện (vd "Truyện Ma Ngắn"); null = truyện đứng riêng.
+  String? get collection => json['collection'];
+  String? get publishedAt => json['publishedAt'];
+
+  /// Tổng số ký tự cả truyện -> phút đọc ước tính.
+  int get minutes => ((json['chars'] ?? 0) / 1000).ceil().clamp(1, 9999);
   String get author => json['author'] ?? '';
   String? get cover => json['cover'];
   String get source => json['source'] ?? '';
-  bool get completed => json['completed'] == true;
+  bool? get completed => json['completed'];
   int get chapterCount => json['chapterCount'] ?? 0;
   String get description => (json['description'] ?? '').trim();
   List<String> get tags => List<String>.from(json['tags'] ?? const []);
@@ -135,6 +145,7 @@ class Progress {
     await p.setInt('last:$dir', chapter);
     await p.setDouble('pos:$dir:$chapter', pos);
     await p.setString('lastStory', dir);
+    await p.setString('lastKind', 'read');
   }
 
   /// Đánh dấu / bỏ đánh dấu "đã đọc" — chỉ do người dùng bấm nút check.

@@ -1,0 +1,47 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "50910",
+ "url": "https://truyenmacothat.net/truyen/nhung-cau-chuyen-tu-ke-tac-gia-trung-nguyen/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Những câu chuyện tự kể.  – Tác Giả Trung Nguyễn",
+ "author": null,
+ "description": "– Mình là Trung Nguyễn. – Đây là lần đầu tiên mình bước vào lĩnh vực truyện ma tự sáng tác – Sẽ có những câu chuyện có thật, mình sẽ hư cấu và thêm thắt để nó hài lòng…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2017-03-09T21:48:06",
+ "chapterCount": 5,
+ "crawledAt": "2026-11-06T07:00:25+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 5172
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 5926
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 4414
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 4049
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 6340
+  }
+ ]
+}

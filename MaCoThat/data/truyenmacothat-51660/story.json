@@ -1,0 +1,119 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51660",
+ "url": "https://truyenmacothat.net/truyen/truyen-ma-kinh-di-duong-am-tac-gia-dinh-hai-chau/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "[Truyện Ma-Kinh Dị] Đường Âm – Tác Giả Định Hải Châu",
+ "author": null,
+ "description": "Chương I: MA DẪN Tôi và gia đình chuyển đến làng Sao này chỉ mới vài tháng nên vẫn chưa rành về đường xá nơi đây, nhất là lại đối với một đứa mù đường như tôi. Phải mất cả…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-06-12T17:05:13",
+ "chapterCount": 17,
+ "crawledAt": "2026-11-06T07:05:59+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 9858
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 6263
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 5742
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 6866
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 9647
+  },
+  {
+   "index": 6,
+   "title": "Chương 6",
+   "file": "chapters/0006.json",
+   "chars": 6610
+  },
+  {
+   "index": 7,
+   "title": "Chương 7",
+   "file": "chapters/0007.json",
+   "chars": 7446
+  },
+  {
+   "index": 8,
+   "title": "Chương 8",
+   "file": "chapters/0008.json",
+   "chars": 7033
+  },
+  {
+   "index": 9,
+   "title": "Chương 9",
+   "file": "chapters/0009.json",
+   "chars": 7323
+  },
+  {
+   "index": 10,
+   "title": "Chương 10",
+   "file": "chapters/0010.json",
+   "chars": 6276
+  },
+  {
+   "index": 11,
+   "title": "Chương 11",
+   "file": "chapters/0011.json",
+   "chars": 7796
+  },
+  {
+   "index": 12,
+   "title": "Chương 12",
+   "file": "chapters/0012.json",
+   "chars": 8801
+  },
+  {
+   "index": 13,
+   "title": "Chương 13",
+   "file": "chapters/0013.json",
+   "chars": 7208
+  },
+  {
+   "index": 14,
+   "title": "Chương 14",
+   "file": "chapters/0014.json",
+   "chars": 13515
+  },
+  {
+   "index": 15,
+   "title": "Chương 15",
+   "file": "chapters/0015.json",
+   "chars": 10895
+  },
+  {
+   "index": 16,
+   "title": "Chương 16",
+   "file": "chapters/0016.json",
+   "chars": 12514
+  },
+  {
+   "index": 17,
+   "title": "Chương 17",
+   "file": "chapters/0017.json",
+   "chars": 13311
+  }
+ ]
+}

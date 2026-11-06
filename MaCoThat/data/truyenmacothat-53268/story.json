@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "53268",
+ "url": "https://truyenmacothat.net/truyen/quy%cc%89-tinh-tac-gia-ngo-the-nho/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Quỷ tinh! – Tác Giả Ngô Thế Nho",
+ "author": null,
+ "description": "Phần 1 Câu truyện đầy rùng rợn của người em họ.tại phòng trọ phường vân dương -tp bắc ninh! Lúc em thuê trọ ở đây điều em hài lòng là phòng rất rộng được che trên mái nhà là 1cây…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2015-05-24T23:22:14",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:09:27+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 3992
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 3978
+  }
+ ]
+}

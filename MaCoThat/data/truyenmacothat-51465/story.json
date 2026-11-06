@@ -1,0 +1,35 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51465",
+ "url": "https://truyenmacothat.net/truyen/chet-oan-tac-gia-nguyen-hoang-phuc/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "chết oan – Tác giả nguyễn hoàng phúc",
+ "author": null,
+ "description": "đây là câu chuyện ngắn có thật tại làng tôi hồi tôi còn nhỏ. xin mạo muội gửi những ai đam mê truyện ma có gì ko hay xin mọi người bỏ qua. một lần tôi vê thăm quê thì…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-08-05T20:11:25",
+ "chapterCount": 3,
+ "crawledAt": "2026-11-06T07:04:46+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 3323
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 4184
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 3765
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51482",
+ "url": "https://truyenmacothat.net/truyen/thao-vong-tay-chuyen-di-mua-he-xanh-tac-gia-pham-yen/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Tháo vòng tay – chuyến đi mùa hè xanh – Tác giả Phạm Yến",
+ "author": null,
+ "description": "Tiếp câu truyện trước, năm 2009 mình dc thầy D ở Hải Dương đeo cho chiếc vòng ngũ sắc. tìm hiểu qua thì mình dc biết chiếc vòng này sau khi dc làm phép thì có khả năng trừ tà,…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-08-03T22:48:25",
+ "chapterCount": 7,
+ "crawledAt": "2026-11-06T07:04:54+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 5328
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 8041
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 4189
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 6573
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 4396
+  },
+  {
+   "index": 6,
+   "title": "Chương 6",
+   "file": "chapters/0006.json",
+   "chars": 7735
+  },
+  {
+   "index": 7,
+   "title": "Chương 7",
+   "file": "chapters/0007.json",
+   "chars": 7947
+  }
+ ]
+}

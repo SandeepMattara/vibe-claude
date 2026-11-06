@@ -1,0 +1,47 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51330",
+ "url": "https://truyenmacothat.net/truyen/chuyen-ma-co-that-o-que-binh-duong-phan-tiep-theo-tac-gia-thien-rau/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Chuyện ma có thật ở quê Bình Dương phần tiếp theo – Tác Giả Thiện Râu",
+ "author": null,
+ "description": "Nếu bạn nào đã theo dõi phần trước, cũng đã phần nào hình dung được nơi mình sinh ra và lớn lên với những câu chuyện kì bí và ma mị ra sao. Phần này mình cũng xin tiếp tục…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-10-14T11:08:50",
+ "chapterCount": 5,
+ "crawledAt": "2026-11-06T07:03:58+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 11267
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 2290
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 5358
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 2861
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 2041
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "50600",
+ "url": "https://truyenmacothat.net/truyen/cau-hon-tac-gia-dem-lanh/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Câu hồn – Tác giả : Đêm Lạnh",
+ "author": null,
+ "description": "Phần 1. Ngân ngồi trong xe hướng mắt ra phía ngoài trời đêm đen, ánh trăng lờ mờ đã trốn sau những đám mây, khiến bầu trời đêm trông càng thêm huyền ảo. con đường lên thị trấn Đồng Văn…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2017-06-18T21:48:16",
+ "chapterCount": 1,
+ "crawledAt": "2026-11-06T06:58:24+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Câu hồn – Tác giả : Đêm Lạnh",
+   "file": "chapters/0001.json",
+   "chars": 5622
+  }
+ ]
+}

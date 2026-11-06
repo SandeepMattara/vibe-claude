@@ -1,0 +1,35 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48150",
+ "url": "https://truyenmacothat.net/truyen/tieng-khoc-trong-dem-mua-gio-tac-gia-tim-lai-mot-nua/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "TIẾNG KHÓC TRONG ĐÊM MƯA GIÓ – Tác Giả Tìm Lại Một Nửa",
+ "author": null,
+ "description": "Chuyện ma có thật! (“Tiếng khóc trong đêm mưa gió”)… Đường Lương Khánh Thiện! ●□●□● Một buổi tối muộn,lúc ấy khoảng tầm12g30 đêm ,tôi phóng xe đi mua bánh mì cay ở ngã 3 Lương văn can .",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2020-09-04T01:12:05",
+ "chapterCount": 3,
+ "crawledAt": "2026-11-06T06:41:48+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 3291
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 2076
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 3811
+  }
+ ]
+}

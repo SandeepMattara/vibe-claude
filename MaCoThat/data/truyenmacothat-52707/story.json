@@ -1,0 +1,119 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "52707",
+ "url": "https://truyenmacothat.net/truyen/mong-du-tac-gia-thinh-tho-than/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Mộng du Tác giả Thịnh Thơ Thẩn",
+ "author": null,
+ "description": "Phần 1 các bạn đã từng bị mộng du và chứng kiến người khác bị mộng du hay chưa.sau đây mình xin kể 1 câu chuyện mà nó khiến mình giờ đây không dám ngủ chung với người lạ và…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2015-09-07T21:44:56",
+ "chapterCount": 17,
+ "crawledAt": "2026-11-06T07:08:40+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 3156
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 3790
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 4562
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 5030
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 5420
+  },
+  {
+   "index": 6,
+   "title": "Chương 6",
+   "file": "chapters/0006.json",
+   "chars": 4531
+  },
+  {
+   "index": 7,
+   "title": "Chương 7",
+   "file": "chapters/0007.json",
+   "chars": 1987
+  },
+  {
+   "index": 8,
+   "title": "Chương 8",
+   "file": "chapters/0008.json",
+   "chars": 6224
+  },
+  {
+   "index": 9,
+   "title": "Chương 9",
+   "file": "chapters/0009.json",
+   "chars": 4864
+  },
+  {
+   "index": 10,
+   "title": "Chương 10",
+   "file": "chapters/0010.json",
+   "chars": 7539
+  },
+  {
+   "index": 11,
+   "title": "Chương 11",
+   "file": "chapters/0011.json",
+   "chars": 4822
+  },
+  {
+   "index": 12,
+   "title": "Chương 12",
+   "file": "chapters/0012.json",
+   "chars": 4644
+  },
+  {
+   "index": 13,
+   "title": "Chương 13",
+   "file": "chapters/0013.json",
+   "chars": 4761
+  },
+  {
+   "index": 14,
+   "title": "Chương 14",
+   "file": "chapters/0014.json",
+   "chars": 5242
+  },
+  {
+   "index": 15,
+   "title": "Chương 15",
+   "file": "chapters/0015.json",
+   "chars": 6323
+  },
+  {
+   "index": 16,
+   "title": "Chương 16",
+   "file": "chapters/0016.json",
+   "chars": 5551
+  },
+  {
+   "index": 17,
+   "title": "Chương 17",
+   "file": "chapters/0017.json",
+   "chars": 15909
+  }
+ ]
+}

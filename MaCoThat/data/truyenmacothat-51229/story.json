@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51229",
+ "url": "https://truyenmacothat.net/truyen/dung-dien-thoai-chup-duoc-ma-tac-gia-bo-cua-vat-vo/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Dùng Điện Thoại Chụp Được Ma – Tác Giả Bố Của Vật Vờ",
+ "author": null,
+ "description": "Phần 1: Chụp Ảnh Được Ma. Các bạn có tin dùng điện thoại chụp ảnh buổi tối, chụp được ma hay không? Nào! Các bạn hãy nghe mình kể nhé!… Hôm đó vào tháng 6 năm 2011. Tối hôm đó…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-11-04T23:05:29",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:03:19+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 4060
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 3019
+  }
+ ]
+}

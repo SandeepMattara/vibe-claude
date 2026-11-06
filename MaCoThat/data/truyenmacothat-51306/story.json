@@ -1,0 +1,41 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51306",
+ "url": "https://truyenmacothat.net/truyen/truyen-ma-nha-co-tac-gia-chuot-pistcashi/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Truyện ma Nhà Cổ – Tác Giả ‎Chuột Pístcashi",
+ "author": null,
+ "description": "Cốc cốc tiếng gõ cửa của nhà ông Hải _ Chú Hải à! Con về rồi ra mở cửa cho con đi. Thì ra là tiếng của Hoàng Ngọc Minh, năm nay 22t, thân hình cao 1m65, nước da hơi…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-10-19T11:53:49",
+ "chapterCount": 4,
+ "crawledAt": "2026-11-06T07:03:44+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 3165
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 6132
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 3835
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 4820
+  }
+ ]
+}

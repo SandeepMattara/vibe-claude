@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48899",
+ "url": "https://truyenmacothat.net/truyen/truyen-ngan-gia-dinh-hanh-phuc-phan-1/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Truyện ngắn: gia đình hạnh phúc – Tác Giả Mr. Mystery ( Update Chap 2 )",
+ "author": null,
+ "description": "Chào cả nhà, thời gian vừa rồi mình đã dừng viết truyện vì 1 vài lí do cá nhân. Thời gian sắp tới mình đang dự định trở lại với series truyện ma mới và lạ, hi vọng sẽ đem…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2019-08-16T21:20:25",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T06:45:38+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 3727
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 3501
+  }
+ ]
+}

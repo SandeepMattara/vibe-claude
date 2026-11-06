@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48417",
+ "url": "https://truyenmacothat.net/truyen/truyen-ngan-meo-tac-gia-dao-thi-tuyet-nhung/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Truyện ngắn: MÈO – Tác Giả Đào Thị Tuyết Nhung",
+ "author": null,
+ "description": "“ Tiên sư cha thằng nào bắt trộm mèo cưng của con tao? Chúng mày là lũ đầu trộm đuôi cướp. Ăn ở thất nhân chứ cái mà thất đức. Con mèo nhà tao mua 2-3 triệu mà chúng mày…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2020-05-09T22:33:24",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T06:42:48+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 2952
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 5052
+  }
+ ]
+}

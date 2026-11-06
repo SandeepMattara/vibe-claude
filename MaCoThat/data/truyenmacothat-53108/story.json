@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "53108",
+ "url": "https://truyenmacothat.net/truyen/chuyen-tam-linh-co-that-cua-me/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Chuyện Tâm Linh Có Thật Của Mẹ",
+ "author": null,
+ "description": "Như đã hứa thì t xin kể câu chuyện về mẹ mình. Vào khoảng nằm 2008 lúc ấy mình đang học lớp 10, bố mình thì đi làm ăn xa, các anh chị cũng vậy, ở nhà chỉ có mẹ,bà…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2015-06-25T22:42:09",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:09:06+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 6667
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 5016
+  }
+ ]
+}

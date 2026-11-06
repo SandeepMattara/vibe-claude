@@ -1,0 +1,47 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "52321",
+ "url": "https://truyenmacothat.net/truyen/duong-dai-suong-lanh-tac-gia-dem-lanh/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Đường Dài Sương Lạnh – Tác Giả Đêm Lạnh",
+ "author": null,
+ "description": "Phần 1 Giữa cái lạnh của đêm đông làm cho tôi ôm vô lăng lái xe mà vẫn cảm nhận đc cái lạnh buốt da thịt ở ngoài trời, tôi chở 35 tan sắt từ Hải Dương lên Lai Châu…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2015-12-18T22:43:47",
+ "chapterCount": 5,
+ "crawledAt": "2026-11-06T07:07:36+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 3949
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 4040
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 4584
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 4211
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 4264
+  }
+ ]
+}

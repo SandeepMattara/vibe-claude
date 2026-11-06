@@ -1,0 +1,23 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "59093",
+ "url": "https://truyenmacothat.net/truyen/chuyen-dem-trung-thu/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Chuyện Đêm Trung Thu",
+ "author": null,
+ "description": "Chuyện này xảy ra đúng dịp Tết Trung Thu nên tới giờ em vẫn thấy rất khó hiểu. Trưa hôm đó cả nhà em sang nhà bác Hai ăn cơm. Ba em, Bác Hai với bác Cả ngồi uống với…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2026-10-01T21:14:45",
+ "chapterCount": 1,
+ "crawledAt": "2026-11-06T06:37:21+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chuyện Đêm Trung Thu",
+   "file": "chapters/0001.json",
+   "chars": 3220
+  }
+ ]
+}

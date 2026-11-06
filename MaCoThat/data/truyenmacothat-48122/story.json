@@ -1,0 +1,41 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48122",
+ "url": "https://truyenmacothat.net/truyen/tuyen-tap-truyen-ngan-tam-linh-mien-tay-tac-gia-dai-viet/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Tuyển tập truyện ngắn tâm linh miền Tây – Tác giả: Đại Việt ( END )",
+ "author": null,
+ "description": "KHÍ ÂM THÁNG BẢY Tác giả: Đại Việt ********** Alo. Mày rảnh không? Như kế hoạch nhá. Okee tối nay gặp.",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2020-09-15T22:53:12",
+ "chapterCount": 4,
+ "crawledAt": "2026-11-06T06:41:41+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 20335
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 17215
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 10666
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 34036
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "47730",
+ "url": "https://truyenmacothat.net/truyen/chuyen-o-bai-song-hong/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Chuyện Ở Bãi Sông Hồng",
+ "author": null,
+ "description": "Chắc các cụ không lạ việc bãi sông Hồng lắm người chết đuối đâu nhỉ. Bọn em có cả 1 giai thoại về nơi ấy đấy. Khu nhà em là khu bãi sông hồng Tứ Liên ( mạn bờ đê…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2021-09-05T23:12:40",
+ "chapterCount": 1,
+ "crawledAt": "2026-11-06T06:40:07+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chuyện Ở Bãi Sông Hồng",
+   "file": "chapters/0001.json",
+   "chars": 4110
+  }
+ ]
+}

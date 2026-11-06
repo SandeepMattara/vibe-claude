@@ -1,0 +1,59 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51502",
+ "url": "https://truyenmacothat.net/truyen/truyen-ma-quy-am-tac-gia-thinh-tho-than/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "truyện ma: quỷ ám – Tác Giả ‎Thịnh Thơ Thẩn‎",
+ "author": null,
+ "description": "phần 1: mình xin kể cho các bạn nghe một câu chuyện có thật mà mình đã được chứng kiến, đó là chuyện về đứa em gái của mình.. nhà mình có 2 anh em, mình lớn hơn con em…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-07-25T00:48:12",
+ "chapterCount": 7,
+ "crawledAt": "2026-11-06T07:05:07+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 9280
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 7553
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 4521
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 5951
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 4533
+  },
+  {
+   "index": 6,
+   "title": "Chương 6",
+   "file": "chapters/0006.json",
+   "chars": 5039
+  },
+  {
+   "index": 7,
+   "title": "Chương 7",
+   "file": "chapters/0007.json",
+   "chars": 6953
+  }
+ ]
+}

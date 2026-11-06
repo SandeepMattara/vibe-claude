@@ -1,0 +1,35 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "57960",
+ "url": "https://truyenmacothat.net/truyen/chuyen-truyen-tam-linh-di-du-lich-dau-nam/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "[CHUYỆN-TRUYỆN tâm linh] đi du lịch đầu năm",
+ "author": null,
+ "description": "Hi mấy thím, em chia sẻ câu chuyện du lịch đầu năm của gia đình em, chuyện cũng khá dài, em cố tóm gọn là bớt kể lê thê, mấy thím chịu khó đọc. Mấy thím đọc nếu tin thì…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2026-08-15T23:29:53",
+ "chapterCount": 3,
+ "crawledAt": "2026-11-06T06:39:35+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 3313
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 1469
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 1577
+  }
+ ]
+}

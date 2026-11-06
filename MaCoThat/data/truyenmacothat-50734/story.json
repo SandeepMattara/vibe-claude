@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "50734",
+ "url": "https://truyenmacothat.net/truyen/truyen-ngan-trai-nghiem-kinh-di/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Truyện ngắn: Trải nghiệm kinh dị – Tác Giả Mr.Mystery",
+ "author": null,
+ "description": "Xin chào các độc giả truyenmacothat.net, hôm nay mình mạn phép kể lại cho các bạn về cuộc trải nghiệm kinh dị này của mình. Trước khi vào truyện, mình xin được tâm sự vài dòng với các bạn như…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2017-05-05T19:52:26",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T06:59:23+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 5660
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 7166
+  }
+ ]
+}

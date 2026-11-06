@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "52594",
+ "url": "https://truyenmacothat.net/truyen/nguoi-bo-doi-tac-gia-le-phuong-co-hinh/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Người bộ đội – Tác Giả Lê Phương ( Có Hình )",
+ "author": null,
+ "description": "Người bộ đội – Tác Giả Lê Phương Truyện này cách đây cũng 2 năm, lúc đó mình còn học lớp 11. Trong lớp có 1 đám bạn mình chơi khá thân, trong đó có thằng nhà ở tận Nhà…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2015-10-09T22:24:30",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:07:56+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 3859
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 4409
+  }
+ ]
+}

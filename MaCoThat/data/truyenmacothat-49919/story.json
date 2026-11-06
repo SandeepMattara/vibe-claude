@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "49919",
+ "url": "https://truyenmacothat.net/truyen/tieu-thuyet-lam-sao-de-tru-ta-phan-2-tac-gia-mr-mystery/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Tiểu thuyết: Làm sao để trừ tà (phần 2) – Tác Giả Mr.Mystery (Update chương 2)",
+ "author": null,
+ "description": "Xin chào các độc giả truyenmacothat, sau 1 thời gian dài thì tiểu thuyết làm sao để trừ tà đã trở lại. Trước hết mình xin gửi lời cảm ơn đến tất cả các bạn đã theo dõi hết phần…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2018-02-24T15:21:24",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T06:55:17+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 6888
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 6024
+  }
+ ]
+}

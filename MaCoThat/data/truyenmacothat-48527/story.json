@@ -1,0 +1,65 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48527",
+ "url": "https://truyenmacothat.net/truyen/ky-uc-cho-huyen-tac-gia-trung-kien-tron-bo/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Ký ức : Chợ Huyện – Tác Giả Trung kiên ( Trọn Bộ )",
+ "author": null,
+ "description": "Ký ức : Chợ Huyện Chap 1 : giới thiệu và cuộc chạm chán đầu tiên Tôi sinh ra và lớn lên ở một huyện lị thuộc vùng trung du bắc bộ (Xin phép không nêu tên). Quê tôi là…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2020-03-24T21:55:45",
+ "chapterCount": 8,
+ "crawledAt": "2026-11-06T06:43:50+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 3868
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 3207
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 1877
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 2939
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 2373
+  },
+  {
+   "index": 6,
+   "title": "Chương 6",
+   "file": "chapters/0006.json",
+   "chars": 4295
+  },
+  {
+   "index": 7,
+   "title": "Chương 7",
+   "file": "chapters/0007.json",
+   "chars": 2526
+  },
+  {
+   "index": 8,
+   "title": "Chương 8",
+   "file": "chapters/0008.json",
+   "chars": 4347
+  }
+ ]
+}

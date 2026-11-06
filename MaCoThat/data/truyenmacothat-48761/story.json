@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48761",
+ "url": "https://truyenmacothat.net/truyen/phong-tro-ma-am-chap-1-tac-gia-lanh-dong/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Phòng Trọ Ma Ám (Update Chap 2) – Tác Giả Lạnh Đông",
+ "author": null,
+ "description": "chào cả nhà, hôm nay em quyết định chia sẻ về câu chuyện bạn T của em trải qua trong 1 chuyến đi du lịch vũng tàu. bạn em là một người điềm tĩnh, không tin có ma trên đời,…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2019-11-18T09:14:11",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T06:45:03+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 1345
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 1386
+  }
+ ]
+}

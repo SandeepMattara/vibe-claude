@@ -1,0 +1,59 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51471",
+ "url": "https://truyenmacothat.net/truyen/truyen-ma-boc-mo-tac-gia-thinh-tho-than/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "truyện ma: bốc mộ – Tác Giả Thịnh Thơ Thẩn",
+ "author": null,
+ "description": "phần 1: chuyện cách đây cũng khá lâu khi mình còn là một đứa trẻ, đủ nhận thức để biết những chuyện đang xảy ra…hồi đó nhà mình thuộc dạng khá giả trong vùng, không biết nhờ vận may hay…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-08-04T23:23:16",
+ "chapterCount": 7,
+ "crawledAt": "2026-11-06T07:04:54+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 4209
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 7203
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 5964
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 8642
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 7287
+  },
+  {
+   "index": 6,
+   "title": "Chương 6",
+   "file": "chapters/0006.json",
+   "chars": 8322
+  },
+  {
+   "index": 7,
+   "title": "Chương 7",
+   "file": "chapters/0007.json",
+   "chars": 7302
+  }
+ ]
+}

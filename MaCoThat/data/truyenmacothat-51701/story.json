@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51701",
+ "url": "https://truyenmacothat.net/truyen/quy-am-con-update-tac-gia-bich-ngoc/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Quỷ Ám (còn update) – Tác Giả Bích Ngọc",
+ "author": null,
+ "description": "Chào mng . Đã lâu không viết truyện nữa không biết mng còn nhớ em không 🙂 . Dạo gần đây em đã phải trải qua một chuyện khá kinh dị , chuyện xảy ra vào đầu tháng tư kéo…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-06-08T21:01:19",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:05:34+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 4099
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 3579
+  }
+ ]
+}

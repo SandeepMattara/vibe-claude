@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51760",
+ "url": "https://truyenmacothat.net/truyen/hoi-ky-duong-dai-suong-la%cc%a3nh-tac-gia%cc%89-dem-la%cc%a3nh/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Hồi Ký ( Đường dài sương lạnh ) – tác giả : Đêm Lạnh",
+ "author": null,
+ "description": "Phần 1. Đây là phần hồi ký nhớ lại ký ức mà tác giả đã trải qua, nếu ai đã đọc tập truyện (Đường dài sương lạnh) thì sẽ hiểu …Thủy ngồi sát lại gần tôi hơn, chiếc xe vẫn…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-05-10T00:18:23",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:06:12+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 7395
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 4441
+  }
+ ]
+}

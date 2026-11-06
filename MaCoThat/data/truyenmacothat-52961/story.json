@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "52961",
+ "url": "https://truyenmacothat.net/truyen/quy-am-quy-nhap-trang-cat/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Qủy Ám. ( qủy nhập ) – Trăng Cát",
+ "author": null,
+ "description": "Các đã bao giờ nghe về chuyện qủy ám bao giờ chưa? Ở quê mình rất hay xảy ra mấy vụ này. Mình cũng được tận mắt chứng kiến người bị qủy nhập 3 lần rồi. Lần đầu cách đây…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2015-07-28T20:53:08",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:08:49+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 2613
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 7999
+  }
+ ]
+}

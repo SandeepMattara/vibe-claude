@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48498",
+ "url": "https://truyenmacothat.net/truyen/long-cu-si-tac-gia-le-hoang-nghia/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Long Cư Sĩ – Tác Giả Lê Hoàng Nghĩa ( Update Chương 2 )",
+ "author": null,
+ "description": "Tác giả : Lê Hoàng Nghĩa Tiểu thuyết Tiên hiệp : LONG CƯ SĨ Cuốn 1 : Con Đường Chương 1 Chuyến Du Lịch",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2020-04-01T04:59:00",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T06:43:25+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 10296
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 9580
+  }
+ ]
+}

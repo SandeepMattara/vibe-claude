@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "52687",
+ "url": "https://truyenmacothat.net/truyen/truyen-cua-ong-noi-tac-gia-thien-thanh/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Truyện Của Ông Nội – Tác Giả Thiên Thanh",
+ "author": null,
+ "description": "Viết văn k hay lắm,he có gì xin các bạn thông cảm. Thật ra chuyện này mình k chứng kiến nhưng do ông nội kể lại, lúc nhỏ ở gần ông nội tối tối là xin ông kể chuyện ma…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2015-09-19T14:57:19",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:08:15+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 4060
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 5666
+  }
+ ]
+}

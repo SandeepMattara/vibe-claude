@@ -1,0 +1,47 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "50700",
+ "url": "https://truyenmacothat.net/truyen/ben-dong-song-ma-tac-gia-vampire/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Bên Dòng Sông Mã – Tác Giả VamPire",
+ "author": null,
+ "description": "Đứng đợi xe gần một tiếng dưới trời mưa phùn , cuối cùng tôi cũng lên dc chuyến xe Sơn La – Sông Mã . Khi đã lên xe yên vị tôi mệt mỏi nhắm mắt chực ngủ nhưng hàng…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2017-05-16T21:40:47",
+ "chapterCount": 5,
+ "crawledAt": "2026-11-06T06:59:16+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 11671
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 9469
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 10988
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 13099
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 28115
+  }
+ ]
+}

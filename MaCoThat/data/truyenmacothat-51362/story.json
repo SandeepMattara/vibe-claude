@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51362",
+ "url": "https://truyenmacothat.net/truyen/nhung-cau-chuyen-ki-la-quanh-nha-toi-phan-1-tac-gia-souta-takanashi/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Những câu chuyện kì lạ quanh nhà tôi (Phần 1) – Tác Giả Souta Takanashi",
+ "author": null,
+ "description": "Trước giờ mình luôn tin trên thế gian này có ma hoặc những thứ mà người khác hay gọi là linh hồn, vong linh. Những câu chuyện này là có thật là do mình nghe bà ngoại, cô dì chú…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-09-27T15:03:11",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:04:08+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 12646
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 18862
+  }
+ ]
+}

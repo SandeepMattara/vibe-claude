@@ -1,0 +1,41 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48207",
+ "url": "https://truyenmacothat.net/truyen/truyen-vung-dat-tay-bac-ky-uc-kinh-hoang-tac-gia-rach-hoa-min-tham/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "[Truyện ] Vùng Đất Tây Bắc – Ký Ức Kinh Hoàng – Tác Giả Rách Hoa Min Thám",
+ "author": null,
+ "description": "[Truyện ] Vùng Đất Tây Bắc – Ký Ức Kinh Hoàng Phần 1.MỞ ĐẦU Đây là câu chuyện vào tháng 5 năm 2017, tôi được phân công tác về làm việc tại vùng núi Tây Bắc. Với một chàng trai…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2020-07-22T17:06:25",
+ "chapterCount": 4,
+ "crawledAt": "2026-11-06T06:42:42+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 2367
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 4818
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 2723
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 18040
+  }
+ ]
+}

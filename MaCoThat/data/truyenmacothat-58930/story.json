@@ -1,0 +1,23 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "58930",
+ "url": "https://truyenmacothat.net/truyen/chuyen-ma-xay-nha/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Chuyện ma – xây nhà",
+ "author": null,
+ "description": "Ngày cuối năm công việc cũng rảnh rỗi, nhớ lại mấy chuyện ngoài công trường nên muốn kể với các bác nghe về mấy thứ có phần kỳ bí về chuyện xây nhà. Chuyện xảy ra cũng lâu nhưng nó…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2026-08-23T15:36:45",
+ "chapterCount": 1,
+ "crawledAt": "2026-11-06T06:39:28+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chuyện ma – xây nhà",
+   "file": "chapters/0001.json",
+   "chars": 8222
+  }
+ ]
+}

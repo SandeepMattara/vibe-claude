@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48323",
+ "url": "https://truyenmacothat.net/truyen/truyen-ngan-tra-no-tac-gia-dao-thi-tuyet-nhung-update-chap-2/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Truyện ngắn : TRẢ NỢ – Tác Giả Đào Thị Tuyết Nhung ( Update Chap 2 )",
+ "author": null,
+ "description": "“ Thằng kia…giờ mày có trả tiền không? Nói tao 1 tiếng ?” Lý ôm đầu mà khóc nức nở: “ Em xin anh…em có là em trả cho anh rồi…để anh đòi làm gì mà mệt anh ra. Nhưng…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2020-05-27T23:59:59",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T06:42:26+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 8615
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 6365
+  }
+ ]
+}

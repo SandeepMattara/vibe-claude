@@ -1,0 +1,47 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "47916",
+ "url": "https://truyenmacothat.net/truyen/chuyen-ma-thay-phap-ke-chuyen-tam-linh-tac-gia-tim-lai-mot-nua/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "CHUYỆN MA THẦY PHÁP – Kể chuyện tâm linh – Tác Giả Tìm Lại Một Nửa",
+ "author": null,
+ "description": "phần 1: Vong hồn bé trai dưới ao cá. Ở dưới Đồng xá cậu có một cái đầm ,nếu nói về cái đầm này , thì nó ghê lắm vì ở bên trong đó có rất nhiều ma . Đầm…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2021-01-16T23:16:05",
+ "chapterCount": 5,
+ "crawledAt": "2026-11-06T06:40:53+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 4676
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 5807
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 9894
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 11284
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 8501
+  }
+ ]
+}

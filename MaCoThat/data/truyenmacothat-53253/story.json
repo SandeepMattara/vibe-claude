@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "53253",
+ "url": "https://truyenmacothat.net/truyen/ngoi-nha-kho-hieu-tac-gia-nguoi-so-ma/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Ngôi nhà khó hiểu – Tác Giả Người sợ MA",
+ "author": null,
+ "description": "Ký ức Phần 1 Em là thành viên mới. Lâu nay đọc truyện của mấy bác lấy tinh thần đi ngủ vào mõi buổi tối. Hôm nay, em cũng xin được chia sẻ một số truyện em được nghe kể…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2015-05-26T23:02:06",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:09:24+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 4125
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 7163
+  }
+ ]
+}

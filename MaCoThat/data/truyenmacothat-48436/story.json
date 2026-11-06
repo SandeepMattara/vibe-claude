@@ -1,0 +1,47 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48436",
+ "url": "https://truyenmacothat.net/truyen/ngai-tac-gia-le-tuan-vu/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "NGẢI – Tác Giả Lê Tuấn Vũ ( Update Chap 5 )",
+ "author": null,
+ "description": "NGẢI 01 – Vụ mất tích Hà Nội – 16h30 23/12/2008 Tiếng chuông từ chiếc điện thoại nokia N63 reo lên, lôi gã khỏi cơn say. Đã 8 tháng kể từ khi bị cách chức và mất việc, hầu như…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2020-04-30T23:27:52",
+ "chapterCount": 5,
+ "crawledAt": "2026-11-06T06:43:01+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 4502
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 5093
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 3772
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 5065
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 5531
+  }
+ ]
+}

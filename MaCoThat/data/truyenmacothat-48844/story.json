@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48844",
+ "url": "https://truyenmacothat.net/truyen/ngai-doc-tac-gia-ht-vu/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "NGẢi ĐỘC – Tác giả HT Vũ",
+ "author": null,
+ "description": "Trên cái thế giới, rộng lớn mênh mông này ,có rất nhiều loài thực vật,cây cỏ ,ngoài những loài mà con người đã tìm hiểu và sử dụng với nhiều mục đích khác nhau.Thì có những loài cực kỳ quý…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2019-09-26T22:23:51",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T06:45:22+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 17297
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 28664
+  }
+ ]
+}

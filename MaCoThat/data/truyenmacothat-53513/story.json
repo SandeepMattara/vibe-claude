@@ -1,0 +1,41 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "53513",
+ "url": "https://truyenmacothat.net/truyen/cay-da-o-xom-em-tac-gia-mit-to-siro-mr-siro/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "CÂY DA Ở XÓM EM – Tác Giả Mr Trần – “mít tờ sirô” ( MR Siro )",
+ "author": null,
+ "description": "CÂY DA Ở XÓM EM Hồi 1: – Câu chuyện xảy ra cách đây 17 năm(1998)… Câu chuyện ko chỉ một vài người biết,mà cả xóm em đều biết,những người đàn ông gan dạ,không tin vào tâm linh cũng phải…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2015-04-11T16:52:29",
+ "chapterCount": 4,
+ "crawledAt": "2026-11-06T07:10:08+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 5876
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 9807
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 3432
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 4244
+  }
+ ]
+}

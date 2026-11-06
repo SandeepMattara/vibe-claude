@@ -1,0 +1,53 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "50206",
+ "url": "https://truyenmacothat.net/truyen/truyen-ma-an-si-tac-gia-thai-soan-si-tac-gia-thai-so/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Truyện Ma Ẩn Sĩ – Tác Giả Thái Sơ",
+ "author": null,
+ "description": "Phần I: Á Quỷ. Trước đây nhà bà ngoại mình ở vườn có trồng một cây Dầu- mình không rõ cây này lắm, nhưng nghe bà ngoại tả nó có quả như cây xoan, nhét vào súng ống nứa bắn…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2017-11-05T19:55:14",
+ "chapterCount": 6,
+ "crawledAt": "2026-11-06T06:56:42+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 16483
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 16358
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 19717
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 13591
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 15655
+  },
+  {
+   "index": 6,
+   "title": "Chương 6",
+   "file": "chapters/0006.json",
+   "chars": 10202
+  }
+ ]
+}

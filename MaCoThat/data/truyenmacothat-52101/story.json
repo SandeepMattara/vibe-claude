@@ -1,0 +1,53 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "52101",
+ "url": "https://truyenmacothat.net/truyen/cau-co-tac-gia-minh-vu-2/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Cầu Cơ – Tác Giả Minh VŨ",
+ "author": null,
+ "description": "Part 1: Đọc và cho mình ý kiến nhé, nếu được mình viết tếp part 2. Chắc mấy bạn cũng từng nghe không ít thì cũng nhiều về mấy chuyện cầu cơ rồi đúng không. Câu chuyện dưới đây không…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-01-25T22:48:47",
+ "chapterCount": 6,
+ "crawledAt": "2026-11-06T07:07:05+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 7658
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 4874
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 5820
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 5119
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 7210
+  },
+  {
+   "index": 6,
+   "title": "Chương 6",
+   "file": "chapters/0006.json",
+   "chars": 5241
+  }
+ ]
+}

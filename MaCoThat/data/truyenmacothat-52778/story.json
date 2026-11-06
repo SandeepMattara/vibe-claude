@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "52778",
+ "url": "https://truyenmacothat.net/truyen/phong-308-tac-gia-tuan-dien/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Phòng 308- Tác Giả Tuấn Điên",
+ "author": null,
+ "description": "Phần 1 Chào các bạn hôm nay mình xin kể câu chuyện do chính mình chứng kiến và chạm mặt những thứ vô hình khó lí giải. Mình cũng xin phép đc giấu tên địa điểm vì vấn đề tâm…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2015-08-27T19:49:17",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:08:21+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 7764
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 4436
+  }
+ ]
+}

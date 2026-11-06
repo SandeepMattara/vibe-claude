@@ -1,0 +1,47 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51273",
+ "url": "https://truyenmacothat.net/truyen/tham-my-vien-ma-tac-gia-tran-anh-minh/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Thẩm Mỹ Viện Ma – Tác Giả Trần Anh Minh",
+ "author": null,
+ "description": "Phần 1 Rầm ! Tiếng đạp cửa làm Như Hoa giật mình nhìn ra,một ông khách với vẻ dữ tợn,bên cạnh là người phụ nữ với chiếc mũi bị biến dạng ra chiều đau đớn lắm. Gã đàn ông lớn…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-10-21T11:05:12",
+ "chapterCount": 5,
+ "crawledAt": "2026-11-06T07:03:38+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 2199
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 3612
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 3412
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 2724
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 3282
+  }
+ ]
+}

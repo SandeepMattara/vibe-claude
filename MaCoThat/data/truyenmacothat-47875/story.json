@@ -1,0 +1,41 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "47875",
+ "url": "https://truyenmacothat.net/truyen/vong-hon-cua-ke-trung-tang-tac-gia-ho-luong/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Vong hồn của kẻ Trùng tang !!!! – Tác giả Hồ Lương",
+ "author": null,
+ "description": "Vào Một buổi chiều chạng vạng của năm 1984 , cả vùng quê đang yên bình của tôi bỗng nhiên rúng động trước cái chết của thằng Kha , ai nấy trong thôn xã cũng biết nó là thằng hiền…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2021-02-15T16:54:00",
+ "chapterCount": 4,
+ "crawledAt": "2026-11-06T06:40:42+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 10113
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 9426
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 12743
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 10838
+  }
+ ]
+}

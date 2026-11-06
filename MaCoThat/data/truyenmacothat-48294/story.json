@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48294",
+ "url": "https://truyenmacothat.net/truyen/seri-phuong-nam-linh-di-ky-tac-gia-dai-viet/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "SERI: PHƯƠNG NAM LINH DỊ KÝ – Tác Giả Đại Việt ( Update Tập 2 )",
+ "author": null,
+ "description": "PHẦN 1: ÁM ẢNH ĐẤT U MINH – Tập 1 Tác giả: ĐẠI VIỆT Cà Mau năm 1930. Rừng thiêng nước độc thú bầy, Xuống sông sấu bắt, lên bờ cợp tha.",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2020-06-21T09:28:44",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T06:42:09+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 18791
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 19092
+  }
+ ]
+}

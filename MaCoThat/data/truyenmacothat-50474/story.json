@@ -1,0 +1,107 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "50474",
+ "url": "https://truyenmacothat.net/truyen/ho-so-kinh-di-tac-gia-pan-da-ka/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Hồ Sơ Kinh Dị – Tác Giả Pan Da Ka",
+ "author": null,
+ "description": "Chap 1: Tản mạn về tôi. 1000 năm trước, cái thời mà nhân giới vẫn còn cuồng tín thần linh, vẫn còn run sợ quỷ thần… Có một vị thần vì đi ngược tôn nghiêm của thiên giới nên bị…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2017-07-27T21:00:53",
+ "chapterCount": 15,
+ "crawledAt": "2026-11-06T06:58:12+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 3508
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 3849
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 3789
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 2550
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 3055
+  },
+  {
+   "index": 6,
+   "title": "Chương 6",
+   "file": "chapters/0006.json",
+   "chars": 3026
+  },
+  {
+   "index": 7,
+   "title": "Chương 7",
+   "file": "chapters/0007.json",
+   "chars": 3223
+  },
+  {
+   "index": 8,
+   "title": "Chương 8",
+   "file": "chapters/0008.json",
+   "chars": 3055
+  },
+  {
+   "index": 9,
+   "title": "Chương 9",
+   "file": "chapters/0009.json",
+   "chars": 2193
+  },
+  {
+   "index": 10,
+   "title": "Chương 10",
+   "file": "chapters/0010.json",
+   "chars": 2770
+  },
+  {
+   "index": 11,
+   "title": "Chương 11",
+   "file": "chapters/0011.json",
+   "chars": 2443
+  },
+  {
+   "index": 12,
+   "title": "Chương 12",
+   "file": "chapters/0012.json",
+   "chars": 2693
+  },
+  {
+   "index": 13,
+   "title": "Chương 13",
+   "file": "chapters/0013.json",
+   "chars": 2571
+  },
+  {
+   "index": 14,
+   "title": "Chương 14",
+   "file": "chapters/0014.json",
+   "chars": 1911
+  },
+  {
+   "index": 15,
+   "title": "Chương 15",
+   "file": "chapters/0015.json",
+   "chars": 2915
+  }
+ ]
+}

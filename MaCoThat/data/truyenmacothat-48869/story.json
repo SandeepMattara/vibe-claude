@@ -1,0 +1,35 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "48869",
+ "url": "https://truyenmacothat.net/truyen/doc-hanh-hang-ma-ky-tac-gia-vo-tam/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "ĐỘC HÀNH HÀNG MA KÝ – Tác giả: Vô Tâm ( Update Tập 3 )",
+ "author": null,
+ "description": "Tôi bị bỏ rơi từ mới lọt lòng, thuở đó sư phụ nghe tiếng khóc trong bụi rậm bên một chân núi, xót thương cho cảnh ngộ nên sư phụ tui cưu mang và truyền nghề âm dương sư. Xin…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2019-09-08T21:59:00",
+ "chapterCount": 3,
+ "crawledAt": "2026-11-06T06:45:31+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 5497
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 5448
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 9835
+  }
+ ]
+}

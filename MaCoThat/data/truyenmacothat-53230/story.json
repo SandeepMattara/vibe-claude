@@ -1,0 +1,23 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "53230",
+ "url": "https://truyenmacothat.net/truyen/chuyen-ma-cua-ban-manh-thuong/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Chuyện Ma Của bạn – Mạnh Thường",
+ "author": null,
+ "description": "hồi bé, ở quê e có con đò nhỏ do 1 người đàn bà khoảng 50 tuổi chèo lái. con sông quê e là con sông Đáy, cách cửa biển khoảng 10km nên khá rộng, chèo đò phải mất 20’…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2015-06-01T15:52:38",
+ "chapterCount": 1,
+ "crawledAt": "2026-11-06T07:09:21+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chuyện Ma Của bạn – Mạnh Thường",
+   "file": "chapters/0001.json",
+   "chars": 2230
+  }
+ ]
+}

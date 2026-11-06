@@ -1,0 +1,29 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51896",
+ "url": "https://truyenmacothat.net/truyen/cuu-toi-toi-dang-doi-mat-voi-cai-gi-day-tac-gia-minh-vu/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Cứu tôi, tôi đang đối mặt với cái gì đây? – Tác Giả Minh Vũ",
+ "author": null,
+ "description": "Điều gì làm bạn sợ nhất, đó không phải cảm giác nói dối bị phát hiện, không phải cảm giác đang chạy phi phi ngoài đường chợt thấy chú công an giơ tay mời chào, không phải cảm giác ai…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-03-22T00:28:30",
+ "chapterCount": 2,
+ "crawledAt": "2026-11-06T07:06:39+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 6561
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 7717
+  }
+ ]
+}

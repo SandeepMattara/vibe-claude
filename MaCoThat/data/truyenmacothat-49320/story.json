@@ -1,0 +1,47 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "49320",
+ "url": "https://truyenmacothat.net/truyen/tam-linh-to-lich-su-that-va-lich-su-tac-gia-sunflower12080810-voz/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Tâm linh – Tô Lịch Sự Thật Và Lịch Sử – Tác Giả sunflower12080810 Voz ( Update Chap 5 )",
+ "author": null,
+ "description": "Nguồn : Voz Xin chào các thím, xin phép admin và các mod, em sau khi hoàn thành xong hai bộ của Nghiệp Âm thì đã ấp ủ viết tiếp một bộ truyện mới Thông qua những tư liệu quý…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2019-01-05T22:38:08",
+ "chapterCount": 5,
+ "crawledAt": "2026-11-06T06:47:48+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 9782
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 8561
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 9236
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 8408
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 10353
+  }
+ ]
+}

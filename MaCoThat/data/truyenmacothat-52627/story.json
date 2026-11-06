@@ -1,0 +1,35 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "52627",
+ "url": "https://truyenmacothat.net/truyen/truyen-malau-3-tac-gia-thinh-tho-than/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "truyện ma:lầu 3 – Tác Giả Thịnh Thơ Thẩn",
+ "author": null,
+ "description": "phần 1: ngôi nhà cuối phố dạo ấy…sinh viên lên thành phố học,cái chuyện kiếm phòng trọ nó quan trọng dữ lắm,phải chi kiếm được một căn phòng vừa an toàn,vừa sạch sẽ lại gần trường thì tốt biết bao..nhưng…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2015-10-05T21:49:45",
+ "chapterCount": 3,
+ "crawledAt": "2026-11-06T07:08:10+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 6581
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 5279
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 8413
+  }
+ ]
+}

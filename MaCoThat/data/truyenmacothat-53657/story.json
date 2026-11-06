@@ -1,0 +1,23 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "53657",
+ "url": "https://truyenmacothat.net/truyen/chuyen-cua-minh-nham-toan/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Chuyện của mình – Nhâm Toàn",
+ "author": null,
+ "description": "Chuyện bắt đầu từ năm lớp 12. Mọi người thường nghĩ do làm việc quá sức thì hay bị bóng đè. Riêng mình thì không nghĩ vậy. Cuối năm lớp 12, cả ngày hôm đó mình không làm gì quá…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2015-02-07T20:38:40",
+ "chapterCount": 1,
+ "crawledAt": "2026-11-06T07:10:19+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chuyện của mình – Nhâm Toàn",
+   "file": "chapters/0001.json",
+   "chars": 2044
+  }
+ ]
+}

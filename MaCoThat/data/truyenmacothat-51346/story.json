@@ -1,0 +1,59 @@
+{
+ "source": "truyenmacothat",
+ "sourceId": "51346",
+ "url": "https://truyenmacothat.net/truyen/chuyen-ma-co-that-o-que-binh-duong-tac-gia-thien-rau/",
+ "collection": "Truyện Ma Ngắn",
+ "title": "Chuyện ma có thật ở quê Bình Dương – Tác Giả Thiện Râu",
+ "author": null,
+ "description": "Những câu chuyện có thật ở quê Bình Dương Mình sinh ra và lớn lên tại mảnh đất Bình Dương, mà trước kia còn nằm chung với Bình Phước có tên là Sông Bé. Nơi mình sống củng không xa…",
+ "cover": null,
+ "tags": [],
+ "completed": null,
+ "publishedAt": "2016-10-05T11:33:46",
+ "chapterCount": 7,
+ "crawledAt": "2026-11-06T07:04:13+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Chương 1",
+   "file": "chapters/0001.json",
+   "chars": 3150
+  },
+  {
+   "index": 2,
+   "title": "Chương 2",
+   "file": "chapters/0002.json",
+   "chars": 3260
+  },
+  {
+   "index": 3,
+   "title": "Chương 3",
+   "file": "chapters/0003.json",
+   "chars": 3826
+  },
+  {
+   "index": 4,
+   "title": "Chương 4",
+   "file": "chapters/0004.json",
+   "chars": 1378
+  },
+  {
+   "index": 5,
+   "title": "Chương 5",
+   "file": "chapters/0005.json",
+   "chars": 1214
+  },
+  {
+   "index": 6,
+   "title": "Chương 6",
+   "file": "chapters/0006.json",
+   "chars": 680
+  },
+  {
+   "index": 7,
+   "title": "Chương 7",
+   "file": "chapters/0007.json",
+   "chars": 1232
+  }
+ ]
+}
