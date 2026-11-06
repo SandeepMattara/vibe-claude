@@ -44,3 +44,7 @@ __pycache__/
 ___Key/
 GioThanhLe/appstore/raw/
 GioThanhLe/appstore/raw-ipad/
+
+# --- MaCoThat: log crawl, bản copy data sinh bởi sync_assets.py ---
+MaCoThat/crawl.log
+MaCoThat/app/assets/library/

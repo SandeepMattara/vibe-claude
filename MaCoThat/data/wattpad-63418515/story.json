@@ -1,0 +1,629 @@
+{
+ "source": "wattpad",
+ "sourceId": "63418515",
+ "url": "https://www.wattpad.com/story/63418515",
+ "title": "[TỔNG HỢP] TRUYỆN MA CÓ THẬT - Thế Giới Tâm Linh Xung Quanh Chúng Ta",
+ "author": "pinkluv92",
+ "description": "Đây là một cuốn sách viết về những câu chuyện tâm linh có thật đời thường mà mình đã được nghe kể hoặc đọc trên các diễn đàn. Mình xin tổng hợp lại để mọi người có thể tiện theo dõi.\n  Vì là truyện tổng hợp nên giọng văn mỗi chyện sẽ không giống nhau, tùy vào người kể, nhưng các câu chuyện đều là có thật.\n  Mình sẽ liên tục cập nhật những câu chuyện mà mình biết. Hy vọng các bạn sẽ theo dõi",
+ "cover": "https://img.wattpad.com/cover/63418515-256-k816354.jpg",
+ "tags": [
+  "cóthật",
+  "linh",
+  "quy",
+  "tam",
+  "vietnam"
+ ],
+ "language": "Tiếng Việt",
+ "completed": false,
+ "mature": false,
+ "chapterCount": 101,
+ "crawledAt": "2026-11-06T03:38:19+00:00",
+ "chapters": [
+  {
+   "index": 1,
+   "title": "Những huyền bí về oan hồn cầu Hùng Vương",
+   "file": "chapters/0001.json",
+   "chars": 8311
+  },
+  {
+   "index": 2,
+   "title": "Truyện có thật ở Phú Yên",
+   "file": "chapters/0002.json",
+   "chars": 14825
+  },
+  {
+   "index": 3,
+   "title": "18 hũ cốt HCM",
+   "file": "chapters/0003.json",
+   "chars": 5029
+  },
+  {
+   "index": 4,
+   "title": "Truyện của Phú Lê 1",
+   "file": "chapters/0004.json",
+   "chars": 5092
+  },
+  {
+   "index": 5,
+   "title": "Truyện của Phú Lê 2",
+   "file": "chapters/0005.json",
+   "chars": 4258
+  },
+  {
+   "index": 6,
+   "title": "Truyện của Phú Lê 3",
+   "file": "chapters/0006.json",
+   "chars": 5315
+  },
+  {
+   "index": 7,
+   "title": "Truyện của Phú Lê 4",
+   "file": "chapters/0007.json",
+   "chars": 3869
+  },
+  {
+   "index": 8,
+   "title": "Truyện của Phú Lê 5",
+   "file": "chapters/0008.json",
+   "chars": 5864
+  },
+  {
+   "index": 9,
+   "title": "Truyện của Phú Lê 6",
+   "file": "chapters/0009.json",
+   "chars": 1927
+  },
+  {
+   "index": 10,
+   "title": "Truyện của Phú Lê 7",
+   "file": "chapters/0010.json",
+   "chars": 5094
+  },
+  {
+   "index": 11,
+   "title": "Truyện của Phú Lê 8",
+   "file": "chapters/0011.json",
+   "chars": 1588
+  },
+  {
+   "index": 12,
+   "title": "Truyện của Phú Lê 9",
+   "file": "chapters/0012.json",
+   "chars": 4886
+  },
+  {
+   "index": 13,
+   "title": "Truyện của Phú Lê 10",
+   "file": "chapters/0013.json",
+   "chars": 4038
+  },
+  {
+   "index": 14,
+   "title": "Truyện của Phú Lê 11",
+   "file": "chapters/0014.json",
+   "chars": 5287
+  },
+  {
+   "index": 15,
+   "title": "Truyện của Phú Lê 12",
+   "file": "chapters/0015.json",
+   "chars": 3818
+  },
+  {
+   "index": 16,
+   "title": "Câu chuyện của anh bảo vệ",
+   "file": "chapters/0016.json",
+   "chars": 10295
+  },
+  {
+   "index": 17,
+   "title": "Ma ở Chùa Bửu Sơn (Lâm Đồng)",
+   "file": "chapters/0017.json",
+   "chars": 2922
+  },
+  {
+   "index": 18,
+   "title": "Sư Thầy bắt ma",
+   "file": "chapters/0018.json",
+   "chars": 18066
+  },
+  {
+   "index": 19,
+   "title": "Phùng Long Ẩn - I Động Thổ",
+   "file": "chapters/0019.json",
+   "chars": 8379
+  },
+  {
+   "index": 20,
+   "title": "Phùng Long Ẩn - II Trùng Tang",
+   "file": "chapters/0020.json",
+   "chars": 12835
+  },
+  {
+   "index": 21,
+   "title": "Phung Long Ẩn - III Đôi Mắt Máu",
+   "file": "chapters/0021.json",
+   "chars": 11598
+  },
+  {
+   "index": 22,
+   "title": "Phùng Long Ẩn - IV Xác Chết Quay Về",
+   "file": "chapters/0022.json",
+   "chars": 12971
+  },
+  {
+   "index": 23,
+   "title": "Phùng Long Ẩn - V Bí Ẩn Mãi Là Bí Ẩn (Hết)",
+   "file": "chapters/0023.json",
+   "chars": 6450
+  },
+  {
+   "index": 24,
+   "title": "Xác sống - Chuyện ma bộ đội",
+   "file": "chapters/0024.json",
+   "chars": 5722
+  },
+  {
+   "index": 25,
+   "title": "Bà hàng xóm kỳ dị",
+   "file": "chapters/0025.json",
+   "chars": 13884
+  },
+  {
+   "index": 26,
+   "title": "Con chó ma",
+   "file": "chapters/0026.json",
+   "chars": 17563
+  },
+  {
+   "index": 27,
+   "title": "Nghiệp Chướng - I Đứa chắt út",
+   "file": "chapters/0027.json",
+   "chars": 14052
+  },
+  {
+   "index": 28,
+   "title": "Nghiệp Chướng - II Nước mắt của bà giúp việc",
+   "file": "chapters/0028.json",
+   "chars": 12544
+  },
+  {
+   "index": 29,
+   "title": "Nghiệp Chướng - III Cúng 100 ngày",
+   "file": "chapters/0029.json",
+   "chars": 12287
+  },
+  {
+   "index": 30,
+   "title": "Nghiệp Chướng - IV Lên Đồng",
+   "file": "chapters/0030.json",
+   "chars": 16166
+  },
+  {
+   "index": 31,
+   "title": "Nghiệp Chướng - V Ma Xó",
+   "file": "chapters/0031.json",
+   "chars": 16528
+  },
+  {
+   "index": 32,
+   "title": "Nghiệp Chướng - VI Ả Đào",
+   "file": "chapters/0032.json",
+   "chars": 14304
+  },
+  {
+   "index": 33,
+   "title": "Nghiệp Chướng - VII Chó chống gậy đội nón",
+   "file": "chapters/0033.json",
+   "chars": 13934
+  },
+  {
+   "index": 34,
+   "title": "Nghiệp Chướng - VIII Quỷ Luân Hồi (hết)",
+   "file": "chapters/0034.json",
+   "chars": 21019
+  },
+  {
+   "index": 35,
+   "title": "Chó Thành Tinh",
+   "file": "chapters/0035.json",
+   "chars": 10348
+  },
+  {
+   "index": 36,
+   "title": "Quê Em Đất Độc 1-2",
+   "file": "chapters/0036.json",
+   "chars": 6671
+  },
+  {
+   "index": 37,
+   "title": "Quê Em Đất Độc 3-4",
+   "file": "chapters/0037.json",
+   "chars": 5823
+  },
+  {
+   "index": 38,
+   "title": "Quê Em Đất Độc 5-6",
+   "file": "chapters/0038.json",
+   "chars": 8224
+  },
+  {
+   "index": 39,
+   "title": "Quê Em Đất Độc 7 - 8",
+   "file": "chapters/0039.json",
+   "chars": 16876
+  },
+  {
+   "index": 40,
+   "title": "Quê Em Đất Độc 9 - 10",
+   "file": "chapters/0040.json",
+   "chars": 11310
+  },
+  {
+   "index": 41,
+   "title": "Quê Em Đất Độc 11 -12",
+   "file": "chapters/0041.json",
+   "chars": 11758
+  },
+  {
+   "index": 42,
+   "title": "Quê Em Đất Độc 13 - 14",
+   "file": "chapters/0042.json",
+   "chars": 10564
+  },
+  {
+   "index": 43,
+   "title": "Quê Em Đất Độc 15 - 16",
+   "file": "chapters/0043.json",
+   "chars": 10490
+  },
+  {
+   "index": 44,
+   "title": "Quê Em Đất Độc 17 - 18 (Hết)",
+   "file": "chapters/0044.json",
+   "chars": 11116
+  },
+  {
+   "index": 45,
+   "title": "Hồi Ức Về Thuận Kiều Plaza",
+   "file": "chapters/0045.json",
+   "chars": 32430
+  },
+  {
+   "index": 46,
+   "title": "5 Nữ Công Nhân",
+   "file": "chapters/0046.json",
+   "chars": 5530
+  },
+  {
+   "index": 47,
+   "title": "17 Cách gặp MA",
+   "file": "chapters/0047.json",
+   "chars": 5593
+  },
+  {
+   "index": 48,
+   "title": "Tội ác chế bùa ngải làm từ ... xác người",
+   "file": "chapters/0048.json",
+   "chars": 4593
+  },
+  {
+   "index": 49,
+   "title": "Ma lai rút ruột - Cô Út",
+   "file": "chapters/0049.json",
+   "chars": 4456
+  },
+  {
+   "index": 50,
+   "title": "Oan hồn xóm trọ - Nhà trọ mới",
+   "file": "chapters/0050.json",
+   "chars": 7337
+  },
+  {
+   "index": 51,
+   "title": "Oan hồn xóm trọ - Bóng đen trên mái nhà",
+   "file": "chapters/0051.json",
+   "chars": 16501
+  },
+  {
+   "index": 52,
+   "title": "Oan hồn xóm trọ - Góc nhìn",
+   "file": "chapters/0052.json",
+   "chars": 3934
+  },
+  {
+   "index": 53,
+   "title": "Oan hồn xóm trọ - Điều tra",
+   "file": "chapters/0053.json",
+   "chars": 21160
+  },
+  {
+   "index": 54,
+   "title": "Oan hồn xóm trọ - Anh chàng hiệp sĩ",
+   "file": "chapters/0054.json",
+   "chars": 12720
+  },
+  {
+   "index": 55,
+   "title": "Oan hồn xóm trọ 6",
+   "file": "chapters/0055.json",
+   "chars": 12017
+  },
+  {
+   "index": 56,
+   "title": "Oan hồn xóm trọ 7",
+   "file": "chapters/0056.json",
+   "chars": 12651
+  },
+  {
+   "index": 57,
+   "title": "Oan hồn xóm trọ - hết",
+   "file": "chapters/0057.json",
+   "chars": 25450
+  },
+  {
+   "index": 58,
+   "title": "Những bóng ma trên đường Hoàng hoa Thám 1",
+   "file": "chapters/0058.json",
+   "chars": 38940
+  },
+  {
+   "index": 59,
+   "title": "Những bóng ma trên đường Hoàng Hoa Thám 2",
+   "file": "chapters/0059.json",
+   "chars": 37360
+  },
+  {
+   "index": 60,
+   "title": "Những bóng ma trên đường Hoàng Hoa Thám 3",
+   "file": "chapters/0060.json",
+   "chars": 25908
+  },
+  {
+   "index": 61,
+   "title": "Những bóng ma trên đường Hoàng Hoa Thám 4",
+   "file": "chapters/0061.json",
+   "chars": 24753
+  },
+  {
+   "index": 62,
+   "title": "Những bóng ma trên đường Hoàng Hoa Thám 5",
+   "file": "chapters/0062.json",
+   "chars": 31496
+  },
+  {
+   "index": 63,
+   "title": "Những bóng ma trên đường Hoàng Hoa Thám 6",
+   "file": "chapters/0063.json",
+   "chars": 50553
+  },
+  {
+   "index": 64,
+   "title": "Những bóng ma trên đường Hoàng Hoa Thám - Kết",
+   "file": "chapters/0064.json",
+   "chars": 24259
+  },
+  {
+   "index": 65,
+   "title": "Mảnh Đất Hoang Cạnh Nhà",
+   "file": "chapters/0065.json",
+   "chars": 23773
+  },
+  {
+   "index": 66,
+   "title": "Trùng Tang Liên Táng - Khởi đầu",
+   "file": "chapters/0066.json",
+   "chars": 5930
+  },
+  {
+   "index": 67,
+   "title": "Trùng Tang Liên Táng - Đám tang của bà nội",
+   "file": "chapters/0067.json",
+   "chars": 8951
+  },
+  {
+   "index": 68,
+   "title": "Trùng Tang Liên Táng - Đêm của vong hồn",
+   "file": "chapters/0068.json",
+   "chars": 7611
+  },
+  {
+   "index": 69,
+   "title": "Trùng Tang Liên Táng - Cái chết thứ 3 - Hóa giải",
+   "file": "chapters/0069.json",
+   "chars": 9243
+  },
+  {
+   "index": 70,
+   "title": "Trùng Tang Liên Táng - Bốc mộ",
+   "file": "chapters/0070.json",
+   "chars": 12459
+  },
+  {
+   "index": 71,
+   "title": "Những câu chuyện sông nước không phải ai cũng biết 1",
+   "file": "chapters/0071.json",
+   "chars": 9158
+  },
+  {
+   "index": 72,
+   "title": "Những câu chuyện sông nước không phải ai cũng biết 2",
+   "file": "chapters/0072.json",
+   "chars": 15752
+  },
+  {
+   "index": 73,
+   "title": "Những câu chuyện sông nước không phải ai cũng biết 3",
+   "file": "chapters/0073.json",
+   "chars": 20423
+  },
+  {
+   "index": 74,
+   "title": "Những câu chuyện sông nước không phải ai cũng biết 4",
+   "file": "chapters/0074.json",
+   "chars": 10967
+  },
+  {
+   "index": 75,
+   "title": "Những câu chuyện sông nước không phải ai cũng biết 5",
+   "file": "chapters/0075.json",
+   "chars": 14647
+  },
+  {
+   "index": 76,
+   "title": "THAI NHI BÁO THÙ",
+   "file": "chapters/0076.json",
+   "chars": 25449
+  },
+  {
+   "index": 77,
+   "title": "Nhân Duyên Tiền Kiếp 1",
+   "file": "chapters/0077.json",
+   "chars": 5265
+  },
+  {
+   "index": 78,
+   "title": "Bí mật xứ HOA VÀNG",
+   "file": "chapters/0078.json",
+   "chars": 167935
+  },
+  {
+   "index": 79,
+   "title": "BÍ MẬT XỨ HOA VÀNG 2",
+   "file": "chapters/0079.json",
+   "chars": 25658
+  },
+  {
+   "index": 80,
+   "title": "BÍ MẬT XỨ HOA VÀNG 3",
+   "file": "chapters/0080.json",
+   "chars": 10089
+  },
+  {
+   "index": 81,
+   "title": "BÍ MẬT XỨ HOA VÀNG 4",
+   "file": "chapters/0081.json",
+   "chars": 15204
+  },
+  {
+   "index": 82,
+   "title": "BÍ MẬT XỨ HOA VÀNG 5",
+   "file": "chapters/0082.json",
+   "chars": 25529
+  },
+  {
+   "index": 83,
+   "title": "BÍ MẬT XỨ HOA VÀNG 6",
+   "file": "chapters/0083.json",
+   "chars": 19655
+  },
+  {
+   "index": 84,
+   "title": "BÍ MẬT XỨ HOA VÀNG 7",
+   "file": "chapters/0084.json",
+   "chars": 20992
+  },
+  {
+   "index": 85,
+   "title": "BÍ MẬT XỨ HOA VÀNG 8",
+   "file": "chapters/0085.json",
+   "chars": 20097
+  },
+  {
+   "index": 86,
+   "title": "BÍ MẬT XỨ HOA VÀNG 9",
+   "file": "chapters/0086.json",
+   "chars": 31175
+  },
+  {
+   "index": 87,
+   "title": "Ngôi Nhà Dưới Quê 1",
+   "file": "chapters/0087.json",
+   "chars": 11323
+  },
+  {
+   "index": 88,
+   "title": "Ngôi Nhà Dưới Quê 2",
+   "file": "chapters/0088.json",
+   "chars": 6768
+  },
+  {
+   "index": 89,
+   "title": "Ngôi Nhà Dưới Quê 3",
+   "file": "chapters/0089.json",
+   "chars": 7420
+  },
+  {
+   "index": 90,
+   "title": "Ngôi Nhà Dưới Quê 4",
+   "file": "chapters/0090.json",
+   "chars": 6258
+  },
+  {
+   "index": 91,
+   "title": "Ngôi Nhà Dưới Quê 5",
+   "file": "chapters/0091.json",
+   "chars": 6980
+  },
+  {
+   "index": 92,
+   "title": "Ngôi Nhà Dưới Quê 6",
+   "file": "chapters/0092.json",
+   "chars": 6720
+  },
+  {
+   "index": 93,
+   "title": "Ngôi Nhà Dưới Quê 7",
+   "file": "chapters/0093.json",
+   "chars": 12713
+  },
+  {
+   "index": 94,
+   "title": "Ngôi Nhà Dưới Quê 8",
+   "file": "chapters/0094.json",
+   "chars": 2317
+  },
+  {
+   "index": 95,
+   "title": "Búp Bê Trong Thang Máy",
+   "file": "chapters/0095.json",
+   "chars": 5382
+  },
+  {
+   "index": 96,
+   "title": "Oan hồn bên bến sông",
+   "file": "chapters/0096.json",
+   "chars": 14636
+  },
+  {
+   "index": 97,
+   "title": "CHUYỆN ANH MINH QUỲNH LẬP",
+   "file": "chapters/0097.json",
+   "chars": 6530
+  },
+  {
+   "index": 98,
+   "title": "MA NƯỚC",
+   "file": "chapters/0098.json",
+   "chars": 5206
+  },
+  {
+   "index": 99,
+   "title": "BÙA YÊU",
+   "file": "chapters/0099.json",
+   "chars": 28348
+  },
+  {
+   "index": 100,
+   "title": "CÓ CON VỚI MA - HẢI PHÒNG",
+   "file": "chapters/0100.json",
+   "chars": 27548
+  },
+  {
+   "index": 101,
+   "title": "CẦU CƠ GẶP QUỶ",
+   "file": "chapters/0101.json",
+   "chars": 35529
+  }
+ ]
+}
