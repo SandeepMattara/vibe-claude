@@ -50,3 +50,6 @@ MaCoThat/crawl.log
 MaCoThat/app/assets/library/
 
 MaCoThat/app/assets/audio/
+
+# --- MaCoThat: YouTube API key (chỉ dùng cho crawl_youtube.py), KHÔNG commit ---
+MaCoThat/.youtube_key

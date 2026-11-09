@@ -214,35 +214,7 @@ class _Controls extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return Column(
       children: [
-        StreamBuilder<Duration>(
-          stream: p.positionStream,
-          builder: (_, pos) {
-            // Chưa sẵn sàng: thanh tua về 0, không hiện thời gian truyện cũ.
-            final d = ready ? p.duration ?? Duration.zero : Duration.zero;
-            final v = ready ? pos.data ?? Duration.zero : Duration.zero;
-            final max = d.inMilliseconds.toDouble();
-            return Column(
-              children: [
-                Slider(
-                  value: max <= 0
-                      ? 0
-                      : v.inMilliseconds.clamp(0, max).toDouble(),
-                  max: max <= 0 ? 1 : max,
-                  onChanged: !ready || max <= 0
-                      ? null
-                      : (x) => p.seek(Duration(milliseconds: x.round())),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [Text(_fmt(v)), Text(_fmt(d))],
-                  ),
-                ),
-              ],
-            );
-          },
-        ),
+        _SeekBar(player: p, ready: ready),
         StreamBuilder<PlayerState>(
           stream: p.playerStateStream,
           builder: (_, st) {
@@ -555,6 +527,69 @@ class _EqualizerState extends State<_Equalizer>
             ),
         ],
       ),
+    );
+  }
+}
+
+/// Thanh tua: phần đã tải hiện nhạt phía trước. Kéo tới đâu chỉ tua khi thả
+/// tay (không bắn liên tục yêu cầu tải), chưa tải tới thì chờ tải rồi phát.
+class _SeekBar extends StatefulWidget {
+  const _SeekBar({required this.player, required this.ready});
+
+  final AudioPlayer player;
+  final bool ready;
+
+  @override
+  State<_SeekBar> createState() => _SeekBarState();
+}
+
+class _SeekBarState extends State<_SeekBar> {
+  double? _drag;
+
+  @override
+  Widget build(BuildContext context) {
+    final p = widget.player;
+    return StreamBuilder<Duration>(
+      stream: p.positionStream,
+      builder: (_, pos) {
+        // Chưa sẵn sàng: thanh tua về 0, không hiện thời gian truyện cũ.
+        final ready = widget.ready;
+        final d = ready ? p.duration ?? Duration.zero : Duration.zero;
+        final max = d.inMilliseconds.toDouble();
+        final v = ready ? pos.data ?? Duration.zero : Duration.zero;
+        final shown = _drag ?? v.inMilliseconds.clamp(0, max).toDouble();
+        final buffered = ready
+            ? p.bufferedPosition.inMilliseconds.clamp(0, max).toDouble()
+            : 0.0;
+        return Column(
+          children: [
+            Slider(
+              value: max <= 0 ? 0 : shown.clamp(0, max),
+              secondaryTrackValue: max <= 0 ? null : buffered,
+              max: max <= 0 ? 1 : max,
+              onChanged: !ready || max <= 0
+                  ? null
+                  : (x) => setState(() => _drag = x),
+              onChangeEnd: !ready || max <= 0
+                  ? null
+                  : (x) {
+                      p.seek(Duration(milliseconds: x.round()));
+                      setState(() => _drag = null);
+                    },
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(_fmt(Duration(milliseconds: shown.round()))),
+                  Text(_fmt(d)),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

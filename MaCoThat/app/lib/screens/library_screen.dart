@@ -8,12 +8,14 @@ import '../ads.dart';
 import '../audio.dart';
 import '../favorites.dart';
 import '../models.dart';
+import '../video.dart';
 import 'audio_list_screen.dart';
 import 'audio_player_screen.dart';
 import 'collection_screen.dart';
 import 'favorites_screen.dart';
 import 'reader_screen.dart';
 import 'story_screen.dart';
+import 'video_screens.dart';
 
 /// Màn chính: thẻ "Đọc tiếp" + danh sách truyện trong thư viện.
 class LibraryScreen extends StatefulWidget {
@@ -30,6 +32,7 @@ class _LibraryScreenState extends State<LibraryScreen> {
   /// theo việc làm gần nhất.
   late Future<Object?> _resume = _loadResume();
   late final Future<List<AudioStory>> _audio = AudioRepo.load();
+  late final Future<List<AudioStory>> _ngn = NgnRepo.load();
 
   @override
   void initState() {
@@ -174,6 +177,44 @@ class _LibraryScreenState extends State<LibraryScreen> {
                         )
                         .then((_) => _refreshResume()),
                   ),
+                ),
+              if (hit(kNgnName))
+                FutureBuilder<List<AudioStory>>(
+                  future: _ngn,
+                  builder: (_, a) => _MenuTile(
+                    name: kNgnName,
+                    // Theo tên sẽ ra 💀, trùng mục MP3 ngay trên.
+                    emoji: '🕯️',
+                    pills: [
+                      if (a.hasData) '${a.data!.length} truyện',
+                      if (a.hasData)
+                        '${a.data!.fold<int>(0, (n, s) => n + (s.embedded?.length ?? 0))} phần',
+                      'Nghe online',
+                    ],
+                    onTap: () => Navigator.of(context)
+                        .push(
+                          MaterialPageRoute(
+                            builder: (_) => const AudioListScreen(
+                              title: kNgnName,
+                              load: NgnRepo.load,
+                              refresh: null,
+                            ),
+                          ),
+                        )
+                        .then((_) => _refreshResume()),
+                  ),
+                ),
+              if (hit(kVideoName))
+                _MenuTile(
+                  name: kVideoName,
+                  pills: ['${kChannels.length} kênh', 'YouTube'],
+                  onTap: () => Navigator.of(context)
+                      .push(
+                        MaterialPageRoute(
+                          builder: (_) => const ChannelListScreen(),
+                        ),
+                      )
+                      .then((_) => _refreshResume()),
                 ),
               // Mục cuối: Yêu Thích.
               if (hit('Yêu Thích'))
@@ -419,7 +460,10 @@ class _MenuTile extends StatelessWidget {
     required this.name,
     required this.pills,
     required this.onTap,
+    this.emoji,
   });
+
+  final String? emoji;
 
   final String name;
   final List<String> pills;
@@ -435,7 +479,7 @@ class _MenuTile extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              EmojiCover(seed: name),
+              EmojiCover(seed: name, emoji: emoji),
               const SizedBox(width: 14),
               Expanded(
                 child: Column(
@@ -506,7 +550,15 @@ const kGhostEmojis = [
 
 /// Khung bìa màu theme, giữa là 1 emoji ma — chọn cố định theo [seed].
 class EmojiCover extends StatelessWidget {
-  const EmojiCover({super.key, required this.seed, this.width = 72});
+  const EmojiCover({
+    super.key,
+    required this.seed,
+    this.width = 72,
+    this.emoji,
+  });
+
+  /// Gán cố định khi emoji theo [seed] trùng với mục bên cạnh.
+  final String? emoji;
 
   final String seed;
   final double width;
@@ -530,7 +582,7 @@ class EmojiCover extends StatelessWidget {
         ),
       ),
       child: Text(
-        kGhostEmojis[i % kGhostEmojis.length],
+        emoji ?? kGhostEmojis[i % kGhostEmojis.length],
         style: TextStyle(fontSize: width * 0.5),
       ),
     );

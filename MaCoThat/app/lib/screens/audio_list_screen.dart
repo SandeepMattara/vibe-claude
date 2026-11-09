@@ -9,7 +9,18 @@ import 'audio_player_screen.dart';
 
 /// Danh sách truyện MP3, phân trang, kéo xuống để lấy truyện mới.
 class AudioListScreen extends StatefulWidget {
-  const AudioListScreen({super.key});
+  const AudioListScreen({
+    super.key,
+    this.title = kAudioName,
+    this.load = AudioRepo.load,
+    this.refresh = AudioRepo.refresh,
+  });
+
+  final String title;
+  final Future<List<AudioStory>> Function() load;
+
+  /// null = nguồn cố định, không kéo để lấy truyện mới.
+  final Future<int> Function()? refresh;
 
   @override
   State<AudioListScreen> createState() => _AudioListScreenState();
@@ -39,7 +50,7 @@ class _AudioListScreenState extends State<AudioListScreen> {
   }
 
   Future<void> _init() async {
-    final all = await AudioRepo.load();
+    final all = await widget.load();
     if (!mounted) return;
     setState(() {
       _all = all;
@@ -61,8 +72,8 @@ class _AudioListScreenState extends State<AudioListScreen> {
 
   Future<void> _refresh() async {
     try {
-      final n = await AudioRepo.refresh();
-      final all = await AudioRepo.load();
+      final n = await widget.refresh!();
+      final all = await widget.load();
       if (!mounted) return;
       setState(() => _all = all);
       _toast(n == 0 ? 'Chưa có truyện mới' : 'Đã thêm $n truyện mới');
@@ -125,7 +136,7 @@ class _AudioListScreenState extends State<AudioListScreen> {
     final start = _page * _perPage;
     final items = all.sublist(start, (start + _perPage).clamp(0, all.length));
     return Scaffold(
-      appBar: AppBar(title: const Text(kAudioName)),
+      appBar: AppBar(title: Text(widget.title)),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
           : Column(
@@ -144,7 +155,8 @@ class _AudioListScreenState extends State<AudioListScreen> {
                 ),
                 Expanded(
                   child: RefreshIndicator(
-                    onRefresh: _refresh,
+                    // Nguồn cố định: kéo xuống chỉ tải lại trạng thái nghe.
+                    onRefresh: widget.refresh == null ? _loadStatus : _refresh,
                     child: ListenableBuilder(
                       listenable: Favorites.instance,
                       builder: (context, _) => ListView.separated(
