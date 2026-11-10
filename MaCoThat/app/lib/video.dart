@@ -14,7 +14,7 @@ const _ytKey = String.fromEnvironment('YT_KEY');
 
 /// Key giới hạn cho app Android này: Google kiểm tra 2 header dưới.
 const _androidHeaders = {
-  'X-Android-Package': 'com.hdc.macothat',
+  'X-Android-Package': 'com.hdc.chuyenmane',
   'X-Android-Cert': '9181E748FF9CF0F8AF131FD0F3CEB1584072AEBD',
 };
 

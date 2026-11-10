@@ -329,7 +329,7 @@ class AudioController extends ChangeNotifier {
   List<AudioTrack> tracks = const [];
 
   static Future<void> init() => JustAudioBackground.init(
-    androidNotificationChannelId: 'com.hdc.macothat.audio',
+    androidNotificationChannelId: 'com.hdc.chuyenmane.audio',
     androidNotificationChannelName: 'Nghe truyện',
     androidNotificationOngoing: true,
   );

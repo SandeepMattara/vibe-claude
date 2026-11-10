@@ -59,7 +59,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
     return ref == null ? null : _Resume(d, ref);
   }
 
-  void _refreshResume() => setState(() => _resume = _loadResume());
+  void _refreshResume() => setState(() {
+    _resume = _loadResume();
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -532,6 +534,30 @@ class Pill extends StatelessWidget {
   }
 }
 
+/// Emoji vẽ bằng ảnh có sẵn (assets/emoji/[mã unicode].png, tạo từ font emoji
+/// của Apple): Flutter trên iOS 26 vẽ emoji bằng font thành ô "?".
+class EmojiImage extends StatelessWidget {
+  const EmojiImage(this.emoji, {super.key, required this.size});
+
+  final String emoji;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final code = emoji.runes
+        .where((r) => r != 0xfe0f)
+        .map((r) => r.toRadixString(16))
+        .join('-');
+    return Image.asset(
+      'assets/emoji/$code.png',
+      width: size,
+      height: size,
+      fit: BoxFit.contain,
+      errorBuilder: (_, _, _) => Text(emoji, style: TextStyle(fontSize: size)),
+    );
+  }
+}
+
 /// Bộ emoji ma quái cho bìa các mục ở màn chính.
 const kGhostEmojis = [
   '👻',
@@ -581,9 +607,9 @@ class EmojiCover extends StatelessWidget {
           colors: [scheme.primary, const Color(0xFF2A0A14)],
         ),
       ),
-      child: Text(
+      child: EmojiImage(
         emoji ?? kGhostEmojis[i % kGhostEmojis.length],
-        style: TextStyle(fontSize: width * 0.5),
+        size: width * 0.5,
       ),
     );
   }

@@ -6,6 +6,7 @@ import '../audio.dart';
 import '../favorites.dart';
 import '../models.dart';
 import 'audio_player_screen.dart';
+import 'library_screen.dart';
 
 /// Danh sách truyện MP3, phân trang, kéo xuống để lấy truyện mới.
 class AudioListScreen extends StatefulWidget {
@@ -288,7 +289,7 @@ class AudioCover extends StatelessWidget {
           colors: [scheme.primary, const Color(0xFF2A0A14)],
         ),
       ),
-      child: Text('🎧', style: TextStyle(fontSize: size * 0.45)),
+      child: EmojiImage('🎧', size: size * 0.45),
     );
     return ClipRRect(
       borderRadius: BorderRadius.circular(8),

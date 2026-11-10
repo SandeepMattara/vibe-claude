@@ -53,3 +53,5 @@ MaCoThat/app/assets/audio/
 
 # --- MaCoThat: YouTube API key (chỉ dùng cho crawl_youtube.py), KHÔNG commit ---
 MaCoThat/.youtube_key
+GioThanhLe/data/kinh_cache/
+MaCoThat/appstore/raw/

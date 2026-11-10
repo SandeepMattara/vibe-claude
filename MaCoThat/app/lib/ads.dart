@@ -3,7 +3,13 @@ import 'package:flutter/material.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 /// Công tắc quảng cáo: false = không khởi tạo AdMob, không hiện banner.
-const kAdsEnabled = true;
+/// Bản phát hành chỉ bật khi đã có ID thật ([AdIds._bannerReal]); bản debug
+/// dùng ID test của Google.
+const kAdsEnabled =
+    (!kReleaseMode || AdIds._bannerReal != null) && !kScreenshotMode;
+
+/// Bật khi chụp ảnh cho store (--dart-define=SCREENSHOT=true): ẩn quảng cáo.
+const kScreenshotMode = bool.fromEnvironment('SCREENSHOT');
 
 /// Ad unit ID. Hiện đang dùng ID test của Google; khi có ID thật thì thay
 /// [_bannerReal] (và App ID trong AndroidManifest.xml / Info.plist).
