@@ -1,7 +1,13 @@
 import 'package:flutter/material.dart';
 
 import '../models.dart';
+import 'add_church_screen.dart';
+import 'kinh_screen.dart';
+import 'kinh_thanh_screen.dart';
+import 'phan_biet_screen.dart';
 import 'lich_screen.dart';
+import 'my_churches_screen.dart';
+import 'notification_settings_screen.dart';
 import 'loi_chua_screen.dart';
 import 'parish_detail_screen.dart';
 import 'parish_list_screen.dart';
@@ -49,6 +55,20 @@ class AppDrawer extends StatelessWidget {
         ),
         ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: 28),
+          leading: const Icon(Icons.favorite_border),
+          title: const Text('Nhà thờ của tôi'),
+          subtitle: const Text('Yêu thích, nhắc giờ lễ'),
+          onTap: () => _go(context, const MyChurchesScreen()),
+        ),
+        ListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: 28),
+          leading: const Icon(Icons.add_location_alt_outlined),
+          title: const Text('Thêm nhà thờ'),
+          subtitle: const Text('Nhà thờ chưa có trong danh sách'),
+          onTap: () => _go(context, const AddChurchScreen()),
+        ),
+        ListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: 28),
           leading: const Icon(Icons.auto_stories_outlined),
           title: const Text('Phụng Vụ'),
           subtitle: const Text('Lời Chúa mỗi ngày'),
@@ -61,6 +81,42 @@ class AppDrawer extends StatelessWidget {
           subtitle: const Text('Lễ trọng, lễ kính, lễ nhớ cả năm'),
           onTap: () => _go(context, const LichScreen()),
         ),
+        ListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: 28),
+          leading: const Icon(Icons.menu_book_outlined),
+          title: const Text('Tất cả Kinh'),
+          subtitle: const Text('Hơn 200 kinh nguyện'),
+          onTap: () => _go(context, const KinhScreen()),
+        ),
+        ListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: 28),
+          leading: const Icon(Icons.volunteer_activism_outlined),
+          title: const Text('Kinh yêu thích'),
+          subtitle: const Text('Các kinh bạn đã thả tim'),
+          onTap: () => _go(context, const KinhScreen(initialTab: 1)),
+        ),
+        const Divider(indent: 24, endIndent: 24),
+        ListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: 28),
+          leading: const Icon(Icons.auto_stories),
+          title: const Text('Câu chuyện Kinh Thánh'),
+          subtitle: const Text('Tóm tắt các câu chuyện Cựu Ước, Tân Ước'),
+          onTap: () => _go(context, const TruyenKinhThanhScreen()),
+        ),
+        ListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: 28),
+          leading: const Icon(Icons.history_edu),
+          title: const Text('Lịch sử Cựu Ước'),
+          subtitle: const Text('Các thời kỳ từ Tổ phụ đến Macabê'),
+          onTap: () => _go(context, const CuuUocScreen()),
+        ),
+        ListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: 28),
+          leading: const Icon(Icons.account_tree_outlined),
+          title: const Text('Phân biệt các Giáo hội'),
+          subtitle: const Text('Công giáo, Chính Thống, Tin Lành, Anh giáo'),
+          onTap: () => _go(context, const PhanBietScreen()),
+        ),
         const Divider(indent: 24, endIndent: 24),
         ListTile(
           contentPadding: const EdgeInsets.symmetric(horizontal: 28),
@@ -68,6 +124,13 @@ class AppDrawer extends StatelessWidget {
           title: const Text('Giọng đọc'),
           subtitle: const Text('Chọn giọng, tốc độ đọc Lời Chúa'),
           onTap: () => _go(context, const VoiceSettingsScreen()),
+        ),
+        ListTile(
+          contentPadding: const EdgeInsets.symmetric(horizontal: 28),
+          leading: const Icon(Icons.notifications_outlined),
+          title: const Text('Thông báo'),
+          subtitle: const Text('Lời Chúa mỗi sáng, nhắc giờ lễ'),
+          onTap: () => _go(context, const NotificationSettingsScreen()),
         ),
       ],
     );

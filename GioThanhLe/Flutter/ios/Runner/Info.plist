@@ -4,6 +4,10 @@
 <dict>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSCameraUsageDescription</key>
+	<string>Chụp ảnh nhà thờ bạn thêm vào danh sách.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Chọn ảnh nhà thờ bạn thêm vào danh sách.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Ứng dụng dùng vị trí để tìm các giáo xứ gần bạn.</string>
 	<key>GADApplicationIdentifier</key>

@@ -3,6 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../ads.dart';
+import '../custom_churches.dart';
+import '../my_churches.dart';
+import '../notifications.dart';
+import 'add_church_screen.dart';
 import '../models.dart';
 import 'parish_list_screen.dart';
 
@@ -34,6 +38,32 @@ class ParishDetailScreen extends StatelessWidget {
               '${parish.address.replaceAll(RegExp(r'\s*\(.*\)\s*$'), '')}',
   });
 
+  Future<void> _confirmDelete(BuildContext context) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Xoá nhà thờ này?'),
+        content: Text(parish.title),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(c, false),
+            child: const Text('Huỷ'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(c, true),
+            child: const Text('Xoá'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    if (MyChurches.instance.isFavorite(parish)) {
+      await MyChurches.instance.toggleFavorite(parish);
+    }
+    await CustomChurches.instance.delete(parish);
+    if (context.mounted) Navigator.of(context).pop();
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -59,11 +89,37 @@ class ParishDetailScreen extends StatelessWidget {
                 : null,
             foregroundColor: parish.image == null ? Colors.white : null,
             actions: [
-              IconButton(
-                tooltip: 'Mở trên web',
-                icon: const Icon(Icons.open_in_browser),
-                onPressed: () => _open(context, Uri.parse(parish.url)),
+              ListenableBuilder(
+                listenable: MyChurches.instance,
+                builder: (context, _) {
+                  final fav = MyChurches.instance.isFavorite(parish);
+                  return IconButton(
+                    tooltip: fav ? 'Bỏ yêu thích' : 'Yêu thích',
+                    icon: Icon(fav ? Icons.favorite : Icons.favorite_border),
+                    onPressed: () => MyChurches.instance.toggleFavorite(parish),
+                  );
+                },
               ),
+              if (CustomChurches.isCustom(parish))
+                PopupMenuButton<String>(
+                  onSelected: (v) => v == 'edit'
+                      ? Navigator.of(context).pushReplacement(
+                          MaterialPageRoute(
+                            builder: (_) => AddChurchScreen(editing: parish),
+                          ),
+                        )
+                      : _confirmDelete(context),
+                  itemBuilder: (_) => const [
+                    PopupMenuItem(value: 'edit', child: Text('Sửa')),
+                    PopupMenuItem(value: 'delete', child: Text('Xoá')),
+                  ],
+                )
+              else
+                IconButton(
+                  tooltip: 'Mở trên web',
+                  icon: const Icon(Icons.open_in_browser),
+                  onPressed: () => _open(context, Uri.parse(parish.url)),
+                ),
             ],
             flexibleSpace: parish.image == null
                 // Không có ảnh: nền gradient theo màu theme, tên nằm trong.
@@ -92,11 +148,11 @@ class ParishDetailScreen extends StatelessWidget {
                   )
                 // Có ảnh: chỉ ảnh, tên đặt bên dưới.
                 : FlexibleSpaceBar(
-                    background: CachedNetworkImage(
-                      imageUrl: parish.image!,
-                      fit: BoxFit.cover,
-                      errorWidget: (_, _, _) =>
-                          Container(color: theme.colorScheme.primaryContainer),
+                    background: ParishImage(
+                      url: parish.image!,
+                      fallback: Container(
+                        color: theme.colorScheme.primaryContainer,
+                      ),
                     ),
                   ),
           ),
@@ -155,6 +211,11 @@ class ParishDetailScreen extends StatelessWidget {
                 title: 'Giờ lễ',
                 child: _MassTable(parish: parish),
               ),
+              if (parish.hasSchedule)
+                _Section(
+                  title: 'Nhắc giờ lễ',
+                  child: _ReminderPicker(parish: parish),
+                ),
               if (parish.priests.isNotEmpty)
                 _Section(
                   title: 'Linh mục',
@@ -381,6 +442,72 @@ class _MassTable extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// Chọn nhắc trước giờ lễ bao lâu (lặp hằng tuần theo lịch lễ của nhà thờ).
+class _ReminderPicker extends StatelessWidget {
+  const _ReminderPicker({required this.parish});
+
+  final Parish parish;
+
+  Future<void> _set(BuildContext context, int minutes) async {
+    if (minutes > 0 && !await Notifications.requestPermission()) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Hãy bật quyền Thông báo cho app trong Cài đặt'),
+          ),
+        );
+      }
+      return;
+    }
+    await MyChurches.instance.setReminder(parish, minutes);
+    if (context.mounted && minutes > 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            'Sẽ nhắc trước $minutes phút mỗi giờ lễ. '
+            'Đã thêm vào "Nhà thờ của tôi".',
+          ),
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: MyChurches.instance,
+      builder: (context, _) {
+        final cur = MyChurches.instance.reminderOf(parish);
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                for (final m in MyChurches.reminderOptions)
+                  ChoiceChip(
+                    label: Text(m == 0 ? 'Tắt' : 'Trước $m phút'),
+                    selected: cur == m,
+                    onSelected: (_) => _set(context, m),
+                  ),
+              ],
+            ),
+            if (cur > 0)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  'Thông báo trước mỗi giờ lễ trong tuần, kể cả khi không mở app.',
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }

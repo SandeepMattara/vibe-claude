@@ -37,6 +37,12 @@ GIỜ LỄ GẦN BẠN
 • Tìm kiếm nhà thờ theo tên hoặc địa chỉ trên toàn quốc, gõ không dấu vẫn tìm được.
 • Chỉ đường bằng bản đồ, gọi điện cho giáo xứ chỉ với một chạm.
 • Với Tổng Giáo phận Sài Gòn: thêm hình nhà thờ, bổn mạng, năm thành lập, linh mục quản xứ và bài viết liên quan.
+• Bản đồ nhà thờ quanh bạn, bấm vào ghim để xem giờ lễ kế tiếp.
+
+NHẮC GIỜ LỄ & NHÀ THỜ CỦA TÔI
+• Bật nhắc trước giờ lễ 15, 30 hoặc 60 phút – app tự báo mỗi tuần, kể cả khi không mở app.
+• Thả tim nhà thờ quen thuộc để xem nhanh trong mục "Nhà thờ của tôi".
+• Thêm nhà thờ chưa có trong danh sách: chụp ảnh, nhập tên, giờ lễ, lưu vị trí GPS. Nhà thờ bạn thêm cũng được nhắc lễ và hiện trên bản đồ.
 
 LỜI CHÚA MỖI NGÀY
 • Bài đọc, Đáp ca, Tin Mừng và suy niệm của ngày hôm nay, tự cập nhật mỗi ngày.
@@ -44,6 +50,11 @@ LỜI CHÚA MỖI NGÀY
 • Nghe đọc to bằng giọng tiếng Việt, chữ được tô sáng theo từng đoạn đang đọc.
 • Chọn giọng đọc nam/nữ, tốc độ và cao độ; tải thêm giọng đọc dùng không cần mạng.
 • Xem lại các ngày trước, đọc được cả khi không có mạng với bài đã mở.
+• Nhận câu Lời Chúa mỗi sáng vào giờ bạn chọn.
+
+KINH NGUYỆN
+• Hơn 200 kinh nguyện: Kinh Lạy Cha, Kính Mừng, Tin Kính, kinh cầu, kinh các thánh…
+• Tìm kinh nhanh, thả tim để lưu vào "Kinh yêu thích".
 
 LỊCH CÔNG GIÁO
 • Xem dạng lịch tháng hoặc danh sách cả năm.
@@ -54,7 +65,7 @@ GỌN NHẸ, RIÊNG TƯ
 • Vị trí của bạn chỉ dùng trên máy để sắp xếp nhà thờ gần nhất, không gửi đi đâu.
 • Giao diện sáng/tối theo máy.
 
-Nguồn dữ liệu: giờ lễ và Lời Chúa được tổng hợp từ trang thông tin của Tổng Giáo phận Sài Gòn (tgpsaigon.net) và Nét Đẹp Công Giáo (netdepconggiao.com). Giờ lễ có thể thay đổi theo mùa phụng vụ hoặc thông báo của giáo xứ – vui lòng kiểm tra lại với giáo xứ vào các dịp lễ lớn.
+Nguồn dữ liệu: giờ lễ và Lời Chúa được tổng hợp từ trang thông tin của Tổng Giáo phận Sài Gòn (tgpsaigon.net), Nét Đẹp Công Giáo (netdepconggiao.com); kinh nguyện từ CôngGiáo.org. Giờ lễ có thể thay đổi theo mùa phụng vụ hoặc thông báo của giáo xứ – vui lòng kiểm tra lại với giáo xứ vào các dịp lễ lớn.
 
 Mọi góp ý, báo sai giờ lễ xin gửi về email hỗ trợ trong trang của ứng dụng. Xin cảm ơn và cầu chúc bình an!
 ```
@@ -68,13 +79,15 @@ gio le,nha tho,thanh le,loi chua,cong giao,giao xu,lich cong giao,catholic,mass,
 Ghi chú: App Store đã tự tìm theo tên + phụ đề, nên từ khoá không lặp lại "Giờ Thánh Lễ".
 Viết không dấu để khớp cả người gõ không dấu; Apple vẫn khớp người gõ có dấu.
 
-## Có gì mới — What's New (phiên bản 1.0)
+## Có gì mới — What's New (phiên bản 1.1)
 
 ```
-Phiên bản đầu tiên:
-• Giờ lễ hơn 3.100 nhà thờ, 28 giáo phận, xếp theo khoảng cách gần bạn
-• Lời Chúa mỗi ngày, có đọc to bằng giọng tiếng Việt
-• Lịch Công Giáo dạng lịch tháng và danh sách
+• Nhắc giờ lễ: báo trước 15/30/60 phút cho nhà thờ bạn chọn
+• Nhà thờ của tôi: thả tim nhà thờ quen thuộc
+• Thêm nhà thờ chưa có: chụp ảnh, nhập giờ lễ, lưu vị trí
+• Bản đồ nhà thờ quanh bạn
+• Hơn 200 kinh nguyện, mục Kinh yêu thích
+• Lời Chúa mỗi sáng qua thông báo
 ```
 
 ---

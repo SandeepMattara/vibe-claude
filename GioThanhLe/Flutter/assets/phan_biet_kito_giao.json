@@ -1,0 +1,255 @@
+{
+  "gioi_thieu": "Nhiều người Việt dùng lẫn lộn các tên Kitô giáo, Cơ Đốc giáo, Công giáo, Thiên Chúa giáo và Tin Lành. Thật ra, tất cả đều là những cộng đoàn tin vào Đức Giêsu Kitô, nhưng đã hình thành những truyền thống khác nhau qua lịch sử. Trang này giúp bạn phân biệt rõ ràng, với lòng tôn trọng dành cho mọi anh chị em Kitô hữu.",
+  "thuat_ngu": [
+    {
+      "ten": "Kitô giáo",
+      "ten_khac": [
+        "Cơ Đốc giáo",
+        "Kitô hữu (người theo)",
+        "Christianity"
+      ],
+      "giai_thich": "Kitô giáo là tên chung chỉ tất cả những ai tin Đức Giêsu là Đấng Kitô, Con Thiên Chúa, Đấng đã chịu chết và sống lại để cứu độ loài người. Chữ \"Kitô\" phiên âm từ tiếng Hy Lạp Christos, nghĩa là \"Đấng được xức dầu\", tương đương \"Mêsia\" trong tiếng Do Thái. Đây là tên bao trùm, gồm Công giáo, Chính Thống giáo, Tin Lành, Anh giáo và nhiều cộng đoàn khác. Người theo Kitô giáo được gọi là Kitô hữu, dù thuộc giáo hội nào."
+    },
+    {
+      "ten": "Cơ Đốc giáo",
+      "ten_khac": [
+        "Kitô giáo"
+      ],
+      "giai_thich": "\"Cơ Đốc\" là cách đọc Hán–Việt của chữ Hán 基督, vốn được người Trung Hoa dùng để phiên âm chữ Christos. Vì vậy Cơ Đốc giáo và Kitô giáo là cùng một nghĩa, chỉ khác cách phiên âm. Tại Việt Nam, anh chị em Tin Lành thường quen dùng chữ \"Cơ Đốc\" (ví dụ \"Cơ Đốc nhân\"), còn người Công giáo quen nói \"Kitô hữu\". Do đó nhiều người lầm tưởng Cơ Đốc giáo là Tin Lành, nhưng thực ra nó là tên chung cho mọi Kitô hữu."
+    },
+    {
+      "ten": "Công giáo",
+      "ten_khac": [
+        "Công giáo Rôma",
+        "Giáo hội Công giáo",
+        "Catholic"
+      ],
+      "giai_thich": "Công giáo là giáo hội Kitô giáo lớn nhất, hiệp thông với Đức Giáo Hoàng, Giám mục Rôma, người kế vị Thánh Phêrô. Chữ \"Công\" dịch từ Katholikos, nghĩa là \"phổ quát\", diễn tả Giáo hội được sai đến với mọi dân tộc. Công giáo tin rằng mình tiếp nối liên tục từ cộng đoàn các Tông đồ. Ngoài nghi lễ Latinh quen thuộc, Giáo hội còn gồm hơn 20 Giáo hội Công giáo Đông phương với nghi lễ riêng nhưng cùng hiệp thông với Đức Giáo Hoàng."
+    },
+    {
+      "ten": "Thiên Chúa giáo",
+      "ten_khac": [
+        "Đạo Thiên Chúa",
+        "Đạo Chúa"
+      ],
+      "giai_thich": "Ở Việt Nam, \"Thiên Chúa giáo\" hay \"đạo Thiên Chúa\" thường được dùng để chỉ Công giáo, vì người Công giáo gọi Đấng Tối Cao là \"Thiên Chúa\", khác với cách gọi \"Đức Chúa Trời\" của anh chị em Tin Lành. Tuy phổ biến, tên này không chính xác: Do Thái giáo, Hồi giáo và mọi nhánh Kitô giáo đều tôn thờ một Thiên Chúa duy nhất. Vì thế, khi muốn nói rõ, nên dùng \"Công giáo\" cho Giáo hội hiệp thông với Rôma, và \"Kitô giáo\" cho tên chung."
+    },
+    {
+      "ten": "Chính Thống giáo",
+      "ten_khac": [
+        "Chính Thống giáo Đông phương",
+        "Orthodox"
+      ],
+      "giai_thich": "Chính Thống giáo là gia đình các Giáo hội Kitô giáo phương Đông như Hy Lạp, Nga, Serbia, Rumani…, chủ yếu tách khỏi hiệp thông với Rôma trong cuộc Đại Ly giáo năm 1054. Chữ \"Chính Thống\" (Orthodoxos) nghĩa là \"tin và thờ phượng đúng\". Chính Thống giáo giữ đầy đủ bảy mầu nhiệm (bí tích), hàng giáo phẩm tông truyền, lòng sùng kính Đức Mẹ và ảnh thánh (icon). Các Giáo hội này tự trị, Thượng phụ Constantinople được tôn trọng như \"người đứng đầu trong hàng ngang hàng\"."
+    },
+    {
+      "ten": "Tin Lành",
+      "ten_khac": [
+        "Kháng Cách",
+        "Cải Chính",
+        "Protestant",
+        "Hội Thánh Tin Lành"
+      ],
+      "giai_thich": "Tin Lành bắt nguồn từ phong trào Cải cách do linh mục Martin Luther khởi xướng năm 1517 tại Đức, khi ông công bố 95 luận đề phản đối một số lạm dụng trong Giáo hội thời ấy. \"Tin Lành\" nghĩa là \"Tin Mừng\" (Phúc Âm). Đặc điểm chung là nhấn mạnh \"chỉ nhờ Kinh Thánh\" và \"chỉ nhờ đức tin\". Tin Lành không có một người lãnh đạo chung mà gồm nhiều hệ phái như Luther, Trưởng Lão, Báp-tít, Giám Lý, Ngũ Tuần. Tín hữu thường xưng là Cơ Đốc nhân, gọi Thiên Chúa là Đức Chúa Trời."
+    },
+    {
+      "ten": "Anh giáo",
+      "ten_khac": [
+        "Giáo hội Anh",
+        "Thánh Công Hội",
+        "Anglican",
+        "Episcopal"
+      ],
+      "giai_thich": "Anh giáo hình thành năm 1534 khi vua Henry VIII của nước Anh, sau khi không được Tòa Thánh chấp thuận việc hủy hôn, ban hành Đạo luật Tối thượng, tự đặt mình làm người đứng đầu Giáo hội tại Anh và cắt đứt hiệp thông với Rôma. Anh giáo giữ nhiều nét Công giáo như giám mục, phụng vụ, kinh nguyện, nhưng cũng tiếp nhận nhiều tư tưởng Cải cách. Ngày nay Hiệp thông Anh giáo hiện diện toàn cầu, Tổng Giám mục Canterbury là biểu tượng hiệp nhất."
+    }
+  ],
+  "cay": {
+    "goc": {
+      "ten": "Kitô giáo",
+      "nam": "khoảng năm 30–33",
+      "mo_ta": "Đức Giêsu chịu chết, sống lại; Hội Thánh sơ khai khai sinh từ các Tông đồ."
+    },
+    "nhanh": [
+      {
+        "ten": "Công giáo",
+        "nam": "liên tục từ thời các Tông đồ",
+        "tach_tu": "goc",
+        "su_kien": "Tiếp nối hiệp thông với Giám mục Rôma",
+        "mo_ta": "Giáo hội hiệp thông với Đức Giáo Hoàng, kế vị Thánh Phêrô."
+      },
+      {
+        "ten": "Chính Thống giáo",
+        "nam": "1054",
+        "tach_tu": "goc",
+        "su_kien": "Đại Ly giáo Đông – Tây",
+        "mo_ta": "Các Giáo hội phương Đông tách khỏi hiệp thông với Rôma."
+      },
+      {
+        "ten": "Tin Lành",
+        "nam": "1517",
+        "tach_tu": "Công giáo",
+        "su_kien": "Martin Luther công bố 95 luận đề",
+        "mo_ta": "Phong trào Cải cách nhấn mạnh Kinh Thánh và đức tin."
+      },
+      {
+        "ten": "Anh giáo",
+        "nam": "1534",
+        "tach_tu": "Công giáo",
+        "su_kien": "Vua Henry VIII ban Đạo luật Tối thượng",
+        "mo_ta": "Giáo hội Anh tách khỏi Rôma, giữ nhiều truyền thống Công giáo."
+      },
+      {
+        "ten": "Luther (Lutheran)",
+        "nam": "1517–1530",
+        "tach_tu": "Tin Lành",
+        "su_kien": "Tuyên xưng Augsburg 1530",
+        "mo_ta": "Hệ phái theo giáo huấn của Martin Luther, mạnh ở Đức và Bắc Âu."
+      },
+      {
+        "ten": "Calvin – Trưởng Lão",
+        "nam": "1536–1560",
+        "tach_tu": "Tin Lành",
+        "su_kien": "Jean Calvin tại Genève; John Knox tại Scotland",
+        "mo_ta": "Truyền thống Cải cách, Hội Thánh do các trưởng lão điều hành."
+      },
+      {
+        "ten": "Báp-tít",
+        "nam": "1609",
+        "tach_tu": "Tin Lành",
+        "su_kien": "Hội thánh Báp-tít đầu tiên tại Amsterdam",
+        "mo_ta": "Chỉ làm phép rửa cho người tự tuyên xưng đức tin."
+      },
+      {
+        "ten": "Giám Lý",
+        "nam": "1738",
+        "tach_tu": "Anh giáo",
+        "su_kien": "Phong trào của John Wesley",
+        "mo_ta": "Khởi đầu trong Anh giáo, nhấn mạnh đời sống thánh thiện."
+      },
+      {
+        "ten": "Ngũ Tuần",
+        "nam": "1906",
+        "tach_tu": "Tin Lành",
+        "su_kien": "Phong trào phục hưng Azusa Street",
+        "mo_ta": "Nhấn mạnh các ân tứ Chúa Thánh Thần, phát triển rất nhanh."
+      }
+    ]
+  },
+  "bang_so_sanh": {
+    "cot": [
+      "Công giáo",
+      "Chính Thống",
+      "Tin Lành",
+      "Anh giáo"
+    ],
+    "dong": [
+      {
+        "tieu_chi": "Người lãnh đạo",
+        "gia_tri": [
+          "Đức Giáo Hoàng tại Rôma",
+          "Các Thượng phụ, Giáo hội tự trị",
+          "Không có lãnh đạo chung",
+          "TGM Canterbury (biểu tượng hiệp nhất)"
+        ]
+      },
+      {
+        "tieu_chi": "Kinh Thánh",
+        "gia_tri": [
+          "73 sách",
+          "76 sách trở lên",
+          "66 sách",
+          "66 sách + Thứ kinh để đọc"
+        ]
+      },
+      {
+        "tieu_chi": "Bí tích",
+        "gia_tri": [
+          "7 bí tích",
+          "7 mầu nhiệm",
+          "Thường 2: Rửa tội, Tiệc Thánh",
+          "2 chính, 5 nghi thức khác"
+        ]
+      },
+      {
+        "tieu_chi": "Đức Maria & các thánh",
+        "gia_tri": [
+          "Tôn kính, xin cầu bầu",
+          "Tôn kính sâu sắc (Theotokos)",
+          "Kính trọng, không cầu xin",
+          "Tôn kính, tùy cộng đoàn"
+        ]
+      },
+      {
+        "tieu_chi": "Thánh Thể",
+        "gia_tri": [
+          "Chúa hiện diện thật (biến thể)",
+          "Chúa hiện diện thật (mầu nhiệm)",
+          "Phần nhiều: tưởng niệm, biểu tượng",
+          "Hiện diện thật, cách hiểu đa dạng"
+        ]
+      },
+      {
+        "tieu_chi": "Giáo sĩ",
+        "gia_tri": [
+          "Linh mục độc thân (Latinh)",
+          "Linh mục được lập gia đình trước chịu chức",
+          "Mục sư, được lập gia đình",
+          "Linh mục được lập gia đình"
+        ]
+      },
+      {
+        "tieu_chi": "Thẩm quyền",
+        "gia_tri": [
+          "Kinh Thánh + Thánh Truyền + Huấn Quyền",
+          "Kinh Thánh + Thánh Truyền, Công đồng",
+          "Chỉ Kinh Thánh (Sola Scriptura)",
+          "Kinh Thánh, Truyền thống, lý trí"
+        ]
+      },
+      {
+        "tieu_chi": "Dấu Thánh Giá, ảnh tượng",
+        "gia_tri": [
+          "Làm dấu, tượng và ảnh",
+          "Làm dấu, ảnh thánh (icon)",
+          "Thường không làm dấu, không tượng",
+          "Có, tùy cộng đoàn"
+        ]
+      },
+      {
+        "tieu_chi": "Ơn cứu độ",
+        "gia_tri": [
+          "Nhờ ân sủng, đức tin và việc lành",
+          "Nhờ ân sủng, đức tin, đời sống thánh hóa",
+          "Chỉ nhờ đức tin (Sola Fide)",
+          "Nhờ đức tin, thể hiện qua việc lành"
+        ]
+      },
+      {
+        "tieu_chi": "Số tín hữu (ước tính)",
+        "gia_tri": [
+          "Khoảng 1,4 tỉ",
+          "Khoảng 220–260 triệu",
+          "Khoảng 900 triệu+",
+          "Khoảng 85 triệu"
+        ]
+      }
+    ]
+  },
+  "diem_chung": [
+    "Tin một Thiên Chúa duy nhất trong Ba Ngôi: Cha, Con và Thánh Thần",
+    "Tin Đức Giêsu là Con Thiên Chúa, thật là Thiên Chúa và thật là người",
+    "Tin Chúa Giêsu chịu chết và sống lại để cứu độ nhân loại",
+    "Đón nhận Kinh Thánh là Lời Chúa",
+    "Cử hành phép Rửa nhân danh Ba Ngôi",
+    "Tuyên xưng Kinh Tin Kính các Tông đồ / Nicêa",
+    "Sống giới răn mến Chúa và yêu người"
+  ],
+  "ghi_nho": [
+    "Mọi người Công giáo là Kitô hữu, nhưng không phải mọi Kitô hữu là Công giáo",
+    "Kitô giáo = Cơ Đốc giáo: cùng một nghĩa, khác cách phiên âm",
+    "\"Thiên Chúa giáo\" ở Việt Nam thường chỉ Công giáo, nhưng không chính xác",
+    "Mốc tách: 1054 Chính Thống – 1517 Tin Lành – 1534 Anh giáo",
+    "Công giáo 73 sách, Tin Lành 66 sách Kinh Thánh",
+    "Từ Công đồng Vaticanô II, Công giáo coi các Kitô hữu khác là anh em và cổ võ hiệp nhất"
+  ]
+}

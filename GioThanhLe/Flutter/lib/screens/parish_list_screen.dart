@@ -1,9 +1,14 @@
+import 'dart:io';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:latlong2/latlong.dart' show LatLng;
 
 import '../ads.dart';
+import '../custom_churches.dart';
 import '../models.dart';
+import 'map_screen.dart';
 import 'app_drawer.dart';
 import 'parish_detail_screen.dart';
 
@@ -47,7 +52,7 @@ class _ParishListScreenState extends State<ParishListScreen> {
     _nearby = error == null;
     if (_pos == null) {
       _diocese = dioceses.first;
-      return loadParishes(_diocese!);
+      return _withCustom(await loadParishes(_diocese!));
     }
     // Giáo phận gần nhất = giáo phận chứa giáo xứ gần nhất.
     Diocese best = dioceses.first;
@@ -65,8 +70,14 @@ class _ParishListScreenState extends State<ParishListScreen> {
       }
     }
     _diocese = best;
-    return bestList ?? loadParishes(best);
+    return _withCustom(bestList ?? await loadParishes(best));
   }
+
+  /// Màn chính: gộp nhà thờ người dùng tự thêm vào danh sách gần đây.
+  Future<List<Parish>> _withCustom(List<Parish> list) async => [
+    ...await CustomChurches.instance.load(),
+    ...list,
+  ];
 
   /// Cập nhật lại vị trí rồi sắp giáo xứ theo khoảng cách.
   Future<void> _relocate() async {
@@ -148,6 +159,27 @@ class _ParishListScreenState extends State<ParishListScreen> {
       drawer: widget.isHome ? const AppDrawer() : null,
       bottomNavigationBar: widget.isHome ? const BannerAdView() : null,
       appBar: AppBar(
+        actions: [
+          IconButton(
+            tooltip: 'Bản đồ',
+            icon: const Icon(Icons.map_outlined),
+            onPressed: () async {
+              final list = await _future;
+              if (!context.mounted) return;
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => MapScreen(
+                    parishes: list,
+                    title: _diocese?.name ?? 'Bản đồ nhà thờ',
+                    center: _pos == null
+                        ? null
+                        : LatLng(_pos!.latitude, _pos!.longitude),
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -335,16 +367,47 @@ class ParishThumb extends StatelessWidget {
       borderRadius: BorderRadius.circular(10),
       child: url == null
           ? placeholder
-          : CachedNetworkImage(
-              imageUrl: url!,
+          : ParishImage(
+              url: url!,
               width: size,
               height: size,
-              fit: BoxFit.cover,
-              placeholder: (_, _) => placeholder,
-              errorWidget: (_, _, _) => placeholder,
+              fallback: placeholder,
             ),
     );
   }
+}
+
+/// Ảnh nhà thờ: ảnh web (có cache) hoặc ảnh người dùng chụp lưu trong máy.
+class ParishImage extends StatelessWidget {
+  const ParishImage({
+    super.key,
+    required this.url,
+    required this.fallback,
+    this.width,
+    this.height,
+  });
+
+  final String url;
+  final Widget fallback;
+  final double? width, height;
+
+  @override
+  Widget build(BuildContext context) => url.startsWith('http')
+      ? CachedNetworkImage(
+          imageUrl: url,
+          width: width,
+          height: height,
+          fit: BoxFit.cover,
+          placeholder: (_, _) => fallback,
+          errorWidget: (_, _, _) => fallback,
+        )
+      : Image.file(
+          File(url),
+          width: width,
+          height: height,
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) => fallback,
+        );
 }
 
 String formatDistance(double m) => m < 1000

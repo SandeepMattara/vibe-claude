@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../ads.dart';
 import '../loi_chua.dart';
+import '../notifications.dart';
 import '../piper_tts.dart';
 
 String _fmtDate(DateTime d) =>
@@ -43,6 +44,8 @@ class _LoiChuaScreenState extends State<LoiChuaScreen>
     try {
       final first = await fetchList(1);
       final today = await fetchToday(first);
+      // Thông báo sáng mai dùng câu Lời Chúa mới nhất.
+      Notifications.setLatestVerse(today.verse);
       if (!mounted) return;
       setState(() {
         _error = null;
