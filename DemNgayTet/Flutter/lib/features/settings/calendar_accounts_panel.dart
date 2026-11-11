@@ -16,6 +16,20 @@ class CalendarAccountsPanel extends StatefulWidget {
   State<CalendarAccountsPanel> createState() => _CalendarAccountsPanelState();
 }
 
+String _accountLabel(Calendar cal) {
+  final name = cal.accountName;
+  if (name != null && name.isNotEmpty) return name;
+  final type = cal.accountType;
+  if (type != null && type.isNotEmpty && !type.contains('com.android')) return type;
+  return cal.id ?? 'Lịch trên máy';
+}
+
+String _calendarLabel(Calendar cal) {
+  final name = cal.name;
+  if (name != null && name.isNotEmpty) return name;
+  return cal.id ?? 'Lịch';
+}
+
 class _CalendarAccountsPanelState extends State<CalendarAccountsPanel> {
   final _filter = CalendarFilter.instance;
 
@@ -102,7 +116,7 @@ class _CalendarAccountsPanelState extends State<CalendarAccountsPanel> {
     // Group by accountName
     final grouped = <String, List<Calendar>>{};
     for (final cal in _filter.calendars) {
-      final account = cal.accountName ?? 'Không rõ';
+      final account = _accountLabel(cal);
       grouped.putIfAbsent(account, () => []).add(cal);
     }
 
@@ -200,7 +214,9 @@ class _CalendarRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final id = calendar.id;
     final selected = filter.isSelected(id);
-    final color = calendar.color != null ? Color(calendar.color!) : AppColors.primaryDark;
+    final dynamic raw = calendar.color;
+    Color color = AppColors.primaryDark;
+    if (raw is Color) color = raw;
 
     return InkWell(
       onTap: id == null ? null : () => filter.toggle(id),
@@ -228,7 +244,7 @@ class _CalendarRow extends StatelessWidget {
             const SizedBox(width: 12),
             Expanded(
               child: Text(
-                calendar.name ?? 'Không rõ',
+                _calendarLabel(calendar),
                 style: AppText.sans(
                   size: 14.5,
                   weight: FontWeight.w500,

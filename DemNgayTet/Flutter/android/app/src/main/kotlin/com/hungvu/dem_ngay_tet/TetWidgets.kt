@@ -282,7 +282,7 @@ object TetWidgets {
         try {
             val tasks = todayTasks(ctx)
             if (tasks.isNotEmpty()) {
-                val taskText = if (tasks.size == 1) "✓ ${tasks[0]}" else "✓ ${tasks[0]} +${tasks.size - 1}"
+                val taskText = if (tasks.size == 1) tasks[0] else "${tasks[0]} +${tasks.size - 1}"
                 rv.setViewVisibility(R.id.task_label, View.VISIBLE)
                 rv.setTextViewText(R.id.task_label, taskText)
                 rv.setTextColor(R.id.task_label, p.inkSoft)
@@ -343,6 +343,17 @@ object TetWidgets {
         v.setInt(R.id.countdown_wrapper, "setBackgroundResource", countdownRes)
         for (i in 0 until 7) v.setTextColor(ctx.resources.getIdentifier("wh$i", "id", ctx.packageName), if (i == 6) p.accent else p.inkSoft)
 
+        // Việc cần làm hôm nay (top-left, dòng thứ 3)
+        val todayTasks = todayTasks(ctx)
+        if (todayTasks.isNotEmpty()) {
+            val taskText = if (todayTasks.size == 1) todayTasks[0] else "${todayTasks[0]} +${todayTasks.size - 1}"
+            v.setViewVisibility(R.id.task_label, View.VISIBLE)
+            v.setTextViewText(R.id.task_label, taskText)
+            v.setTextColor(R.id.task_label, p.inkSoft)
+        } else {
+            v.setViewVisibility(R.id.task_label, View.GONE)
+        }
+
         // Lưới 6×7 bắt đầu từ thứ Hai.
         val first = LunarCalc.jd(1, m, y)
         val offset = (first + 1) % 7 // jd%7: 0=T2 ... 6=CN
@@ -350,7 +361,6 @@ object TetWidgets {
         val nextMonth = if (m == 12) LunarCalc.jd(1, 1, y + 1) else LunarCalc.jd(1, m + 1, y)
         // Item 3: chọn drawable cho ô hôm nay theo theme
         val todayCellRes = if (p.isDark) R.drawable.widget_cell_today_dark else R.drawable.widget_cell_today
-        val todayTasks = todayTasks(ctx)
         var todayCellIndex = -1
         for (i in 0 until 42) {
             val jd = start + i

@@ -819,9 +819,22 @@ class _DayCard extends StatelessWidget {
           if (tasks.isNotEmpty) ...[
             const SizedBox(height: 10),
             for (final t in tasks)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 10),
-                child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+              GestureDetector(
+                onTap: () {
+                  final note = t.note;
+                  if (note == null || note.trim().isEmpty) return;
+                  showDialog(
+                    context: context,
+                    builder: (ctx) => AlertDialog(
+                      title: Text(t.title, style: AppText.sans(size: 16, weight: FontWeight.w700)),
+                      content: Text(note.trim(), style: AppText.body),
+                      actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Đóng'))],
+                    ),
+                  );
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
                   Container(
                     width: 10,
                     height: 10,
@@ -852,6 +865,7 @@ class _DayCard extends StatelessWidget {
                   ),
                 ]),
               ),
+            ),
           ],
           if (tasks.isEmpty) const SizedBox(height: 10),
           GestureDetector(
