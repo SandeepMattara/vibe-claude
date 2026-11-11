@@ -1,11 +1,8 @@
-import 'dart:convert';
-
+import 'package:device_calendar/device_calendar.dart';
 import 'package:flutter/foundation.dart';
-import 'package:google_sign_in/google_sign_in.dart';
-import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Một sự kiện trong Google Calendar (đã rút gọn cho lịch dương).
+/// Một sự kiện lịch máy (đã rút gọn cho lịch dương).
 class GEvent {
   const GEvent({
     required this.title,
@@ -14,6 +11,8 @@ class GEvent {
     required this.allDay,
     this.location,
     this.meetLink,
+    this.description,
+    this.calendarName,
   });
 
   final String title;
@@ -22,102 +21,98 @@ class GEvent {
   final bool allDay;
   final String? location;
   final String? meetLink;
+  final String? description;
+  final String? calendarName;
 
-  static GEvent? fromJson(Map<String, dynamic> j) {
-    if (j['status'] == 'cancelled') return null;
-    final s = j['start'] as Map<String, dynamic>? ?? const {};
-    final e = j['end'] as Map<String, dynamic>? ?? const {};
-    final allDay = s['date'] != null;
-    final start = DateTime.tryParse((s['dateTime'] ?? s['date'] ?? '') as String)?.toLocal();
-    final end = DateTime.tryParse((e['dateTime'] ?? e['date'] ?? '') as String)?.toLocal();
+  static final _meetRe = RegExp(r'https://meet\.google\.com/[a-z0-9\-]+');
+
+  static GEvent? fromDeviceEvent(Event e, {String? calendarName}) {
+    final title = e.title?.trim();
+    if (title == null || title.isEmpty) return null;
+    final start = e.start?.toLocal();
     if (start == null) return null;
+    final end = (e.end ?? e.start)!.toLocal();
+    final desc = e.description;
+    final meetLink = desc != null ? _meetRe.firstMatch(desc)?.group(0) : null;
     return GEvent(
-      title: (j['summary'] as String?)?.trim().isNotEmpty == true ? j['summary'] as String : '(Không có tiêu đề)',
+      title: title,
       start: start,
-      end: end ?? start,
-      allDay: allDay,
-      location: j['location'] as String?,
-      meetLink: j['hangoutLink'] as String?,
+      end: end,
+      allDay: e.allDay ?? false,
+      location: e.location?.trim().isEmpty == true ? null : e.location?.trim(),
+      meetLink: meetLink,
+      description: desc?.trim().isEmpty == true ? null : desc?.trim(),
+      calendarName: calendarName,
     );
   }
 
-  /// Sự kiện có diễn ra trong ngày [d] (giờ máy) không — gồm cả sự kiện kéo dài nhiều ngày.
+  /// Sự kiện có diễn ra trong ngày [d] không.
   bool occursOn(DateTime d) {
     final dayStart = DateTime(d.year, d.month, d.day);
     final dayEnd = dayStart.add(const Duration(days: 1));
-    // Sự kiện cả ngày: `end` là ngày kế tiếp (độc quyền).
-    return start.isBefore(dayEnd) && (end.isAfter(dayStart) || (!allDay && end == start && !start.isBefore(dayStart)));
+    return start.isBefore(dayEnd) &&
+        (end.isAfter(dayStart) ||
+            (!allDay && end == start && !start.isBefore(dayStart)));
   }
 }
 
-/// Đồng bộ (chỉ đọc) Google Calendar của tài khoản đăng nhập — gồm tài khoản Google Workspace công ty.
+/// Đọc (chỉ đọc) lịch có sẵn trên máy — lịch Gmail, lịch công ty Google Workspace,
+/// ngày lễ, v.v., miễn là tài khoản đó đã thêm vào điện thoại và bật đồng bộ lịch.
 ///
-/// Client ID truyền khi build:
-/// `--dart-define=GOOGLE_SERVER_CLIENT_ID=<Web client ID>` (bắt buộc cho Android)
-/// `--dart-define=GOOGLE_IOS_CLIENT_ID=<iOS client ID>` (bắt buộc cho iOS)
+/// Không cần đăng nhập Google hay client ID.
+/// Cần quyền READ_CALENDAR (Android) / NSCalendarsUsageDescription (iOS).
 class GoogleCalendarSync extends ChangeNotifier {
   GoogleCalendarSync._();
   static final instance = GoogleCalendarSync._();
 
-  static const _serverClientId = String.fromEnvironment('GOOGLE_SERVER_CLIENT_ID');
-  static const _iosClientId = String.fromEnvironment('GOOGLE_IOS_CLIENT_ID');
-  static const _scopes = ['https://www.googleapis.com/auth/calendar.readonly'];
-  static const _prefKey = 'calendar.google_sync';
+  static const _prefKey = 'calendar.device_sync';
 
-  bool get configured => _serverClientId.isNotEmpty || _iosClientId.isNotEmpty;
+  final _plugin = DeviceCalendarPlugin();
 
-  bool _initDone = false;
   bool busy = false;
   String? error;
-  GoogleSignInAccount? account;
-  bool get connected => account != null;
+  bool _connected = false;
 
-  /// Sự kiện đã tải, theo khoá tháng `năm*100 + tháng`.
+  bool get connected => _connected;
+  // Giữ tương thích với calendar_view — không còn account Google.
+  dynamic get account => _connected ? _Sentinel.instance : null;
+
   final _months = <int, List<GEvent>>{};
-  final _loading = <int>{};
 
-  Future<void> _init() async {
-    if (_initDone) return;
-    await GoogleSignIn.instance.initialize(
-      clientId: _iosClientId.isEmpty ? null : _iosClientId,
-      serverClientId: _serverClientId.isEmpty ? null : _serverClientId,
-    );
-    _initDone = true;
-  }
-
-  /// Gọi khi mở màn lịch: nếu trước đó đã đồng bộ thì đăng nhập lại im lặng.
+  /// Gọi khi mở màn lịch: nếu trước đó đã cấp quyền thì kết nối lại.
   Future<void> restore() async {
-    if (!configured || connected) return;
+    if (_connected) return;
     try {
       final prefs = await SharedPreferences.getInstance();
       if (prefs.getBool(_prefKey) != true) return;
-      await _init();
-      account = await GoogleSignIn.instance.attemptLightweightAuthentication();
-      notifyListeners();
+      final perm = await _plugin.hasPermissions();
+      if (perm.isSuccess && perm.data == true) {
+        _connected = true;
+        notifyListeners();
+      }
     } catch (_) {}
   }
 
+  /// Xin quyền và kết nối.
   Future<void> connect() async {
-    if (!configured) {
-      error = 'Ứng dụng chưa được cấu hình Google Client ID.';
-      notifyListeners();
-      return;
-    }
     busy = true;
     error = null;
     notifyListeners();
     try {
-      await _init();
-      final acc = await GoogleSignIn.instance.authenticate(scopeHint: _scopes);
-      await acc.authorizationClient.authorizeScopes(_scopes);
-      account = acc;
-      _months.clear();
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setBool(_prefKey, true);
-    } on GoogleSignInException catch (e) {
-      if (e.code != GoogleSignInExceptionCode.canceled) error = 'Không đăng nhập được Google (${e.code.name}).';
+      var perm = await _plugin.hasPermissions();
+      if (perm.isSuccess && perm.data != true) {
+        perm = await _plugin.requestPermissions();
+      }
+      if (perm.isSuccess && perm.data == true) {
+        _connected = true;
+        _months.clear();
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setBool(_prefKey, true);
+      } else {
+        error = 'Chưa cấp quyền đọc lịch. Vào Cài đặt → Quyền ứng dụng → Lịch để bật.';
+      }
     } catch (e) {
-      error = 'Không đăng nhập được Google.';
+      error = 'Không đọc được lịch: $e';
     } finally {
       busy = false;
       notifyListeners();
@@ -125,10 +120,7 @@ class GoogleCalendarSync extends ChangeNotifier {
   }
 
   Future<void> disconnect() async {
-    try {
-      await GoogleSignIn.instance.disconnect();
-    } catch (_) {}
-    account = null;
+    _connected = false;
     error = null;
     _months.clear();
     try {
@@ -138,29 +130,29 @@ class GoogleCalendarSync extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Sự kiện của ngày [d]; tự tải tháng chứa ngày đó nếu chưa có.
   List<GEvent> eventsOn(DateTime d) {
     final list = monthEvents(d.year, d.month);
     return list.where((e) => e.occursOn(d)).toList()
-      ..sort((a, b) => a.allDay == b.allDay ? a.start.compareTo(b.start) : (a.allDay ? -1 : 1));
+      ..sort((a, b) => a.allDay == b.allDay
+          ? a.start.compareTo(b.start)
+          : (a.allDay ? -1 : 1));
   }
 
-  /// Sự kiện của một tháng (rỗng khi đang tải hoặc chưa đồng bộ).
   List<GEvent> monthEvents(int year, int month) {
-    if (!connected) return const [];
+    if (!_connected) return const [];
     final key = year * 100 + month;
     final cached = _months[key];
     if (cached != null) return cached;
-    if (!_loading.contains(key)) _loadMonth(year, month);
+    _loadMonth(year, month);
     return const [];
   }
 
-  /// Khoá `tháng*100 + ngày` của các ngày có sự kiện trong tháng — để chấm trên lưới.
   Set<int> eventDayKeys(int year, int month) {
     final out = <int>{};
     for (final e in monthEvents(year, month)) {
       var d = DateTime(e.start.year, e.start.month, e.start.day);
-      final last = e.allDay ? e.end.subtract(const Duration(days: 1)) : e.end;
+      final last =
+          e.allDay ? e.end.subtract(const Duration(days: 1)) : e.end;
       for (var i = 0; i < 62 && !d.isAfter(last); i++) {
         if (d.year == year && d.month == month) out.add(d.month * 100 + d.day);
         d = d.add(const Duration(days: 1));
@@ -171,46 +163,41 @@ class GoogleCalendarSync extends ChangeNotifier {
 
   Future<void> _loadMonth(int year, int month) async {
     final key = year * 100 + month;
-    final acc = account;
-    if (acc == null) return;
-    _loading.add(key);
+    if (_months.containsKey(key)) return;
+    _months[key] = const []; // placeholder tránh gọi lại
     try {
-      // Lấy token im lặng; nếu hết hạn quyền thì yêu cầu lại.
-      final auth = await acc.authorizationClient.authorizationForScopes(_scopes) ??
-          await acc.authorizationClient.authorizeScopes(_scopes);
-      final from = DateTime(year, month, 1).toUtc().toIso8601String();
-      final to = DateTime(year, month + 1, 1).toUtc().toIso8601String();
-      final uri = Uri.https('www.googleapis.com', '/calendar/v3/calendars/primary/events', {
-        'timeMin': from,
-        'timeMax': to,
-        'singleEvents': 'true',
-        'orderBy': 'startTime',
-        'maxResults': '250',
-      });
-      final res = await http.get(uri, headers: {'Authorization': 'Bearer ${auth.accessToken}'});
-      if (res.statusCode != 200) {
-        error = res.statusCode == 403
-            ? 'Tài khoản này chưa cho phép ứng dụng đọc lịch (có thể do quản trị viên công ty chặn).'
-            : 'Không tải được lịch Google (${res.statusCode}).';
-        _months[key] = const [];
-      } else {
-        final items = (jsonDecode(utf8.decode(res.bodyBytes))['items'] as List? ?? const []);
-        _months[key] = [
-          for (final j in items) ?GEvent.fromJson(j as Map<String, dynamic>),
-        ];
-        error = null;
+      final cals = await _plugin.retrieveCalendars();
+      if (!cals.isSuccess || cals.data == null) return;
+      final from = TZDateTime.from(DateTime(year, month, 1), local);
+      final to = TZDateTime.from(DateTime(year, month + 1, 1), local);
+      final events = <GEvent>[];
+      for (final cal in cals.data!) {
+        final res = await _plugin.retrieveEvents(
+          cal.id,
+          RetrieveEventsParams(startDate: from, endDate: to),
+        );
+        if (!res.isSuccess || res.data == null) continue;
+        for (final e in res.data!) {
+          final g = GEvent.fromDeviceEvent(e, calendarName: cal.name);
+          if (g != null) events.add(g);
+        }
       }
+      _months[key] = events;
     } catch (_) {
-      error = 'Không tải được lịch Google. Kiểm tra mạng rồi thử lại.';
-    } finally {
-      _loading.remove(key);
-      notifyListeners();
+      _months.remove(key);
     }
+    notifyListeners();
   }
 
-  /// Tải lại tháng hiện tại (kéo để làm mới).
   void refresh() {
     _months.clear();
     notifyListeners();
   }
+}
+
+/// Sentinel dùng để `account != null` vẫn đúng khi đã kết nối lịch máy.
+class _Sentinel {
+  _Sentinel._();
+  static final instance = _Sentinel._();
+  String get email => 'Lịch trên máy';
 }
