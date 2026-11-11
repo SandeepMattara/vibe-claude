@@ -67,9 +67,7 @@ class _CalendarViewState extends State<CalendarView> {
       if (t != _today && mounted) setState(() => _today = t);
     });
     _gcal.addListener(_onGcal);
-    _gcal.restore().then((_) {
-      if (!_gcal.connected) _gcal.connect();
-    });
+    _gcal.restore();
     TaskStore.instance.load();
     TaskStore.instance.addListener(_onGcal);
     _weather = _WeatherInfo.loading;
@@ -430,19 +428,18 @@ class _CalendarViewState extends State<CalendarView> {
         Flexible(
           child: Semantics(
             label: 'Chọn ngày',
-            child: OutlinedButton.icon(
+            child: OutlinedButton(
               onPressed: _pickDate,
               style: OutlinedButton.styleFrom(
                 foregroundColor: AppColors.ink,
                 side: BorderSide(color: AppColors.lineStrong),
                 minimumSize: const Size(0, 40),
-                padding: const EdgeInsets.symmetric(horizontal: 10),
+                padding: const EdgeInsets.symmetric(horizontal: 12),
                 shape: const StadiumBorder(),
                 textStyle: AppText.sans(size: 13.5, weight: FontWeight.w700),
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
-              icon: const Icon(Icons.calendar_month, size: 16),
-              label: Text(_fmt(_selected), overflow: TextOverflow.ellipsis),
+              child: Text(_fmt(_selected), overflow: TextOverflow.ellipsis),
             ),
           ),
         ),
@@ -531,8 +528,40 @@ class _CalendarViewState extends State<CalendarView> {
                 onSelect: _select,
               ),
             ),
+            const SizedBox(height: 10),
+            _calendarSyncRow(),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _calendarSyncRow() {
+    final gcal = _gcal;
+    if (gcal.connected) {
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(4, 2, 4, 2),
+        child: Row(children: [
+          Icon(Icons.check_circle_outline, size: 14, color: AppColors.good),
+          const SizedBox(width: 6),
+          Expanded(child: Text('Đã kết nối lịch trên máy', style: AppText.caption.copyWith(color: AppColors.good))),
+          GestureDetector(
+            onTap: () => Navigator.pushNamed(context, '/cai-dat'),
+            child: Text('Quản lý', style: AppText.caption.copyWith(color: AppColors.primaryDark, fontWeight: FontWeight.w700)),
+          ),
+        ]),
+      );
+    }
+    // Chưa kết nối — mời vào Settings
+    return GestureDetector(
+      onTap: () => Navigator.pushNamed(context, '/cai-dat'),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(4, 2, 4, 2),
+        child: Row(children: [
+          Icon(Icons.sync, size: 14, color: AppColors.primaryDark),
+          const SizedBox(width: 6),
+          Text('Kết nối lịch Google / lịch trên máy', style: AppText.caption.copyWith(color: AppColors.primaryDark, fontWeight: FontWeight.w600)),
+        ]),
       ),
     );
   }

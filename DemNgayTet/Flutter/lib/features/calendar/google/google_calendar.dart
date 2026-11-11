@@ -1,6 +1,7 @@
 import 'package:device_calendar/device_calendar.dart';
 import 'package:flutter/foundation.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+
+import '../data/calendar_filter.dart';
 
 /// Một sự kiện lịch máy (đã rút gọn cho lịch dương).
 class GEvent {
@@ -65,68 +66,40 @@ class GoogleCalendarSync extends ChangeNotifier {
   GoogleCalendarSync._();
   static final instance = GoogleCalendarSync._();
 
-  static const _prefKey = 'calendar.device_sync';
-
   final _plugin = DeviceCalendarPlugin();
 
   bool busy = false;
   String? error;
-  bool _connected = false;
 
-  bool get connected => _connected;
-  // Giữ tương thích với calendar_view — không còn account Google.
-  dynamic get account => _connected ? _Sentinel.instance : null;
+  bool get connected => CalendarFilter.instance.connected;
+  dynamic get account => connected ? _Sentinel.instance : null;
 
   final _months = <int, List<GEvent>>{};
 
-  /// Gọi khi mở màn lịch: nếu trước đó đã cấp quyền thì kết nối lại.
+  /// Gọi khi mở màn lịch: CalendarFilter đã load connected state từ startup.
   Future<void> restore() async {
-    if (_connected) return;
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      if (prefs.getBool(_prefKey) != true) return;
-      final perm = await _plugin.hasPermissions();
-      if (perm.isSuccess && perm.data == true) {
-        _connected = true;
-        notifyListeners();
-      }
-    } catch (_) {}
+    if (connected) notifyListeners();
   }
 
-  /// Xin quyền và kết nối.
+  /// Xin quyền và kết nối — delegate sang CalendarFilter.
   Future<void> connect() async {
     busy = true;
     error = null;
     notifyListeners();
-    try {
-      var perm = await _plugin.hasPermissions();
-      if (perm.isSuccess && perm.data != true) {
-        perm = await _plugin.requestPermissions();
-      }
-      if (perm.isSuccess && perm.data == true) {
-        _connected = true;
-        _months.clear();
-        final prefs = await SharedPreferences.getInstance();
-        await prefs.setBool(_prefKey, true);
-      } else {
-        error = 'Chưa cấp quyền đọc lịch. Vào Cài đặt → Quyền ứng dụng → Lịch để bật.';
-      }
-    } catch (e) {
-      error = 'Không đọc được lịch: $e';
-    } finally {
-      busy = false;
-      notifyListeners();
+    await CalendarFilter.instance.loadCalendars();
+    if (!CalendarFilter.instance.connected) {
+      error = CalendarFilter.instance.error ?? 'Chưa cấp quyền đọc lịch.';
+    } else {
+      _months.clear();
     }
+    busy = false;
+    notifyListeners();
   }
 
   Future<void> disconnect() async {
-    _connected = false;
-    error = null;
     _months.clear();
-    try {
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.remove(_prefKey);
-    } catch (_) {}
+    error = null;
+    await CalendarFilter.instance.disconnect();
     notifyListeners();
   }
 
@@ -139,7 +112,7 @@ class GoogleCalendarSync extends ChangeNotifier {
   }
 
   List<GEvent> monthEvents(int year, int month) {
-    if (!_connected) return const [];
+    if (!connected) return const [];
     final key = year * 100 + month;
     final cached = _months[key];
     if (cached != null) return cached;
@@ -184,8 +157,10 @@ class GoogleCalendarSync extends ChangeNotifier {
       }
       final from = TZDateTime.from(DateTime(year, month, 1), local);
       final to = TZDateTime.from(DateTime(year, month + 1, 1), local);
+      final filter = CalendarFilter.instance;
       final events = <GEvent>[];
       for (final cal in cals.data!) {
+        if (!filter.isSelected(cal.id)) continue;
         final res = await _plugin.retrieveEvents(
           cal.id,
           RetrieveEventsParams(startDate: from, endDate: to),

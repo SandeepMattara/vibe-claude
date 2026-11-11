@@ -350,6 +350,8 @@ object TetWidgets {
         val nextMonth = if (m == 12) LunarCalc.jd(1, 1, y + 1) else LunarCalc.jd(1, m + 1, y)
         // Item 3: chọn drawable cho ô hôm nay theo theme
         val todayCellRes = if (p.isDark) R.drawable.widget_cell_today_dark else R.drawable.widget_cell_today
+        val todayTasks = todayTasks(ctx)
+        var todayCellIndex = -1
         for (i in 0 until 42) {
             val jd = start + i
             val (sd, sm, sy) = LunarCalc.fromJd(jd)
@@ -359,8 +361,11 @@ object TetWidgets {
             val ldId = ctx.resources.getIdentifier("ld$i", "id", ctx.packageName)
             val cellId = ctx.resources.getIdentifier("cell$i", "id", ctx.packageName)
             v.setTextViewText(sdId, "$sd")
-            v.setTextViewText(ldId, if (ld.day == 1) "${ld.day}/${ld.month}" else "${ld.day}")
             val isToday = jd == todayJd
+            if (isToday) todayCellIndex = i
+            val ldText = if (ld.day == 1) "${ld.day}/${ld.month}" else "${ld.day}"
+            // Thêm chấm tròn ● nếu hôm nay có việc cần làm
+            v.setTextViewText(ldId, if (isToday && todayTasks.isNotEmpty()) "● $ldText" else ldText)
             val sunday = i % 7 == 6
             val main = when { isToday -> p.onAccent; !inMonth -> p.inkSoft and 0x66FFFFFF; sunday -> p.accent; else -> p.ink }
             v.setTextColor(sdId, main)

@@ -7,10 +7,16 @@ import 'app/routes.dart';
 import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_controller.dart';
+import 'features/calendar/data/calendar_filter.dart';
+import 'features/calendar/data/task_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await ThemeController.load();
+  await Future.wait([
+    ThemeController.load(),
+    CalendarFilter.instance.load(),
+    TaskStore.instance.load(),
+  ]);
   runApp(const DemNgayTetApp());
 }
 

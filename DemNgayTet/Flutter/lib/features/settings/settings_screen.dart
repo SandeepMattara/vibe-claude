@@ -4,6 +4,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text.dart';
 import '../../core/theme/theme_controller.dart';
 import '../../core/widgets/app_widgets.dart';
+import 'calendar_accounts_panel.dart';
 
 /// Cài đặt: giao diện sáng/tối.
 ///
@@ -21,6 +22,11 @@ class SettingsScreen extends StatelessWidget {
       reading: true,
       children: [
         const _Group(title: 'Giao diện', children: [_ThemePicker()]),
+        const SizedBox(height: 24),
+        _Group(
+          title: 'Lịch & sự kiện',
+          children: const [CalendarAccountsPanel()],
+        ),
         const SizedBox(height: 24),
         const DisclaimerNote(
           'Mọi lời luận (tarot, quẻ, tử vi) được tạo ngay trên thiết bị, chỉ mang tính giải trí và suy ngẫm. '
