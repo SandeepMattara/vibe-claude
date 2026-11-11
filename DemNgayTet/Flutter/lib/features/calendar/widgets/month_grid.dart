@@ -19,6 +19,7 @@ class MonthGrid extends StatelessWidget {
     required this.onSelect,
     this.holidayKeys,
     this.eventKeys = const {},
+    this.forecastByDay = const {},
     this.compact = false,
   });
 
@@ -35,6 +36,9 @@ class MonthGrid extends StatelessWidget {
 
   /// Khoá `tháng*100 + ngày` có sự kiện Google Calendar (chấm màu nhấn).
   final Set<int> eventKeys;
+
+  /// Dự báo thời tiết theo ngày: 'YYYY-MM-DD' -> emoji (☀️/🌧️/...).
+  final Map<String, String> forecastByDay;
   final bool compact;
 
   static const weekdayLabels = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
@@ -78,7 +82,7 @@ class MonthGrid extends StatelessWidget {
 
   Widget _cell(DateTime d) {
     final inMonth = d.month == month;
-    final height = compact ? 44.0 : 64.0;
+    final height = compact ? 44.0 : 72.0;
     if (compact && !inMonth) return SizedBox(height: height);
 
     final valid = d.year >= minYear && d.year <= maxYear && VietCalendar.inRange(d.year);
@@ -87,6 +91,8 @@ class MonthGrid extends StatelessWidget {
     final isToday = _same(today, d);
     final holiday = valid && (holidayKeys?.call(d.year).contains(d.month * 100 + d.day) ?? false);
     final hasEvent = inMonth && eventKeys.contains(d.month * 100 + d.day);
+    final dayKey = '${d.year}-${d.month.toString().padLeft(2,'0')}-${d.day.toString().padLeft(2,'0')}';
+    final weatherEmoji = (!compact && inMonth) ? forecastByDay[dayKey] : null;
 
     final Color? bg = isSelected ? AppColors.primary : (isToday ? AppColors.bgAlt : null);
     final Color dayColor = isSelected
@@ -147,7 +153,10 @@ class MonthGrid extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          _dot(holiday ? (isSelected ? AppColors.onPrimary : AppColors.tetRed) : Colors.transparent),
+                          if (weatherEmoji != null)
+                            Text(weatherEmoji, style: const TextStyle(fontSize: 12, height: 1.1))
+                          else
+                            _dot(holiday ? (isSelected ? AppColors.onPrimary : AppColors.tetRed) : Colors.transparent),
                           if (hasEvent) ...[
                             const SizedBox(width: 3),
                             _dot(isSelected ? AppColors.onPrimary : AppColors.primaryDeep),

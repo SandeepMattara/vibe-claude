@@ -166,8 +166,22 @@ class GoogleCalendarSync extends ChangeNotifier {
     if (_months.containsKey(key)) return;
     _months[key] = const []; // placeholder tránh gọi lại
     try {
+      // Đảm bảo quyền trước khi lấy calendar
+      var perm = await _plugin.hasPermissions();
+      if (perm.isSuccess && perm.data != true) {
+        perm = await _plugin.requestPermissions();
+      }
+      if (!perm.isSuccess || perm.data != true) {
+        _months.remove(key);
+        notifyListeners();
+        return;
+      }
       final cals = await _plugin.retrieveCalendars();
-      if (!cals.isSuccess || cals.data == null) return;
+      if (!cals.isSuccess || cals.data == null) {
+        _months.remove(key);
+        notifyListeners();
+        return;
+      }
       final from = TZDateTime.from(DateTime(year, month, 1), local);
       final to = TZDateTime.from(DateTime(year, month + 1, 1), local);
       final events = <GEvent>[];

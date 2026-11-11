@@ -14,7 +14,7 @@ import 'logic/caro_logic.dart';
 import 'widgets/caro_board.dart';
 import 'widgets/confetti.dart';
 
-enum _Mode { pve, pvp, online }
+enum _Mode { pve, pvp }
 
 class CaroScreen extends StatefulWidget {
   const CaroScreen({super.key});
@@ -24,11 +24,7 @@ class CaroScreen extends StatefulWidget {
 }
 
 class _CaroScreenState extends State<CaroScreen> {
-  // Câu chữ lấy nguyên từ chunk gốc.
-  static const _onlineUnavailable =
-      'Chơi online hiện chưa sẵn sàng. Bạn vẫn có thể chơi với máy hoặc trên cùng thiết bị.';
-
-  /// Người chơi luôn cầm X và đi trước (web chỉ đổi phe ở chế độ online).
+  /// Người chơi luôn cầm X và đi trước.
   static const _playerSide = 'X';
 
   final _confetti = ConfettiController();
@@ -92,8 +88,6 @@ class _CaroScreenState extends State<CaroScreen> {
   void _onCellTap(int r, int c) {
     if (_board[r][c] != null || _winner != null || _aiThinking) return;
     if (_mode == _Mode.pve && _turn != _playerSide) return;
-    // Online chưa vào phòng được nên không nhận nước đi (như web khi chưa "joined").
-    if (_mode == _Mode.online) return;
     _place(r, c, _turn);
     if (_winner == null && _mode == _Mode.pve) _scheduleAi();
   }
@@ -159,7 +153,6 @@ class _CaroScreenState extends State<CaroScreen> {
 
   String _name(String side) => switch (_mode) {
         _Mode.pve => side == _playerSide ? 'Bạn' : 'Máy',
-        _Mode.online => side == _playerSide ? 'Bạn' : 'Đối thủ',
         _Mode.pvp => side == 'X' ? 'Người chơi 1' : 'Người chơi 2',
       };
 
@@ -202,7 +195,6 @@ class _CaroScreenState extends State<CaroScreen> {
                   _modeSwitch(),
                   const SizedBox(height: 14),
                   _scoreCard(),
-                  if (_mode == _Mode.online) ...[const SizedBox(height: 14), _onlineCard()],
                   const SizedBox(height: 14),
                   _newGameButton(),
                 ],
@@ -226,7 +218,6 @@ class _CaroScreenState extends State<CaroScreen> {
             const SizedBox(height: 18),
             _modeSwitch(),
             const SizedBox(height: 14),
-            if (_mode == _Mode.online) ...[_onlineCard(), const SizedBox(height: 14)],
             _scoreCard(),
             const SizedBox(height: 14),
             _boardFrame(),
@@ -290,7 +281,6 @@ class _CaroScreenState extends State<CaroScreen> {
       child: Row(children: [
         seg(_Mode.pve, Icons.memory, 'Vs Máy'),
         seg(_Mode.pvp, Icons.group_outlined, '2 Người'),
-        seg(_Mode.online, Icons.public, 'Online'),
       ]),
     );
   }
@@ -375,29 +365,6 @@ class _CaroScreenState extends State<CaroScreen> {
 
   Widget _newGameButton() =>
       GhostButton(label: 'Ván mới', icon: Icons.refresh, onPressed: _resetBoard);
-
-  Widget _onlineCard() {
-    return AppCard(
-      color: AppColors.surfaceWarm,
-      child: Column(
-        children: [
-          Text('Vào Phòng Đấu Trực Tuyến', style: AppText.h3, textAlign: TextAlign.center),
-          const SizedBox(height: 4),
-          Text(
-            'Nhập tên và mã phòng để thi đấu với bạn bè',
-            style: AppText.caption,
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 10),
-          Text(
-            _onlineUnavailable,
-            textAlign: TextAlign.center,
-            style: AppText.sans(size: 13, weight: FontWeight.w600, color: AppColors.primaryDark),
-          ),
-        ],
-      ),
-    );
-  }
 
   Widget _winOverlay() {
     final title = _winner == _playerSide

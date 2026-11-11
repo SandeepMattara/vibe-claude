@@ -1,6 +1,8 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;
 
 import '../../../app/routes.dart';
 import '../../../core/layout/responsive.dart';
@@ -15,9 +17,10 @@ import '../logic/daily_reading.dart';
 import '../logic/holidays.dart';
 import '../logic/viet_calendar.dart';
 import 'lunar_converter_sheet.dart';
-import 'google_events_card.dart';
 import 'month_grid.dart';
 import 'rich_segments.dart';
+import 'task_sheet.dart';
+import '../data/task_store.dart';
 
 /// Thân trang lịch, dùng chung cho /lich-am ([year] = null, tra 1900–2100) và
 /// /lich-van-nien-NĂM ([year] cố định) — đúng như web dùng một component
@@ -39,6 +42,9 @@ class _CalendarViewState extends State<CalendarView> {
   late DateTime _selected;
   Timer? _clock;
   bool _showReading = false;
+  _WeatherInfo? _weather;
+  List<GEvent> _dayEvents = [];
+  final _forecastByDay = <String, String>{}; // 'YYYY-MM-DD' -> emoji
 
   int get _minYear => widget.year ?? VietCalendar.minYear;
   int get _maxYear => widget.year ?? VietCalendar.maxYear;
@@ -61,18 +67,28 @@ class _CalendarViewState extends State<CalendarView> {
       if (t != _today && mounted) setState(() => _today = t);
     });
     _gcal.addListener(_onGcal);
-    _gcal.restore();
+    _gcal.restore().then((_) {
+      if (!_gcal.connected) _gcal.connect();
+    });
+    TaskStore.instance.load();
+    TaskStore.instance.addListener(_onGcal);
+    _weather = _WeatherInfo.loading;
+    _fetchWeather(_selected);
+    _loadEvents(_selected);
   }
 
   final _gcal = GoogleCalendarSync.instance;
   void _onGcal() {
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    _dayEvents = _gcal.eventsOn(_selected);
+    setState(() {});
   }
 
   @override
   void dispose() {
     _clock?.cancel();
     _gcal.removeListener(_onGcal);
+    TaskStore.instance.removeListener(_onGcal);
     _scroll.dispose();
     super.dispose();
   }
@@ -82,8 +98,113 @@ class _CalendarViewState extends State<CalendarView> {
     if (day.year < _minYear || day.year > _maxYear) return;
     setState(() {
       _selected = day;
-      _showReading = false; // đổi ngày thì bỏ luận giải cũ, như web
+      _showReading = false;
+      _weather = _WeatherInfo.loading;
+      _dayEvents = [];
     });
+    _fetchWeather(day);
+    _loadEvents(day);
+  }
+
+  // Fetch once; cache covers the full 16-day window.
+  bool _forecastFetched = false;
+
+  Future<void> _fetchWeather(DateTime date) async {
+    // Fetch grid forecast only once per session.
+    if (!_forecastFetched) {
+      _forecastFetched = true;
+      _fetchForecastGrid();
+    }
+    _loadDayWeather(date);
+  }
+
+  Future<void> _fetchForecastGrid() async {
+    try {
+      final url = Uri.parse(
+        'https://api.open-meteo.com/v1/forecast?latitude=10.8231&longitude=106.6297'
+        '&daily=weathercode&timezone=Asia%2FHo_Chi_Minh&forecast_days=16',
+      );
+      final res = await http.get(url).timeout(const Duration(seconds: 8));
+      if (res.statusCode != 200 || !mounted) return;
+      final daily = (jsonDecode(res.body) as Map)['daily'] as Map<String, dynamic>;
+      final dates = (daily['time'] as List).cast<String>();
+      final codes = daily['weathercode'] as List;
+      final map = <String, String>{};
+      for (var i = 0; i < dates.length; i++) {
+        map[dates[i]] = _weatherEmoji(codes[i] as int);
+      }
+      setState(() { _forecastByDay..clear()..addAll(map); });
+    } catch (_) {}
+  }
+
+  Future<void> _loadDayWeather(DateTime date) async {
+    try {
+      final dateStr = '${date.year}-${date.month.toString().padLeft(2,'0')}-${date.day.toString().padLeft(2,'0')}';
+      final url = Uri.parse(
+        'https://api.open-meteo.com/v1/forecast?latitude=10.8231&longitude=106.6297'
+        '&daily=temperature_2m_max,temperature_2m_min,weathercode,precipitation_sum,windspeed_10m_max,uv_index_max'
+        '&timezone=Asia%2FHo_Chi_Minh&forecast_days=16',
+      );
+      final res = await http.get(url).timeout(const Duration(seconds: 8));
+      if (res.statusCode != 200 || !mounted) return;
+      final daily = (jsonDecode(res.body) as Map)['daily'] as Map<String, dynamic>;
+      final dates = (daily['time'] as List).cast<String>();
+      final idx = dates.indexOf(dateStr);
+      if (idx < 0 || !mounted) {
+        setState(() => _weather = null);
+        return;
+      }
+      final code = (daily['weathercode'] as List)[idx] as int;
+      final tMax = (daily['temperature_2m_max'] as List)[idx];
+      final tMin = (daily['temperature_2m_min'] as List)[idx];
+      final rain = (daily['precipitation_sum'] as List)[idx];
+      final wind = (daily['windspeed_10m_max'] as List)[idx];
+      final uv = (daily['uv_index_max'] as List)[idx];
+      setState(() => _weather = _WeatherInfo(
+        emoji: _weatherEmoji(code),
+        label: _weatherLabel(code),
+        tMin: (tMin as num?)?.round() ?? 0,
+        tMax: (tMax as num?)?.round() ?? 0,
+        rain: (rain as num?)?.toDouble(),
+        wind: (wind as num?)?.toDouble(),
+        uv: (uv as num?)?.round(),
+      ));
+    } catch (_) {
+      if (mounted) setState(() => _weather = null);
+    }
+  }
+
+  String _weatherEmoji(int code) {
+    if (code == 0) return '☀️';
+    if (code <= 2) return '🌤️';
+    if (code <= 3) return '☁️';
+    if (code <= 48) return '🌫️';
+    if (code <= 57) return '🌦️';
+    if (code <= 67) return '🌧️';
+    if (code <= 77) return '❄️';
+    if (code <= 82) return '🌦️';
+    if (code <= 86) return '🌨️';
+    if (code <= 99) return '⛈️';
+    return '🌡️';
+  }
+
+  String _weatherLabel(int code) {
+    if (code == 0) return 'Trời quang';
+    if (code <= 2) return 'Ít mây';
+    if (code <= 3) return 'Nhiều mây';
+    if (code <= 48) return 'Sương mù';
+    if (code <= 57) return 'Mưa phùn';
+    if (code <= 67) return 'Mưa';
+    if (code <= 77) return 'Tuyết';
+    if (code <= 82) return 'Mưa rào';
+    if (code <= 86) return 'Tuyết rào';
+    if (code <= 99) return 'Dông';
+    return 'Không rõ';
+  }
+
+  Future<void> _loadEvents(DateTime day) async {
+    final events = _gcal.eventsOn(day);
+    if (mounted) setState(() => _dayEvents = events);
   }
 
   void _shiftMonth(int delta) => _select(DateTime(_selected.year, _selected.month + delta, 1));
@@ -169,8 +290,14 @@ class _CalendarViewState extends State<CalendarView> {
                   date: _selected,
                   lunar: lunar,
                   holidays: content.holidays.on(_selected),
+                  events: _dayEvents,
+                  tasks: TaskStore.instance.tasksOn(_selected),
                   onPrev: _selected.isAfter(DateTime(_minYear, 1, 1)) ? () => _shiftDay(-1) : null,
                   onNext: _selected.isBefore(DateTime(_maxYear, 12, 31)) ? () => _shiftDay(1) : null,
+                  onAddTask: () async {
+                    final task = await showTaskSheet(context, initialDate: _selected);
+                    if (task != null) TaskStore.instance.add(task);
+                  },
                 );
                 final grid = _monthCard(content);
                 // iPad: thẻ ngày bên trái, lưới tháng bên phải (web: lg:grid-cols-[1fr_2fr]).
@@ -189,10 +316,61 @@ class _CalendarViewState extends State<CalendarView> {
                   children: [day, const SizedBox(height: 16), grid],
                 );
               }),
-              if (_gcal.connected) ...[
-                const SizedBox(height: 16),
-                GoogleEventsCard(date: _selected, sync: _gcal),
-              ],
+              const SizedBox(height: 12),
+              AnimatedSize(
+                duration: const Duration(milliseconds: 220),
+                curve: Curves.easeOut,
+                child: _weather == null
+                    ? const SizedBox(width: double.infinity)
+                    : _weather!.isLoading
+                        ? SizedBox(
+                            height: 4,
+                            child: LinearProgressIndicator(
+                              color: AppColors.primaryDark,
+                              backgroundColor: AppColors.line,
+                            ),
+                          )
+                        : AppCard(
+                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                Text(_weather!.emoji, style: const TextStyle(fontSize: 28)),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(
+                                        _weather!.label,
+                                        style: AppText.sans(size: 14, weight: FontWeight.w700),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                      Text(
+                                        '${_weather!.tMin}° – ${_weather!.tMax}°C',
+                                        style: AppText.caption,
+                                        maxLines: 1,
+                                      ),
+                                      if (_weather!.rain != null && _weather!.rain! > 0 || _weather!.wind != null || _weather!.uv != null)
+                                        Text(
+                                          [
+                                            if (_weather!.rain != null && _weather!.rain! > 0) '🌧 ${_weather!.rain!.toStringAsFixed(1)} mm',
+                                            if (_weather!.wind != null) '💨 ${_weather!.wind!.round()} km/h',
+                                            if (_weather!.uv != null) '☀ UV ${_weather!.uv}',
+                                          ].join('  '),
+                                          style: AppText.caption,
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+              ),
               const SizedBox(height: 16),
               _readingCard(content.dailyRules, lunar),
               const SizedBox(height: 16),
@@ -242,64 +420,64 @@ class _CalendarViewState extends State<CalendarView> {
       '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year}';
 
   Widget _controls(VietLunar lunar) {
-    return Wrap(
-      spacing: 10,
-      runSpacing: 10,
-      crossAxisAlignment: WrapCrossAlignment.center,
+    const btnStyle = ButtonStyle(
+      minimumSize: WidgetStatePropertyAll(Size(0, 40)),
+      padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 12)),
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    );
+    return Row(
       children: [
-        Semantics(
-          label: 'Chọn ngày',
-          child: GhostButton(label: _fmt(_selected), icon: Icons.calendar_month, onPressed: _pickDate),
-        ),
-        GhostButton(label: 'Hôm nay', onPressed: _todayInRange ? () => _select(_today) : null),
-        GhostButton(label: 'Đổi âm → dương', icon: Icons.swap_horiz, onPressed: () => _convert(lunar)),
-        if (widget.year != null)
-          TextButton(
-            onPressed: () => Navigator.of(context).pushNamed(AppRoutes.calendar),
-            child: const Text('Lịch âm hôm nay'),
-          )
-        else
-          TextButton(
-            onPressed: () => Navigator.of(context).pushNamed(AppRoutes.vanNien, arguments: _selected.year),
-            child: Text('Lịch vạn niên ${_selected.year}'),
+        Flexible(
+          child: Semantics(
+            label: 'Chọn ngày',
+            child: OutlinedButton.icon(
+              onPressed: _pickDate,
+              style: OutlinedButton.styleFrom(
+                foregroundColor: AppColors.ink,
+                side: BorderSide(color: AppColors.lineStrong),
+                minimumSize: const Size(0, 40),
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                shape: const StadiumBorder(),
+                textStyle: AppText.sans(size: 13.5, weight: FontWeight.w700),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              icon: const Icon(Icons.calendar_month, size: 16),
+              label: Text(_fmt(_selected), overflow: TextOverflow.ellipsis),
+            ),
           ),
+        ),
+        const SizedBox(width: 6),
+        OutlinedButton(
+          onPressed: _todayInRange ? () => _select(_today) : null,
+          style: OutlinedButton.styleFrom(
+            foregroundColor: AppColors.ink,
+            side: BorderSide(color: AppColors.lineStrong),
+            minimumSize: const Size(0, 40),
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            shape: const StadiumBorder(),
+            textStyle: AppText.sans(size: 13.5, weight: FontWeight.w700),
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          ),
+          child: const Text('Hôm nay'),
+        ),
+        const SizedBox(width: 6),
+        OutlinedButton(
+          onPressed: () => _convert(lunar),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: AppColors.ink,
+            side: BorderSide(color: AppColors.lineStrong),
+            minimumSize: const Size(0, 40),
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            shape: const StadiumBorder(),
+            textStyle: AppText.sans(size: 13.5, weight: FontWeight.w700),
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          ),
+          child: const Text('Âm ↔ Dương'),
+        ),
       ],
     );
   }
 
-  /// Nút đồng bộ / bỏ đồng bộ Google Calendar dưới lưới tháng dương.
-  Widget _googleSyncBar() {
-    final g = _gcal;
-    final email = g.account?.email;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 6),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.event_note_outlined, size: 20, color: AppColors.primaryDark),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  g.connected ? 'Đã đồng bộ lịch Google\n$email' : 'Xem lịch họp từ Google Calendar',
-                  style: AppText.sans(size: 13, color: AppColors.inkSoft, height: 1.35),
-                ),
-              ),
-              const SizedBox(width: 8),
-              g.connected
-                  ? GhostButton(label: 'Bỏ đồng bộ', onPressed: g.disconnect)
-                  : PrimaryButton(label: 'Đồng bộ', icon: Icons.sync, loading: g.busy, onPressed: g.connect),
-            ],
-          ),
-          if (g.error != null) ...[
-            const SizedBox(height: 6),
-            Text(g.error!, style: AppText.sans(size: 12.5, color: AppColors.bad)),
-          ],
-        ],
-      ),
-    );
-  }
 
   Widget _monthCard(CalendarContent content) {
     final y = _selected.year;
@@ -345,18 +523,12 @@ class _CalendarViewState extends State<CalendarView> {
                 minYear: _minYear,
                 maxYear: _maxYear,
                 holidayKeys: content.holidays.keysForYear,
-                eventKeys: _gcal.eventDayKeys(y, m),
+                eventKeys: {
+                  ..._gcal.eventDayKeys(y, m),
+                  ...TaskStore.instance.taskDayKeys(y, m),
+                },
+                forecastByDay: _forecastByDay,
                 onSelect: _select,
-              ),
-            ),
-            const SizedBox(height: 8),
-            _googleSyncBar(),
-            const SizedBox(height: 12),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 6),
-              child: Text(
-                '${content.pages.gridNote} Chấm đỏ là ngày lễ${_gcal.connected ? ', chấm màu nhấn là ngày có lịch Google' : ''}.',
-                style: AppText.caption,
               ),
             ),
           ],
@@ -521,15 +693,24 @@ class _DayCard extends StatelessWidget {
     required this.date,
     required this.lunar,
     required this.holidays,
+    required this.events,
+    required this.tasks,
     required this.onPrev,
     required this.onNext,
+    required this.onAddTask,
   });
 
   final DateTime date;
   final VietLunar lunar;
   final List<HolidayOccurrence> holidays;
+  final List<GEvent> events;
+  final List<CalendarTask> tasks;
   final VoidCallback? onPrev;
   final VoidCallback? onNext;
+  final VoidCallback onAddTask;
+
+  static String _fmtTime(DateTime t) =>
+      '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
 
   @override
   Widget build(BuildContext context) {
@@ -576,7 +757,93 @@ class _DayCard extends StatelessWidget {
               ],
             ),
           ],
-          const SizedBox(height: 16),
+          if (events.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Divider(color: AppColors.line, height: 1),
+            const SizedBox(height: 8),
+            for (final e in events)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 3),
+                child: Row(
+                  children: [
+                    Text(e.meetLink != null ? '📹' : '📅', style: const TextStyle(fontSize: 14)),
+                    const SizedBox(width: 6),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(e.title, style: AppText.sans(size: 13, weight: FontWeight.w600), maxLines: 2, overflow: TextOverflow.ellipsis),
+                          if (!e.allDay)
+                            Text(
+                              '${_fmtTime(e.start)} – ${_fmtTime(e.end)}',
+                              style: AppText.caption,
+                            ),
+                          if (e.calendarName != null)
+                            Text(e.calendarName!, style: AppText.caption),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+          if (tasks.isNotEmpty) ...[
+            const SizedBox(height: 10),
+            for (final t in tasks)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                  Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: Color(t.color ?? 0xFFFFC107),
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      t.title,
+                      style: AppText.sans(size: 13, weight: FontWeight.w600),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  if (t.priority != TaskPriority.none)
+                    Text(
+                      ['', '!', '!!', '!!!'][t.priority.index],
+                      style: AppText.sans(size: 12, color: AppColors.primaryDark, weight: FontWeight.w700),
+                    ),
+                  GestureDetector(
+                    onTap: () => TaskStore.instance.remove(t.id),
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 10),
+                      child: Icon(Icons.close, size: 14, color: AppColors.inkMuted),
+                    ),
+                  ),
+                ]),
+              ),
+          ],
+          if (tasks.isEmpty) const SizedBox(height: 10),
+          GestureDetector(
+            onTap: onAddTask,
+            behavior: HitTestBehavior.opaque,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Icon(Icons.add_circle_outline, size: 18, color: AppColors.primaryDark),
+                  const SizedBox(width: 6),
+                  Text(
+                    'Thêm công việc',
+                    style: AppText.sans(size: 13, weight: FontWeight.w600, color: AppColors.primaryDark),
+                  ),
+                ],
+              ),
+            ),
+          ),
           Divider(color: AppColors.line, height: 1),
           const SizedBox(height: 16),
           Text('Âm lịch', style: AppText.caption),
@@ -616,4 +883,37 @@ class _DayCard extends StatelessWidget {
       ),
     );
   }
+}
+
+class _WeatherInfo {
+  _WeatherInfo({
+    required this.emoji,
+    required this.label,
+    required this.tMin,
+    required this.tMax,
+    this.rain,
+    this.wind,
+    this.uv,
+  }) : isLoading = false;
+
+  _WeatherInfo._loading()
+      : isLoading = true,
+        emoji = '',
+        label = '',
+        tMin = 0,
+        tMax = 0,
+        rain = null,
+        wind = null,
+        uv = null;
+
+  static final loading = _WeatherInfo._loading();
+
+  final bool isLoading;
+  final String emoji;
+  final String label;
+  final int tMin;
+  final int tMax;
+  final double? rain;
+  final double? wind;
+  final int? uv;
 }

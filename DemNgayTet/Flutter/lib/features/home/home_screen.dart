@@ -181,9 +181,9 @@ class _CountdownHeroState extends State<_CountdownHero> {
           children: [
             Text.rich(
               TextSpan(children: [
-                TextSpan(text: _tet.day.toString().padLeft(2, '0')),
+                TextSpan(text: '${_tet.day}'),
                 TextSpan(
-                  text: '/${_tet.month.toString().padLeft(2, '0')}',
+                  text: '/${_tet.month}',
                   style: AppText.serif(size: 22, weight: FontWeight.w500, color: AppColors.onHero),
                 ),
               ]),
@@ -218,10 +218,12 @@ class _CountdownHeroState extends State<_CountdownHero> {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
+            _TimeBox(left.inDays, 'Ngày'),
+            const SizedBox(width: 6),
             _TimeBox(left.inHours % 24, 'Giờ'),
-            const SizedBox(width: 10),
+            const SizedBox(width: 6),
             _TimeBox(left.inMinutes % 60, 'Phút'),
-            const SizedBox(width: 10),
+            const SizedBox(width: 6),
             _TimeBox(left.inSeconds % 60, 'Giây'),
           ],
         ),
@@ -355,7 +357,7 @@ class _TimeBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 74,
+      width: 64,
       padding: const EdgeInsets.symmetric(vertical: 10),
       decoration: BoxDecoration(
         color: AppColors.isDark ? AppColors.surface : AppColors.onHero.withValues(alpha: .9),

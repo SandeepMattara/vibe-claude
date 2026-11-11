@@ -13,4 +13,16 @@
         android:layout_marginTop="8dp" android:paddingLeft="10dp" android:paddingRight="10dp"
         android:paddingTop="3dp" android:paddingBottom="3dp" android:textSize="12sp" android:textStyle="bold"
         android:maxLines="1"/>
+    <TextView android:id="@+id/weather_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" android:textSize="11sp" android:maxLines="1"
+        android:visibility="gone"/>
+    <TextView android:id="@+id/aqi_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_marginTop="2dp" android:textSize="11sp" android:maxLines="1"
+        android:visibility="gone"/>
+    <TextView android:id="@+id/event_label" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="4dp" android:textSize="10sp" android:maxLines="1"
+        android:gravity="center" android:ellipsize="end" android:visibility="gone"/>
+    <TextView android:id="@+id/task_label" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="2dp" android:textSize="10sp" android:maxLines="1"
+        android:gravity="center" android:ellipsize="end" android:visibility="gone"/>
 </LinearLayout>

@@ -154,4 +154,11 @@ class BauCuaGame {
     balance = bauCuaStartBalance;
     return true;
   }
+
+  /// Reset tiền về vốn ban đầu và dọn bàn.
+  void resetBalance() {
+    clearBets();
+    balance = bauCuaStartBalance;
+    phase = BauCuaPhase.waiting;
+  }
 }

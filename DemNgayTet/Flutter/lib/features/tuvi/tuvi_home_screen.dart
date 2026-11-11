@@ -34,6 +34,42 @@ class _TuViHomeScreenState extends State<TuViHomeScreen> {
 
   void _push(Widget page) => Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
 
+  /// Điều hướng các màn hình cần lá số. Nếu chưa có → snackbar nhắc nhập.
+  void _pushChart(Widget page) {
+    if (TuViSession.instance.result != null) {
+      _push(page);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: const Text('Hãy nhập thông tin sinh và lập lá số trước nhé ✦'),
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 3),
+          action: SnackBarAction(
+            label: 'Lập ngay',
+            onPressed: () {
+              // Cuộn lên đầu để user thấy form
+              Scrollable.ensureVisible(context, alignment: 0, duration: const Duration(milliseconds: 400));
+            },
+          ),
+        ),
+      );
+    }
+  }
+
+  void _pushNamedChart(String route) {
+    if (TuViSession.instance.result != null) {
+      Navigator.pushNamed(context, route);
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Hãy nhập thông tin sinh và lập lá số trước nhé ✦'),
+          behavior: SnackBarBehavior.floating,
+          duration: Duration(seconds: 3),
+        ),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final wide = Responsive.isWide(context);
@@ -77,18 +113,17 @@ class _TuViHomeScreenState extends State<TuViHomeScreen> {
       ]),
     );
     final entries = [
-      _Entry('☯', 'Lá số', 'Lưới 12 cung, sao, Tứ Hóa và Bát Tự', () => _push(const ChartScreen())),
-      _Entry('✦', 'Luận giải', '12 lĩnh vực, 14 chủ đề Bát Tự, đủ 12 cung và vận hạn', () => _push(const ReadingScreen())),
-      _Entry('♡', 'Bạn đời', 'Cung Phu Thê và kết hợp lá số hai người', () => Navigator.pushNamed(context, AppRoutes.banDoi)),
+      _Entry('☯', 'Lá số', 'Lưới 12 cung, sao, Tứ Hóa và Bát Tự', () => _pushChart(const ChartScreen())),
+      _Entry('✦', 'Luận giải', '12 lĩnh vực, 14 chủ đề Bát Tự, đủ 12 cung và vận hạn', () => _pushChart(const ReadingScreen())),
+      _Entry('♡', 'Bạn đời', 'Cung Phu Thê và kết hợp lá số hai người', () => _pushNamedChart(AppRoutes.banDoi)),
       _Entry('日', 'Lịch ngày tốt', 'Xem lịch chung · Đối chiếu riêng khi đã có lá số', () => Navigator.pushNamed(context, AppRoutes.ngayTot)),
       _Entry('籤', 'Xin xăm online', 'Lắc ống quẻ · Rút một que · Đọc lời giải', () => Navigator.pushNamed(context, AppRoutes.xinXam)),
-      _Entry('ⓘ', 'Quyền riêng tư', 'Mọi phép tính chạy trên máy · Hồ sơ lưu cục bộ', () => _push(const TuViPrivacyScreen())),
     ];
-    final features = const [
-      ('Tử Vi Đẩu Số', '12 cung, chính tinh, phụ tinh, Tứ Hóa và vận hạn.'),
-      ('Bát Tự – Tứ Trụ', '14 chủ đề về Nhật Chủ, tiết khí, tàng can, Thập Thần, quan hệ can chi, đại vận và các lĩnh vực đời sống.'),
-      ('Luận giải theo lá số', 'Giải nghĩa theo quy tắc sao, cung và Bát Tự.'),
-      ('Bạn đời theo lá số', 'Tượng nghĩa cung Phu Thê và bài đọc kết hợp hai lá số.'),
+    final features = [
+      ('☯', 'Tử Vi Đẩu Số', '12 cung, chính tinh, phụ tinh, Tứ Hóa và vận hạn.', () => _pushChart(const ChartScreen())),
+      ('八', 'Bát Tự – Tứ Trụ', '14 chủ đề về Nhật Chủ, tiết khí, tàng can, Thập Thần, quan hệ can chi, đại vận và các lĩnh vực đời sống.', () => _pushChart(const ChartScreen())),
+      ('✦', 'Luận giải theo lá số', 'Giải nghĩa theo quy tắc sao, cung và Bát Tự.', () => _pushChart(const ReadingScreen())),
+      ('♡', 'Bạn đời theo lá số', 'Tượng nghĩa cung Phu Thê và bài đọc kết hợp hai lá số.', () => _pushNamedChart(AppRoutes.banDoi)),
     ];
     return Scaffold(
       appBar: AppBar(title: const Text('Tử Vi')),
@@ -111,11 +146,9 @@ class _TuViHomeScreenState extends State<TuViHomeScreen> {
               AdaptiveGrid(minTile: 300, children: [for (final e in entries) e]),
               const SizedBox(height: 24),
               AdaptiveGrid(minTile: 260, children: [
-                for (final (t, d) in features)
-                  AppCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(t, style: AppText.h3), const SizedBox(height: 4), Text(d, style: AppText.body)])),
+                for (final (ic, t, d, fn) in features)
+                  _Entry(ic, t, d, fn),
               ]),
-              const SizedBox(height: 20),
-              const DisclaimerNote('Di sản văn hóa truyền thống • Công cụ tham khảo, không phải kết luận khoa học về số phận hoặc tuổi thọ.'),
             ]),
           ),
         ),

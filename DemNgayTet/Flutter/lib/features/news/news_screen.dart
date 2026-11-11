@@ -123,7 +123,6 @@ class _NewsScreenState extends State<NewsScreen> {
             _grid(rest.where((a) => !titles.contains(a.section)).toList()),
           ],
         ],
-        if (_page.links.isNotEmpty) ...[const SizedBox(height: 32), _LinksAside(_page)],
       ],
     );
   }

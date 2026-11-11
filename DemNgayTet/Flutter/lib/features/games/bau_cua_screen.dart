@@ -88,6 +88,14 @@ class _BauCuaScreenState extends State<BauCuaScreen> with SingleTickerProviderSt
     _phaseTimer = Timer(_cooldownTime, _nextRound);
   }
 
+  void _resetBalance() {
+    _phaseTimer?.cancel();
+    setState(() {
+      _game.resetBalance();
+      _outcome = null;
+    });
+  }
+
   // `bau_cua_reset`: dọn cược, đóng hộp kết quả, chờ ván mới.
   void _nextRound() {
     _phaseTimer?.cancel();
@@ -242,6 +250,14 @@ class _BauCuaScreenState extends State<BauCuaScreen> with SingleTickerProviderSt
               icon: Icons.refresh,
               expand: true,
               onPressed: () => setState(_game.refill),
+            ),
+          ] else ...[
+            const SizedBox(height: 8),
+            GhostButton(
+              label: 'Reset tiền về ${bauCuaFormat(bauCuaStartBalance)} xu',
+              icon: Icons.restart_alt,
+              expand: true,
+              onPressed: _game.phase == BauCuaPhase.waiting ? _resetBalance : null,
             ),
           ],
         ],
