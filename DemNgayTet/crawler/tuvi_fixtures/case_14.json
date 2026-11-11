@@ -1,0 +1,17 @@
+{
+ "request": {
+  "calendar": "solar",
+  "gender": "male",
+  "year": 2024,
+  "month": 7,
+  "day": 4,
+  "hour": 23,
+  "minute": 30,
+  "leapMonth": false,
+  "timezone": "Asia/Ho_Chi_Minh"
+ },
+ "status": 422,
+ "response": {
+  "error": "Giờ Tý 23:00 đang cần xác nhận quy tắc đổi ngày, không tự suy đoán."
+ }
+}

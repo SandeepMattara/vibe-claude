@@ -1,0 +1,186 @@
+{
+  "source": "https://locdaunam.com/tet-2027",
+  "breadcrumb": "Tết 2027",
+  "eyebrow": "ĐÓN XUÂN ĐINH MÙI",
+  "title": "Tết 2027 ngày nào?",
+  "lead": [
+    {
+      "t": "Mùng 1 Tết Đinh Mùi là thứ Bảy, ngày 06/02/2027.",
+      "b": true
+    },
+    {
+      "t": " Giao thừa diễn ra đêm 05/02, tức 29 tháng Chạp năm Bính Ngọ."
+    }
+  ],
+  "note": "Đồng hồ đếm tới 00:00 ngày mùng 1 Tết theo múi giờ Việt Nam (UTC+7).",
+  "cta": {
+    "label": "Xem lịch âm 2027",
+    "href": "/lich-van-nien-2027"
+  },
+  "countdown": {
+    "target": "2027-02-06T00:00:00+07:00",
+    "noteDone": "Xuân đã về. Chúc bạn một năm bình an!",
+    "note": "Mỗi giây gần hơn một mùa sum vầy.",
+    "labels": {
+      "hours": "Giờ",
+      "minutes": "Phút",
+      "seconds": "Giây"
+    },
+    "imageAlt": "Tấm lịch Tết Đinh Mùi 2027 với hoa đào và câu chúc năm mới"
+  },
+  "dates": {
+    "title": "Các ngày quan trọng dịp Tết 2027",
+    "caption": "Ngày âm và ngày dương tương ứng dịp Tết Đinh Mùi",
+    "columns": [
+      "Dịp lễ",
+      "Âm lịch",
+      "Dương lịch"
+    ],
+    "rows": [
+      {
+        "name": "Ông Công, Ông Táo",
+        "lunar": "23 tháng Chạp",
+        "solar": "2027-01-30",
+        "solarLabel": "30/01/2027"
+      },
+      {
+        "name": "Giao thừa",
+        "lunar": "29 tháng Chạp",
+        "solar": "2027-02-05",
+        "solarLabel": "05/02/2027"
+      },
+      {
+        "name": "Mùng 1 Tết",
+        "lunar": "1 tháng Giêng",
+        "solar": "2027-02-06",
+        "solarLabel": "06/02/2027"
+      },
+      {
+        "name": "Mùng 2 Tết",
+        "lunar": "2 tháng Giêng",
+        "solar": "2027-02-07",
+        "solarLabel": "07/02/2027"
+      },
+      {
+        "name": "Mùng 3 Tết",
+        "lunar": "3 tháng Giêng",
+        "solar": "2027-02-08",
+        "solarLabel": "08/02/2027"
+      },
+      {
+        "name": "Rằm tháng Giêng",
+        "lunar": "15 tháng Giêng",
+        "solar": "2027-02-20",
+        "solarLabel": "20/02/2027"
+      }
+    ],
+    "note": [
+      [
+        {
+          "t": "Tháng Chạp trước Tết 2027 có 29 ngày. Năm âm lịch Đinh Mùi bắt đầu từ 06/02/2027; những ngày dương lịch trước đó vẫn thuộc năm Bính Ngọ."
+        }
+      ]
+    ]
+  },
+  "holidayNotice": {
+    "title": "Lịch nghỉ Tết 2027 đã chính thức chưa?",
+    "paragraphs": [
+      [
+        {
+          "t": "Theo bài đăng ngày 01/10/2026 trên Cổng Thông tin điện tử Chính phủ, Bộ Nội vụ đang lấy ý kiến về các phương án nghỉ Tết. Đây là "
+        },
+        {
+          "t": "đề xuất",
+          "b": true
+        },
+        {
+          "t": "; bài viết này chưa có căn cứ để công bố số ngày nghỉ chính thức."
+        }
+      ],
+      [
+        {
+          "t": "Ngày mùng 1 Tết và lịch nghỉ làm là hai thông tin khác nhau. Khi lên kế hoạch đi lại, hãy kiểm tra thông báo áp dụng cho cơ quan, trường học hoặc doanh nghiệp của bạn."
+        }
+      ]
+    ],
+    "link": {
+      "label": "Đọc đề xuất lịch nghỉ Tết 2027 trên Cổng Thông tin Chính phủ",
+      "href": "https://xaydungchinhsach.chinhphu.vn/de-xuat-2-phuong-an-nghi-tet-nguyen-dan-2027-tet-dinh-mui-11926080513033257.htm"
+    }
+  },
+  "cards": {
+    "title": "Chuẩn bị một mùa Tết của riêng bạn",
+    "items": [
+      {
+        "title": "Tìm hiểu lễ Ông Công, Ông Táo",
+        "description": "Khám phá một phong tục trước Tết qua trải nghiệm mô phỏng.",
+        "href": "/tien-tao"
+      },
+      {
+        "title": "Chọn điều muốn viết đầu năm",
+        "description": "Gợi ý câu chúc và mục tiêu cho bản khai bút của bạn.",
+        "href": "/tin-tuc/khai-but-dau-nam-viet-gi"
+      },
+      {
+        "title": "Gửi lời chúc năm mới",
+        "description": "Lời chúc dành cho gia đình, bạn bè và đồng nghiệp.",
+        "href": "/tin-tuc/loi-chuc-tet-2027"
+      },
+      {
+        "title": "Nhận thông điệp đầu xuân",
+        "description": "Một trải nghiệm hái lộc online mang tính giải trí.",
+        "href": "/hai-loc-dau-xuan"
+      }
+    ]
+  },
+  "faq": {
+    "title": "Câu hỏi thường gặp về Tết 2027",
+    "items": [
+      {
+        "q": "Tết 2027 là năm con gì?",
+        "a": "Năm âm lịch 2027 là Đinh Mùi, năm con dê."
+      },
+      {
+        "q": "Tết 2027 có 30 Tết không?",
+        "a": "Không. Ngày cuối năm là 29 tháng Chạp, tương ứng 05/02/2027."
+      },
+      {
+        "q": "Vì sao số ngày đếm ngược thay đổi?",
+        "a": "Đồng hồ tính số khoảng 24 giờ còn lại tới mùng 1 Tết. Các phần giờ, phút và giây hiển thị thời gian còn lẻ, nên số ngày sẽ giảm khi qua từng khoảng 24 giờ."
+      }
+    ]
+  },
+  "footer": [
+    [
+      {
+        "t": "Biên soạn: "
+      },
+      {
+        "t": "Lộc Đầu Năm",
+        "href": "/gioi-thieu"
+      },
+      {
+        "t": " · Cập nhật 01/10/2026."
+      }
+    ],
+    [
+      {
+        "t": "Nguồn đối chiếu: "
+      },
+      {
+        "t": "Bảng lịch 2027 của Đài Thiên văn Hồng Kông",
+        "href": "https://www.hko.gov.hk/en/gts/time/calendar/pdf/files/2027e.pdf"
+      },
+      {
+        "t": " và "
+      },
+      {
+        "t": "Cổng Thông tin Chính phủ Việt Nam",
+        "href": "https://xaydungchinhsach.chinhphu.vn/de-xuat-2-phuong-an-nghi-tet-nguyen-dan-2027-tet-dinh-mui-11926080513033257.htm"
+      },
+      {
+        "t": ". Tra cứu hàng ngày dùng lịch Việt Nam UTC+7."
+      }
+    ]
+  ]
+}

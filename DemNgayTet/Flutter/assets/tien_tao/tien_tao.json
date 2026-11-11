@@ -1,0 +1,31 @@
+{
+  "source": "https://locdaunam.com/tien-tao",
+  "carps": [
+    {
+      "id": "red",
+      "color": "#ff4d4d",
+      "label": "Cá chép đỏ (Hồng lý)",
+      "image": "carp_red.png"
+    },
+    {
+      "id": "gold",
+      "color": "#ffd700",
+      "label": "Cá chép vàng (Hoàng lý)",
+      "image": "carp_gold.png"
+    },
+    {
+      "id": "white",
+      "color": "#f0f0f0",
+      "label": "Cá chép trắng",
+      "image": "carp_white.png"
+    }
+  ],
+  "article": {
+    "title": "Ý Nghĩa Nghi Thức Tiễn Táo Quân 23 Tháng Chạp",
+    "subtitle": "Phong tục cổ truyền tốt đẹp gửi gắm ước nguyện hướng thiện và bình an",
+    "paragraphs": [
+      "Theo tín ngưỡng dân gian của người Việt, ngày 23 tháng Chạp hàng năm là ngày Táo Quân (gồm hai ông Táo và một bà Táo) cưỡi cá chép về trời để báo cáo với Ngọc Hoàng việc bếp núc, đạo đức và nếp sống của gia đình trong suốt năm qua.",
+      "Hình tượng **Cá chép hóa rồng** vượt sóng thác tượng trưng cho ý chí kiên trì, sự bứt phá và khát vọng thăng hoa, rũ bỏ những muộn phiền năm cũ để đón luồng sinh khí mới cho năm mới."
+    ]
+  }
+}

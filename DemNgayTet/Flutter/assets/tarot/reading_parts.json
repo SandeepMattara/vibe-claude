@@ -1,0 +1,380 @@
+{
+ "_note": "Nội dung luận giải trên máy (tự soạn, chủ app có thể sửa). {name} {pos} {orient} {kw} {focus} {question} {suit} {element} {domain} là biến được thay khi ghép.",
+ "majors": {
+  "ar00": {
+   "up": "khởi đầu mới, tinh thần tự do, dám bước đi",
+   "rev": "bốc đồng, liều lĩnh, thiếu cân nhắc"
+  },
+  "ar01": {
+   "up": "ý chí, kỹ năng, biến ý tưởng thành hiện thực",
+   "rev": "tài năng bị phân tán, thiếu tập trung, mưu mẹo"
+  },
+  "ar02": {
+   "up": "trực giác, sự tĩnh lặng, hiểu biết bên trong",
+   "rev": "bỏ qua tiếng nói nội tâm, điều còn che giấu"
+  },
+  "ar03": {
+   "up": "sự đủ đầy, nuôi dưỡng, sáng tạo sinh sôi",
+   "rev": "phụ thuộc, bỏ bê bản thân, trì trệ"
+  },
+  "ar04": {
+   "up": "kỷ luật, trật tự, nền móng vững vàng",
+   "rev": "cứng nhắc, kiểm soát quá mức"
+  },
+  "ar05": {
+   "up": "truyền thống, người dẫn dắt, giá trị chung",
+   "rev": "gò bó khuôn phép, muốn phá lệ"
+  },
+  "ar06": {
+   "up": "sự lựa chọn từ trái tim, gắn kết, hòa hợp",
+   "rev": "lệch nhịp, lựa chọn khó, giá trị không đồng điệu"
+  },
+  "ar07": {
+   "up": "quyết tâm, tiến lên, làm chủ hướng đi",
+   "rev": "mất phương hướng, giằng co"
+  },
+  "ar08": {
+   "up": "sức mạnh mềm, lòng kiên nhẫn, can đảm",
+   "rev": "tự nghi ngờ, thiếu tự tin"
+  },
+  "ar09": {
+   "up": "nhìn vào bên trong, tìm câu trả lời trong tĩnh lặng",
+   "rev": "cô lập, thu mình quá lâu"
+  },
+  "ar10": {
+   "up": "vận xoay chuyển, thời cơ, chu kỳ mới",
+   "rev": "trồi sụt, điều ngoài tầm kiểm soát"
+  },
+  "ar11": {
+   "up": "công bằng, sự thật, nhân quả",
+   "rev": "thiên lệch, né tránh trách nhiệm"
+  },
+  "ar12": {
+   "up": "tạm dừng, buông bỏ, góc nhìn mới",
+   "rev": "trì hoãn, hy sinh không cần thiết"
+  },
+  "ar13": {
+   "up": "kết thúc để chuyển hóa, khép lại một chương",
+   "rev": "níu kéo, sợ thay đổi"
+  },
+  "ar14": {
+   "up": "cân bằng, điều độ, hòa hợp",
+   "rev": "mất cân bằng, vội vàng, thái quá"
+  },
+  "ar15": {
+   "up": "ràng buộc, cám dỗ, thói quen trói buộc",
+   "rev": "nhận ra xiềng xích, bắt đầu thoát ra"
+  },
+  "ar16": {
+   "up": "biến động bất ngờ, sự thật lộ diện",
+   "rev": "né tránh đổ vỡ, sợ thay đổi lớn"
+  },
+  "ar17": {
+   "up": "hy vọng, chữa lành, niềm tin",
+   "rev": "nản lòng, mất niềm tin tạm thời"
+  },
+  "ar18": {
+   "up": "mơ hồ, cảm xúc mơ màng, điều chưa rõ",
+   "rev": "màn sương tan dần, sự thật hé lộ"
+  },
+  "ar19": {
+   "up": "niềm vui, thành công, năng lượng tích cực",
+   "rev": "niềm vui bị che khuất, lạc quan quá mức"
+  },
+  "ar20": {
+   "up": "thức tỉnh, tiếng gọi bên trong, tái sinh",
+   "rev": "tự phán xét, ngại đối diện bài học"
+  },
+  "ar21": {
+   "up": "trọn vẹn, hoàn thành, viên mãn",
+   "rev": "dang dở, thiếu một bước để khép lại"
+  }
+ },
+ "suits": {
+  "cups": {
+   "name": "Cốc",
+   "element": "Nước",
+   "domain": "cảm xúc và các mối quan hệ"
+  },
+  "wands": {
+   "name": "Gậy",
+   "element": "Lửa",
+   "domain": "đam mê, hành động và ý chí"
+  },
+  "swords": {
+   "name": "Kiếm",
+   "element": "Khí",
+   "domain": "suy nghĩ, lời nói và quyết định"
+  },
+  "pentacles": {
+   "name": "Tiền",
+   "element": "Đất",
+   "domain": "tiền bạc, công việc và đời sống vật chất"
+  }
+ },
+ "ranks": {
+  "ace": {
+   "up": "một hạt mầm mới",
+   "rev": "năng lượng mới còn bị chặn lại"
+  },
+  "two": {
+   "up": "sự cân nhắc giữa hai lựa chọn, hợp tác",
+   "rev": "do dự, mất cân bằng giữa hai phía"
+  },
+  "three": {
+   "up": "sự phát triển ban đầu, kết nối",
+   "rev": "trục trặc trong phối hợp"
+  },
+  "four": {
+   "up": "sự ổn định, nghỉ ngơi, củng cố",
+   "rev": "trì trệ hoặc giữ chặt quá mức"
+  },
+  "five": {
+   "up": "thử thách, xáo trộn, mất mát nhỏ",
+   "rev": "dần vượt qua khó khăn"
+  },
+  "six": {
+   "up": "hài hòa trở lại, sẻ chia",
+   "rev": "vướng víu chuyện cũ"
+  },
+  "seven": {
+   "up": "đánh giá lại, giữ vững lập trường",
+   "rev": "thiếu kiên định, phân tâm"
+  },
+  "eight": {
+   "up": "chuyển động, nỗ lực, tiến triển",
+   "rev": "chậm trễ, lặp lại vòng cũ"
+  },
+  "nine": {
+   "up": "gần tới đích, thành quả cá nhân",
+   "rev": "lo âu, kỳ vọng chưa thành"
+  },
+  "ten": {
+   "up": "đỉnh điểm của một chu kỳ",
+   "rev": "gánh nặng, khép lại chưa trọn"
+  },
+  "page": {
+   "up": "sự tò mò, tin tức mới, tinh thần học hỏi",
+   "rev": "non nớt, tin chậm đến"
+  },
+  "knight": {
+   "up": "hành động dứt khoát, theo đuổi",
+   "rev": "nóng vội hoặc chần chừ"
+  },
+  "queen": {
+   "up": "sự thấu hiểu, nuôi dưỡng, chín chắn",
+   "rev": "cảm xúc lấn át, thiếu chăm sóc bản thân"
+  },
+  "king": {
+   "up": "làm chủ, trưởng thành, dẫn dắt",
+   "rev": "cứng nhắc, lạm quyền"
+  }
+ },
+ "topics": [
+  {
+   "id": "love",
+   "label": "Tình cảm",
+   "keywords": [
+    "tình cảm",
+    "tình yêu",
+    "người yêu",
+    "yêu",
+    "crush",
+    "hôn nhân",
+    "vợ",
+    "chồng",
+    "người ấy",
+    "duyên",
+    "chia tay",
+    "quay lại"
+   ],
+   "focus": "chuyện tình cảm",
+   "advice": [
+    "Hãy lắng nghe trái tim, nhưng đừng quên giữ lấy sự tôn trọng dành cho chính mình.",
+    "Một cuộc trò chuyện chân thành đôi khi mở được cánh cửa mà nhiều tháng im lặng không làm được.",
+    "Yêu thương bền lâu cần cả sự kiên nhẫn lẫn lòng can đảm để nói ra điều mình nghĩ."
+   ]
+  },
+  {
+   "id": "work",
+   "label": "Công việc",
+   "keywords": [
+    "công việc",
+    "sự nghiệp",
+    "việc làm",
+    "đồng nghiệp",
+    "sếp",
+    "thăng tiến",
+    "dự án",
+    "nghề",
+    "phỏng vấn",
+    "kinh doanh",
+    "công ty"
+   ],
+   "focus": "con đường công việc",
+   "advice": [
+    "Hãy chọn một việc quan trọng nhất trong tuần này và dồn sức cho nó.",
+    "Cơ hội thường đến với người đã chuẩn bị — hãy rèn thêm một kỹ năng bạn còn ngại.",
+    "Đừng ngại lên tiếng về giá trị mình mang lại; sự khiêm tốn không có nghĩa là im lặng."
+   ]
+  },
+  {
+   "id": "money",
+   "label": "Tài chính",
+   "keywords": [
+    "tiền",
+    "tài chính",
+    "tài lộc",
+    "đầu tư",
+    "nợ",
+    "thu nhập",
+    "lương",
+    "mua",
+    "chứng khoán"
+   ],
+   "focus": "chuyện tiền bạc",
+   "advice": [
+    "Hãy ghi lại các khoản chi trong một tháng — nhìn rõ dòng tiền là bước đầu của bình an.",
+    "Đừng để sự nóng vội dẫn dắt quyết định tài chính; một đêm suy nghĩ chẳng làm mất gì.",
+    "Tích lũy nhỏ đều đặn thường bền hơn một cú đặt cược lớn."
+   ]
+  },
+  {
+   "id": "health",
+   "label": "Sức khoẻ",
+   "keywords": [
+    "sức khỏe",
+    "sức khoẻ",
+    "bệnh",
+    "ốm",
+    "cơ thể",
+    "tinh thần",
+    "giấc ngủ",
+    "mệt"
+   ],
+   "focus": "sức khoẻ thân và tâm",
+   "advice": [
+    "Cơ thể luôn lên tiếng trước — hãy cho nó giấc ngủ và những bữa ăn tử tế.",
+    "Một chút vận động mỗi ngày và vài phút tĩnh lặng sẽ giúp bạn nhiều hơn bạn nghĩ.",
+    "Nếu có điều bất an kéo dài, hãy tìm đến thầy thuốc; lá bài chỉ là lời nhắc nhở dịu dàng."
+   ]
+  },
+  {
+   "id": "study",
+   "label": "Học tập",
+   "keywords": [
+    "học",
+    "thi",
+    "trường",
+    "bài thi",
+    "du học",
+    "đại học",
+    "kỳ thi",
+    "điểm"
+   ],
+   "focus": "việc học hành",
+   "advice": [
+    "Hãy chia mục tiêu lớn thành những buổi học nhỏ và giữ nhịp đều đặn.",
+    "Đừng so mình với người khác; hãy so với chính mình của tháng trước.",
+    "Nghỉ ngơi đúng lúc cũng là một phần của việc học."
+   ]
+  },
+  {
+   "id": "family",
+   "label": "Gia đình",
+   "keywords": [
+    "gia đình",
+    "bố",
+    "mẹ",
+    "cha",
+    "con cái",
+    "anh chị",
+    "em",
+    "nhà",
+    "ông bà",
+    "họ hàng"
+   ],
+   "focus": "chuyện gia đình",
+   "advice": [
+    "Một bữa cơm chung và vài lời hỏi han có thể hàn gắn nhiều khoảng cách.",
+    "Hãy kiên nhẫn với người thân như cách bạn mong họ kiên nhẫn với mình.",
+    "Đặt ranh giới rõ ràng không làm tình thân yếu đi, mà giúp nó bền hơn."
+   ]
+  },
+  {
+   "id": "general",
+   "label": "Tổng quát",
+   "keywords": [],
+   "focus": "điều bạn đang trăn trở",
+   "advice": [
+    "Hãy tin vào nhịp bước của chính mình; không phải câu hỏi nào cũng cần trả lời ngay.",
+    "Điều bạn có thể làm hôm nay quan trọng hơn mọi dự đoán về ngày mai.",
+    "Hãy dành cho mình một khoảng lặng — câu trả lời thường đến khi lòng đã yên."
+   ]
+  }
+ ],
+ "intro": [
+  "*Hãy ngồi xuống, hít một hơi thật sâu. Ba lá bài đã được lật mở cho {focus} của bạn — cùng lắng nghe chúng nhé.*",
+  "*Câu hỏi của bạn mang theo một nỗi băn khoăn rất thật về {focus}. Ba lá bài đã ngỏ lời; hãy để chúng kể câu chuyện của mình.*",
+  "*Giữa những điều chưa tỏ về {focus}, ba lá bài hiện ra như ba ngọn đèn nhỏ soi đường. Ta cùng đọc từng lá.*"
+ ],
+ "positions": {
+  "Quá khứ": {
+   "heading": "I. Lá Bài Thứ Nhất — Quá Khứ",
+   "frame": [
+    "Ở vị trí quá khứ, **{name}** ({orient}) cho thấy nền tảng đã đưa bạn tới hôm nay: {kw}.",
+    "Nhìn lại phía sau, **{name}** ({orient}) gợi về {kw} — những điều đã âm thầm định hình {focus}.",
+    "Lá **{name}** ({orient}) nằm ở quá khứ, nhắc lại một giai đoạn của {kw}."
+   ]
+  },
+  "Hiện tại": {
+   "heading": "II. Lá Bài Thứ Hai — Hiện Tại",
+   "frame": [
+    "Ngay lúc này, **{name}** ({orient}) phản chiếu năng lượng quanh bạn: {kw}.",
+    "Hiện tại được soi bởi **{name}** ({orient}) — {kw} đang là điều bạn cần nhìn thẳng.",
+    "Ở trung tâm trải bài, **{name}** ({orient}) nói về {kw} trong {focus} của bạn."
+   ]
+  },
+  "Tương lai": {
+   "heading": "III. Lá Bài Thứ Ba — Tương Lai",
+   "frame": [
+    "Phía trước, **{name}** ({orient}) mở ra chiều hướng của {kw}, nếu bạn giữ nhịp hiện tại.",
+    "Tương lai mang dáng dấp của **{name}** ({orient}): {kw}. Đó là khả năng, không phải định mệnh.",
+    "Lá **{name}** ({orient}) ở vị trí tương lai gợi ý {kw} đang chờ bạn."
+   ]
+  }
+ },
+ "suitLine": [
+  "Thuộc bộ {suit} (nguyên tố {element}), lá bài này chạm tới {domain}.",
+  "Bộ {suit} mang hơi thở của {element}, nên thông điệp hướng về {domain}."
+ ],
+ "majorLine": [
+  "Đây là một lá Ẩn Chính (Major Arcana) — một bài học lớn hơn chuyện thường ngày.",
+  "Là lá Ẩn Chính, nó mang sức nặng của một chặng đường đời, không chỉ một sự việc nhỏ."
+ ],
+ "reversedLine": [
+  "Chiều ngược nhắc rằng năng lượng này đang bị chặn hoặc hướng vào bên trong.",
+  "Khi đảo ngược, lá bài khuyên bạn chậm lại và nhìn kỹ điều mình đang né tránh."
+ ],
+ "synthesisHeading": "IV. Sợi Chỉ Kết Nối — Câu Chuyện Của Ba Lá Bài",
+ "synthesis": {
+  "majors3": "Cả ba lá đều là Ẩn Chính — đây là một giai đoạn bước ngoặt, vượt ra ngoài những chuyện thường ngày.",
+  "majors2": "Hai trong ba lá là Ẩn Chính, cho thấy câu hỏi của bạn gắn với một bài học lớn của đời mình.",
+  "majors1": "Một lá Ẩn Chính xuất hiện như chiếc neo, giữa những chuyện cụ thể của đời sống.",
+  "majors0": "Không có lá Ẩn Chính nào — mọi thứ nằm trong tầm tay bạn, tùy vào lựa chọn hằng ngày.",
+  "suitDominant": "Bộ {suit} chiếm ưu thế, nên {domain} là chìa khóa của câu chuyện này.",
+  "rev0": "Cả ba lá đều xuôi — dòng năng lượng đang thông suốt, hãy mạnh dạn tiến bước.",
+  "rev1": "Một lá đảo ngược là lời nhắc nhỏ: có một nút thắt cần gỡ trước khi đi tiếp.",
+  "rev2": "Hai lá đảo ngược cho thấy nhiều điều đang bị dồn nén; hãy cho mình thời gian để chậm lại.",
+  "rev3": "Cả ba lá đều đảo ngược — có lẽ đây là lúc nhìn vào bên trong hơn là lao ra ngoài.",
+  "flow": [
+   "Từ {k0} ở quá khứ, qua {k1} của hiện tại, câu chuyện đang hướng tới {k2}.",
+   "Quá khứ trao cho bạn {k0}; hiện tại thử thách bạn bằng {k1}; và tương lai hé mở {k2}."
+  ]
+ },
+ "adviceHeading": "V. Lời Nhắn Gửi",
+ "closing": [
+  "*Lá bài chỉ là tấm gương — người cầm lái hành trình vẫn luôn là bạn.*",
+  "*Hãy đón nhận thông điệp với lòng cởi mở, và tự mình quyết định bước tiếp theo.*"
+ ]
+}

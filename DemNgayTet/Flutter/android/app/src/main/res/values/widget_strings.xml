@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_small_desc">Lịch âm và số ngày tới Tết</string>
+    <string name="widget_large_desc">Lịch tháng âm dương và số ngày tới Tết</string>
+</resources>

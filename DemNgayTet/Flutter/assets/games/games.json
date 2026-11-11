@@ -1,0 +1,44 @@
+{
+  "index": {
+    "metaTitle": "Trò chơi dân gian online — Caro và bầu cua | Lộc Đầu Năm",
+    "metaDescription": "Chơi cờ caro và bầu cua tôm cá trên trình duyệt, khám phá không khí trò chơi ngày Tết và kết nối cùng bạn bè qua các trải nghiệm giải trí.",
+    "eyebrow": "GÁC LẠI ÂU LO · MỞ MỘT VÁN VUI",
+    "title": "Niềm vui, ngồi lại cùng nhau.",
+    "intro": "Có những cuộc hẹn chỉ cần một bàn cờ. Chọn trò chơi, rủ một người bạn và giữ lại chút không khí ngày xuân.",
+    "cards": [
+      {
+        "number": "01",
+        "image": "/caro-board.svg",
+        "tag": "01 — 02 NGƯỜI",
+        "title": "Cờ Caro",
+        "description": "Một bàn cờ nhỏ, một cuộc đấu trí. Chơi cùng máy, ngồi cạnh một người bạn hoặc hẹn nhau trong phòng online.",
+        "href": "/tro-choi-dan-gian/caro",
+        "cta": "Vào bàn chơi"
+      },
+      {
+        "number": "02",
+        "image": "/menu-tro-choi-bau-cua.webp",
+        "tag": "CÙNG BẠN BÈ",
+        "title": "Bầu Cua Tôm Cá",
+        "description": "Mở một phòng, chọn một cửa vui. Góp chút rộn ràng cho buổi sum vầy bằng những xu lộc trong trò chơi.",
+        "href": "/tro-choi-dan-gian/bau-cua",
+        "cta": "Vào bàn chơi"
+      }
+    ],
+    "disclaimer": "Xu lộc chỉ dùng trong trò chơi, không mua bán hay quy đổi thành tiền."
+  },
+  "caro": {
+    "metaTitle": "Cờ caro online miễn phí — Đấu máy và chơi cùng bạn bè | Lộc Đầu Năm",
+    "metaDescription": "Chơi cờ caro miễn phí trên trình duyệt: luyện tập với máy, chơi hai người trên cùng thiết bị hoặc tạo phòng trực tuyến để đấu cùng bạn bè.",
+    "eyebrow": "Khai Xuân Đấu Trí",
+    "title": "Cờ Caro Đầu Xuân",
+    "intro": "Năm quân liền hàng xưng vương. Giao lưu ngày Tết với bạn bè hoặc thử tài cùng máy."
+  },
+  "bauCua": {
+    "metaTitle": "Bầu cua tôm cá online — Trò chơi ngày Tết | Lộc Đầu Năm",
+    "metaDescription": "Trải nghiệm bầu cua tôm cá trực tuyến với hình ảnh quen thuộc ngày Tết. Trò chơi giải trí dùng điểm ảo, không đổi thưởng hay cá cược tiền thật.",
+    "title": "Bầu Cua Tôm Cá",
+    "intro": "Trò chơi sum vầy ngày Tết cùng bạn bè",
+    "disclaimer": "Trò chơi giải trí dùng điểm ảo, không đổi thưởng hay cá cược tiền thật."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "ruleset": "DNT-DAILY-R1",
+  "note": "Bộ luật luận giải ngày chạy trên máy, thay cho lời luận AI của web (/ai/tuvi/daily). Soạn theo lịch pháp truyền thống: 12 Trực (theo tháng tiết khí và chi ngày), 12 thần Hoàng đạo/Hắc đạo, Hỷ thần và Tài thần theo can ngày. Không trích từ locdaunam.com.",
+  "title": "Luận giải ngày",
+  "description": "Phần này dùng để giải trí và suy ngẫm. Các gợi ý được tính ngay trên máy theo Trực và thần Hoàng đạo/Hắc đạo của ngày trong lịch pháp truyền thống, không phải lời khuyên chuyên môn.",
+  "button": "Xem luận giải ngày {d}/{m}",
+  "labels": {
+    "good": "Gợi ý việc nên làm",
+    "bad": "Gợi ý việc cần cân nhắc",
+    "direction": "Hướng tham khảo:"
+  },
+  "officers": [
+    {"name": "Kiến", "score": 0, "good": ["khởi đầu kế hoạch", "gặp gỡ, thăm hỏi", "xuất hành gần"], "bad": ["động thổ", "đào giếng", "khai kho"]},
+    {"name": "Trừ", "score": 1, "good": ["dọn dẹp nhà cửa", "bỏ thói quen cũ", "chữa bệnh, nghỉ ngơi"], "bad": ["cưới hỏi", "đi xa", "ký kết lớn"]},
+    {"name": "Mãn", "score": 0, "good": ["cúng lễ, cầu phúc", "mua sắm, nhập hàng", "họp mặt"], "bad": ["nhậm chức", "kiện tụng", "an táng"]},
+    {"name": "Bình", "score": 0, "good": ["sửa sang đường sá, tường rào", "hòa giải", "việc thường ngày"], "bad": ["khai trương", "đào kênh mương"]},
+    {"name": "Định", "score": 1, "good": ["ký kết, giao ước", "cưới hỏi", "nhập học", "mua bán"], "bad": ["kiện tụng", "đi xa", "thay đổi đột ngột"]},
+    {"name": "Chấp", "score": 0, "good": ["tu sửa", "trồng cây", "thu xếp giấy tờ"], "bad": ["dọn nhà", "xuất hành xa", "xuất tiền lớn"]},
+    {"name": "Phá", "score": -1, "good": ["phá dỡ đồ cũ", "dọn bỏ thứ không dùng", "khám chữa bệnh"], "bad": ["cưới hỏi", "khai trương", "ký kết", "động thổ"]},
+    {"name": "Nguy", "score": -1, "good": ["cúng lễ", "việc trong nhà", "nghỉ ngơi"], "bad": ["leo cao, đi thuyền", "đi xa", "khởi công"]},
+    {"name": "Thành", "score": 1, "good": ["khai trương", "cưới hỏi", "nhập học", "dọn về nhà mới", "ký kết"], "bad": ["kiện tụng", "tranh chấp"]},
+    {"name": "Thu", "score": 0, "good": ["thu hoạch, thu nợ", "nhập kho", "mua sắm"], "bad": ["khai trương", "xuất hành xa", "an táng"]},
+    {"name": "Khai", "score": 1, "good": ["khai trương", "khởi công", "nhập học", "gặp gỡ, kết giao"], "bad": ["an táng", "đào đất"]},
+    {"name": "Bế", "score": -1, "good": ["đắp đê, lấp hố", "cất giữ", "tĩnh dưỡng"], "bad": ["khai trương", "đi xa", "chữa mắt", "khởi việc mới"]}
+  ],
+  "spirits": [
+    {"name": "Thanh Long", "auspicious": true},
+    {"name": "Minh Đường", "auspicious": true},
+    {"name": "Thiên Hình", "auspicious": false},
+    {"name": "Chu Tước", "auspicious": false},
+    {"name": "Kim Quỹ", "auspicious": true},
+    {"name": "Thiên Đức", "auspicious": true},
+    {"name": "Bạch Hổ", "auspicious": false},
+    {"name": "Ngọc Đường", "auspicious": true},
+    {"name": "Thiên Lao", "auspicious": false},
+    {"name": "Huyền Vũ", "auspicious": false},
+    {"name": "Tư Mệnh", "auspicious": true},
+    {"name": "Câu Trần", "auspicious": false}
+  ],
+  "spiritStartByMonthBranch": [8, 10, 0, 2, 4, 6, 8, 10, 0, 2, 4, 6],
+  "joyDirections": ["Đông Bắc", "Tây Bắc", "Tây Nam", "Nam", "Đông Nam", "Đông Bắc", "Tây Bắc", "Tây Nam", "Nam", "Đông Nam"],
+  "wealthDirections": ["Đông Bắc", "Đông Bắc", "Tây Nam", "Tây Nam", "Bắc", "Bắc", "Đông", "Đông", "Nam", "Nam"],
+  "statusTemplate": "{level} · Trực {officer} · {spirit} ({kind})",
+  "kinds": {"good": "Hoàng đạo", "bad": "Hắc đạo"},
+  "directionTemplate": "Hỷ thần hướng {joy}, Tài thần hướng {wealth}.",
+  "levels": [
+    {"min": 2, "label": "Ngày tốt", "advice": "Ngày có cả Trực lẫn thần ngày đều thuận. Việc đã chuẩn bị kỹ có thể bắt tay vào làm; vẫn nên giữ sự chừng mực và chu đáo."},
+    {"min": 1, "label": "Ngày khá", "advice": "Ngày nghiêng về thuận lợi. Hợp để tiến hành việc đã tính trước, việc lớn nên chọn thêm giờ hoàng đạo."},
+    {"min": 0, "label": "Ngày bình thường", "advice": "Ngày ở mức trung bình. Cứ làm việc thường nhật đều đặn; việc hệ trọng có thể cân nhắc thêm ngày khác."},
+    {"min": -1, "label": "Ngày nên thận trọng", "advice": "Ngày có yếu tố chưa thuận. Nên làm việc nhỏ, việc dở dang; quyết định lớn hãy xem xét kỹ hoặc lùi lại."},
+    {"min": -99, "label": "Ngày nên tránh việc lớn", "advice": "Cả Trực lẫn thần ngày đều kém thuận. Thích hợp để nghỉ ngơi, dọn dẹp, sắp xếp lại; việc quan trọng nên dời sang ngày khác."}
+  ]
+}

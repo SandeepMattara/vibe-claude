@@ -1,0 +1,15 @@
+{
+ "note": "Phản hồi thật của POST https://tuvi-ai-three.vercel.app/api/chart (lưu 2026-11-11) để sau này đối chiếu LocalChartSource. Mọi yêu cầu đều kèm timezone=Asia/Ho_Chi_Minh.",
+ "fixtures": {
+  "chart_male_1990.json": {"calendar": "solar", "gender": "male", "year": 1990, "month": 5, "day": 15, "hour": 10, "minute": 30, "leapMonth": false},
+  "chart_male_1990_forecast.json": {"calendar": "solar", "gender": "male", "year": 1990, "month": 5, "day": 15, "hour": 10, "minute": 30, "leapMonth": false, "forecastDate": "2026-11-15"},
+  "chart_female_1995.json": {"calendar": "lunar", "gender": "female", "year": 1995, "month": 8, "day": 20, "hour": 3, "minute": 5, "leapMonth": false},
+  "chart_lunar_leap_2001.json": {"calendar": "lunar", "gender": "female", "year": 2001, "month": 4, "day": 20, "hour": 14, "minute": 0, "leapMonth": true},
+  "chart_female_1984_h00.json": {"calendar": "solar", "gender": "female", "year": 1984, "month": 2, "day": 2, "hour": 0, "minute": 15, "leapMonth": false},
+  "chart_male_2000_h22.json": {"calendar": "solar", "gender": "male", "year": 2000, "month": 1, "day": 1, "hour": 22, "minute": 59, "leapMonth": false},
+  "chart_female_1975.json": {"calendar": "solar", "gender": "female", "year": 1975, "month": 12, "day": 31, "hour": 12, "minute": 0, "leapMonth": false}
+ },
+ "errors": [
+  {"request": {"calendar": "solar", "gender": "male", "year": 1990, "month": 2, "day": 31, "hour": 23, "minute": 30, "leapMonth": false}, "status": 422, "body": {"error": "Ngày dương lịch không tồn tại."}}
+ ]
+}

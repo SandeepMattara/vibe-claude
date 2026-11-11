@@ -1,0 +1,84 @@
+{
+  "sources": [
+    "https://locdaunam.com/tet-2027",
+    "https://locdaunam.com/tin-tuc/lich-nghi-le-2026"
+  ],
+  "note": "Chỉ gồm các mốc có trên web; app tự quy đổi cho từng năm.",
+  "items": [
+    {
+      "name": "Ông Công, Ông Táo",
+      "lunar": {
+        "day": 23,
+        "month": 12
+      }
+    },
+    {
+      "name": "Giao thừa",
+      "lunar": {
+        "day": 29,
+        "month": 12
+      },
+      "lastDayOfYear": true
+    },
+    {
+      "name": "Mùng 1 Tết",
+      "lunar": {
+        "day": 1,
+        "month": 1
+      }
+    },
+    {
+      "name": "Mùng 2 Tết",
+      "lunar": {
+        "day": 2,
+        "month": 1
+      }
+    },
+    {
+      "name": "Mùng 3 Tết",
+      "lunar": {
+        "day": 3,
+        "month": 1
+      }
+    },
+    {
+      "name": "Rằm tháng Giêng",
+      "lunar": {
+        "day": 15,
+        "month": 1
+      }
+    },
+    {
+      "name": "Giỗ Tổ Hùng Vương",
+      "official": true,
+      "lunar": {
+        "day": 10,
+        "month": 3
+      }
+    },
+    {
+      "name": "Ngày Chiến thắng",
+      "official": true,
+      "solar": {
+        "day": 30,
+        "month": 4
+      }
+    },
+    {
+      "name": "Ngày Quốc tế Lao động",
+      "official": true,
+      "solar": {
+        "day": 1,
+        "month": 5
+      }
+    },
+    {
+      "name": "Quốc khánh",
+      "official": true,
+      "solar": {
+        "day": 2,
+        "month": 9
+      }
+    }
+  ]
+}

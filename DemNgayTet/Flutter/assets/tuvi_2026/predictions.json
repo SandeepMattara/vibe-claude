@@ -1,0 +1,509 @@
+{
+  "meta": {
+    "_readme": "Nội dung luận giải Tử vi Bính Ngọ 2026 chạy hoàn toàn trên máy (không gọi máy chủ). Chủ app sửa trực tiếp file này. Biến dùng được trong mọi đoạn văn: {name} tên người xem, {canChi} can chi năm sinh, {chi} con giáp, {age} tuổi âm, {napAm} nạp âm năm sinh, {element} ngũ hành nạp âm, {star} sao chiếu mệnh. Trong ageBands: careerOnly/loveOnly = true nghĩa là ở nhóm tuổi đó chỉ dùng đoạn của nhóm tuổi (bỏ đoạn chuyện đi làm, lứa đôi của con giáp vì không hợp tuổi). Bộ ghép nằm ở lib/features/tuvi_2026/logic/tuvi_2026_composer.dart.",
+    "year": 2026,
+    "yearCanChi": "Bính Ngọ",
+    "yearNapAm": "Thiên Hà Thủy",
+    "yearElement": "Thủy",
+    "disclaimer": "Luận giải được soạn theo quan niệm dân gian về can chi, ngũ hành, chỉ dùng cho giải trí và suy ngẫm; không thay thế lời khuyên y tế, tài chính hay pháp lý."
+  },
+
+  "napAm": [
+    { "name": "Hải Trung Kim", "element": "Kim" },
+    { "name": "Lư Trung Hỏa", "element": "Hỏa" },
+    { "name": "Đại Lâm Mộc", "element": "Mộc" },
+    { "name": "Lộ Bàng Thổ", "element": "Thổ" },
+    { "name": "Kiếm Phong Kim", "element": "Kim" },
+    { "name": "Sơn Đầu Hỏa", "element": "Hỏa" },
+    { "name": "Giản Hạ Thủy", "element": "Thủy" },
+    { "name": "Thành Đầu Thổ", "element": "Thổ" },
+    { "name": "Bạch Lạp Kim", "element": "Kim" },
+    { "name": "Dương Liễu Mộc", "element": "Mộc" },
+    { "name": "Tuyền Trung Thủy", "element": "Thủy" },
+    { "name": "Ốc Thượng Thổ", "element": "Thổ" },
+    { "name": "Tích Lịch Hỏa", "element": "Hỏa" },
+    { "name": "Tùng Bách Mộc", "element": "Mộc" },
+    { "name": "Trường Lưu Thủy", "element": "Thủy" },
+    { "name": "Sa Trung Kim", "element": "Kim" },
+    { "name": "Sơn Hạ Hỏa", "element": "Hỏa" },
+    { "name": "Bình Địa Mộc", "element": "Mộc" },
+    { "name": "Bích Thượng Thổ", "element": "Thổ" },
+    { "name": "Kim Bạch Kim", "element": "Kim" },
+    { "name": "Phú Đăng Hỏa", "element": "Hỏa" },
+    { "name": "Thiên Hà Thủy", "element": "Thủy" },
+    { "name": "Đại Trạch Thổ", "element": "Thổ" },
+    { "name": "Thoa Xuyến Kim", "element": "Kim" },
+    { "name": "Tang Đố Mộc", "element": "Mộc" },
+    { "name": "Đại Khê Thủy", "element": "Thủy" },
+    { "name": "Sa Trung Thổ", "element": "Thổ" },
+    { "name": "Thiên Thượng Hỏa", "element": "Hỏa" },
+    { "name": "Thạch Lựu Mộc", "element": "Mộc" },
+    { "name": "Đại Hải Thủy", "element": "Thủy" }
+  ],
+
+  "elementRelations": {
+    "tyHoa": {
+      "delta": 0,
+      "general": "Xét ngũ hành nạp âm, {name} mang mệnh {napAm}, cùng hành Thủy với Thiên Hà Thủy của năm Bính Ngọ. Hai dòng nước gặp nhau gọi là tỷ hòa: năm không nâng bổng mà cũng không ghìm chân, mọi việc thuận theo sức mình bỏ ra, được bạn bè đồng trang lứa giúp đỡ nhiều hơn là trông vào vận may.",
+      "career": "Mệnh Thủy gặp năm Thủy, sự hanh thông đến từ việc hợp sức. Những dự án làm chung, góp vốn với người cùng chí hướng dễ trôi chảy hơn là một mình một ngựa; chỉ cần sổ sách rõ ràng ngay từ đầu để tình thân không vướng chuyện tiền bạc."
+    },
+    "duocSinh": {
+      "delta": 1,
+      "general": "Xét ngũ hành nạp âm, {name} mang mệnh {napAm} thuộc hành Mộc, được Thiên Hà Thủy của năm Bính Ngọ tương sinh như mưa trời tưới xuống cây. Đây là điểm cộng đáng quý: gặp việc khó thường có người chỉ lối, điều tưởng bế tắc rồi cũng tìm ra cửa mở, nên lời luận giải năm nay được nâng thêm một bậc may mắn.",
+      "career": "Được hành năm sinh trợ, đây là năm hợp để học thêm một nghề, nhận thêm vai trò mới hoặc gieo một dự định dài hơi. Quý nhân thường là người lớn tuổi hơn, vì vậy đừng ngại hỏi ý kiến bậc đi trước trước khi quyết việc lớn."
+    },
+    "sinhXuat": {
+      "delta": 0,
+      "general": "Xét ngũ hành nạp âm, {name} mang mệnh {napAm} thuộc hành Kim, mà Kim lại sinh Thủy của năm Bính Ngọ. Thế sinh xuất nghĩa là mình phải cho đi trước: công sức bỏ ra nhiều, thành quả đến chậm hơn mong đợi nhưng bền, và người khác sẽ ghi nhận sự tận tâm ấy.",
+      "career": "Mệnh Kim sinh cho năm Thủy nên dễ hao sức vì ôm việc và cả nể. Hãy học cách từ chối những lời nhờ vả không tên, giữ một khoản dự phòng cho riêng mình và ưu tiên việc tạo ra giá trị lâu dài thay vì chạy theo mọi cơ hội."
+    },
+    "biKhac": {
+      "delta": -1,
+      "general": "Xét ngũ hành nạp âm, {name} mang mệnh {napAm} thuộc hành Hỏa, gặp Thiên Hà Thủy của năm Bính Ngọ là thế nước trời dội xuống lửa. Bị hành năm khắc nên mọi việc cần chậm lại một nhịp, tránh nóng vội tranh hơn thua; lời luận giải vì thế trừ đi một bậc may mắn để nhắc bạn giữ mình.",
+      "career": "Năm khắc mệnh thì nên thủ hơn công: hạn chế vay mượn, đứng tên hộ hay bảo lãnh cho người khác, giấy tờ hợp đồng cần đọc kỹ từng điều khoản. Làm chắc từng việc nhỏ, đến nửa cuối năm áp lực sẽ nhẹ dần."
+    },
+    "khacXuat": {
+      "delta": 0,
+      "general": "Xét ngũ hành nạp âm, {name} mang mệnh {napAm} thuộc hành Thổ, mà Thổ khắc được Thủy của năm Bính Ngọ như đê ngăn dòng nước. Thế khắc xuất cho bạn sự chủ động: muốn gì phải tự tay làm lấy, tuy vất vả nhưng làm chủ được tình hình chứ không bị cuốn đi.",
+      "career": "Mệnh Thổ chế ngự được hành năm nên hợp với việc đứng ra tổ chức, sắp xếp, quản lý. Điều cần tránh là ôm đồm và cứng nhắc; biết giao việc và lắng nghe thì công sức bỏ ra mới thành quả ngọt."
+    }
+  },
+
+  "cuuDieu": {
+    "_readme": "Sao chiếu mệnh (Cửu Diệu) tra theo tuổi âm chia 9 lấy số dư (0..8), nam nữ khác nhau. Chỉ áp dụng từ 10 tuổi âm.",
+    "minAge": 10,
+    "male": ["Mộc Đức", "La Hầu", "Thổ Tú", "Thủy Diệu", "Thái Bạch", "Thái Dương", "Vân Hớn", "Kế Đô", "Thái Âm"],
+    "female": ["Thủy Diệu", "Kế Đô", "Vân Hớn", "Mộc Đức", "Thái Âm", "Thổ Tú", "La Hầu", "Thái Dương", "Thái Bạch"],
+    "stars": {
+      "Thái Dương": "Năm {age} tuổi âm, {name} được sao Thái Dương chiếu mệnh — cát tinh chủ về công danh, đi xa gặp lộc, làm ăn có người nâng đỡ. Nên mạnh dạn nhận việc mới trong nửa đầu năm.",
+      "Thái Âm": "Năm {age} tuổi âm, {name} được sao Thái Âm chiếu mệnh — cát tinh chủ về tiền bạc, nhà cửa và sự êm ấm. Những việc liên quan đến đất đai, tích lũy, vun vén gia đình dễ có kết quả tốt.",
+      "Mộc Đức": "Năm {age} tuổi âm, {name} được sao Mộc Đức chiếu mệnh — phúc tinh hiền hòa, chủ về hỷ sự, sức khỏe và các mối quan hệ. Việc cưới hỏi, sinh con, kết giao bạn mới đều thuận.",
+      "Thủy Diệu": "Năm {age} tuổi âm, {name} gặp sao Thủy Diệu chiếu mệnh — sao tốt về tài lộc và đi lại, nhưng dặn giữ lời ăn tiếng nói và cẩn thận khi đi sông nước.",
+      "Thổ Tú": "Năm {age} tuổi âm, {name} gặp sao Thổ Tú chiếu mệnh — sao trung tính, dễ sinh chuyện thị phi, lời qua tiếng lại. Ít bàn chuyện người, việc nhà đóng cửa bảo nhau thì mọi sự yên.",
+      "Vân Hớn": "Năm {age} tuổi âm, {name} gặp sao Vân Hớn chiếu mệnh — sao thuộc Hỏa, dễ nóng nảy, vướng tranh cãi hay giấy tờ. Giữ bình tĩnh khi nói năng và cẩn thận bếp núc, điện đóm.",
+      "Thái Bạch": "Năm {age} tuổi âm, {name} gặp sao Thái Bạch chiếu mệnh — dân gian có câu \"Thái Bạch quét sạch cửa nhà\", nhắc chuyện hao tán tiền của. Hạn chế đầu tư lớn, cho vay, mua sắm theo cảm hứng; tiền vào nên cất một phần ngay.",
+      "La Hầu": "Năm {age} tuổi âm, {name} gặp sao La Hầu chiếu mệnh — hung tinh chủ về thị phi, phiền muộn, nhất là trong tháng Giêng và tháng Bảy âm lịch. Tránh tranh chấp, kiện tụng; việc gì cũng nên nhường một bước.",
+      "Kế Đô": "Năm {age} tuổi âm, {name} gặp sao Kế Đô chiếu mệnh — hung tinh chủ về buồn phiền, chuyện gia đạo, nặng hơn vào tháng Ba và tháng Chín âm lịch. Bù lại, đi làm ăn xa thường có lộc. Giữ tâm thiện lành, năng thăm hỏi người thân."
+    }
+  },
+
+  "kimLau": {
+    "_readme": "Tuổi âm chia 9 dư 1, 3, 6, 8 là phạm Kim Lâu. Chỉ nhắc với người từ minAge tuổi.",
+    "minAge": 18,
+    "remainders": [1, 3, 6, 8],
+    "text": "Theo cách tính dân gian, {age} tuổi âm phạm tuổi Kim Lâu. Nếu dự định cưới hỏi, làm nhà hay sửa nhà lớn trong năm, ông bà xưa thường khuyên chọn ngày kỹ, mượn tuổi hoặc lùi sang năm sau cho yên lòng."
+  },
+
+  "ageMilestones": [
+    {
+      "ages": [49, 53],
+      "text": "Dân gian có câu \"bốn chín chưa qua, năm ba đã tới\": {age} tuổi âm được xem là một ngưỡng hạn tuổi. Không cần lo lắng quá, chỉ nên đi khám sức khỏe tổng quát, tránh việc mạo hiểm và giữ nếp sinh hoạt điều độ."
+    },
+    {
+      "ages": [37],
+      "text": "Tuổi 37 âm thường được nhắc là năm bản lề của đời người, dễ có thay đổi về công việc hoặc nơi ở. Thay đổi nào cũng nên bàn kỹ với người thân trước khi quyết."
+    },
+    {
+      "ages": [60, 61],
+      "text": "Tròn một vòng hoa giáp là dịp đáng mừng. Đây là lúc nên sống chậm lại, giao bớt việc cho con cháu và dành thời gian chăm sóc sức khỏe của chính mình."
+    }
+  ],
+
+  "tamTai": {
+    "_readme": "Nhóm tuổi Hợi – Mão – Mùi gặp hạn Tam Tai trong ba năm Tỵ – Ngọ – Mùi; 2026 là năm giữa.",
+    "zodiacs": ["Hợi", "Mão", "Mùi"],
+    "text": "Một điều cần nhớ: tuổi {chi} đang ở năm giữa của hạn Tam Tai (Tỵ – Ngọ – Mùi). Người xưa khuyên trong những năm này không nên khởi sự việc quá lớn như xây nhà, hùn hạp vốn lớn; việc đang làm dở thì cứ bền bỉ làm tiếp."
+  },
+
+  "ageBands": [
+    {
+      "maxAge": 17,
+      "label": "tuổi học trò",
+      "careerOnly": true,
+      "loveOnly": true,
+      "career": "Ở tuổi học trò, \"sự nghiệp\" của {name} chính là việc học. Năm nay hợp để rèn một thói quen tốt — đọc sách mỗi ngày, học ngoại ngữ, theo một môn năng khiếu — hơn là chạy theo thành tích. Nghe lời thầy cô, cha mẹ nhưng cũng nên mạnh dạn nói lên điều mình thích.",
+      "love": {
+        "male": "Chuyện tình cảm ở tuổi này là tình thân và tình bạn. Một cậu bé biết phụ giúp việc nhà, biết nhường nhịn bạn bè sẽ được mọi người quý mến, đó chính là cái lộc của năm.",
+        "female": "Chuyện tình cảm ở tuổi này là tình thân và tình bạn. Hãy chọn bạn mà chơi, chia sẻ với mẹ hoặc người lớn tin cậy mỗi khi có chuyện khó nói, đó chính là chỗ dựa tốt nhất của năm."
+      },
+      "health": "Cơ thể đang tuổi lớn, cần ngủ đủ giấc, ăn đủ bữa, bớt thời gian cầm điện thoại và vận động ngoài trời nhiều hơn. Chú ý an toàn khi đi xe đạp, bơi lội."
+    },
+    {
+      "maxAge": 25,
+      "label": "tuổi lập thân",
+      "career": "Ở độ tuổi lập thân, {name} đừng quá sốt ruột khi so mình với bạn bè. Năm nay nên chọn nơi học được nhiều thay vì nơi trả cao nhất, chịu khó làm việc khó để có vốn nghề; nền tảng dựng vững thì vài năm tới tự khắc bật lên.",
+      "love": {
+        "male": "Với nam giới ở tuổi này, tình yêu nhiều cảm xúc nhưng dễ thiếu kiên nhẫn. Chân thành, giữ lời hứa và đừng vì sĩ diện mà nói lời làm đau người mình thương.",
+        "female": "Với nữ giới ở tuổi này, có thể có nhiều người để ý, song nên quan sát cách người ấy đối xử với gia đình và bạn bè trước khi trao trọn niềm tin. Đừng vội vì áp lực \"đến tuổi\"."
+      },
+      "health": "Sức trẻ dồi dào nhưng dễ bị bào mòn bởi thức khuya, bỏ bữa và đồ uống có đường. Giữ một môn thể thao đều đặn và hạn chế rượu bia trong các cuộc vui."
+    },
+    {
+      "maxAge": 35,
+      "label": "tuổi lập nghiệp",
+      "career": "Đây là quãng tuổi lập nghiệp, {name} đã có kinh nghiệm và bắt đầu được tin giao việc lớn. Năm nay nên xác định rõ một mũi nhọn để dồn sức, đồng thời xây một khoản tích lũy đều đặn hàng tháng thay vì trông chờ một lần trúng lớn.",
+      "love": {
+        "male": "Nam giới ở tuổi này thường gánh áp lực trụ cột. Đừng mang mệt mỏi công việc về nhà trút lên người thân; một bữa cơm đủ mặt mỗi tuần quý hơn nhiều món quà đắt tiền. Người còn độc thân có duyên gặp gỡ qua công việc.",
+        "female": "Nữ giới ở tuổi này dễ bị giằng co giữa công việc, con nhỏ và nhà chồng. Hãy cho phép mình được nhờ giúp đỡ và nói rõ mong muốn với bạn đời. Người còn độc thân nên mở lòng với những mối quen do người thân giới thiệu."
+      },
+      "health": "Áp lực cơm áo dễ gây đau dạ dày, mất ngủ, đau vai gáy. Nên khám sức khỏe định kỳ mỗi năm một lần và tập cho mình thói quen nghỉ ngơi đúng giờ."
+    },
+    {
+      "maxAge": 50,
+      "label": "tuổi chín chắn",
+      "career": "Ở độ tuổi chín chắn, {name} có vị thế và uy tín riêng. Năm nay hợp để củng cố những gì đang có, đào tạo người kế cận và rà lại các khoản đầu tư; không nên mạo hiểm toàn bộ vốn liếng vào một lĩnh vực mình chưa hiểu rõ.",
+      "love": {
+        "male": "Nam giới ở tuổi này nên dành thời gian lắng nghe vợ con nhiều hơn; con cái đang tuổi lớn rất cần cha làm bạn. Tránh những cuộc vui quá chén dễ sinh điều tiếng không đáng có.",
+        "female": "Nữ giới ở tuổi này là người giữ lửa cho cả nhà nhưng hay quên chăm sóc chính mình. Hãy giữ cho mình một niềm vui riêng; khi người vợ, người mẹ vui thì gia đạo tự khắc yên ấm."
+      },
+      "health": "Tuổi này cần để ý huyết áp, mỡ máu, đường huyết và xương khớp. Giảm đồ mặn, đồ chiên rán; đi bộ hoặc đạp xe ba mươi phút mỗi ngày là liều thuốc rẻ mà hiệu nghiệm."
+    },
+    {
+      "maxAge": 65,
+      "label": "tuổi tri thiên mệnh",
+      "career": "Đã qua tuổi tri thiên mệnh, {name} nên lấy chữ \"an\" làm đầu. Công việc năm nay thiên về giữ gìn, cố vấn, truyền nghề cho lớp sau; tiền bạc nên để ở kênh an toàn, tránh nghe lời rủ rê lợi nhuận cao.",
+      "love": {
+        "male": "Với nam giới, đây là lúc tình nghĩa vợ chồng sâu đậm nhất. Cùng bà nhà đi thăm họ hàng, về quê, đi lễ đầu năm là niềm vui giản dị mà quý. Với con cháu, nói ít mà làm gương nhiều.",
+        "female": "Với nữ giới, niềm vui năm nay đến từ con cháu sum vầy. Bớt lo toan thay con, hãy để các con tự quyết việc của chúng; mình giữ vai người lắng nghe thì trong nhà luôn êm ấm."
+      },
+      "health": "Chú ý tim mạch, huyết áp, giấc ngủ và các khớp gối, cột sống. Khám định kỳ sáu tháng một lần, uống thuốc đều theo chỉ dẫn và giữ thói quen tập dưỡng sinh buổi sớm."
+    },
+    {
+      "maxAge": 200,
+      "label": "tuổi an hưởng",
+      "careerOnly": true,
+      "career": "Ở tuổi an hưởng, \"công danh\" của {name} là phúc đức để lại cho con cháu. Năm nay không cần bận tâm chuyện làm ăn; nếu còn sức, việc trồng cây, viết lách, kể chuyện xưa cho cháu nghe đều là những việc đáng làm.",
+      "love": {
+        "male": "Niềm vui tuổi già của cụ ông là bạn đời, bạn trà và tiếng cười con trẻ. Giữ tinh thần thoải mái, bỏ qua những điều không vừa ý thì nhà nào cũng thành tổ ấm.",
+        "female": "Niềm vui tuổi già của cụ bà là con cháu quây quần. Một lời hỏi han, một món ăn quen tay nấu cũng đủ gắn kết cả nhà; đừng ngại nói với con cháu khi mình cần giúp đỡ."
+      },
+      "health": "Sức khỏe là vốn quý nhất lúc này. Ăn chín uống sôi, giữ ấm khi trở trời, đi lại chậm rãi để phòng té ngã, và đừng ngần ngại báo cho con cháu khi thấy trong người khác lạ."
+    }
+  ],
+
+  "zodiacs": {
+    "Tý": {
+      "relation": "Lục xung Tý – Ngọ (xung Thái Tuế)",
+      "stars": 2,
+      "lead": "Năm Bính Ngọ 2026, tuổi {canChi} gặp thế Tý – Ngọ tương xung, vận trình nhiều xê dịch; lấy tĩnh chế động, giữ tâm an thì trong biến có cơ.",
+      "general": [
+        "Tý thuộc Thủy, Ngọ thuộc Hỏa, đứng đối nhau trên vòng mười hai con giáp nên năm nay {name} phạm xung Thái Tuế. Chữ \"xung\" trong quan niệm xưa không hẳn là xấu, mà là động: dễ đổi việc, đổi chỗ ở, đi xa, hoặc những mối quan hệ cũ được sắp xếp lại.",
+        "Điều nên làm là chủ động chọn sự thay đổi của mình — học thêm, chuyển hướng có tính toán, sửa sang nhà cửa — thay vì ngồi chờ biến động tìm đến. Việc lớn nên có phương án dự phòng và đừng quyết khi đang nóng giận."
+      ],
+      "career": {
+        "common": [
+          "Công việc của tuổi Tý năm nay có nhiều lần \"đổi gió\": đổi sếp, đổi phòng ban, đổi đối tác hoặc chính bạn muốn tìm bến mới. Nếu chuyển việc, hãy cầm chắc nơi mới trong tay rồi mới rời nơi cũ; tránh bỏ ngang vì một phút tự ái.",
+          "Về tài lộc, tiền vào không ít nhưng khó giữ vì nhiều khoản chi bất ngờ cho xe cộ, nhà cửa, hiếu hỷ. Không nên cho vay lớn, không chơi hụi họ, không đầu tư theo tin đồn. Ba tháng cuối năm âm lịch là lúc tài chính dễ thở hơn."
+        ],
+        "male": "Nam tuổi Tý nên tránh tranh cãi tay đôi với cấp trên và cẩn trọng khi ký giấy tờ đứng tên chung; việc đi công tác xa lại thường mang về cơ hội tốt.",
+        "female": "Nữ tuổi Tý khéo thu vén nên vẫn giữ được ngân quỹ gia đình; chỉ cần tránh mua sắm để giải tỏa căng thẳng và đừng cả nể bảo lãnh cho người quen."
+      },
+      "love": {
+        "common": "Năm xung thì chuyện tình cảm cũng dễ \"nổi sóng\" vì những điều rất nhỏ: một câu nói lúc mệt, một lần quên hẹn. Người có đôi nên chọn lúc cả hai bình tĩnh mới bàn chuyện quan trọng. Người độc thân có thể gặp một mối duyên đến nhanh; hãy để thời gian trả lời thay vì vội vàng gắn bó.",
+        "male": "Nam tuổi Tý cần bớt cái tôi, nhường lời khi bạn đời đang nóng; sự im lặng đúng lúc năm nay quý hơn nhiều lời giải thích.",
+        "female": "Nữ tuổi Tý nhạy cảm, dễ suy diễn khi người kia bận rộn. Hãy hỏi thẳng thay vì đoán, và giữ cho mình những khoảng vui riêng."
+      },
+      "health": [
+        "Thủy – Hỏa giao tranh nên cần lưu ý tim mạch, huyết áp, thận và giấc ngủ; đầu óc căng thẳng dễ sinh mất ngủ, đau đầu. Uống đủ nước, bớt cà phê và rượu bia.",
+        "Năm động nên đi lại cần cẩn thận: không lái xe khi mệt hay đã uống rượu, kiểm tra xe trước những chuyến đi xa, nhất là vào tháng Năm và tháng Mười Một âm lịch."
+      ]
+    },
+
+    "Sửu": {
+      "relation": "Lục hại Sửu – Ngọ (hại Thái Tuế)",
+      "stars": 2,
+      "lead": "Năm Bính Ngọ 2026, tuổi {canChi} gặp thế Sửu – Ngọ tương hại, công sức bỏ nhiều mà dễ bị hiểu lầm; lấy nhẫn nại và sự rõ ràng làm gốc ắt qua.",
+      "general": [
+        "Trong sáu cặp lục hại, Sửu và Ngọ là cặp \"quan quỷ tương hại\": làm nhiều nhưng dễ bị người khác nhận công, nói thẳng lại dễ mất lòng. Năm nay {name} vì thế nên chú ý chuyện tiểu nhân, thị phi nơi đông người.",
+        "Bù lại, Ngọ Hỏa sinh cho Sửu Thổ, nghĩa là trong cái khó vẫn có nguồn nuôi dưỡng. Chỉ cần giữ đúng bản tính cần mẫn, chắc chắn của tuổi Sửu, việc gì cũng có giấy trắng mực đen, thì cuối năm nhìn lại vẫn thấy mình tiến lên."
+      ],
+      "career": {
+        "common": [
+          "Công việc năm nay đòi hỏi tuổi Sửu kiên nhẫn hơn thường lệ. Kế hoạch có thể bị chậm vì chờ người khác, lời hứa hợp tác chưa chắc thành. Hãy ghi lại mọi thỏa thuận bằng văn bản, báo cáo công việc đều đặn để công sức của mình được nhìn thấy.",
+          "Tài lộc ở mức đủ dùng, đến từ lương và nghề chính nhiều hơn là lộc bất ngờ. Không nên hùn vốn với người mới quen, cẩn thận các lời mời \"lãi cao, an toàn tuyệt đối\". Tích tiểu thành đại vẫn là cách hợp với tuổi Sửu nhất."
+        ],
+        "male": "Nam tuổi Sửu nên tránh bàn chuyện nội bộ ở quán xá, bớt nhận lời giúp khi chưa rõ đầu đuôi; làm chậm mà chắc sẽ được cấp trên tin dùng lâu dài.",
+        "female": "Nữ tuổi Sửu chịu thương chịu khó nhưng dễ ôm hết việc về mình. Biết chia việc và nói rõ giới hạn, bạn sẽ đỡ mệt mà vẫn được ghi nhận."
+      },
+      "love": {
+        "common": "Chuyện tình cảm năm nay dễ có những hờn giận âm ỉ do ít nói ra điều mình nghĩ. Người có gia đình nên tránh để họ hàng, bạn bè chen vào chuyện riêng của hai vợ chồng. Người độc thân có duyên với người quen lâu năm hơn là người mới gặp.",
+        "male": "Nam tuổi Sửu thương bằng hành động nhưng ít lời; năm nay hãy tập nói ra một câu quan tâm, người bên cạnh đang cần nghe điều đó.",
+        "female": "Nữ tuổi Sửu hay giữ nỗi buồn trong lòng. Chia sẻ sớm khi thấy chạnh lòng sẽ tránh được những trận cãi vã tích tụ lâu ngày."
+      },
+      "health": [
+        "Chú ý dạ dày, đường ruột và huyết áp; ăn đúng bữa, bớt đồ cay nóng và đồ để lâu. Làm việc nặng hay ngồi lâu nên giữ gìn cột sống, vai gáy.",
+        "Tinh thần dễ nặng nề vì ôm chuyện trong lòng. Mỗi tuần dành một buổi cho việc mình thích — làm vườn, đi bộ, gặp bạn cũ — là cách giải hạn nhẹ nhàng nhất."
+      ]
+    },
+
+    "Dần": {
+      "relation": "Tam hợp Dần – Ngọ – Tuất",
+      "stars": 5,
+      "lead": "Năm Bính Ngọ 2026, tuổi {canChi} nằm trong tam hợp Dần – Ngọ – Tuất, được Thái Tuế nâng đỡ; thời cơ rộng mở, dám nghĩ dám làm ắt gặt quả ngọt.",
+      "general": [
+        "Dần Mộc sinh Ngọ Hỏa, lại cùng một cục tam hợp, nên năm nay {name} như hổ gặp gió: sinh lực dồi dào, ý tưởng nhiều, đi đâu cũng dễ gặp người hợp cạ. Đây là một trong những năm sáng nhất của vòng mười hai năm đối với tuổi Dần.",
+        "Tuy vậy, Mộc sinh Hỏa cũng là thế cho đi nhiều sức. Vận tốt nên dùng để làm việc lớn và bền, đừng tiêu vào những cuộc vui hay sự tự mãn. Càng thuận càng nên khiêm tốn."
+      ],
+      "career": {
+        "common": [
+          "Sự nghiệp của tuổi Dần năm nay có nhiều cửa mở: thăng chức, mở rộng kinh doanh, bắt đầu dự án ấp ủ đã lâu đều hợp thời. Quý nhân thường là người tuổi Ngọ, tuổi Tuất hoặc bạn bè lâu năm sẵn lòng chung sức.",
+          "Tài lộc khá vượng, cả lộc chính lẫn lộc phụ. Hãy nhân lúc thuận mà trả bớt nợ cũ, để dành một phần và đầu tư vào tay nghề. Chỉ cần tránh mở rộng quá nhanh vượt sức quản lý của mình."
+        ],
+        "male": "Nam tuổi Dần hợp với vai trò dẫn dắt trong năm nay; mạnh dạn đề xuất, nhưng nhớ lắng nghe cộng sự để không thành độc đoán.",
+        "female": "Nữ tuổi Dần có năm tỏa sáng về năng lực; đừng ngại nhận vị trí cao hơn hay tự đứng ra kinh doanh, chỉ cần cân đối thời gian cho gia đình."
+      },
+      "love": {
+        "common": "Tình duyên hanh thông. Người độc thân dễ gặp ý trung nhân qua bạn bè, hội nhóm, những chuyến đi; người đang yêu có thể tính chuyện trăm năm. Gia đạo có tin vui về nhà cửa hoặc thêm thành viên.",
+        "male": "Nam tuổi Dần nhiều sức hút trong năm, càng cần rạch ròi trong các mối quan hệ xã giao để người thương yên lòng.",
+        "female": "Nữ tuổi Dần độc lập, mạnh mẽ; năm nay thử mềm mỏng một chút, cho người kia cơ hội được chăm sóc mình, tình cảm sẽ thêm khăng khít."
+      },
+      "health": [
+        "Sức khỏe nhìn chung tốt, tinh thần phấn chấn. Điều cần giữ là đừng ỷ sức: làm việc quá giờ, thức khuya kéo dài dễ ảnh hưởng gan, mắt và hệ thần kinh.",
+        "Hỏa vượng nên chú ý nóng trong, huyết áp; ăn nhiều rau xanh, uống đủ nước và giữ đều một môn vận động. Đi đường nên bớt vội."
+      ]
+    },
+
+    "Mão": {
+      "relation": "Tương phá Ngọ – Mão (phá Thái Tuế)",
+      "stars": 3,
+      "lead": "Năm Bính Ngọ 2026, tuổi {canChi} gặp thế Ngọ – Mão tương phá, việc đang êm dễ nảy trục trặc nhỏ; mềm mỏng, chu đáo thì vẫn giữ được bình ổn.",
+      "general": [
+        "Mão và Ngọ nằm trong cặp tương phá: mức ảnh hưởng nhẹ hơn xung hay hại, chủ yếu là những đổ vỡ nho nhỏ — lỡ hẹn, sai sót giấy tờ, kế hoạch phải làm lại. Mão Mộc sinh Ngọ Hỏa nên {name} cũng là người phải bỏ công nhiều hơn trong các mối hợp tác.",
+        "Điểm sáng là thế Mộc sinh Hỏa — người xưa gọi \"Mộc Hỏa thông minh\": tài năng, ý tưởng và sự khéo léo của tuổi Mão dễ được nhìn thấy, nhân duyên xã giao rộng mở. Khéo dùng thì thành quý nhân, vụng dùng thì thành thị phi."
+      ],
+      "career": {
+        "common": [
+          "Công việc của tuổi Mão không có biến cố lớn nhưng hay vướng tiểu tiết: hợp đồng cần sửa, đối tác thay đổi ý kiến, đồng nghiệp hiểu sai ý. Hãy kiểm tra kỹ trước khi gửi đi và xác nhận lại bằng văn bản những điều đã thống nhất.",
+          "Tài lộc ở mức trung bình khá, thu nhập thêm đến từ các mối quan hệ và nghề tay trái liên quan đến giao tiếp, thẩm mỹ, sáng tạo. Tránh đứng ra vay hộ hoặc ký thay cho người khác."
+        ],
+        "male": "Nam tuổi Mão nên giữ chữ tín trong từng lời hứa nhỏ; một lần sai hẹn năm nay dễ bị nhớ lâu hơn bình thường.",
+        "female": "Nữ tuổi Mão khéo ăn nói, được lòng khách hàng và đồng nghiệp; chỉ cần tránh xa những câu chuyện bàn tán sau lưng."
+      },
+      "love": {
+        "common": "Nhân duyên rộng mở nên tuổi Mão được nhiều người quý mến. Người độc thân có nhiều lựa chọn; hãy chọn bằng sự tỉnh táo, đừng chỉ bằng cảm xúc. Người đã có đôi cần giữ khoảng cách đúng mực với các mối quan hệ ngoài luồng để tránh hiểu lầm.",
+        "male": "Nam tuổi Mão nên minh bạch chuyện tin nhắn, giao tế; sự rõ ràng là món quà tốt nhất dành cho người bạn đời năm nay.",
+        "female": "Nữ tuổi Mão duyên dáng, dễ có người theo đuổi; biết từ chối dứt khoát những lời mời không phù hợp sẽ giữ được sự bình yên."
+      },
+      "health": [
+        "Chú ý gan, mật, hệ thần kinh và giấc ngủ. Tuổi Mão hay nghĩ nhiều, dễ lo âu vì chuyện nhỏ; tập hít thở, thiền hoặc đi bộ buổi tối sẽ giúp nhẹ đầu.",
+        "Cẩn thận các va quệt nhỏ ở tay chân khi làm bếp, chơi thể thao; đồ vật trong nhà dễ hỏng vặt, nên kiểm tra điện nước định kỳ."
+      ]
+    },
+
+    "Thìn": {
+      "relation": "Bình hòa (Hỏa sinh Thổ)",
+      "stars": 3,
+      "lead": "Năm Bính Ngọ 2026, tuổi {canChi} không xung không hợp với Thái Tuế, vận trình bình ổn; Ngọ Hỏa sinh Thìn Thổ, bền bỉ vun trồng sẽ có lộc.",
+      "general": [
+        "Thìn và Ngọ không nằm trong thế xung, hại hay hợp nào, nên năm nay của {name} là một năm \"sóng lặng\": ít biến cố bất ngờ, mọi việc phụ thuộc chủ yếu vào nỗ lực của chính mình.",
+        "Hỏa của năm sinh cho Thổ của tuổi Thìn, vì vậy càng chăm chỉ càng được bù đắp. Đây là thời gian tốt để củng cố nền móng — kiến thức, sức khỏe, các mối quan hệ — chuẩn bị cho những năm bứt phá sau."
+      ],
+      "career": {
+        "common": [
+          "Sự nghiệp tiến đều từng bước. Tuổi Thìn có thể chưa thấy bước nhảy vọt, nhưng uy tín tăng lên rõ rệt nhờ làm đến nơi đến chốn. Nửa cuối năm có cơ hội nhận thêm trách nhiệm hoặc một lời mời hợp tác đáng cân nhắc.",
+          "Tài lộc ổn định, thu chi cân đối. Hợp với việc tích lũy, mua sắm tài sản lâu dài sau khi đã tìm hiểu kỹ; không hợp với kiểu đầu tư lướt sóng."
+        ],
+        "male": "Nam tuổi Thìn nhiều hoài bão, năm nay nên kiên nhẫn với lộ trình đã chọn, tránh \"đứng núi này trông núi nọ\".",
+        "female": "Nữ tuổi Thìn giỏi tổ chức, được tin giao việc điều phối; đừng quá cầu toàn kẻo tự tạo áp lực cho mình và người quanh mình."
+      },
+      "love": {
+        "common": "Tình cảm êm đềm, ít sóng gió. Người có đôi nên chủ động làm mới bằng những chuyến đi ngắn, những bữa cơm tự nấu. Người độc thân cần bước ra khỏi nếp quen, tham gia thêm hoạt động mới thì duyên mới đến.",
+        "male": "Nam tuổi Thìn đôi khi mải việc mà quên những ngày kỷ niệm; một chút để tâm sẽ khiến người thương ấm lòng cả năm.",
+        "female": "Nữ tuổi Thìn có tiêu chuẩn cao; năm nay thử nhìn vào sự chân thành và trách nhiệm của người kia trước tiên."
+      },
+      "health": [
+        "Sức khỏe ổn, chỉ cần để ý dạ dày, tỳ vị và cân nặng. Ăn uống điều độ, bớt đồ ngọt và bữa khuya.",
+        "Ngồi nhiều dễ đau lưng, mỏi cổ; nên đứng dậy vận động sau mỗi giờ làm việc và duy trì đi bộ, bơi hoặc yoga."
+      ]
+    },
+
+    "Tỵ": {
+      "relation": "Tam hội phương Nam Tỵ – Ngọ – Mùi",
+      "stars": 4,
+      "lead": "Năm Bính Ngọ 2026, tuổi {canChi} cùng hành Hỏa với Thái Tuế, nằm trong tam hội Tỵ – Ngọ – Mùi; khí thế đang lên, biết tiết chế ắt thành công.",
+      "general": [
+        "Tỵ và Ngọ cùng thuộc Hỏa, đứng liền nhau ở phương Nam, nên năm nay {name} được tiếp thêm sức như lửa gặp lửa: tự tin hơn, quyết đoán hơn, có bạn đồng hành cùng chí hướng.",
+        "Sau năm tuổi Ất Tỵ 2025 nhiều thử thách, đây là lúc tuổi Tỵ gỡ dần những nút thắt cũ. Điều duy nhất cần dè chừng là Hỏa quá vượng sinh nóng nảy, hiếu thắng."
+      ],
+      "career": {
+        "common": [
+          "Công việc khởi sắc rõ từ mùa xuân. Những việc dang dở của năm trước có hướng giải quyết, năng lực của tuổi Tỵ được ghi nhận. Hợp tác với bạn bè, anh em cùng ngành mang lại kết quả tốt, miễn là phân chia quyền lợi rõ ràng.",
+          "Tài lộc đi lên theo công sức; có thể có thêm nguồn thu từ nghề phụ. Nên tránh các cuộc cạnh tranh hơn thua bằng tiền và các khoản chi phô trương."
+        ],
+        "male": "Nam tuổi Tỵ sắc sảo, năm nay hợp để bứt lên vị trí mới; chỉ cần tránh nói lời quá thẳng khiến đồng nghiệp tự ái.",
+        "female": "Nữ tuổi Tỵ tinh tế và có con mắt nhìn người; kinh doanh, tư vấn, làm đẹp, giáo dục đều là những mảng dễ gặt hái."
+      },
+      "love": {
+        "common": "Tình cảm ấm lên. Người độc thân có cơ hội gặp người hợp ý trong các buổi họp mặt bạn bè. Người có đôi tìm lại được tiếng nói chung sau giai đoạn căng thẳng; chỉ cần đừng để cái tôi và lời nói nóng làm tổn thương nhau.",
+        "male": "Nam tuổi Tỵ nên bớt kiểm soát, thêm tin tưởng; người bên cạnh cần được tôn trọng khoảng riêng.",
+        "female": "Nữ tuổi Tỵ sâu sắc nhưng hay để bụng; nói ra nhẹ nhàng điều mình không vui sẽ tốt hơn là im lặng rồi xa cách."
+      },
+      "health": [
+        "Hỏa vượng nên chú ý tim mạch, huyết áp, mắt và các chứng nóng trong, nhiệt miệng. Ngủ trước mười một giờ đêm, hạn chế đồ cay nóng, rượu bia.",
+        "Tinh thần hưng phấn dễ dẫn đến làm quá sức; hãy xen kẽ nghỉ ngơi và chọn các môn nhẹ nhàng như bơi, đi bộ để cân bằng."
+      ]
+    },
+
+    "Ngọ": {
+      "relation": "Năm tuổi – trực Thái Tuế, Ngọ – Ngọ tự hình",
+      "stars": 2,
+      "lead": "Năm Bính Ngọ 2026 là năm tuổi của {canChi}; \"Thái Tuế đương đầu tọa\", vận trình thăng trầm đan xen, giữ mình cẩn trọng thì hung hóa cát.",
+      "general": [
+        "Gặp lại con giáp của mình, {name} bước vào năm bản mệnh. Ông bà xưa nói \"Thái Tuế đương đầu tọa, vô hỷ tất hữu họa\" — ý là năm tuổi thường có biến động, nếu nhà có việc vui như cưới hỏi, sinh con, tân gia thì vận hạn nhẹ đi nhiều.",
+        "Ngọ gặp Ngọ còn là thế tự hình: khó khăn phần nhiều do chính mình tạo ra — nóng vội, cả tin, tự gây áp lực. Vì vậy chìa khóa của năm nay là chậm lại, nghĩ kỹ, và đối xử tử tế với chính mình."
+      ],
+      "career": {
+        "common": [
+          "Công việc của tuổi Ngọ có cả cơ hội lẫn thử thách. Bạn có thể được giao trọng trách mới nhưng đi kèm áp lực lớn. Không nên thay đổi nghề nghiệp đột ngột hay khởi sự kinh doanh lớn khi chưa chuẩn bị kỹ; nếu buộc phải đổi, hãy đi từng bước nhỏ.",
+          "Tài lộc lên xuống thất thường. Hạn chế cho vay, đầu tư mạo hiểm, cờ bạc may rủi. Tiền nên dùng vào việc chắc chắn: trả nợ, sửa nhà, học hành, bảo hiểm cho gia đình."
+        ],
+        "male": "Nam tuổi Ngọ tính thẳng và nóng, năm nay nên tránh va chạm lời nói với cấp trên, đối tác; lùi một bước không phải là thua.",
+        "female": "Nữ tuổi Ngọ tháo vát nhưng dễ quá sức vì việc gì cũng muốn tự tay làm. Biết nhờ cậy và ủy thác sẽ giúp bạn qua năm tuổi nhẹ nhàng."
+      },
+      "love": {
+        "common": "Tình cảm năm tuổi dễ có những phút \"cả giận mất khôn\". Người có đôi nên tránh nói lời chia tay lúc nóng; nếu đã đủ chín chắn, một đám cưới hay tin vui con cái lại là điều rất tốt để xung hỷ. Người độc thân đừng tự trách mình vì chưa có đôi — duyên đến khi lòng bình yên.",
+        "male": "Nam tuổi Ngọ nên dành thời gian cho gia đình nhiều hơn những cuộc vui bên ngoài; hậu phương vững là bùa hộ mệnh của năm.",
+        "female": "Nữ tuổi Ngọ giàu tình cảm nhưng dễ tủi thân; nói rõ điều mình cần thay vì chờ người kia tự hiểu."
+      },
+      "health": [
+        "Năm tuổi cần đặt sức khỏe lên hàng đầu. Chú ý tim mạch, huyết áp, mắt; nên khám tổng quát đầu năm và đừng bỏ qua những dấu hiệu mệt mỏi kéo dài.",
+        "Đi lại cẩn thận, không phóng nhanh vượt ẩu, hạn chế các trò mạo hiểm. Giữ nếp ngủ sớm, tập thể dục nhẹ nhàng và làm việc thiện để tâm an."
+      ]
+    },
+
+    "Mùi": {
+      "relation": "Lục hợp Ngọ – Mùi",
+      "stars": 4,
+      "lead": "Năm Bính Ngọ 2026, tuổi {canChi} lục hợp với Thái Tuế, đi đâu cũng có người thương kẻ giúp; nắm lấy nhân duyên, vững bước mà đi.",
+      "general": [
+        "Ngọ và Mùi là một cặp lục hợp — \"nhật nguyệt hợp\" — nên năm nay {name} được Thái Tuế che chở. Quý nhân xuất hiện đúng lúc, các mối quan hệ hài hòa, việc khó có người chung tay.",
+        "Ngọ Hỏa lại sinh Mùi Thổ, càng thêm phần được nuôi dưỡng. Đây là năm tốt để kết giao, hợp tác, hàn gắn những mối quan hệ từng sứt mẻ."
+      ],
+      "career": {
+        "common": [
+          "Công việc thuận lợi nhờ được lòng người. Tuổi Mùi dễ được cấp trên tin tưởng, đồng nghiệp ủng hộ, khách hàng giới thiệu thêm khách. Các việc cần sự phối hợp, thương lượng, ký kết hợp đồng đều hợp trong năm.",
+          "Tài lộc khá, đến đều chứ không ồ ạt. Có thể tính chuyện góp vốn với người đáng tin, nhưng quy mô nên vừa sức và có lối lui."
+        ],
+        "male": "Nam tuổi Mùi hiền hòa, năm nay nên mạnh dạn hơn khi nói về mong muốn thăng tiến, quyền lợi của mình — có người đang sẵn lòng nâng đỡ.",
+        "female": "Nữ tuổi Mùi khéo léo, chu đáo; các nghề chăm sóc, dịch vụ, giáo dục, buôn bán nhỏ đều có lộc. Nhớ giữ lại cho mình một quỹ riêng."
+      },
+      "love": {
+        "common": "Tình duyên là điểm sáng nhất. Người độc thân có nhiều khả năng gặp người hợp ý, thậm chí tính chuyện lâu dài. Người đã có gia đình thêm gắn bó, có tin vui về con cái hoặc nhà cửa.",
+        "male": "Nam tuổi Mùi ấm áp, biết lắng nghe; chỉ cần quyết đoán hơn trong những việc lớn của gia đình để người thương được yên tâm dựa vào.",
+        "female": "Nữ tuổi Mùi được yêu thương, chiều chuộng trong năm; hãy đón nhận và đừng lo xa những điều chưa xảy ra."
+      },
+      "health": [
+        "Sức khỏe ổn định. Lưu ý dạ dày, đường tiêu hóa và thói quen ăn vặt, ăn khuya trong những dịp tiệc tùng, gặp gỡ nhiều.",
+        "Tuổi Mùi hay lo nghĩ cho người khác mà quên mình; ngủ đủ, giữ một môn vận động nhẹ và những buổi đi dạo cùng người thân."
+      ]
+    },
+
+    "Thân": {
+      "relation": "Bình hòa (Hỏa khắc Kim)",
+      "stars": 3,
+      "lead": "Năm Bính Ngọ 2026, tuổi {canChi} không xung không hợp với Thái Tuế nhưng Ngọ Hỏa khắc Thân Kim; có áp lực mới có trưởng thành, lửa thử vàng.",
+      "general": [
+        "Thân và Ngọ không phạm xung, hại hay phá, song xét ngũ hành thì Hỏa của năm khắc Kim của tuổi. Vì vậy năm nay {name} sẽ cảm thấy bị thúc ép nhiều hơn: chỉ tiêu cao hơn, yêu cầu khắt khe hơn, ít thời gian nghỉ.",
+        "Kim nhờ lửa mới thành khí cụ. Nếu coi áp lực là dịp rèn mình, tuổi Thân sẽ có một năm tiến bộ rõ về bản lĩnh. Năm Hỏa vượng cũng thúc tuổi Thân đi lại, xê dịch nhiều hơn, và không ít cơ hội đến từ chính những chuyến đi ấy."
+      ],
+      "career": {
+        "common": [
+          "Công việc bận rộn, nhiều lần phải chạy nước rút. Sự nhanh nhạy vốn có giúp tuổi Thân xoay xở tốt, nhưng cần tránh làm tắt, làm ẩu vì lỗi nhỏ năm nay dễ bị soi kỹ. Đi công tác, làm việc với đối tác ở xa thường có kết quả tốt.",
+          "Tài lộc có được từ sức lao động thật. Khoản thu không tệ nhưng đi kèm trách nhiệm; nên để riêng một quỹ dự phòng và tránh những thương vụ nghe có vẻ quá dễ dàng."
+        ],
+        "male": "Nam tuổi Thân nên giữ mối quan hệ hài hòa với cấp trên, đừng thể hiện sự thông minh bằng cách bắt lỗi người khác trước đám đông.",
+        "female": "Nữ tuổi Thân đa năng, có thể làm tốt nhiều việc cùng lúc; hãy chọn việc quan trọng nhất để làm đến nơi đến chốn."
+      },
+      "love": {
+        "common": "Bận rộn và di chuyển nhiều khiến thời gian dành cho nhau ít đi. Người có đôi nên giữ thói quen hỏi han mỗi ngày dù ở xa. Người độc thân có duyên gặp gỡ trong những chuyến đi hoặc qua công việc.",
+        "male": "Nam tuổi Thân vui tính, dễ gần; cần phân định rõ đùa vui và nghiêm túc để không gieo hiểu lầm.",
+        "female": "Nữ tuổi Thân thông minh, độc lập; cho người kia thấy đôi lúc mình cũng cần được che chở sẽ làm tình cảm cân bằng hơn."
+      },
+      "health": [
+        "Hỏa khắc Kim nên lưu ý phổi, đường hô hấp, da và xương khớp. Hạn chế thuốc lá, giữ ấm cổ họng khi thời tiết thay đổi.",
+        "Đi lại nhiều thì càng cần ngủ đủ và ăn đúng bữa; không lái xe đường dài khi thiếu ngủ."
+      ]
+    },
+
+    "Dậu": {
+      "relation": "Bình hòa (Hỏa khắc Kim)",
+      "stars": 3,
+      "lead": "Năm Bính Ngọ 2026, tuổi {canChi} không xung không hợp với Thái Tuế, song Ngọ Hỏa khắc Dậu Kim; cẩn ngôn, chỉn chu thì giữ được thế vững vàng.",
+      "general": [
+        "Dậu và Ngọ không tạo thành cặp xung, hại hay hợp, nên vận trình của {name} nhìn chung bình ổn. Tuy nhiên Hỏa của năm chế ngự Kim của tuổi, báo hiệu những đòi hỏi cao từ công việc và người trên.",
+        "Tuổi Dậu vốn thẳng thắn, cầu toàn; trong năm Hỏa vượng, lời nói thẳng dễ thành lời nói gắt. Giữ được sự mềm mỏng trong giao tiếp là giữ được phần lớn may mắn của năm."
+      ],
+      "career": {
+        "common": [
+          "Công việc đòi hỏi sự chính xác và kỷ luật — đúng sở trường của tuổi Dậu. Bạn sẽ được đánh giá qua kết quả cụ thể, vì thế hãy tập trung làm thật tốt phần việc cốt lõi. Tránh tranh luận hơn thua trong các cuộc họp; góp ý riêng sẽ hiệu quả hơn.",
+          "Tài lộc ở mức khá, chủ yếu từ nghề chính. Chi tiêu cho hình thức, mua sắm dễ vượt kế hoạch; nên lập ngân sách và giữ đúng."
+        ],
+        "male": "Nam tuổi Dậu có năng lực và trách nhiệm; bớt nguyên tắc cứng nhắc một chút, bạn sẽ có thêm đồng minh.",
+        "female": "Nữ tuổi Dậu chỉn chu, có gu thẩm mỹ; các công việc về tài chính, thiết kế, chăm sóc khách hàng đều có cơ hội ghi điểm."
+      },
+      "love": {
+        "common": "Ngọ là cung Đào hoa của nhóm tuổi Tỵ – Dậu – Sửu nên tuổi Dậu năm nay khá có duyên, được nhiều người để ý. Tình cảm không sóng gió lớn nhưng dễ có những lần giận hờn vì lời nói. Người có đôi nên khen nhiều hơn chê. Người độc thân có tiêu chuẩn rõ ràng — điều đó tốt, chỉ cần cho người khác đủ thời gian để thể hiện mình.",
+        "male": "Nam tuổi Dậu nên thể hiện tình cảm bằng sự quan tâm cụ thể hằng ngày thay vì chỉ lo chu toàn vật chất.",
+        "female": "Nữ tuổi Dậu chu đáo nhưng hay để ý tiểu tiết; bỏ qua những thiếu sót nhỏ của người kia, nhà cửa sẽ nhiều tiếng cười hơn."
+      },
+      "health": [
+        "Lưu ý phổi, họng, đường hô hấp và làn da; mùa hè nóng nên uống đủ nước, tránh nắng gắt. Hạn chế thức khuya.",
+        "Tính cầu toàn dễ gây căng thẳng, đau đầu; cho phép mình nghỉ ngơi trọn vẹn một ngày mỗi tuần."
+      ]
+    },
+
+    "Tuất": {
+      "relation": "Tam hợp Dần – Ngọ – Tuất",
+      "stars": 4,
+      "lead": "Năm Bính Ngọ 2026, tuổi {canChi} thuộc tam hợp Dần – Ngọ – Tuất, được Thái Tuế trợ lực; chí bền gặp thời thuận, việc ấp ủ lâu nay dễ thành.",
+      "general": [
+        "Cùng một cục tam hợp Hỏa với năm Ngọ, lại được Ngọ Hỏa sinh cho Tuất Thổ, {name} bước vào một năm nhiều thuận lợi: có bạn đồng hành, có người nâng đỡ, lòng tin của mọi người dành cho mình tăng lên.",
+        "Tuất là nơi \"mộ khố\" của cục Hỏa, nghĩa là nơi cất giữ thành quả. Bởi vậy vận tốt của tuổi Tuất năm nay thiên về gặt hái, tích lũy, hoàn tất những việc dang dở hơn là phiêu lưu cái mới."
+      ],
+      "career": {
+        "common": [
+          "Sự nghiệp vững vàng đi lên. Sự trung thực và trách nhiệm của tuổi Tuất được đền đáp bằng vị trí tốt hơn hoặc quyền tự chủ lớn hơn. Hợp tác với người tuổi Dần, tuổi Ngọ thường suôn sẻ.",
+          "Tài lộc tốt và giữ được. Đây là năm hợp để mua sắm tài sản lâu dài, gửi tiết kiệm, hoàn tất thủ tục nhà đất sau khi đã xem xét pháp lý cẩn thận."
+        ],
+        "male": "Nam tuổi Tuất nên mạnh dạn nhận phần việc khó; người ta tin bạn vì chữ tín, và năm nay chữ tín ấy sinh lợi.",
+        "female": "Nữ tuổi Tuất vừa giỏi việc vừa giữ được hòa khí; có thể tính bước tiến mới trong nghề hoặc mở rộng việc kinh doanh đang có."
+      },
+      "love": {
+        "common": "Tình cảm bền chặt. Người đang yêu dễ đi đến hôn nhân; vợ chồng thêm thấu hiểu sau những năm cùng nhau vất vả. Người độc thân có duyên với người được bạn bè thân giới thiệu.",
+        "male": "Nam tuổi Tuất chung thủy nhưng ít lãng mạn; đôi lần chủ động tạo bất ngờ nhỏ sẽ làm người thương rất vui.",
+        "female": "Nữ tuổi Tuất chân thành, hết lòng; hãy tin vào trực giác của mình khi chọn người, năm nay nó khá chuẩn."
+      },
+      "health": [
+        "Sức khỏe khá. Chú ý dạ dày và huyết áp do ăn uống tiệc tùng nhiều khi công việc thuận lợi.",
+        "Hỏa Thổ đều vượng nên dễ nóng trong, khô da; uống đủ nước, ăn thanh đạm và duy trì vận động đều đặn."
+      ]
+    },
+
+    "Hợi": {
+      "relation": "Bình hòa (Thủy khắc Hỏa)",
+      "stars": 3,
+      "lead": "Năm Bính Ngọ 2026, tuổi {canChi} không xung không hợp với Thái Tuế, Hợi Thủy chế được Ngọ Hỏa; vận trình có thăng có trầm, giữ tâm an ắt hóa cát.",
+      "general": [
+        "Hợi và Ngọ không phạm xung, hại hay phá. Xét ngũ hành, Thủy của tuổi khắc Hỏa của năm, nghĩa là {name} có thể làm chủ hoàn cảnh nhưng phải tốn sức: muốn có lộc phải tự mình bỏ công, ít khi được hưởng sẵn.",
+        "Vừa bước qua năm Tỵ – Hợi tương xung 2025, năm nay là lúc ổn định lại. Mọi việc nên làm từ tốn, ưu tiên vá lại những chỗ còn dang dở trước khi mở ra điều mới."
+      ],
+      "career": {
+        "common": [
+          "Công việc dần vào guồng sau nhiều xáo trộn. Tuổi Hợi nên tập trung vào chuyên môn, hoàn thành tốt việc trong tay; các cơ hội mới sẽ rõ ràng hơn vào nửa cuối năm. Tránh nhẹ dạ tin lời hứa suông trong làm ăn.",
+          "Tài lộc có lúc thịnh lúc suy, tiền kiếm được bằng công sức thật. Thận trọng với việc cho vay mượn, bảo lãnh; nên có kế hoạch dự phòng cho những khoản chi lớn của gia đình."
+        ],
+        "male": "Nam tuổi Hợi rộng rãi, trọng tình; năm nay cần tỉnh táo hơn với chuyện tiền bạc giữa bạn bè để giữ được cả tiền lẫn tình.",
+        "female": "Nữ tuổi Hợi hiền hậu, có lộc ăn nói; buôn bán, dịch vụ, ẩm thực đều thuận, miễn là sổ sách rõ ràng."
+      },
+      "love": {
+        "common": "Tình cảm ấm dần trở lại. Người có đôi nên cùng nhau đặt một mục tiêu chung — tiết kiệm, sửa nhà, một chuyến đi — để thêm gắn kết. Người độc thân dễ rung động, song nên tìm hiểu kỹ hoàn cảnh của người kia trước khi tiến xa.",
+        "male": "Nam tuổi Hợi chân thành nhưng đôi khi vô tâm; để ý hơn đến cảm xúc của bạn đời sẽ tránh được những lần giận dỗi không đáng.",
+        "female": "Nữ tuổi Hợi giàu lòng vị tha; hãy thương mình như cách mình thương người, đừng hy sinh quá mức."
+      },
+      "health": [
+        "Thủy – Hỏa đối nhau nên lưu ý thận, tiết niệu, tim mạch và giấc ngủ. Tuổi Hợi thích ăn ngon nên cần để ý cân nặng, mỡ máu, đường huyết.",
+        "Hạn chế rượu bia, ăn tối sớm và nhẹ; đi bộ sau bữa tối là thói quen rất hợp với năm nay."
+      ]
+    }
+  }
+}

@@ -1,0 +1,71 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+
+import 'app/app_shell.dart';
+import 'app/routes.dart';
+import 'core/theme/app_colors.dart';
+import 'core/theme/app_theme.dart';
+import 'core/theme/theme_controller.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await ThemeController.load();
+  runApp(const DemNgayTetApp());
+}
+
+class DemNgayTetApp extends StatefulWidget {
+  const DemNgayTetApp({super.key});
+
+  @override
+  State<DemNgayTetApp> createState() => _DemNgayTetAppState();
+}
+
+class _DemNgayTetAppState extends State<DemNgayTetApp> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    ThemeController.choice.addListener(_onChanged);
+  }
+
+  @override
+  void dispose() {
+    ThemeController.choice.removeListener(_onChanged);
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  // Chế độ "Theo hệ thống": đổi theo iOS/Android khi người dùng bật/tắt dark mode.
+  @override
+  void didChangePlatformBrightness() => _onChanged();
+
+  void _onChanged() => setState(() {});
+
+  AppPalette get _palette => ThemeController.choice.value.palette(
+        platformDark: WidgetsBinding.instance.platformDispatcher.platformBrightness == Brightness.dark,
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = _palette;
+    final dark = palette.brightness == Brightness.dark;
+    AppColors.current = palette;
+    SystemChrome.setSystemUIOverlayStyle(dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark);
+    // Màu lấy trực tiếp từ AppColors (không qua Theme.of), nên đổi theme phải dựng
+    // lại toàn bộ cây: KeyedSubtree theo bảng màu làm việc đó.
+    return KeyedSubtree(
+      key: ValueKey(palette),
+      child: MaterialApp(
+        title: 'Sắp Tết',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.current,
+        locale: const Locale('vi'),
+        supportedLocales: const [Locale('vi'), Locale('en')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        home: const AppShell(),
+        onGenerateRoute: AppRoutes.onGenerateRoute,
+      ),
+    );
+  }
+}

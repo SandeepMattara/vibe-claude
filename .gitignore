@@ -55,3 +55,6 @@ MaCoThat/app/assets/audio/
 MaCoThat/.youtube_key
 GioThanhLe/data/kinh_cache/
 MaCoThat/appstore/raw/
+
+# --- DemNgayTet: bản crawl thô của web (tải lại bằng crawler/site_crawl.py) ---
+DemNgayTet/data/raw/

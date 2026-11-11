@@ -1,0 +1,66 @@
+{
+  "source": "https://locdaunam.com/lich-am",
+  "eyebrow": "LỊCH VIỆT NAM · UTC+7",
+  "title": "Lịch âm hôm nay.",
+  "seal": "Lịch",
+  "description": "Tra cứu ngày âm dương và can chi theo múi giờ Việt Nam (UTC+7). Chọn một ngày hoặc chuyển tháng để xem lịch.",
+  "gridNote": "Số lớn là ngày dương, số nhỏ là ngày âm. “n” là tháng nhuận.",
+  "guide": {
+    "title": "Cách đọc và sử dụng lịch âm dương",
+    "paragraphs": [
+      [
+        {
+          "t": "Lịch dương thuận tiện cho kế hoạch hàng ngày; lịch âm giúp theo dõi ngày giỗ, rằm, mùng một và các lễ truyền thống. Chọn ngày trong ô nhập hoặc dùng nút chuyển tháng để xem hai lịch tương ứng."
+        }
+      ],
+      [
+        {
+          "t": "Công cụ tính lịch Việt Nam theo UTC+7, dựa trên thuật toán thiên văn của Hồ Ngọc Đức, hỗ trợ ngày dương từ 1900 đến 2100. Đây là lịch tính toán; các lịch sử dụng múi giờ khác có thể lệch ngày ở một số thời điểm."
+        }
+      ]
+    ],
+    "links": [
+      {
+        "t": "Gợi ý khai bút đầu năm",
+        "href": "/tin-tuc/khai-but-dau-nam-viet-gi"
+      },
+      {
+        "t": " · "
+      },
+      {
+        "t": "Về nội dung và luận giải AI",
+        "href": "/gioi-thieu"
+      }
+    ]
+  },
+  "yearNotes": {
+    "2026": [
+      [
+        {
+          "t": "Mùng 1 Tết Bính Ngọ là 17/02/2026. Nếu bạn đang chuẩn bị năm mới tiếp theo, xem "
+        },
+        {
+          "t": "Tết Đinh Mùi 2027",
+          "href": "/tet-2027"
+        },
+        {
+          "t": "."
+        }
+      ]
+    ],
+    "2027": [
+      [
+        {
+          "t": "Mùng 1 Tết Đinh Mùi là 06/02/2027. Những ngày trước đó trong năm dương 2027 vẫn thuộc năm âm Bính Ngọ. Xem "
+        },
+        {
+          "t": "các mốc Tết 2027 và nguồn lịch nghỉ",
+          "href": "/tet-2027"
+        },
+        {
+          "t": "."
+        }
+      ]
+    ]
+  }
+}

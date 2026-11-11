@@ -1,0 +1,67 @@
+{
+  "source": "https://locdaunam.com/hai-loc-dau-xuan",
+  "chunk": "2co9gnfvizrfb.js",
+  "heading": {
+    "eyebrow": "MỘT THẺ ĐẦU XUÂN",
+    "title": "Hái lộc. Đón lời an yên.",
+    "description": "Tĩnh tâm một chút, gieo một thẻ lộc. Nhận lời nhắc tích cực để khởi đầu những dự định mới.",
+    "seal": "Lộc"
+  },
+  "labels": {
+    "resultKicker": "Lời Linh Ứng",
+    "retry": "Gieo lại quẻ khác",
+    "home": "Về Trang Chủ",
+    "shaking": "Đang lắc xăm...",
+    "reading": "Đang luận giải...",
+    "cast": "Gieo quẻ",
+    "motto": "Thành tâm gieo quẻ, vạn sự hanh thông"
+  },
+  "messages": [
+    {
+      "id": 1,
+      "content": "Bình an trong lời nói"
+    },
+    {
+      "id": 2,
+      "content": "Kiên nhẫn trong công việc"
+    },
+    {
+      "id": 3,
+      "content": "Giữ ấm bếp nhà"
+    },
+    {
+      "id": 4,
+      "content": "Học hỏi điều mới mỗi ngày"
+    },
+    {
+      "id": 5,
+      "content": "Gieo mầm tử tế"
+    },
+    {
+      "id": 6,
+      "content": "Lắng nghe để thấu hiểu"
+    },
+    {
+      "id": 7,
+      "content": "Sức khỏe là gốc của vạn sự"
+    },
+    {
+      "id": 8,
+      "content": "Cố gắng bền bỉ, kết quả ngọt bùi"
+    },
+    {
+      "id": 9,
+      "content": "Sống trọn vẹn từng phút giây"
+    },
+    {
+      "id": 10,
+      "content": "Gia đình là bến đỗ bình yên"
+    }
+  ],
+  "article": {
+    "title": "Ý nghĩa của việc Gieo Quẻ, Hái Lộc đầu năm",
+    "paragraphs": [
+      "Gieo quẻ đầu xuân là một nét đẹp văn hóa tâm linh lâu đời của người Việt. Mỗi khi Tết đến xuân về, chúng ta thường đi chùa, đền để xin một quẻ xăm với hy vọng thấu hiểu được vận hạn của mình trong năm mới, từ đó có những chuẩn bị tốt nhất về cả hành động lẫn tâm thế."
+    ]
+  }
+}

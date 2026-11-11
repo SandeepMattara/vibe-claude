@@ -1,0 +1,1437 @@
+{
+ "request": {
+  "calendar": "solar",
+  "gender": "male",
+  "year": 1985,
+  "month": 2,
+  "day": 19,
+  "hour": 17,
+  "minute": 5,
+  "leapMonth": false,
+  "timezone": "Asia/Ho_Chi_Minh"
+ },
+ "status": 200,
+ "response": {
+  "ruleset": "TVAI-R3-VNUTC7-IZTRO2.6.5-TVAI1-LUNAR1.7.7-SECT2",
+  "checksum": "9FCED9E1EDF09997AF70",
+  "calendarConvention": {
+   "id": "VN-UTC7-IZTRO-HALF-LEAP",
+   "offsetHours": 7,
+   "leapMonthRule": "Nửa đầu tháng nhuận giữ tháng gốc, từ ngày 16 tính sang tháng tiếp theo (quy ước iztro đã chọn).",
+   "classicalVariant": "Đoạn An thân mệnh ở Toàn Thư II ghi cách tính tháng nhuận sang tháng kế; đây là khác biệt trường phái, không công bố hai cách là một."
+  },
+  "validation": {
+   "status": "partial",
+   "calendar": "fixed-UTC+7",
+   "classicalEditionVerified": false,
+   "independentExpertReviewed": false,
+   "scope": "Kiểm tra kỹ thuật theo quy ước đã công bố; chưa chứng nhận luận đoán đúng đời người."
+  },
+  "birth": {
+   "year": 1985,
+   "month": 2,
+   "day": 19,
+   "hour": 17,
+   "minute": 5,
+   "date": "1985-02-19",
+   "gender": "male",
+   "calendar": "solar",
+   "leapMonth": false,
+   "timezone": "UTC+7 cố định (quy ước; chưa hiệu chỉnh múi giờ lịch sử)",
+   "branchIndex": 9,
+   "baziSect": 2,
+   "solarDate": "1985-02-19",
+   "lunarDate": "30/01/1985",
+   "lunarComponents": {
+    "year": 1985,
+    "month": 1,
+    "day": 30,
+    "leap": false
+   }
+  },
+  "ziwei": {
+   "palaces": [
+    {
+     "name": "Mệnh",
+     "branch": "Tỵ",
+     "stem": "Tân",
+     "isBodyPalace": false,
+     "isOriginalPalace": false,
+     "decadal": {
+      "range": [
+       4,
+       13
+      ],
+      "heavenlyStem": "Tân",
+      "earthlyBranch": "Tỵ"
+     },
+     "position": [
+      0,
+      0
+     ],
+     "stars": [
+      {
+       "name": "Thiên Phủ",
+       "type": "major",
+       "brightness": "Đắc",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "majorStars"
+      },
+      {
+       "name": "Bát Tọa",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Ân Quang",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Thiên Quý",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Long Trì",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Thiên Vu",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Thiên Khốc",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      }
+     ]
+    },
+    {
+     "name": "Phụ Mẫu",
+     "branch": "Ngọ",
+     "stem": "Nhâm",
+     "isBodyPalace": false,
+     "isOriginalPalace": false,
+     "decadal": {
+      "range": [
+       114,
+       123
+      ],
+      "heavenlyStem": "Nhâm",
+      "earthlyBranch": "Ngọ"
+     },
+     "position": [
+      0,
+      1
+     ],
+     "stars": [
+      {
+       "name": "Thiên Đồng",
+       "type": "major",
+       "brightness": "Hãm",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "majorStars"
+      },
+      {
+       "name": "Thái Âm",
+       "type": "major",
+       "brightness": "Bất",
+       "mutagen": "Kỵ",
+       "scope": "origin",
+       "group": "majorStars"
+      },
+      {
+       "name": "Hàm Trì",
+       "type": "flower",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Thiên Tài",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Thiên Trù",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Nguyệt Đức",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Triệt Lộ",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      }
+     ]
+    },
+    {
+     "name": "Phúc Đức",
+     "branch": "Mùi",
+     "stem": "Quý",
+     "isBodyPalace": false,
+     "isOriginalPalace": false,
+     "decadal": {
+      "range": [
+       104,
+       113
+      ],
+      "heavenlyStem": "Quý",
+      "earthlyBranch": "Mùi"
+     },
+     "position": [
+      0,
+      2
+     ],
+     "stars": [
+      {
+       "name": "Vũ Khúc",
+       "type": "major",
+       "brightness": "Miếu",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "majorStars"
+      },
+      {
+       "name": "Tham Lang",
+       "type": "major",
+       "brightness": "Miếu",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "majorStars"
+      },
+      {
+       "name": "Linh Tinh",
+       "type": "tough",
+       "brightness": "Lợi",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "minorStars"
+      },
+      {
+       "name": "Không Vong",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Thiên Hư",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      }
+     ]
+    },
+    {
+     "name": "Điền Trạch",
+     "branch": "Thân",
+     "stem": "Giáp",
+     "isBodyPalace": false,
+     "isOriginalPalace": false,
+     "decadal": {
+      "range": [
+       94,
+       103
+      ],
+      "heavenlyStem": "Giáp",
+      "earthlyBranch": "Thân"
+     },
+     "position": [
+      0,
+      3
+     ],
+     "stars": [
+      {
+       "name": "Thái Dương",
+       "type": "major",
+       "brightness": "Đắc",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "majorStars"
+      },
+      {
+       "name": "Cự Môn",
+       "type": "major",
+       "brightness": "Miếu",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "majorStars"
+      },
+      {
+       "name": "Thiên Việt",
+       "type": "soft",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "minorStars"
+      },
+      {
+       "name": "Địa Kiếp",
+       "type": "tough",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "minorStars"
+      },
+      {
+       "name": "Thiên Hỷ",
+       "type": "flower",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Giải Thần",
+       "type": "helper",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Thiên Phúc",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      }
+     ]
+    },
+    {
+     "name": "Huynh Đệ",
+     "branch": "Thìn",
+     "stem": "Canh",
+     "isBodyPalace": false,
+     "isOriginalPalace": false,
+     "decadal": {
+      "range": [
+       14,
+       23
+      ],
+      "heavenlyStem": "Canh",
+      "earthlyBranch": "Thìn"
+     },
+     "position": [
+      1,
+      0
+     ],
+     "stars": [
+      {
+       "name": "Tả Phù",
+       "type": "soft",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "minorStars"
+      },
+      {
+       "name": "Kình Dương",
+       "type": "tough",
+       "brightness": "Miếu",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "minorStars"
+      },
+      {
+       "name": "Thiên Quan",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      }
+     ]
+    },
+    {
+     "name": "Quan Lộc",
+     "branch": "Dậu",
+     "stem": "Ất",
+     "isBodyPalace": false,
+     "isOriginalPalace": true,
+     "decadal": {
+      "range": [
+       84,
+       93
+      ],
+      "heavenlyStem": "Ất",
+      "earthlyBranch": "Dậu"
+     },
+     "position": [
+      1,
+      3
+     ],
+     "stars": [
+      {
+       "name": "Thiên Tướng",
+       "type": "major",
+       "brightness": "Hãm",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "majorStars"
+      },
+      {
+       "name": "Tam Thai",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Phụng Các",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Phi Liêm",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Thiên Hình",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Niên Giải",
+       "type": "helper",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      }
+     ]
+    },
+    {
+     "name": "Phu Thê",
+     "branch": "Mão",
+     "stem": "Kỷ",
+     "isBodyPalace": false,
+     "isOriginalPalace": false,
+     "decadal": {
+      "range": [
+       24,
+       33
+      ],
+      "heavenlyStem": "Kỷ",
+      "earthlyBranch": "Mão"
+     },
+     "position": [
+      2,
+      0
+     ],
+     "stars": [
+      {
+       "name": "Liêm Trinh",
+       "type": "major",
+       "brightness": "Bình",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "majorStars"
+      },
+      {
+       "name": "Phá Quân",
+       "type": "major",
+       "brightness": "Hãm",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "majorStars"
+      },
+      {
+       "name": "Lộc Tồn",
+       "type": "lucun",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "minorStars"
+      },
+      {
+       "name": "Đài Phụ",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      }
+     ]
+    },
+    {
+     "name": "Nô Bộc",
+     "branch": "Tuất",
+     "stem": "Bính",
+     "isBodyPalace": false,
+     "isOriginalPalace": false,
+     "decadal": {
+      "range": [
+       74,
+       83
+      ],
+      "heavenlyStem": "Bính",
+      "earthlyBranch": "Tuất"
+     },
+     "position": [
+      2,
+      3
+     ],
+     "stars": [
+      {
+       "name": "Thiên Cơ",
+       "type": "major",
+       "brightness": "Lợi",
+       "mutagen": "Lộc",
+       "scope": "origin",
+       "group": "majorStars"
+      },
+      {
+       "name": "Thiên Lương",
+       "type": "major",
+       "brightness": "Miếu",
+       "mutagen": "Quyền",
+       "scope": "origin",
+       "group": "majorStars"
+      },
+      {
+       "name": "Hữu Bật",
+       "type": "soft",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "minorStars"
+      },
+      {
+       "name": "Thiên Nguyệt",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Thiên Đức",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Quả Tú",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Thiên Thương",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      }
+     ]
+    },
+    {
+     "name": "Tử Nữ",
+     "branch": "Dần",
+     "stem": "Mậu",
+     "isBodyPalace": false,
+     "isOriginalPalace": false,
+     "decadal": {
+      "range": [
+       34,
+       43
+      ],
+      "heavenlyStem": "Mậu",
+      "earthlyBranch": "Dần"
+     },
+     "position": [
+      3,
+      0
+     ],
+     "stars": [
+      {
+       "name": "Địa Không",
+       "type": "tough",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "minorStars"
+      },
+      {
+       "name": "Đà La",
+       "type": "tough",
+       "brightness": "Hãm",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "minorStars"
+      },
+      {
+       "name": "Hồng Loan",
+       "type": "flower",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Thiên Không",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Cô Thần",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Âm Sát",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      }
+     ]
+    },
+    {
+     "name": "Tài Bạch",
+     "branch": "Sửu",
+     "stem": "Kỷ",
+     "isBodyPalace": false,
+     "isOriginalPalace": false,
+     "decadal": {
+      "range": [
+       44,
+       53
+      ],
+      "heavenlyStem": "Kỷ",
+      "earthlyBranch": "Sửu"
+     },
+     "position": [
+      3,
+      1
+     ],
+     "stars": [
+      {
+       "name": "Văn Xương",
+       "type": "soft",
+       "brightness": "Miếu",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "minorStars"
+      },
+      {
+       "name": "Văn Khúc",
+       "type": "soft",
+       "brightness": "Miếu",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "minorStars"
+      },
+      {
+       "name": "Thiên Diêu",
+       "type": "flower",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Hoa Cái",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Phá Toái",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      }
+     ]
+    },
+    {
+     "name": "Tật Ách",
+     "branch": "Tý",
+     "stem": "Mậu",
+     "isBodyPalace": false,
+     "isOriginalPalace": false,
+     "decadal": {
+      "range": [
+       54,
+       63
+      ],
+      "heavenlyStem": "Mậu",
+      "earthlyBranch": "Tý"
+     },
+     "position": [
+      3,
+      2
+     ],
+     "stars": [
+      {
+       "name": "Thiên Khôi",
+       "type": "soft",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "minorStars"
+      },
+      {
+       "name": "Hỏa Tinh",
+       "type": "tough",
+       "brightness": "Hãm",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "minorStars"
+      },
+      {
+       "name": "Thiên Thọ",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Thiên Sứ",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      }
+     ]
+    },
+    {
+     "name": "Thiên Di",
+     "branch": "Hợi",
+     "stem": "Đinh",
+     "isBodyPalace": true,
+     "isOriginalPalace": false,
+     "decadal": {
+      "range": [
+       64,
+       73
+      ],
+      "heavenlyStem": "Đinh",
+      "earthlyBranch": "Hợi"
+     },
+     "position": [
+      3,
+      3
+     ],
+     "stars": [
+      {
+       "name": "Tử Vi",
+       "type": "major",
+       "brightness": "Vượng",
+       "mutagen": "Khoa",
+       "scope": "origin",
+       "group": "majorStars"
+      },
+      {
+       "name": "Thất Sát",
+       "type": "major",
+       "brightness": "Bình",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "majorStars"
+      },
+      {
+       "name": "Thiên Mã",
+       "type": "tianma",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "minorStars"
+      },
+      {
+       "name": "Phong Cáo",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      },
+      {
+       "name": "Tuần Không",
+       "type": "adjective",
+       "brightness": "",
+       "mutagen": "",
+       "scope": "origin",
+       "group": "adjectiveStars"
+      }
+     ]
+    }
+   ],
+   "gender": "Nam",
+   "solarDate": "1985-02-19",
+   "lunarDate": "Âm lịch ngày 30 tháng 1 năm 1985",
+   "earthlyBranchOfBodyPalace": "Hợi",
+   "earthlyBranchOfSoulPalace": "Tỵ",
+   "fiveElementsClass": "Kim Tứ Cục",
+   "soul": "Vũ Khúc",
+   "body": "Thiên Tướng",
+   "source": "iztro 2.6.5 / TVAI Vietnamese calendar adapter 1",
+   "school": "iztro default / TVAI-R3, lịch âm Việt Nam UTC+7"
+  },
+  "bazi": {
+   "pillars": {
+    "year": {
+     "stem": "乙",
+     "branch": "丑",
+     "ganZhi": "乙丑",
+     "element": "木土",
+     "tenGod": "七杀",
+     "hiddenStems": [
+      "己",
+      "癸",
+      "辛"
+     ],
+     "hiddenGods": [
+      "比肩",
+      "偏财",
+      "食神"
+     ],
+     "naYin": "海中金"
+    },
+    "month": {
+     "stem": "戊",
+     "branch": "寅",
+     "ganZhi": "戊寅",
+     "element": "土木",
+     "tenGod": "劫财",
+     "hiddenStems": [
+      "甲",
+      "丙",
+      "戊"
+     ],
+     "hiddenGods": [
+      "正官",
+      "正印",
+      "劫财"
+     ],
+     "naYin": "城头土"
+    },
+    "day": {
+     "stem": "己",
+     "branch": "丑",
+     "ganZhi": "己丑",
+     "element": "土土",
+     "tenGod": "日主",
+     "hiddenStems": [
+      "己",
+      "癸",
+      "辛"
+     ],
+     "hiddenGods": [
+      "比肩",
+      "偏财",
+      "食神"
+     ],
+     "naYin": "霹雳火"
+    },
+    "hour": {
+     "stem": "癸",
+     "branch": "酉",
+     "ganZhi": "癸酉",
+     "element": "水金",
+     "tenGod": "偏财",
+     "hiddenStems": [
+      "辛"
+     ],
+     "hiddenGods": [
+      "食神"
+     ],
+     "naYin": "剑锋金"
+    }
+   },
+   "taiYuan": "己巳",
+   "mingGong": "壬午",
+   "shenGong": "戊子",
+   "source": "lunar-javascript 1.7.7",
+   "sect": 2,
+   "luck": {
+    "startMethods": [
+     {
+      "sect": 1,
+      "direction": "nghịch",
+      "startAfter": {
+       "years": 5,
+       "months": 2,
+       "days": 10,
+       "hours": 0
+      },
+      "startDate": "1990-04-29",
+      "periods": [
+       {
+        "index": 0,
+        "startYear": 1985,
+        "endYear": 1989,
+        "startAge": 1,
+        "endAge": 5,
+        "ganZhi": ""
+       },
+       {
+        "index": 1,
+        "startYear": 1990,
+        "endYear": 1999,
+        "startAge": 6,
+        "endAge": 15,
+        "ganZhi": "丁丑"
+       },
+       {
+        "index": 2,
+        "startYear": 2000,
+        "endYear": 2009,
+        "startAge": 16,
+        "endAge": 25,
+        "ganZhi": "丙子"
+       },
+       {
+        "index": 3,
+        "startYear": 2010,
+        "endYear": 2019,
+        "startAge": 26,
+        "endAge": 35,
+        "ganZhi": "乙亥"
+       },
+       {
+        "index": 4,
+        "startYear": 2020,
+        "endYear": 2029,
+        "startAge": 36,
+        "endAge": 45,
+        "ganZhi": "甲戌"
+       },
+       {
+        "index": 5,
+        "startYear": 2030,
+        "endYear": 2039,
+        "startAge": 46,
+        "endAge": 55,
+        "ganZhi": "癸酉"
+       },
+       {
+        "index": 6,
+        "startYear": 2040,
+        "endYear": 2049,
+        "startAge": 56,
+        "endAge": 65,
+        "ganZhi": "壬申"
+       },
+       {
+        "index": 7,
+        "startYear": 2050,
+        "endYear": 2059,
+        "startAge": 66,
+        "endAge": 75,
+        "ganZhi": "辛未"
+       },
+       {
+        "index": 8,
+        "startYear": 2060,
+        "endYear": 2069,
+        "startAge": 76,
+        "endAge": 85,
+        "ganZhi": "庚午"
+       },
+       {
+        "index": 9,
+        "startYear": 2070,
+        "endYear": 2079,
+        "startAge": 86,
+        "endAge": 95,
+        "ganZhi": "己巳"
+       }
+      ]
+     },
+     {
+      "sect": 2,
+      "direction": "nghịch",
+      "startAfter": {
+       "years": 5,
+       "months": 2,
+       "days": 4,
+       "hours": 12
+      },
+      "startDate": "1990-04-24",
+      "periods": [
+       {
+        "index": 0,
+        "startYear": 1985,
+        "endYear": 1989,
+        "startAge": 1,
+        "endAge": 5,
+        "ganZhi": ""
+       },
+       {
+        "index": 1,
+        "startYear": 1990,
+        "endYear": 1999,
+        "startAge": 6,
+        "endAge": 15,
+        "ganZhi": "丁丑"
+       },
+       {
+        "index": 2,
+        "startYear": 2000,
+        "endYear": 2009,
+        "startAge": 16,
+        "endAge": 25,
+        "ganZhi": "丙子"
+       },
+       {
+        "index": 3,
+        "startYear": 2010,
+        "endYear": 2019,
+        "startAge": 26,
+        "endAge": 35,
+        "ganZhi": "乙亥"
+       },
+       {
+        "index": 4,
+        "startYear": 2020,
+        "endYear": 2029,
+        "startAge": 36,
+        "endAge": 45,
+        "ganZhi": "甲戌"
+       },
+       {
+        "index": 5,
+        "startYear": 2030,
+        "endYear": 2039,
+        "startAge": 46,
+        "endAge": 55,
+        "ganZhi": "癸酉"
+       },
+       {
+        "index": 6,
+        "startYear": 2040,
+        "endYear": 2049,
+        "startAge": 56,
+        "endAge": 65,
+        "ganZhi": "壬申"
+       },
+       {
+        "index": 7,
+        "startYear": 2050,
+        "endYear": 2059,
+        "startAge": 66,
+        "endAge": 75,
+        "ganZhi": "辛未"
+       },
+       {
+        "index": 8,
+        "startYear": 2060,
+        "endYear": 2069,
+        "startAge": 76,
+        "endAge": 85,
+        "ganZhi": "庚午"
+       },
+       {
+        "index": 9,
+        "startYear": 2070,
+        "endYear": 2079,
+        "startAge": 86,
+        "endAge": 95,
+        "ganZhi": "己巳"
+       }
+      ]
+     }
+    ],
+    "schoolNote": "Bát Tự: phái 1 quy đổi ngày/giờ, phái 2 quy đổi phút. Kỳ Đại vận lấy trực tiếp từ getYun và getDaYun. Tuổi ở đây là nhãn quy ước của thư viện, không phải dự đoán tuổi thọ."
+   }
+  },
+  "schoolComparison": {
+   "methods": [
+    {
+     "id": "default",
+     "label": "Thông dụng (iztro mặc định)",
+     "algorithm": "default",
+     "usedForPrimaryChart": true
+    },
+    {
+     "id": "zhongzhou",
+     "label": "Trung Châu (iztro)",
+     "algorithm": "zhongzhou",
+     "usedForPrimaryChart": false
+    }
+   ],
+   "source": "https://iztro.com/vi_VN/posts/config-n-plugin",
+   "comparison": {
+    "total": 12,
+    "matchingPalaces": 5,
+    "differentPalaces": 7,
+    "differences": [
+     {
+      "branch": "Dần",
+      "defaultPalace": "Tử Nữ",
+      "zhongzhouPalace": "Tử Nữ",
+      "categories": [
+       "extra"
+      ],
+      "default": {
+       "main": [],
+       "minor": [
+        "Đà La",
+        "Địa Không"
+       ],
+       "extra": [
+        "Cô Thần",
+        "Hồng Loan",
+        "Thiên Không",
+        "Âm Sát"
+       ],
+       "transforms": []
+      },
+      "zhongzhou": {
+       "main": [],
+       "minor": [
+        "Đà La",
+        "Địa Không"
+       ],
+       "extra": [
+        "Cô Thần",
+        "Hồng Loan",
+        "Kiếp Sát",
+        "Thiên Không",
+        "Âm Sát"
+       ],
+       "transforms": []
+      }
+     },
+     {
+      "branch": "Tỵ",
+      "defaultPalace": "Mệnh",
+      "zhongzhouPalace": "Tật Ách",
+      "categories": [
+       "main",
+       "minor",
+       "extra"
+      ],
+      "default": {
+       "main": [
+        "Thiên Phủ"
+       ],
+       "minor": [],
+       "extra": [
+        "Bát Tọa",
+        "Long Trì",
+        "Thiên Khốc",
+        "Thiên Quý",
+        "Thiên Vu",
+        "Ân Quang"
+       ],
+       "transforms": []
+      },
+      "zhongzhou": {
+       "main": [],
+       "minor": [
+        "Hỏa Tinh",
+        "Thiên Khôi"
+       ],
+       "extra": [
+        "Thiên Thương",
+        "Thiên Thọ"
+       ],
+       "transforms": []
+      }
+     },
+     {
+      "branch": "Ngọ",
+      "defaultPalace": "Phụ Mẫu",
+      "zhongzhouPalace": "Phụ Mẫu",
+      "categories": [
+       "extra"
+      ],
+      "default": {
+       "main": [
+        "Thiên Đồng",
+        "Thái Âm"
+       ],
+       "minor": [],
+       "extra": [
+        "Hàm Trì",
+        "Nguyệt Đức",
+        "Thiên Trù",
+        "Thiên Tài",
+        "Triệt Lộ"
+       ],
+       "transforms": [
+        [
+         "Thái Âm",
+         "Kỵ"
+        ]
+       ]
+      },
+      "zhongzhou": {
+       "main": [
+        "Thiên Đồng",
+        "Thái Âm"
+       ],
+       "minor": [],
+       "extra": [
+        "Hàm Trì",
+        "Nguyệt Đức",
+        "Thiên Trù",
+        "Thiên Tài",
+        "Đại Hao"
+       ],
+       "transforms": [
+        [
+         "Thái Âm",
+         "Kỵ"
+        ]
+       ]
+      }
+     },
+     {
+      "branch": "Mùi",
+      "defaultPalace": "Phúc Đức",
+      "zhongzhouPalace": "Phúc Đức",
+      "categories": [
+       "extra"
+      ],
+      "default": {
+       "main": [
+        "Tham Lang",
+        "Vũ Khúc"
+       ],
+       "minor": [
+        "Linh Tinh"
+       ],
+       "extra": [
+        "Không Vong",
+        "Thiên Hư"
+       ],
+       "transforms": []
+      },
+      "zhongzhou": {
+       "main": [
+        "Tham Lang",
+        "Vũ Khúc"
+       ],
+       "minor": [
+        "Linh Tinh"
+       ],
+       "extra": [
+        "Thiên Hư",
+        "Triệt Không"
+       ],
+       "transforms": []
+      }
+     },
+     {
+      "branch": "Thân",
+      "defaultPalace": "Điền Trạch",
+      "zhongzhouPalace": "Điền Trạch",
+      "categories": [
+       "extra"
+      ],
+      "default": {
+       "main": [
+        "Cự Môn",
+        "Thái Dương"
+       ],
+       "minor": [
+        "Thiên Việt",
+        "Địa Kiếp"
+       ],
+       "extra": [
+        "Giải Thần",
+        "Thiên Hỷ",
+        "Thiên Phúc"
+       ],
+       "transforms": []
+      },
+      "zhongzhou": {
+       "main": [
+        "Cự Môn",
+        "Thái Dương"
+       ],
+       "minor": [
+        "Thiên Việt",
+        "Địa Kiếp"
+       ],
+       "extra": [
+        "Giải Thần",
+        "Long Đức",
+        "Thiên Hỷ",
+        "Thiên Phúc"
+       ],
+       "transforms": []
+      }
+     },
+     {
+      "branch": "Tuất",
+      "defaultPalace": "Nô Bộc",
+      "zhongzhouPalace": "Nô Bộc",
+      "categories": [
+       "extra"
+      ],
+      "default": {
+       "main": [
+        "Thiên Cơ",
+        "Thiên Lương"
+       ],
+       "minor": [
+        "Hữu Bật"
+       ],
+       "extra": [
+        "Quả Tú",
+        "Thiên Nguyệt",
+        "Thiên Thương",
+        "Thiên Đức"
+       ],
+       "transforms": [
+        [
+         "Thiên Cơ",
+         "Lộc"
+        ],
+        [
+         "Thiên Lương",
+         "Quyền"
+        ]
+       ]
+      },
+      "zhongzhou": {
+       "main": [
+        "Thiên Cơ",
+        "Thiên Lương"
+       ],
+       "minor": [
+        "Hữu Bật"
+       ],
+       "extra": [
+        "Quả Tú",
+        "Thiên Nguyệt",
+        "Thiên Sứ",
+        "Thiên Đức"
+       ],
+       "transforms": [
+        [
+         "Thiên Cơ",
+         "Lộc"
+        ],
+        [
+         "Thiên Lương",
+         "Quyền"
+        ]
+       ]
+      }
+     },
+     {
+      "branch": "Tý",
+      "defaultPalace": "Tật Ách",
+      "zhongzhouPalace": "Tật Ách",
+      "categories": [
+       "extra"
+      ],
+      "default": {
+       "main": [],
+       "minor": [
+        "Hỏa Tinh",
+        "Thiên Khôi"
+       ],
+       "extra": [
+        "Thiên Sứ",
+        "Thiên Thọ"
+       ],
+       "transforms": []
+      },
+      "zhongzhou": {
+       "main": [],
+       "minor": [
+        "Hỏa Tinh",
+        "Thiên Khôi"
+       ],
+       "extra": [
+        "Thiên Thương",
+        "Thiên Thọ"
+       ],
+       "transforms": []
+      }
+     }
+    ],
+    "note": "Cùng một thư viện iztro nhưng hai cấu hình an sao khác nhau; đây là đối chiếu trường phái, KHÔNG phải kiểm toán độc lập hay chứng minh dự đoán đúng."
+   }
+  },
+  "horoscope": null,
+  "sourceLinks": {
+   "ziwei": "https://iztro.com/vi_VN/posts/config-n-plugin",
+   "horoscope": "https://iztro.com/vi_VN/posts/horoscope",
+   "bazi": "https://6tail.cn/calendar/lunar.bazi.html",
+   "school": "https://iztro.com/vi_VN/posts/astrolabe"
+  },
+  "notice": "Lá số được tính theo quy tắc thư viện; luận giải chỉ mang tính tham khảo văn hóa, không phải dự báo khoa học."
+ }
+}

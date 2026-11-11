@@ -1,0 +1,17 @@
+{
+ "request": {
+  "calendar": "lunar",
+  "gender": "male",
+  "year": 1987,
+  "month": 6,
+  "day": 5,
+  "hour": 20,
+  "minute": 20,
+  "leapMonth": true,
+  "timezone": "Asia/Ho_Chi_Minh"
+ },
+ "status": 422,
+ "response": {
+  "error": "Không đổi được ngày sinh theo lịch Việt Nam UTC+7: Ngày âm hoặc tháng nhuận không tồn tại theo lịch UTC+7."
+ }
+}

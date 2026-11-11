@@ -1,0 +1,349 @@
+{
+ "source": "https://locdaunam.com",
+ "generatedAt": "2026-11-11T03:32:07Z",
+ "site": {
+  "name": "Lộc Đầu Năm",
+  "description": "Không gian lưu giữ và tái hiện những phong tục, nghi lễ truyền thống ngày Tết Việt trên nền tảng số: xin lộc, khai bút, tử vi, và trò chơi dân gian.",
+  "tagline": "Gìn giữ nếp xưa, khai mở tương lai.",
+  "logo": "assets/about/logo-floral.webp",
+  "url": "https://locdaunam.com"
+ },
+ "about": {
+  "eyebrow": "VĂN HÓA TẾT TRONG KHÔNG GIAN SỐ",
+  "title": "Về Lộc Đầu Năm",
+  "lead": "Một nơi để tra cứu lịch âm, tìm hiểu phong tục và lưu lại những khoảnh khắc đầu xuân.",
+  "blocks": [
+   {
+    "t": "h",
+    "level": 2,
+    "text": "Bạn có thể làm gì ở đây?"
+   },
+   {
+    "t": "p",
+    "spans": [
+     {
+      "x": "Tra cứu lịch âm",
+      "href": "/lich-am"
+     },
+     {
+      "x": ", "
+     },
+     {
+      "x": "viết một tấm khai bút",
+      "href": "/khai-but-dau-nam"
+     },
+     {
+      "x": ", trải nghiệm hái lộc và chơi trò chơi. Chuyên mục cẩm nang cung cấp gợi ý viết lời chúc và tìm hiểu các tập quán."
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "level": 2,
+    "text": "Nội dung và nguồn thông tin"
+   },
+   {
+    "t": "p",
+    "spans": [
+     {
+      "x": "Các bài mới ghi ngày biên soạn hoặc cập nhật. Thông tin về lịch nghỉ và sự kiện có thể thay đổi; bài viết dẫn nguồn khi có thông tin chính thức và phân biệt đề xuất với quyết định đã ban hành. Ngày âm lịch được tính theo múi giờ Việt Nam (UTC+7)."
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "spans": [
+     {
+      "x": "Phong tục có thể khác nhau giữa các vùng và gia đình. Những hướng dẫn trên trang là gợi ý tham khảo, không phải một quy chuẩn bắt buộc."
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "level": 2,
+    "text": "Luận giải bằng AI"
+   },
+   {
+    "t": "p",
+    "spans": [
+     {
+      "x": "Tarot, tử vi và lời luận quẻ có thể được tạo bởi AI. Nội dung này dùng để giải trí và suy ngẫm; không xác nhận tương lai hay bảo đảm may mắn. Phần tính ngày âm dương của lịch được tách khỏi lời luận AI để bạn dễ nhận biết."
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "spans": [
+     {
+      "x": "Trong ứng dụng, lời luận giải được tạo ngay trên thiết bị; câu hỏi hoặc thông tin bạn nhập không được gửi tới máy chủ AI nào."
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "level": 2,
+    "text": "Phân tích truy cập"
+   },
+   {
+    "t": "p",
+    "spans": [
+     {
+      "x": "Ứng dụng không nhúng Google Analytics; tùy chọn đồng ý hoặc từ chối Google Analytics chỉ có trên website locdaunam.com."
+     }
+    ]
+   },
+   {
+    "t": "links",
+    "items": [
+     {
+      "text": "Tìm hiểu Tết Đinh Mùi 2027",
+      "href": "/tet-2027"
+     }
+    ]
+   }
+  ],
+  "appEdits": [
+   {
+    "kind": "replace",
+    "from": ", trải nghiệm hái lộc, chơi trò chơi và khám phá không gian Tết.",
+    "to": ", trải nghiệm hái lộc và chơi trò chơi.",
+    "reason": "'Không gian Tết' là mô phỏng 3D chỉ có trên website, không có trong ứng dụng."
+   },
+   {
+    "kind": "replace",
+    "from": "Khi dùng tính năng luận giải, câu hỏi hoặc thông tin bạn nhập được gửi tới dịch vụ xử lý AI của dự án. Chỉ nhập thông tin cần thiết và tránh đưa dữ liệu riêng tư vào câu hỏi.",
+    "to": "Trong ứng dụng, lời luận giải được tạo ngay trên thiết bị; câu hỏi hoặc thông tin bạn nhập không được gửi tới máy chủ AI nào.",
+    "reason": "Ứng dụng tạo lời luận (tarot, quẻ, tử vi) trên thiết bị, không gửi dữ liệu tới dịch vụ AI."
+   },
+   {
+    "kind": "replace",
+    "from": "Trang có tùy chọn đồng ý hoặc từ chối Google Analytics. Âm thanh chỉ bật khi bạn chọn; bạn có thể chọn giao diện và hiệu ứng thời tiết trong thanh điều hướng.",
+    "to": "Ứng dụng không nhúng Google Analytics; tùy chọn đồng ý hoặc từ chối Google Analytics chỉ có trên website locdaunam.com.",
+    "reason": "Banner Google Analytics, nút âm thanh và hiệu ứng thời tiết trên thanh điều hướng chỉ có ở website."
+   }
+  ]
+ },
+ "privacy": {
+  "eyebrow": "Chính sách bảo mật",
+  "title": "Chính Sách Quyền Riêng Tư",
+  "blocks": [
+   {
+    "t": "h",
+    "level": 2,
+    "text": "1. Giới thiệu"
+   },
+   {
+    "t": "p",
+    "spans": [
+     {
+      "x": "Chào mừng bạn đến với "
+     },
+     {
+      "x": "Lộc Đầu Năm",
+      "b": 1
+     },
+     {
+      "x": ". Chúng tôi tôn trọng quyền riêng tư của bạn và cam kết bảo vệ dữ liệu cá nhân của người dùng khi trải nghiệm website và ứng dụng di động Lộc Đầu Năm."
+     }
+    ]
+   },
+   {
+    "t": "p",
+    "spans": [
+     {
+      "x": "Chính sách quyền riêng tư này giải thích cách chúng tôi thu thập, sử dụng và bảo vệ thông tin khi bạn sử dụng các dịch vụ như tra cứu lịch âm, đếm ngược Tết, gieo quẻ, khai bút đầu năm, chiêm nghiệm Tarot và các trò chơi dân gian."
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "level": 2,
+    "text": "2. Dữ liệu chúng tôi thu thập"
+   },
+   {
+    "t": "ul",
+    "items": [
+     [
+      {
+       "x": "Dữ liệu câu hỏi & tâm nguyện:",
+       "b": 1
+      },
+      {
+       "x": " Khi bạn nhập nội dung câu hỏi trong tính năng Tarot, Tiễn Táo hoặc Khai bút, nội dung văn bản này được xử lý ngay trên thiết bị để tạo lời chúc hoặc lời luận giải chiêm nghiệm tương ứng; ứng dụng không gửi nội dung này tới máy chủ AI nào."
+      }
+     ],
+     [
+      {
+       "x": "Thông tin kỹ thuật & lỗi:",
+       "b": 1
+      },
+      {
+       "x": " Dữ liệu cơ bản về hệ điều hành, phiên bản ứng dụng nhằm mục đích khắc phục sự cố kỹ thuật và tối ưu trải nghiệm người dùng."
+      }
+     ],
+     [
+      {
+       "x": "Chúng tôi KHÔNG thu thập:",
+       "b": 1
+      },
+      {
+       "x": " Danh bạ, tin nhắn, định vị GPS chính xác, ảnh cá nhân hay bất kỳ thông tin nhạy cảm nào khác."
+      }
+     ]
+    ]
+   },
+   {
+    "t": "h",
+    "level": 2,
+    "text": "3. Mục đích sử dụng dữ liệu"
+   },
+   {
+    "t": "p",
+    "spans": [
+     {
+      "x": "Dữ liệu thu thập được sử dụng riêng cho các mục đích:"
+     }
+    ]
+   },
+   {
+    "t": "ul",
+    "items": [
+     [
+      {
+       "x": "Cung cấp và duy trì các tính năng trải nghiệm văn hóa Tết và giải trí tâm linh lành mạnh."
+      }
+     ],
+     [
+      {
+       "x": "Nâng cao chất lượng dịch vụ, sửa lỗi và tối ưu hiệu suất ứng dụng."
+      }
+     ]
+    ]
+   },
+   {
+    "t": "h",
+    "level": 2,
+    "text": "4. Dịch vụ bên thứ ba & Quảng cáo"
+   },
+   {
+    "t": "p",
+    "spans": [
+     {
+      "x": "Ứng dụng và website có thể tích hợp một số dịch vụ đối tác uy tín:"
+     }
+    ]
+   },
+   {
+    "t": "ul",
+    "items": [
+     [
+      {
+       "x": "Google Analytics & Google AdSense:",
+       "b": 1
+      },
+      {
+       "x": " Giúp phân tích lưu lượng truy cập và hiển thị quảng cáo phù hợp theo chính sách của Google. Hai dịch vụ này chỉ chạy trên website locdaunam.com; ứng dụng không nhúng mã phân tích hay quảng cáo."
+      }
+     ]
+    ]
+   },
+   {
+    "t": "h",
+    "level": 2,
+    "text": "5. Quyền của người dùng & Bảo mật dữ liệu"
+   },
+   {
+    "t": "p",
+    "spans": [
+     {
+      "x": "Bạn có toàn quyền xóa dữ liệu ứng dụng bất cứ lúc nào bằng cách vào mục "
+     },
+     {
+      "x": "Cài đặt ứng dụng > Xóa dữ liệu (Clear Data)",
+      "i": 1
+     },
+     {
+      "x": " trên điện thoại Android, hoặc gỡ cài đặt ứng dụng (trên iPhone, iPad). Khi đó, mọi dữ liệu ứng dụng lưu trên thiết bị (bản nháp, lịch sử, cài đặt) sẽ bị xoá."
+     }
+    ]
+   },
+   {
+    "t": "h",
+    "level": 2,
+    "text": "6. Thông tin liên hệ"
+   },
+   {
+    "t": "p",
+    "spans": [
+     {
+      "x": "Nếu bạn có bất kỳ câu hỏi, thắc mắc hoặc yêu cầu nào liên quan đến Chính sách quyền riêng tư này, vui lòng liên hệ với chúng tôi:"
+     }
+    ]
+   },
+   {
+    "t": "ul",
+    "items": [
+     [
+      {
+       "x": "Website:",
+       "b": 1
+      },
+      {
+       "x": " "
+      },
+      {
+       "x": "https://locdaunam.com",
+       "href": "https://locdaunam.com"
+      }
+     ],
+     [
+      {
+       "x": "Email:",
+       "b": 1
+      },
+      {
+       "x": " hotro@locdaunam.com"
+      }
+     ]
+    ]
+   }
+  ],
+  "updated": "Cập nhật lần cuối: Tháng 11 năm 2026",
+  "appEdits": [
+   {
+    "kind": "replace",
+    "from": "nội dung văn bản này chỉ được gửi tới hệ thống xử lý ngôn ngữ AI để tạo lời chúc hoặc lời luận giải chiêm nghiệm tương ứng.",
+    "to": "nội dung văn bản này được xử lý ngay trên thiết bị để tạo lời chúc hoặc lời luận giải chiêm nghiệm tương ứng; ứng dụng không gửi nội dung này tới máy chủ AI nào.",
+    "reason": "Ứng dụng tạo lời luận (tarot, quẻ, tử vi) trên thiết bị, không gửi dữ liệu tới dịch vụ AI."
+   },
+   {
+    "kind": "replace",
+    "from": "Giúp phân tích lưu lượng truy cập và hiển thị quảng cáo phù hợp theo chính sách của Google.",
+    "to": "Giúp phân tích lưu lượng truy cập và hiển thị quảng cáo phù hợp theo chính sách của Google. Hai dịch vụ này chỉ chạy trên website locdaunam.com; ứng dụng không nhúng mã phân tích hay quảng cáo.",
+    "reason": "Ứng dụng không có Google Analytics/AdSense."
+   },
+   {
+    "kind": "replace",
+    "from": " trên điện thoại hoặc gỡ cài đặt ứng dụng.",
+    "to": " trên điện thoại Android, hoặc gỡ cài đặt ứng dụng (trên iPhone, iPad).",
+    "reason": "iOS không có mục 'Xóa dữ liệu (Clear Data)'; trên iPhone/iPad chỉ có cách gỡ ứng dụng."
+   },
+   {
+    "kind": "drop_link",
+    "from": "Quay về trang chủ",
+    "to": "",
+    "reason": "Nút điều hướng của website; trong ứng dụng đã có nút quay lại."
+   },
+   {
+    "kind": "href",
+    "from": "/",
+    "to": "https://locdaunam.com",
+    "reason": "Liên kết 'https://locdaunam.com' mở website trong trình duyệt thay vì về trang chủ web."
+   },
+   {
+    "to": "(xoá)",
+    "reason": "App miễn phí, không thanh toán và không dùng định danh thiết bị để đếm lượt: bỏ mục PayOS/VietQR, Anonymous Device ID, quản lý số lượt quẻ."
+   }
+  ]
+ }
+}
