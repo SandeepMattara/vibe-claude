@@ -12,7 +12,7 @@
 	<dict>
 		<key>com.hdc.saptet</key>
 		<string>Sap Tet Dist</string>
-		<key>com.hdc.saptet.TetWidget</key>
+		<key>com.hdc.saptet.widget</key>
 		<string>Sap Tet Widget Dist</string>
 	</dict>
 	<key>destination</key>
