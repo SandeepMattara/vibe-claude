@@ -4,8 +4,9 @@
     android:orientation="vertical" android:padding="10dp" android:background="@drawable/widget_bg_light">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
         android:gravity="center_vertical">
-        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-            android:orientation="vertical">
+        <!-- Cột trái rộng đúng bằng dòng tháng → âm lịch / không khí canh giữa theo dòng tháng. -->
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="vertical" android:gravity="center_horizontal">
             <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:orientation="horizontal" android:gravity="center_vertical">
                 <TextView android:id="@+id/prev" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -22,6 +23,8 @@
             <TextView android:id="@+id/aqi_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_marginTop="4dp" android:textSize="10sp" android:maxLines="1" android:visibility="gone"/>
         </LinearLayout>
+        <!-- Đệm đẩy cột phải sát lề; widget không cho dùng <View> trơn nên dùng FrameLayout rỗng. -->
+        <FrameLayout android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
         <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_marginLeft="8dp" android:orientation="vertical" android:gravity="end">
             <FrameLayout android:id="@+id/countdown_wrapper"
