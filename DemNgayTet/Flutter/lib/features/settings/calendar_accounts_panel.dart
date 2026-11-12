@@ -214,9 +214,8 @@ class _CalendarRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final id = calendar.id;
     final selected = filter.isSelected(id);
-    final dynamic raw = calendar.color;
-    Color color = AppColors.primaryDark;
-    if (raw is Color) color = raw;
+    final raw = calendar.color;
+    final color = raw == null ? AppColors.primaryDark : Color(raw).withValues(alpha: 1);
 
     return InkWell(
       onTap: id == null ? null : () => filter.toggle(id),
