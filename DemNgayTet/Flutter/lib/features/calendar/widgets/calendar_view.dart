@@ -379,6 +379,18 @@ class _CalendarViewState extends State<CalendarView> {
 
     if (_dayEvents.isNotEmpty) rows.add(_eventRow(_dayEvents));
 
+    // Việc cần làm cũng tạo chấm trên lưới → phải có dòng tương ứng ở đây.
+    final tasks = TaskStore.instance.tasksOn(_selected);
+    if (tasks.isNotEmpty) {
+      rows.add(_nodeCard(
+        leading: _nodeDot(AppColors.primaryDeep),
+        title: tasks.length == 1 ? tasks.first.title : '${tasks.length} việc cần làm',
+        lines: [
+          if (tasks.length == 1) 'Việc cần làm' else for (final t in tasks) t.title,
+        ],
+      ));
+    }
+
     // Chèn khoảng hở giữa các dòng, không thêm ở đầu/cuối.
     return [
       for (final (i, r) in rows.indexed) ...[

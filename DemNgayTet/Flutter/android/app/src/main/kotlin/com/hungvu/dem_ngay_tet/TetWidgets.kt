@@ -60,6 +60,13 @@ object TetWidgets {
     private const val PREF_AQI = "widget.aqi_cache"
     private const val PREF_AQI_TIME = "widget.aqi_time"
     private const val PREF_FORECAST = "widget.forecast_cache"
+    private const val PREF_LARGE_OFFSET = "large.month_offset"
+    private const val PREF_LARGE_SELECTED = "large.selected"
+    const val ACTION_PREV = "com.hungvu.dem_ngay_tet.widget.PREV"
+    const val ACTION_NEXT = "com.hungvu.dem_ngay_tet.widget.NEXT"
+    const val ACTION_TODAY = "com.hungvu.dem_ngay_tet.widget.TODAY"
+    const val ACTION_SELECT = "com.hungvu.dem_ngay_tet.widget.SELECT"
+    const val EXTRA_DAY = "day"
     private const val PREF_FORECAST_TIME = "widget.forecast_time"
 
     fun palette(ctx: Context): WidgetPalette {
@@ -181,24 +188,26 @@ object TetWidgets {
         return if (today.size > 1) "📅 ${today[0].title} +${today.size - 1}" else "📅 ${today[0].title}"
     }
 
-    /** Ngày (yyyymmdd) có việc cần làm. */
-    private fun taskDays(ctx: Context): Set<Int> {
+    /** Việc cần làm theo ngày (yyyymmdd → tiêu đề). */
+    private fun tasksByDay(ctx: Context): Map<Int, List<String>> {
         return try {
             val prefs = ctx.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
-            val json = prefs.getString("flutter.calendar.tasks", null) ?: return emptySet()
+            val json = prefs.getString("flutter.calendar.tasks", null) ?: return emptyMap()
             val arr = org.json.JSONArray(json)
-            val out = mutableSetOf<Int>()
+            val out = mutableMapOf<Int, MutableList<String>>()
             for (i in 0 until arr.length()) {
-                val parts = arr.getJSONObject(i).optString("date", "").split("T")[0].split("-")
+                val o = arr.getJSONObject(i)
+                val parts = o.optString("date", "").split("T")[0].split("-")
                 if (parts.size != 3) continue
                 val y = parts[0].toIntOrNull() ?: continue
                 val m = parts[1].toIntOrNull() ?: continue
                 val d = parts[2].toIntOrNull() ?: continue
-                out.add(dayKey(y, m, d))
+                val title = o.optString("title", "").trim()
+                out.getOrPut(dayKey(y, m, d)) { mutableListOf() }.apply { if (title.isNotEmpty()) add(title) }
             }
             out
         } catch (_: Exception) {
-            emptySet()
+            emptyMap()
         }
     }
 
@@ -420,6 +429,32 @@ object TetWidgets {
         return rv
     }
 
+    private fun largeAction(ctx: Context, action: String, req: Int, day: Int = 0): PendingIntent {
+        val i = Intent(ctx, TetLargeWidget::class.java).setAction(action).putExtra(EXTRA_DAY, day)
+        return PendingIntent.getBroadcast(ctx, req, i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+    }
+
+    /** Bấm mũi tên / tiêu đề / một ngày trên widget lớn. */
+    fun onLargeAction(ctx: Context, action: String, day: Int) {
+        val prefs = ctx.getSharedPreferences("TetWidgetPrefs", Context.MODE_PRIVATE)
+        val off = prefs.getInt(PREF_LARGE_OFFSET, 0)
+        val e = prefs.edit()
+        when (action) {
+            ACTION_PREV -> e.putInt(PREF_LARGE_OFFSET, off - 1).putInt(PREF_LARGE_SELECTED, 0)
+            ACTION_NEXT -> e.putInt(PREF_LARGE_OFFSET, off + 1).putInt(PREF_LARGE_SELECTED, 0)
+            ACTION_TODAY -> e.putInt(PREF_LARGE_OFFSET, 0).putInt(PREF_LARGE_SELECTED, 0)
+            ACTION_SELECT -> {
+                // Bấm ngày của tháng kề bên (ô mờ) thì chuyển luôn sang tháng đó.
+                val t = todayVn()
+                val months = (day / 10000 - t[2]) * 12 + (day / 100 % 100 - t[1])
+                e.putInt(PREF_LARGE_OFFSET, months).putInt(PREF_LARGE_SELECTED, day)
+            }
+        }
+        e.commit()
+        val mgr = AppWidgetManager.getInstance(ctx)
+        mgr.getAppWidgetIds(ComponentName(ctx, TetLargeWidget::class.java)).forEach { mgr.updateAppWidget(it, buildLarge(ctx)) }
+    }
+
     fun buildLarge(ctx: Context): RemoteViews {
         val p = palette(ctx)
         val key = paletteKey(ctx)
@@ -430,8 +465,21 @@ object TetWidgets {
         val countdownRes = COUNTDOWN_RES[key] ?: R.drawable.widget_countdown_light
         val v = RemoteViews(ctx.packageName, R.layout.widget_large)
         v.setInt(R.id.root, "setBackgroundResource", p.bgRes)
-        v.setTextViewText(R.id.title, "Tháng $m, $y")
+        // Tháng đang xem = tháng hiện tại + offset (bấm ‹ ›); ngày chọn mặc định là hôm nay.
+        val wprefs = ctx.getSharedPreferences("TetWidgetPrefs", Context.MODE_PRIVATE)
+        val viewOffset = wprefs.getInt(PREF_LARGE_OFFSET, 0)
+        val vm0 = (y * 12 + (m - 1)) + viewOffset
+        val vy = vm0 / 12
+        val vm = vm0 % 12 + 1
+        val todayKey = dayKey(y, m, d)
+        val selectedKey = wprefs.getInt(PREF_LARGE_SELECTED, 0).takeIf { it != 0 } ?: if (viewOffset == 0) todayKey else 0
+        v.setTextViewText(R.id.title, "Tháng $vm, $vy")
         v.setTextColor(R.id.title, p.ink)
+        v.setTextColor(R.id.prev, p.accent)
+        v.setTextColor(R.id.next, p.accent)
+        v.setOnClickPendingIntent(R.id.prev, largeAction(ctx, ACTION_PREV, 1))
+        v.setOnClickPendingIntent(R.id.next, largeAction(ctx, ACTION_NEXT, 2))
+        v.setOnClickPendingIntent(R.id.title, largeAction(ctx, ACTION_TODAY, 3))
         val todayJd = LunarCalc.jd(d, m, y)
         v.setTextViewText(R.id.lunar_info,
             "${l.day}/${l.month}${if (l.leap) " nhuận" else ""} · năm ${LunarCalc.yearCanChi(l.year)}")
@@ -462,17 +510,19 @@ object TetWidgets {
         }
 
         // Lưới 6×7 bắt đầu từ thứ Hai.
-        val first = LunarCalc.jd(1, m, y)
+        val first = LunarCalc.jd(1, vm, vy)
         val offset = (first + 1) % 7 // jd%7: 0=T2 ... 6=CN
         val start = first - offset
-        val nextMonth = if (m == 12) LunarCalc.jd(1, 1, y + 1) else LunarCalc.jd(1, m + 1, y)
+        val nextMonth = if (vm == 12) LunarCalc.jd(1, 1, vy + 1) else LunarCalc.jd(1, vm + 1, vy)
         // Item 3: chọn drawable cho ô hôm nay theo theme
         val todayCellRes = if (p.isDark) R.drawable.widget_cell_today_dark else R.drawable.widget_cell_today
         var todayCellIndex = -1
         // Ngày có sự kiện / việc cần làm → chấm; dự báo thời tiết → icon (giống lưới trong app).
         val (fd, fm, fy) = LunarCalc.fromJd(start)
         val gridFrom = vnMidnight(fd, fm, fy)
-        val markedDays = taskDays(ctx) + deviceEvents(ctx, gridFrom, gridFrom + 42 * DAY_MS).flatMap { it.days }
+        val gridEvents = deviceEvents(ctx, gridFrom, gridFrom + 42 * DAY_MS)
+        val tasksMap = tasksByDay(ctx)
+        val markedDays = tasksMap.keys + gridEvents.flatMap { it.days }
         val forecast = cachedForecast(ctx)
         for (i in 0 until 42) {
             val jd = start + i
@@ -483,27 +533,45 @@ object TetWidgets {
             val ldId = ctx.resources.getIdentifier("ld$i", "id", ctx.packageName)
             val cellId = ctx.resources.getIdentifier("cell$i", "id", ctx.packageName)
             v.setTextViewText(sdId, "$sd")
+            val dk = dayKey(sy, sm, sd)
             val isToday = jd == todayJd
+            val isSel = dk == selectedKey
             if (isToday) todayCellIndex = i
+            v.setOnClickPendingIntent(cellId, largeAction(ctx, ACTION_SELECT, 100 + i, dk))
             val ldText = if (ld.day == 1) "${ld.day}/${ld.month}" else "${ld.day}"
             // Thêm chấm tròn ● nếu hôm nay có việc cần làm
             v.setTextViewText(ldId, ldText)
-            val dk = dayKey(sy, sm, sd)
             val mark = (forecast[dk].orEmpty()) + (if (dk in markedDays) "●" else "")
             val dtId = ctx.resources.getIdentifier("dt$i", "id", ctx.packageName)
-            v.setViewVisibility(dtId, if (mark.isEmpty()) View.GONE else View.VISIBLE)
+            // INVISIBLE (không GONE) để ô có/không chấm vẫn cao bằng nhau, số không lệch hàng.
+            v.setViewVisibility(dtId, if (mark.isEmpty()) View.INVISIBLE else View.VISIBLE)
             v.setTextViewText(dtId, mark)
-            v.setTextColor(dtId, if (isToday) p.onAccent else p.accent)
+            v.setTextColor(dtId, if (isSel) p.onAccent else p.accent)
             val sunday = i % 7 == 6
-            val main = when { isToday -> p.onAccent; !inMonth -> p.inkSoft and 0x66FFFFFF; sunday -> p.accent; else -> p.ink }
+            // Ô đang chọn tô nền; hôm nay (khi không được chọn) nổi bằng màu nhấn.
+            val main = when { isSel -> p.onAccent; isToday -> p.accent; !inMonth -> p.inkSoft and 0x66FFFFFF; sunday -> p.accent; else -> p.ink }
             v.setTextColor(sdId, main)
-            v.setTextColor(ldId, if (isToday) p.onAccent else if (ld.day == 1) p.accent else (p.inkSoft and if (inMonth) -1 else 0x66FFFFFF))
-            // Item 3: dùng drawable có border cho ô hôm nay
-            if (isToday) {
+            v.setTextColor(ldId, if (isSel) p.onAccent else if (ld.day == 1 || isToday) p.accent else (p.inkSoft and if (inMonth) -1 else 0x66FFFFFF))
+            if (isSel) {
                 v.setInt(cellId, "setBackgroundResource", todayCellRes)
+                // Drawable gốc màu cam cố định → nhuộm theo màu nhấn của theme.
+                if (android.os.Build.VERSION.SDK_INT >= 31) {
+                    v.setColorStateList(cellId, "setBackgroundTintList", android.content.res.ColorStateList.valueOf(p.accent))
+                }
             } else {
                 v.setInt(cellId, "setBackgroundColor", Color.TRANSPARENT)
             }
+        }
+        // Sự kiện của ngày đang chọn: chỉ tiêu đề (bỏ trùng — cùng một ngày lễ có ở nhiều lịch).
+        if (selectedKey != 0) {
+            val titles = (gridEvents.filter { selectedKey in it.days }.sortedWith(compareBy<DevEvent>({ !it.allDay }, { it.begin })).map { it.title } +
+                tasksMap[selectedKey].orEmpty()).distinct()
+            val label = "${selectedKey % 100}/${selectedKey / 100 % 100}: "
+            v.setViewVisibility(R.id.sel_events, View.VISIBLE)
+            v.setTextViewText(R.id.sel_events, label + if (titles.isEmpty()) "Không có sự kiện" else titles.joinToString(" · "))
+            v.setTextColor(R.id.sel_events, if (titles.isEmpty()) p.inkSoft else p.ink)
+        } else {
+            v.setViewVisibility(R.id.sel_events, View.GONE)
         }
         // Ẩn hàng thứ 6 nếu tháng chỉ cần 5 hàng.
         v.setViewVisibility(R.id.row5, if (start + 35 < nextMonth) android.view.View.VISIBLE else android.view.View.GONE)
@@ -563,5 +631,13 @@ class TetSmallWidget : AppWidgetProvider() {
 class TetLargeWidget : AppWidgetProvider() {
     override fun onUpdate(ctx: Context, mgr: AppWidgetManager, ids: IntArray) {
         ids.forEach { mgr.updateAppWidget(it, TetWidgets.buildLarge(ctx)) }
+    }
+
+    override fun onReceive(ctx: Context, intent: Intent) {
+        when (val a = intent.action) {
+            TetWidgets.ACTION_PREV, TetWidgets.ACTION_NEXT, TetWidgets.ACTION_TODAY, TetWidgets.ACTION_SELECT ->
+                TetWidgets.onLargeAction(ctx, a, intent.getIntExtra(TetWidgets.EXTRA_DAY, 0))
+            else -> super.onReceive(ctx, intent)
+        }
     }
 }
