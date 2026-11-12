@@ -150,18 +150,14 @@ class MonthGrid extends StatelessWidget {
                       style: AppText.sans(size: compact ? 9.5 : 11.5, weight: FontWeight.w600, color: lunarColor, height: 1.1),
                     ),
                     if (!compact)
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          if (weatherEmoji != null)
-                            Text(weatherEmoji, style: const TextStyle(fontSize: 12, height: 1.1))
-                          else
-                            _dot(holiday ? (isSelected ? AppColors.onPrimary : AppColors.tetRed) : Colors.transparent),
-                          if (hasEvent) ...[
-                            const SizedBox(width: 3),
-                            _dot(isSelected ? AppColors.onPrimary : AppColors.primaryDeep),
-                          ],
+                      _markers(
+                        weatherEmoji: weatherEmoji,
+                        dotColors: [
+                          if (holiday) AppColors.tetRed,
+                          // Ô đang chọn có nền màu chính → chấm phải dùng màu chữ trên nền đó mới thấy.
+                          if (hasEvent) isSelected ? AppColors.onPrimary : AppColors.primaryDeep,
                         ],
+                        cellBg: bg ?? AppColors.surface,
                       ),
                   ],
                 ),
@@ -173,10 +169,61 @@ class MonthGrid extends StatelessWidget {
     );
   }
 
-  static Widget _dot(Color c) => Container(
-        margin: const EdgeInsets.only(top: 3),
-        width: 5,
-        height: 5,
-        decoration: BoxDecoration(shape: BoxShape.circle, color: c),
-      );
+  static const _dotSize = 7.0;
+  static const _markerRowHeight = 16.0;
+
+  /// Hàng dấu hiệu dưới ngày âm: icon thời tiết (nếu có dự báo) rồi tới các
+  /// chấm tròn — đỏ cho ngày lễ, đậm cho sự kiện.
+  ///
+  /// Luôn cao đúng [_markerRowHeight] kể cả khi không có gì, để các hàng trong
+  /// lưới không nhảy lên xuống.
+  static Widget _markers({
+    required String? weatherEmoji,
+    required List<Color> dotColors,
+    required Color cellBg,
+  }) {
+    return SizedBox(
+      height: _markerRowHeight,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          if (weatherEmoji != null)
+            Text(weatherEmoji, style: const TextStyle(fontSize: 12, height: 1.1)),
+          if (dotColors.isNotEmpty) ...[
+            if (weatherEmoji != null) const SizedBox(width: 3),
+            _dots(dotColors, cellBg),
+          ],
+        ],
+      ),
+    );
+  }
+
+  /// Nhiều chấm thì xếp chồng nửa hình tròn lên nhau (chấm sau đè lên chấm
+  /// trước). Viền mỏng màu nền ô ([cellBg]) để hai chấm vẫn tách bạch, kể cả
+  /// khi ô đang được chọn (nền đổi màu).
+  static Widget _dots(List<Color> colors, Color cellBg) {
+    const slot = _dotSize / 2;
+    return SizedBox(
+      width: _dotSize + (colors.length - 1) * slot,
+      height: _dotSize,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          for (final (i, c) in colors.indexed)
+            Positioned(
+              left: i * slot,
+              child: Container(
+                width: _dotSize,
+                height: _dotSize,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: c,
+                  border: Border.all(color: cellBg, width: 0.5),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
 }

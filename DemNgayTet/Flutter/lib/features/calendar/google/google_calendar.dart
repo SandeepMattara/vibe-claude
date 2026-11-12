@@ -44,16 +44,26 @@ class GEvent {
   static GEvent? fromDeviceEvent(Event e, {String? calendarName, String? accountName}) {
     final title = e.title?.trim();
     if (title == null || title.isEmpty) return null;
-    final start = e.start?.toLocal();
-    if (start == null) return null;
-    final end = (e.end ?? e.start)!.toLocal();
+    final allDay = e.allDay ?? false;
+    final rawStart = e.start?.toLocal();
+    if (rawStart == null) return null;
+    final rawEnd = (e.end ?? e.start)!.toLocal();
+    // Sự kiện cả ngày: Android lưu mốc 00:00 UTC (sang giờ VN thành 07:00), iOS lưu
+    // 00:00 giờ máy. Cộng 12h rồi lấy ngày → ra đúng ngày ở cả hai nền tảng, tránh
+    // việc sự kiện 24/12 hiện thêm ở 25/12.
+    DateTime dayOf(DateTime t) {
+      final m = t.add(const Duration(hours: 12));
+      return DateTime(m.year, m.month, m.day);
+    }
+    final start = allDay ? dayOf(rawStart) : rawStart;
+    final end = allDay ? dayOf(rawEnd) : rawEnd;
     final desc = e.description;
     final meetLink = desc != null ? _meetRe.firstMatch(desc)?.group(0) : null;
     return GEvent(
       title: title,
       start: start,
       end: end,
-      allDay: e.allDay ?? false,
+      allDay: allDay,
       location: e.location?.trim().isEmpty == true ? null : e.location?.trim(),
       meetLink: meetLink,
       description: desc?.trim().isEmpty == true ? null : desc?.trim(),
