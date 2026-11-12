@@ -121,7 +121,7 @@ object TetWidgets {
 
     private data class DevEvent(val title: String, val allDay: Boolean, val begin: Long, val days: Set<Int>)
 
-    /** Lịch đã chọn trong app: null = chưa kết nối, chứa "*" = mọi lịch. */
+    /** Lịch đã chọn trong app: null = chưa kết nối, rỗng = chưa bật lịch nào. */
     private fun calendarFilter(ctx: Context): Set<String>? {
         val prefs = ctx.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
         val raw = prefs.getString("flutter.calendar.widget_ids", null) ?: return null
@@ -134,6 +134,7 @@ object TetWidgets {
      */
     private fun deviceEvents(ctx: Context, fromMs: Long, toMs: Long): List<DevEvent> {
         val filter = calendarFilter(ctx) ?: return emptyList()
+        if (filter.isEmpty()) return emptyList()
         if (ctx.checkSelfPermission(android.Manifest.permission.READ_CALENDAR) != PackageManager.PERMISSION_GRANTED) return emptyList()
         return try {
             val uri = CalendarContract.Instances.CONTENT_URI.buildUpon().also {
@@ -147,7 +148,7 @@ object TetWidgets {
             val out = mutableListOf<DevEvent>()
             ctx.contentResolver.query(uri, proj, null, null, CalendarContract.Instances.BEGIN)?.use { c ->
                 while (c.moveToNext()) {
-                    if ("*" !in filter && c.getLong(4).toString() !in filter) continue
+                    if (c.getLong(4).toString() !in filter) continue
                     val title = c.getString(0)?.trim().orEmpty()
                     if (title.isEmpty()) continue
                     val begin = c.getLong(1)

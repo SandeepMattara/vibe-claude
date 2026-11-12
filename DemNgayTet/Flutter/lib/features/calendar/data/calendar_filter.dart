@@ -9,16 +9,17 @@ class CalendarFilter extends ChangeNotifier {
   CalendarFilter._();
   static final instance = CalendarFilter._();
 
-  static const _key = 'calendar.selected_ids';
+  // v2: mặc định không chọn lịch nào (v1 mặc định chọn hết) — đổi key để máy cũ cũng bắt đầu lại.
+  static const _key = 'calendar.selected_ids_v2';
   static const _connectedKey = 'calendar.device_sync';
-  // Widget màn hình chính (Kotlin) đọc key chuỗi này: '*' = mọi lịch, 'id1,id2' = các lịch
-  // đã chọn, không có key = chưa kết nối. StringList của Flutter bị mã hoá nên native khó đọc.
+  // Widget màn hình chính (Kotlin) đọc key chuỗi này: 'id1,id2' = các lịch đã chọn
+  // (rỗng = không lịch nào), không có key = chưa kết nối. StringList của Flutter bị mã hoá nên native khó đọc.
   static const _widgetKey = 'calendar.widget_ids';
   static const _widgets = MethodChannel('dem_ngay_tet/widgets');
 
   final _plugin = DeviceCalendarPlugin();
 
-  Set<String>? _selectedIds; // null → tất cả
+  Set<String> _selectedIds = {}; // mặc định không chọn lịch nào, người dùng tự bật
   List<Calendar> _calendars = [];
   bool _loading = false;
   String? _error;
@@ -30,19 +31,17 @@ class CalendarFilter extends ChangeNotifier {
   bool get connected => _connected;
 
   bool isSelected(String? id) {
-    if (id == null) return true;
-    final sel = _selectedIds;
-    return sel == null || sel.contains(id);
+    return id != null && _selectedIds.contains(id);
   }
 
-  Set<String>? get selectedIds => _selectedIds;
+  Set<String> get selectedIds => _selectedIds;
 
   /// Gọi khi khởi động app — đọc selection đã lưu.
   Future<void> load() async {
     try {
       final prefs = await SharedPreferences.getInstance();
       final raw = prefs.getStringList(_key);
-      _selectedIds = raw == null ? null : Set<String>.from(raw);
+      _selectedIds = raw == null ? {} : Set<String>.from(raw);
       _connected = prefs.getBool(_connectedKey) ?? false;
       if (_connected && !prefs.containsKey(_widgetKey)) await _syncWidget(prefs);
     } catch (_) {}
@@ -52,8 +51,7 @@ class CalendarFilter extends ChangeNotifier {
     if (!_connected) {
       await prefs.remove(_widgetKey);
     } else {
-      final ids = _selectedIds;
-      await prefs.setString(_widgetKey, ids == null ? '*' : ids.join(','));
+      await prefs.setString(_widgetKey, _selectedIds.join(','));
     }
     try {
       await _widgets.invokeMethod<void>('refresh');
@@ -81,14 +79,6 @@ class CalendarFilter extends ChangeNotifier {
       if (result.isSuccess && result.data != null) {
         _calendars = result.data!;
         _connected = true;
-        // Lần đầu chưa có selection → chọn tất cả
-        if (_selectedIds == null) {
-          _selectedIds = _calendars
-              .map((c) => c.id)
-              .whereType<String>()
-              .toSet();
-          _save();
-        }
         final prefs = await SharedPreferences.getInstance();
         await prefs.setBool(_connectedKey, true);
         await _syncWidget(prefs);
@@ -103,8 +93,7 @@ class CalendarFilter extends ChangeNotifier {
   }
 
   Future<void> toggle(String calId) async {
-    final all = _calendars.map((c) => c.id).whereType<String>().toSet();
-    final sel = _selectedIds ?? Set<String>.from(all);
+    final sel = {..._selectedIds};
     if (sel.contains(calId)) {
       sel.remove(calId);
     } else {
@@ -118,12 +107,7 @@ class CalendarFilter extends ChangeNotifier {
   Future<void> _save() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final ids = _selectedIds;
-      if (ids == null) {
-        await prefs.remove(_key);
-      } else {
-        await prefs.setStringList(_key, ids.toList());
-      }
+      await prefs.setStringList(_key, _selectedIds.toList());
       await _syncWidget(prefs);
     } catch (_) {}
   }
@@ -131,7 +115,7 @@ class CalendarFilter extends ChangeNotifier {
   Future<void> disconnect() async {
     _connected = false;
     _calendars = [];
-    _selectedIds = null;
+    _selectedIds = {};
     _error = null;
     try {
       final prefs = await SharedPreferences.getInstance();
