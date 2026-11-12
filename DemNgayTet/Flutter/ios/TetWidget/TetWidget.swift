@@ -2,9 +2,7 @@ import SwiftUI
 import WidgetKit
 
 extension View {
-    @ViewBuilder func widgetBg(_ c: Color) -> some View {
-        if #available(iOS 17.0, *) { containerBackground(c, for: .widget) } else { background(c) }
-    }
+    func widgetBg(_ c: Color) -> some View { containerBackground(c, for: .widget) }
 }
 
 /// "📅 Tên sự kiện +n" của hôm nay.

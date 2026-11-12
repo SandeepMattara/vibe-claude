@@ -100,10 +100,7 @@ enum WidgetEvents {
         guard let raw = Shared.string("calendar.widget_ids") else { return [] }
         let ids = Set(raw.split(separator: ",").map(String.init).filter { !$0.isEmpty })
         if ids.isEmpty { return [] }
-        let status = EKEventStore.authorizationStatus(for: .event)
-        var allowed = status == .authorized
-        if #available(iOS 17.0, *) { allowed = allowed || status == .fullAccess }
-        guard allowed else { return [] }
+        guard EKEventStore.authorizationStatus(for: .event) == .fullAccess else { return [] }
         let store = EKEventStore()
         let cals = store.calendars(for: .event).filter { ids.contains($0.calendarIdentifier) }
         if cals.isEmpty { return [] }
@@ -257,7 +254,6 @@ enum LargeState {
     }
 }
 
-@available(iOS 17.0, *)
 struct ShiftMonthIntent: AppIntent {
     static var title: LocalizedStringResource = "Đổi tháng"
     @Parameter(title: "Số tháng") var delta: Int
@@ -269,7 +265,6 @@ struct ShiftMonthIntent: AppIntent {
     }
 }
 
-@available(iOS 17.0, *)
 struct SelectDayIntent: AppIntent {
     static var title: LocalizedStringResource = "Chọn ngày"
     @Parameter(title: "Ngày") var day: Int
@@ -281,29 +276,17 @@ struct SelectDayIntent: AppIntent {
     }
 }
 
-/// Bọc nội dung thành nút bấm trên widget (iOS 17+); máy cũ hơn chỉ hiển thị.
+/// Nút bấm trên widget (AppIntent, chạy ngay trong widget).
 struct ShiftButton<Content: View>: View {
     let delta: Int
     @ViewBuilder let content: () -> Content
-    var body: some View {
-        if #available(iOS 17.0, *) {
-            Button(intent: ShiftMonthIntent(delta: delta), label: content).buttonStyle(.plain)
-        } else {
-            content()
-        }
-    }
+    var body: some View { Button(intent: ShiftMonthIntent(delta: delta), label: content).buttonStyle(.plain) }
 }
 
 struct SelectButton<Content: View>: View {
     let day: Int
     @ViewBuilder let content: () -> Content
-    var body: some View {
-        if #available(iOS 17.0, *) {
-            Button(intent: SelectDayIntent(day: day), label: content).buttonStyle(.plain)
-        } else {
-            content()
-        }
-    }
+    var body: some View { Button(intent: SelectDayIntent(day: day), label: content).buttonStyle(.plain) }
 }
 
 // MARK: - Timeline
