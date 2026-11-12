@@ -30,12 +30,19 @@ DateRange rangeFor(PeriodType type, DateTime anchor) {
     case PeriodType.week:
       // Tuần bắt đầu Thứ Hai (weekday = 1).
       final monday = DateTime(
-          anchor.year, anchor.month, anchor.day - (anchor.weekday - 1));
+        anchor.year,
+        anchor.month,
+        anchor.day - (anchor.weekday - 1),
+      );
       return DateRange(
-          monday, DateTime(monday.year, monday.month, monday.day + 7));
+        monday,
+        DateTime(monday.year, monday.month, monday.day + 7),
+      );
     case PeriodType.month:
-      return DateRange(DateTime(anchor.year, anchor.month),
-          DateTime(anchor.year, anchor.month + 1));
+      return DateRange(
+        DateTime(anchor.year, anchor.month),
+        DateTime(anchor.year, anchor.month + 1),
+      );
     case PeriodType.year:
       return DateRange(DateTime(anchor.year), DateTime(anchor.year + 1));
   }

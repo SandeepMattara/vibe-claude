@@ -26,7 +26,10 @@ TaskStat statFor(String taskId, Iterable<EntryItem> entries, DateRange range) {
 
 /// Lần gần nhất trong ngày của [now]; null nếu hôm nay chưa làm.
 DateTime? lastEntryOnDay(
-    String taskId, Iterable<EntryItem> entries, DateTime now) {
+  String taskId,
+  Iterable<EntryItem> entries,
+  DateTime now,
+) {
   final today = dayRange(now);
   DateTime? last;
   for (final e in entries) {
@@ -66,7 +69,10 @@ class TaskListItem {
 }
 
 List<TaskListItem> buildTaskList(
-    List<TaskItem> tasks, List<EntryItem> monthEntries, DateTime now) {
+  List<TaskItem> tasks,
+  List<EntryItem> monthEntries,
+  DateTime now,
+) {
   final sorted = [...tasks]..sort(compareForList);
   final today = dayRange(now);
   final month = rangeFor(PeriodType.month, now);

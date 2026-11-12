@@ -8,7 +8,8 @@ import '../../data/repositories/task_repository.dart';
 import '../../domain/task_summary.dart';
 import '../../domain/task_type.dart';
 import '../providers.dart';
-import 'add_entry_sheet.dart';
+import 'entry_sheet.dart';
+import 'task_detail_screen.dart';
 import 'task_form_screen.dart';
 
 enum _Menu { backup, syncWidget }
@@ -29,22 +30,28 @@ class TaskListScreen extends ConsumerWidget {
               PopupMenuItem(
                 value: _Menu.backup,
                 child: ListTile(
-                    leading: Icon(Icons.backup_outlined),
-                    title: Text('Sao lưu & Khôi phục')),
+                  leading: Icon(Icons.backup_outlined),
+                  title: Text('Sao lưu & Khôi phục'),
+                ),
               ),
               PopupMenuItem(
                 value: _Menu.syncWidget,
                 child: ListTile(
-                    leading: Icon(Icons.sync),
-                    title: Text('Đồng bộ widget ngay')),
+                  leading: Icon(Icons.sync),
+                  title: Text('Đồng bộ widget ngay'),
+                ),
               ),
             ],
           ),
         ],
       ),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => Navigator.of(context).push(MaterialPageRoute(
-            builder: (_) => const TaskFormScreen(), fullscreenDialog: true)),
+        onPressed: () => Navigator.of(context).push(
+          MaterialPageRoute(
+            builder: (_) => const TaskFormScreen(),
+            fullscreenDialog: true,
+          ),
+        ),
         icon: const Icon(Icons.add),
         label: const Text('Thêm việc'),
       ),
@@ -67,12 +74,16 @@ class TaskListScreen extends ConsumerWidget {
     final messenger = ScaffoldMessenger.of(context);
     switch (m) {
       case _Menu.backup:
-        messenger.showSnackBar(const SnackBar(
-            content: Text('Sao lưu & Khôi phục sẽ có ở giai đoạn 6')));
+        messenger.showSnackBar(
+          const SnackBar(
+            content: Text('Sao lưu & Khôi phục sẽ có ở giai đoạn 6'),
+          ),
+        );
       case _Menu.syncWidget:
         await ref.read(widgetSyncProvider).sync();
         messenger.showSnackBar(
-            const SnackBar(content: Text('Đã cập nhật widget')));
+          const SnackBar(content: Text('Đã cập nhật widget')),
+        );
     }
   }
 }
@@ -115,7 +126,8 @@ class _TaskRow extends ConsumerWidget {
     final theme = Theme.of(context);
     return InkWell(
       onTap: () => Navigator.of(context).push(
-          MaterialPageRoute(builder: (_) => TaskFormScreen(task: task))),
+        MaterialPageRoute(builder: (_) => TaskDetailScreen(taskId: task.id)),
+      ),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(4, 10, 12, 10),
         child: Row(
@@ -123,8 +135,10 @@ class _TaskRow extends ConsumerWidget {
             IconButton(
               iconSize: 28,
               tooltip: task.isFavorite ? 'Bỏ yêu thích' : 'Yêu thích',
-              icon: Icon(task.isFavorite ? Icons.star : Icons.star_border,
-                  color: task.isFavorite ? Colors.amber.shade600 : null),
+              icon: Icon(
+                task.isFavorite ? Icons.star : Icons.star_border,
+                color: task.isFavorite ? Colors.amber.shade600 : null,
+              ),
               onPressed: () => ref
                   .read(taskRepositoryProvider)
                   .setFavorite(task.id, !task.isFavorite),
@@ -134,14 +148,19 @@ class _TaskRow extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(task.name,
-                      style: theme.textTheme.titleLarge,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis),
+                  Text(
+                    task.name,
+                    style: theme.textTheme.titleLarge,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                   const SizedBox(height: 2),
-                  Text(_subtitle(),
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant)),
+                  Text(
+                    _subtitle(),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -151,7 +170,8 @@ class _TaskRow extends ConsumerWidget {
                 : IconButton.filled(
                     iconSize: 30,
                     style: IconButton.styleFrom(
-                        minimumSize: const Size(56, 56)),
+                      minimumSize: const Size(56, 56),
+                    ),
                     tooltip: 'Ghi một lần',
                     icon: const Icon(Icons.add),
                     onPressed: () => _onPlus(context, ref, task),
@@ -190,20 +210,22 @@ Future<void> _onPlus(BuildContext context, WidgetRef ref, TaskItem task) async {
   try {
     final EntryItem? entry;
     if (task.hasPrice || task.hasPhoto) {
-      entry = await showAddEntrySheet(context, task);
+      entry = await showEntrySheet(context, task);
       if (entry == null) return;
     } else {
       entry = await repo.addEntry(task);
     }
     messenger
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(
-        content: Text('Đã ghi: ${task.name}'),
-        action: SnackBarAction(
-          label: 'Hoàn tác',
-          onPressed: () => repo.deleteEntry(entry!.id),
+      ..showSnackBar(
+        SnackBar(
+          content: Text('Đã ghi: ${task.name}'),
+          action: SnackBarAction(
+            label: 'Hoàn tác',
+            onPressed: () => repo.deleteEntry(entry!.id),
+          ),
         ),
-      ));
+      );
   } on TaskException catch (e) {
     messenger.showSnackBar(SnackBar(content: Text(e.message)));
   }

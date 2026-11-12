@@ -37,5 +37,6 @@ class TodayNotifier extends Notifier<DateTime> with WidgetsBindingObserver {
   }
 }
 
-final todayProvider =
-    NotifierProvider<TodayNotifier, DateTime>(TodayNotifier.new);
+final todayProvider = NotifierProvider<TodayNotifier, DateTime>(
+  TodayNotifier.new,
+);

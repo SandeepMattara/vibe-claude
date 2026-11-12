@@ -8,9 +8,10 @@ part 'database.g.dart';
 /// Lưu thời điểm dạng ISO 8601 theo UTC, độ chính xác mili giây.
 /// Chuỗi luôn cùng độ dài nên so sánh chuỗi = so sánh thời gian,
 /// và đổi múi giờ không làm sai dữ liệu (đọc ra sẽ đổi về giờ địa phương).
-String isoUtc(DateTime t) =>
-    DateTime.fromMillisecondsSinceEpoch(t.millisecondsSinceEpoch, isUtc: true)
-        .toIso8601String();
+String isoUtc(DateTime t) => DateTime.fromMillisecondsSinceEpoch(
+  t.millisecondsSinceEpoch,
+  isUtc: true,
+).toIso8601String();
 
 class IsoDateTimeConverter extends TypeConverter<DateTime, String> {
   const IsoDateTimeConverter();
@@ -76,18 +77,18 @@ class Settings extends Table {
 @DriftDatabase(tables: [Tasks, Entries, Settings])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
-      : super(executor ?? driftDatabase(name: 'viec_cua_toi'));
+    : super(executor ?? driftDatabase(name: 'viec_cua_toi'));
 
   @override
   int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-        onUpgrade: (m, from, to) async {
-          if (from < 2) await m.createTable(settings);
-        },
-        beforeOpen: (details) async {
-          await customStatement('PRAGMA foreign_keys = ON');
-        },
-      );
+    onUpgrade: (m, from, to) async {
+      if (from < 2) await m.createTable(settings);
+    },
+    beforeOpen: (details) async {
+      await customStatement('PRAGMA foreign_keys = ON');
+    },
+  );
 }

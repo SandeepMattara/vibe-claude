@@ -27,9 +27,9 @@ class TaskRepository {
     PhotoStore? photos,
     DateTime Function()? clock,
     Uuid uuid = const Uuid(),
-  })  : _photos = photos,
-        _now = clock ?? DateTime.now,
-        _uuid = uuid;
+  }) : _photos = photos,
+       _now = clock ?? DateTime.now,
+       _uuid = uuid;
 
   final AppDatabase _db;
   final WidgetSyncService _sync;
@@ -52,9 +52,9 @@ class TaskRepository {
   Future<TaskItem?> getTask(String id) =>
       (_db.select(_db.tasks)..where((t) => t.id.equals(id))).getSingleOrNull();
 
-  Stream<TaskItem?> watchTask(String id) =>
-      (_db.select(_db.tasks)..where((t) => t.id.equals(id)))
-          .watchSingleOrNull();
+  Stream<TaskItem?> watchTask(String id) => (_db.select(
+    _db.tasks,
+  )..where((t) => t.id.equals(id))).watchSingleOrNull();
 
   Stream<List<EntryItem>> watchEntriesIn(DateRange range) =>
       _entriesIn(range).watch();
@@ -70,9 +70,11 @@ class TaskRepository {
 
   SimpleSelectStatement<$EntriesTable, EntryItem> _entriesIn(DateRange r) =>
       _db.select(_db.entries)
-        ..where((e) =>
-            e.timestamp.isBiggerOrEqualValue(isoUtc(r.start)) &
-            e.timestamp.isSmallerThanValue(isoUtc(r.end)))
+        ..where(
+          (e) =>
+              e.timestamp.isBiggerOrEqualValue(isoUtc(r.start)) &
+              e.timestamp.isSmallerThanValue(isoUtc(r.end)),
+        )
         ..orderBy([(e) => OrderingTerm.desc(e.timestamp)]);
 
   // ---------- Ghi: Task ----------
@@ -110,24 +112,26 @@ class TaskRepository {
   }
 
   Future<void> setFavorite(String id, bool value) async {
-    await (_db.update(_db.tasks)..where((t) => t.id.equals(id)))
-        .write(TasksCompanion(isFavorite: Value(value)));
+    await (_db.update(_db.tasks)..where((t) => t.id.equals(id))).write(
+      TasksCompanion(isFavorite: Value(value)),
+    );
     await _afterWrite();
   }
 
   /// Ẩn việc nhưng giữ lịch sử cho thống kê.
   Future<void> archiveTask(String id) async {
-    await (_db.update(_db.tasks)..where((t) => t.id.equals(id)))
-        .write(const TasksCompanion(archived: Value(true)));
+    await (_db.update(_db.tasks)..where((t) => t.id.equals(id))).write(
+      const TasksCompanion(archived: Value(true)),
+    );
     await _afterWrite();
   }
 
   /// Xóa hẳn việc, toàn bộ Entry và file ảnh. Trả về các ảnh đã xóa.
   Future<List<String>> deleteTaskPermanently(String id) async {
     final photos = await _db.transaction(() async {
-      final rows = await (_db.select(_db.entries)
-            ..where((e) => e.taskId.equals(id) & e.photoPath.isNotNull()))
-          .get();
+      final rows = await (_db.select(
+        _db.entries,
+      )..where((e) => e.taskId.equals(id) & e.photoPath.isNotNull())).get();
       await (_db.delete(_db.entries)..where((e) => e.taskId.equals(id))).go();
       await (_db.delete(_db.tasks)..where((t) => t.id.equals(id))).go();
       return [for (final r in rows) r.photoPath!];
@@ -142,8 +146,12 @@ class TaskRepository {
 
   /// Ghi một lần làm, mặc định lúc này; [at] dùng khi bổ sung lần quên ghi.
   /// Việc 1 lần/ngày đã có Entry trong ngày đó thì từ chối.
-  Future<EntryItem> addEntry(TaskItem task,
-      {int? price, String? photoPath, DateTime? at}) async {
+  Future<EntryItem> addEntry(
+    TaskItem task, {
+    int? price,
+    String? photoPath,
+    DateTime? at,
+  }) async {
     if (task.hasPrice && (price == null || price <= 0)) {
       throw const TaskException('Số tiền phải lớn hơn 0');
     }
@@ -159,9 +167,11 @@ class TaskRepository {
       if (task.type == TaskType.oncePerDay) {
         final sameDay = await entriesIn(dayRange(time));
         if (sameDay.any((e) => e.taskId == task.id)) {
-          throw TaskException(at == null
-              ? 'Hôm nay việc này đã được ghi'
-              : 'Ngày này việc này đã được ghi');
+          throw TaskException(
+            at == null
+                ? 'Hôm nay việc này đã được ghi'
+                : 'Ngày này việc này đã được ghi',
+          );
         }
       }
       await _db.into(_db.entries).insert(entry);
@@ -175,9 +185,9 @@ class TaskRepository {
     if (entry.price != null && entry.price! <= 0) {
       throw const TaskException('Số tiền phải lớn hơn 0');
     }
-    final old = await (_db.select(_db.entries)
-          ..where((e) => e.id.equals(entry.id)))
-        .getSingleOrNull();
+    final old = await (_db.select(
+      _db.entries,
+    )..where((e) => e.id.equals(entry.id))).getSingleOrNull();
     if (old == null) throw const TaskException('Lần ghi này không còn nữa');
     await _db.update(_db.entries).replace(entry);
     if (old.photoPath != null && old.photoPath != entry.photoPath) {
@@ -188,8 +198,9 @@ class TaskRepository {
 
   /// Xóa Entry (cũng dùng cho Hoàn tác) và file ảnh đi kèm.
   Future<void> deleteEntry(String id) async {
-    final row = await (_db.select(_db.entries)..where((e) => e.id.equals(id)))
-        .getSingleOrNull();
+    final row = await (_db.select(
+      _db.entries,
+    )..where((e) => e.id.equals(id))).getSingleOrNull();
     if (row == null) return;
     await (_db.delete(_db.entries)..where((e) => e.id.equals(id))).go();
     await _photos?.delete(row.photoPath);
@@ -198,10 +209,9 @@ class TaskRepository {
 
   // ---------- Cài đặt (không ảnh hưởng widget nên không sync) ----------
 
-  Future<String?> getSetting(String key) async =>
-      (await (_db.select(_db.settings)..where((s) => s.key.equals(key)))
-              .getSingleOrNull())
-          ?.value;
+  Future<String?> getSetting(String key) async => (await (_db.select(
+    _db.settings,
+  )..where((s) => s.key.equals(key))).getSingleOrNull())?.value;
 
   Future<void> setSetting(String key, String value) => _db
       .into(_db.settings)
@@ -217,12 +227,13 @@ class TaskRepository {
 
   /// Không trùng tên (không phân biệt hoa thường) với việc đang hoạt động.
   Future<void> _ensureUniqueName(String name, {String? exceptId}) async {
-    final active = await (_db.select(_db.tasks)
-          ..where((t) => t.archived.equals(false)))
-        .get();
+    final active = await (_db.select(
+      _db.tasks,
+    )..where((t) => t.archived.equals(false))).get();
     final lower = name.toLowerCase();
     final dup = active.any(
-        (t) => t.id != exceptId && t.name.trim().toLowerCase() == lower);
+      (t) => t.id != exceptId && t.name.trim().toLowerCase() == lower,
+    );
     if (dup) throw const TaskException('Đã có việc đang hoạt động trùng tên');
   }
 

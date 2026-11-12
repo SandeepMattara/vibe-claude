@@ -14,29 +14,36 @@ final databaseProvider = Provider<AppDatabase>((ref) {
   return db;
 });
 
-final widgetSyncProvider =
-    Provider<WidgetSyncService>((ref) => const NoopWidgetSyncService());
+final widgetSyncProvider = Provider<WidgetSyncService>(
+  (ref) => const NoopWidgetSyncService(),
+);
 
 final photoStoreProvider = Provider<PhotoStore>((ref) => PhotoStore());
 
-final taskRepositoryProvider = Provider<TaskRepository>((ref) => TaskRepository(
-      ref.watch(databaseProvider),
-      ref.watch(widgetSyncProvider),
-      photos: ref.watch(photoStoreProvider),
-    ));
+final taskRepositoryProvider = Provider<TaskRepository>(
+  (ref) => TaskRepository(
+    ref.watch(databaseProvider),
+    ref.watch(widgetSyncProvider),
+    photos: ref.watch(photoStoreProvider),
+  ),
+);
 
 final taskProvider = StreamProvider.family<TaskItem?, String>(
-    (ref, id) => ref.watch(taskRepositoryProvider).watchTask(id));
+  (ref, id) => ref.watch(taskRepositoryProvider).watchTask(id),
+);
 
 final taskEntriesProvider = StreamProvider.family<List<EntryItem>, String>(
-    (ref, id) => ref.watch(taskRepositoryProvider).watchEntriesForTask(id));
+  (ref, id) => ref.watch(taskRepositoryProvider).watchEntriesForTask(id),
+);
 
 /// Thư mục documents, để vẽ ảnh từ đường dẫn tương đối.
 final photoBaseDirProvider = FutureProvider<String>(
-    (ref) async => (await ref.watch(photoStoreProvider).base()).path);
+  (ref) async => (await ref.watch(photoStoreProvider).base()).path,
+);
 
 final activeTasksProvider = StreamProvider<List<TaskItem>>(
-    (ref) => ref.watch(taskRepositoryProvider).watchActiveTasks());
+  (ref) => ref.watch(taskRepositoryProvider).watchActiveTasks(),
+);
 
 /// Entry của tháng hiện tại; tự đổi khi sang tháng (todayProvider đổi).
 final currentMonthEntriesProvider = StreamProvider<List<EntryItem>>((ref) {

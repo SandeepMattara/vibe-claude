@@ -19,7 +19,9 @@ class ViecApp extends StatelessWidget {
         minVerticalPadding: 12,
         contentPadding: EdgeInsets.symmetric(horizontal: 12),
       ),
-      snackBarTheme: const SnackBarThemeData(behavior: SnackBarBehavior.floating),
+      snackBarTheme: const SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+      ),
     );
   }
 

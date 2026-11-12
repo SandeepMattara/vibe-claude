@@ -27,7 +27,9 @@ class ThousandsInputFormatter extends TextInputFormatter {
 
   @override
   TextEditingValue formatEditUpdate(
-      TextEditingValue oldValue, TextEditingValue newValue) {
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
     var digits = newValue.text.replaceAll(RegExp(r'[^0-9]'), '');
     digits = digits.replaceFirst(RegExp(r'^0+(?=\d)'), '');
     if (digits.length > _maxDigits) return oldValue;

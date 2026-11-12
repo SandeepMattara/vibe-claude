@@ -4,11 +4,11 @@ import 'dart:io';
 import 'package:path_provider/path_provider.dart';
 import 'package:uuid/uuid.dart';
 
-/// Ảnh nằm trong <documents>/photos. DB chỉ lưu "photos/<tên file>" vì
+/// Ảnh nằm trong `documents/photos`. DB chỉ lưu `photos/tên-file` vì
 /// đường dẫn tuyệt đối của container iOS có thể đổi sau mỗi lần cập nhật app.
 class PhotoStore {
   PhotoStore({Future<Directory> Function()? baseDir})
-      : _baseDir = baseDir ?? getApplicationDocumentsDirectory;
+    : _baseDir = baseDir ?? getApplicationDocumentsDirectory;
 
   static const folder = 'photos';
 

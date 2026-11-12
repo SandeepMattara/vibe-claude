@@ -63,13 +63,15 @@ class _TaskFormScreenState extends ConsumerState<TaskFormScreen> {
           isFavorite: _isFavorite,
         );
       } else {
-        await repo.updateTask(t.copyWith(
-          name: _name.text,
-          type: _type,
-          hasPrice: _hasPrice,
-          hasPhoto: _hasPhoto,
-          isFavorite: _isFavorite,
-        ));
+        await repo.updateTask(
+          t.copyWith(
+            name: _name.text,
+            type: _type,
+            hasPrice: _hasPrice,
+            hasPhoto: _hasPhoto,
+            isFavorite: _isFavorite,
+          ),
+        );
       }
       if (mounted) Navigator.of(context).pop();
     } on TaskException catch (e) {
@@ -87,17 +89,21 @@ class _TaskFormScreenState extends ConsumerState<TaskFormScreen> {
       builder: (ctx) => AlertDialog(
         title: Text('Xóa "${task.name}"?'),
         content: const Text(
-            'Lưu trữ: ẩn việc khỏi danh sách nhưng vẫn giữ lịch sử cho thống kê.\n\n'
-            'Xóa hẳn: xóa việc cùng toàn bộ lịch sử và ảnh, không khôi phục được.'),
+          'Lưu trữ: ẩn việc khỏi danh sách nhưng vẫn giữ lịch sử cho thống kê.\n\n'
+          'Xóa hẳn: xóa việc cùng toàn bộ lịch sử và ảnh, không khôi phục được.',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, _DeleteChoice.delete),
             style: TextButton.styleFrom(
-                foregroundColor: Theme.of(ctx).colorScheme.error),
+              foregroundColor: Theme.of(ctx).colorScheme.error,
+            ),
             child: const Text('Xóa hẳn'),
           ),
           TextButton(
-              onPressed: () => Navigator.pop(ctx), child: const Text('Hủy')),
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Hủy'),
+          ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, _DeleteChoice.archive),
             child: const Text('Lưu trữ'),
@@ -117,11 +123,13 @@ class _TaskFormScreenState extends ConsumerState<TaskFormScreen> {
           content: const Text('Toàn bộ lịch sử và ảnh của việc này sẽ mất.'),
           actions: [
             TextButton(
-                onPressed: () => Navigator.pop(ctx, false),
-                child: const Text('Hủy')),
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Hủy'),
+            ),
             FilledButton(
               style: FilledButton.styleFrom(
-                  backgroundColor: Theme.of(ctx).colorScheme.error),
+                backgroundColor: Theme.of(ctx).colorScheme.error,
+              ),
               onPressed: () => Navigator.pop(ctx, true),
               child: const Text('Xóa hẳn'),
             ),
@@ -129,10 +137,10 @@ class _TaskFormScreenState extends ConsumerState<TaskFormScreen> {
         ),
       );
       if (sure != true) return;
-      // Giai đoạn 2: xóa file ảnh trả về từ hàm này.
       await repo.deleteTaskPermanently(task.id);
     }
-    if (mounted) Navigator.of(context).pop();
+    // true = việc đã bị gỡ khỏi danh sách, màn Chi tiết cũng đóng theo.
+    if (mounted) Navigator.of(context).pop(true);
   }
 
   @override
@@ -203,7 +211,8 @@ class _TaskFormScreenState extends ConsumerState<TaskFormScreen> {
             const SizedBox(height: 24),
             FilledButton(
               style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(52)),
+                minimumSize: const Size.fromHeight(52),
+              ),
               onPressed: _saving ? null : _save,
               child: const Text('Lưu'),
             ),
