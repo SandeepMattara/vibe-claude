@@ -99,7 +99,7 @@ abstract final class DeviceLocation {
           'accept-language': 'vi',
         });
         final res = await http
-            .get(uri, headers: {'User-Agent': 'SapTet/1.0 (com.hungvu.dem_ngay_tet)'})
+            .get(uri, headers: {'User-Agent': 'SapTet/1.0 (com.hdc.saptet)'})
             .timeout(const Duration(seconds: 8));
         if (res.statusCode == 200) {
           final addr = (jsonDecode(utf8.decode(res.bodyBytes)) as Map)['address'] as Map? ?? const {};

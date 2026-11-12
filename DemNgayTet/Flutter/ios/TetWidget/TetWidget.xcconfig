@@ -1,0 +1,3 @@
+// Widget extension dùng chung số phiên bản với app (FLUTTER_BUILD_NAME / FLUTTER_BUILD_NUMBER).
+// Không include Debug/Release.xcconfig của Runner vì kéo theo cấu hình Pods vào extension.
+#include "../Flutter/Generated.xcconfig"

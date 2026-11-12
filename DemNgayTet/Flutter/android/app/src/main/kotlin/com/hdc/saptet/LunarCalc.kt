@@ -1,4 +1,4 @@
-package com.hungvu.dem_ngay_tet
+package com.hdc.saptet
 
 import kotlin.math.PI
 import kotlin.math.floor

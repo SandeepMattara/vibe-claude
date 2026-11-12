@@ -1,4 +1,4 @@
-package com.hungvu.dem_ngay_tet
+package com.hdc.saptet
 
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
@@ -62,10 +62,10 @@ object TetWidgets {
     private const val PREF_FORECAST = "widget.forecast_cache"
     private const val PREF_LARGE_OFFSET = "large.month_offset"
     private const val PREF_LARGE_SELECTED = "large.selected"
-    const val ACTION_PREV = "com.hungvu.dem_ngay_tet.widget.PREV"
-    const val ACTION_NEXT = "com.hungvu.dem_ngay_tet.widget.NEXT"
-    const val ACTION_TODAY = "com.hungvu.dem_ngay_tet.widget.TODAY"
-    const val ACTION_SELECT = "com.hungvu.dem_ngay_tet.widget.SELECT"
+    const val ACTION_PREV = "com.hdc.saptet.widget.PREV"
+    const val ACTION_NEXT = "com.hdc.saptet.widget.NEXT"
+    const val ACTION_TODAY = "com.hdc.saptet.widget.TODAY"
+    const val ACTION_SELECT = "com.hdc.saptet.widget.SELECT"
     const val EXTRA_DAY = "day"
     private const val PREF_FORECAST_TIME = "widget.forecast_time"
 
