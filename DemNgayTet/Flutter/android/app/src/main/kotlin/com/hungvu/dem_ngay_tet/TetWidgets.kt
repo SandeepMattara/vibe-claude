@@ -225,9 +225,12 @@ object TetWidgets {
     /** Tải dự báo theo ngày (cache 3 giờ). Trả true nếu cache vừa đổi. */
     private fun fetchForecast(ctx: Context): Boolean {
         val prefs = ctx.getSharedPreferences("TetWidgetPrefs", Context.MODE_PRIVATE)
-        if (System.currentTimeMillis() - prefs.getLong(PREF_FORECAST_TIME, 0L) < 3 * 3600_000L) return false
+        val c = coords(ctx)
+        val tag = coordTag(c)
+        val sameLoc = prefs.getString(PREF_FORECAST + "_loc", null) == tag
+        if (sameLoc && System.currentTimeMillis() - prefs.getLong(PREF_FORECAST_TIME, 0L) < 3 * 3600_000L) return false
         return try {
-            val url = URL("https://api.open-meteo.com/v1/forecast?latitude=$WEATHER_LAT&longitude=$WEATHER_LON&daily=weathercode&forecast_days=16&timezone=Asia%2FHo_Chi_Minh")
+            val url = URL("https://api.open-meteo.com/v1/forecast?latitude=${c.first}&longitude=${c.second}&daily=weathercode&forecast_days=16&timezone=Asia%2FHo_Chi_Minh")
             val conn = url.openConnection() as HttpURLConnection
             conn.connectTimeout = 5000
             conn.readTimeout = 5000
@@ -241,7 +244,7 @@ object TetWidgets {
                 out.put(k, weatherDesc(codes.getInt(i)).substringBefore(' '))
             }
             val old = prefs.getString(PREF_FORECAST, null)
-            prefs.edit().putString(PREF_FORECAST, out.toString()).putLong(PREF_FORECAST_TIME, System.currentTimeMillis()).apply()
+            prefs.edit().putString(PREF_FORECAST, out.toString()).putString(PREF_FORECAST + "_loc", tag).putLong(PREF_FORECAST_TIME, System.currentTimeMillis()).apply()
             old != out.toString()
         } catch (_: Exception) {
             false
@@ -280,15 +283,39 @@ object TetWidgets {
         }
     }
 
+    /**
+     * Toạ độ cho thời tiết: vị trí cuối cùng máy biết (nếu đã cấp quyền), rồi tới toạ độ
+     * app đã lưu (`weather.lat/lon`), cuối cùng là TP.HCM.
+     */
+    private fun coords(ctx: Context): Pair<Double, Double> {
+        try {
+            if (ctx.checkSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+                val lm = ctx.getSystemService(Context.LOCATION_SERVICE) as android.location.LocationManager
+                val best = lm.getProviders(true).mapNotNull { lm.getLastKnownLocation(it) }.maxByOrNull { it.time }
+                if (best != null) return best.latitude to best.longitude
+            }
+        } catch (_: Exception) {}
+        val prefs = ctx.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
+        val lat = prefs.getString("flutter.weather.lat", null)?.toDoubleOrNull() ?: WEATHER_LAT
+        val lon = prefs.getString("flutter.weather.lon", null)?.toDoubleOrNull() ?: WEATHER_LON
+        return lat to lon
+    }
+
+    /** Nhãn toạ độ (làm tròn ~1 km) để biết cache thời tiết có còn đúng nơi không. */
+    private fun coordTag(c: Pair<Double, Double>) = String.format(java.util.Locale.US, "%.2f,%.2f", c.first, c.second)
+
     /** Lấy dự báo thời tiết từ Open-Meteo (cache 1 giờ). Trả về string ngắn hoặc null. */
     private fun fetchWeather(ctx: Context): String? {
         val appPrefs = ctx.getSharedPreferences("TetWidgetPrefs", Context.MODE_PRIVATE)
         val lastTime = appPrefs.getLong(PREF_WEATHER_TIME, 0L)
         val cached = appPrefs.getString(PREF_WEATHER, null)
-        if (cached != null && System.currentTimeMillis() - lastTime < 3600_000L) return cached
+        val c = coords(ctx)
+        val tag = coordTag(c)
+        val sameLoc = appPrefs.getString(PREF_WEATHER + "_loc", null) == tag
+        if (cached != null && sameLoc && System.currentTimeMillis() - lastTime < 3600_000L) return cached
 
         return try {
-            val url = URL("https://api.open-meteo.com/v1/forecast?latitude=$WEATHER_LAT&longitude=$WEATHER_LON&current=temperature_2m,weathercode&timezone=Asia%2FHo_Chi_Minh")
+            val url = URL("https://api.open-meteo.com/v1/forecast?latitude=${c.first}&longitude=${c.second}&current=temperature_2m,weathercode&timezone=Asia%2FHo_Chi_Minh")
             val conn = url.openConnection() as HttpURLConnection
             conn.connectTimeout = 5000
             conn.readTimeout = 5000
@@ -300,7 +327,7 @@ object TetWidgets {
             val code = current.getInt("weathercode")
             val desc = weatherDesc(code)
             val result = "$desc · $temp°C"
-            appPrefs.edit().putString(PREF_WEATHER, result).putLong(PREF_WEATHER_TIME, System.currentTimeMillis()).apply()
+            appPrefs.edit().putString(PREF_WEATHER, result).putString(PREF_WEATHER + "_loc", tag).putLong(PREF_WEATHER_TIME, System.currentTimeMillis()).apply()
             result
         } catch (_: Exception) {
             cached
@@ -312,10 +339,13 @@ object TetWidgets {
         val appPrefs = ctx.getSharedPreferences("TetWidgetPrefs", Context.MODE_PRIVATE)
         val lastTime = appPrefs.getLong(PREF_AQI_TIME, 0L)
         val cached = appPrefs.getString(PREF_AQI, null)
-        if (cached != null && System.currentTimeMillis() - lastTime < 3600_000L) return cached
+        val c = coords(ctx)
+        val tag = coordTag(c)
+        val sameLoc = appPrefs.getString(PREF_AQI + "_loc", null) == tag
+        if (cached != null && sameLoc && System.currentTimeMillis() - lastTime < 3600_000L) return cached
 
         return try {
-            val url = URL("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=$WEATHER_LAT&longitude=$WEATHER_LON&current=pm2_5,european_aqi&timezone=Asia%2FHo_Chi_Minh")
+            val url = URL("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${c.first}&longitude=${c.second}&current=pm2_5,european_aqi&timezone=Asia%2FHo_Chi_Minh")
             val conn = url.openConnection() as HttpURLConnection
             conn.connectTimeout = 5000
             conn.readTimeout = 5000
@@ -334,7 +364,7 @@ object TetWidgets {
                 else -> "⚫" to "Rất xấu"
             }
             val result = "$icon KK $label · PM2.5 ${pm25}µg"
-            appPrefs.edit().putString(PREF_AQI, result).putLong(PREF_AQI_TIME, System.currentTimeMillis()).apply()
+            appPrefs.edit().putString(PREF_AQI, result).putString(PREF_AQI + "_loc", tag).putLong(PREF_AQI_TIME, System.currentTimeMillis()).apply()
             result
         } catch (_: Exception) {
             cached
@@ -489,26 +519,6 @@ object TetWidgets {
         v.setInt(R.id.countdown_wrapper, "setBackgroundResource", countdownRes)
         for (i in 0 until 7) v.setTextColor(ctx.resources.getIdentifier("wh$i", "id", ctx.packageName), if (i == 6) p.accent else p.inkSoft)
 
-        // Việc cần làm hôm nay (top-left, dòng thứ 3)
-        val todayTasks = todayTasks(ctx)
-        if (todayTasks.isNotEmpty()) {
-            val taskText = if (todayTasks.size == 1) todayTasks[0] else "${todayTasks[0]} +${todayTasks.size - 1}"
-            v.setViewVisibility(R.id.task_label, View.VISIBLE)
-            v.setTextViewText(R.id.task_label, taskText)
-            v.setTextColor(R.id.task_label, p.accent)
-        } else {
-            v.setViewVisibility(R.id.task_label, View.GONE)
-        }
-
-        val eventText = todayEventText(ctx, d, m, y)
-        if (eventText != null) {
-            v.setViewVisibility(R.id.event_label, View.VISIBLE)
-            v.setTextViewText(R.id.event_label, eventText)
-            v.setTextColor(R.id.event_label, p.inkSoft)
-        } else {
-            v.setViewVisibility(R.id.event_label, View.GONE)
-        }
-
         // Lưới 6×7 bắt đầu từ thứ Hai.
         val first = LunarCalc.jd(1, vm, vy)
         val offset = (first + 1) % 7 // jd%7: 0=T2 ... 6=CN
@@ -562,14 +572,21 @@ object TetWidgets {
                 v.setInt(cellId, "setBackgroundColor", Color.TRANSPARENT)
             }
         }
-        // Sự kiện của ngày đang chọn: chỉ tiêu đề (bỏ trùng — cùng một ngày lễ có ở nhiều lịch).
+        // Sự kiện của ngày đang chọn: chỉ tiêu đề, mỗi sự kiện một dòng, tối đa 2 dòng
+        // (bỏ trùng — cùng một ngày lễ có ở nhiều lịch).
         if (selectedKey != 0) {
             val titles = (gridEvents.filter { selectedKey in it.days }.sortedWith(compareBy<DevEvent>({ !it.allDay }, { it.begin })).map { it.title } +
                 tasksMap[selectedKey].orEmpty()).distinct()
-            val label = "${selectedKey % 100}/${selectedKey / 100 % 100}: "
+            val date = "${selectedKey % 100}/${selectedKey / 100 % 100}"
+            val text = when {
+                titles.isEmpty() -> "$date · Không có sự kiện"
+                titles.size == 1 -> "$date · ${titles[0]}"
+                titles.size == 2 -> "$date · ${titles[0]}\n${titles[1]}"
+                else -> "$date · ${titles[0]}\n${titles[1]} +${titles.size - 2}"
+            }
             v.setViewVisibility(R.id.sel_events, View.VISIBLE)
-            v.setTextViewText(R.id.sel_events, label + if (titles.isEmpty()) "Không có sự kiện" else titles.joinToString(" · "))
-            v.setTextColor(R.id.sel_events, if (titles.isEmpty()) p.inkSoft else p.ink)
+            v.setTextViewText(R.id.sel_events, text)
+            v.setTextColor(R.id.sel_events, if (titles.isEmpty()) p.inkSoft else p.accent)
         } else {
             v.setViewVisibility(R.id.sel_events, View.GONE)
         }

@@ -5,6 +5,8 @@
 /// CalendarView nên trang mới không dùng lại được.
 library;
 
+import '../../../core/location/device_location.dart';
+
 String weatherEmoji(int code) {
   if (code == 0) return '☀️';
   if (code <= 2) return '🌤️';
@@ -33,8 +35,7 @@ String weatherLabel(int code) {
   return 'Không rõ';
 }
 
-/// Toạ độ dùng cho mọi lời gọi Open-Meteo (TP.HCM) — giữ một chỗ để sau này
-/// đổi sang vị trí thiết bị thì chỉ sửa ở đây.
-const weatherLat = 10.8231;
-const weatherLon = 106.6297;
+/// Toạ độ cho mọi lời gọi Open-Meteo: vị trí máy (xem [DeviceLocation]), mặc định TP.HCM.
+double get weatherLat => DeviceLocation.lat;
+double get weatherLon => DeviceLocation.lon;
 const weatherTz = 'Asia%2FHo_Chi_Minh';

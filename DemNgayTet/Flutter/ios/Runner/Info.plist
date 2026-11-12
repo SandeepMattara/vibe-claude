@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Ứng dụng dùng vị trí gần đúng để hiển thị thời tiết nơi bạn đang ở.</string>
 	<key>NSCalendarsUsageDescription</key>
 	<string>Ứng dụng cần đọc lịch trên máy để hiển thị lịch họp và sự kiện của bạn.</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>

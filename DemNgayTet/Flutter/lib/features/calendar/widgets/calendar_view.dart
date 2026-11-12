@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 
 import '../../../app/routes.dart';
 import '../../../core/layout/responsive.dart';
+import '../../../core/location/device_location.dart';
 import '../../../core/lunar/lunar_core.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text.dart';
@@ -111,6 +112,9 @@ class _CalendarViewState extends State<CalendarView> {
   bool _forecastFetched = false;
 
   Future<void> _fetchWeather(DateTime date) async {
+    // Lần đầu: xin quyền vị trí để lấy thời tiết đúng nơi đang ở.
+    await DeviceLocation.resolve();
+    if (!mounted) return;
     // Fetch grid forecast only once per session.
     if (!_forecastFetched) {
       _forecastFetched = true;
@@ -122,7 +126,7 @@ class _CalendarViewState extends State<CalendarView> {
   Future<void> _fetchForecastGrid() async {
     try {
       final url = Uri.parse(
-        'https://api.open-meteo.com/v1/forecast?latitude=10.8231&longitude=106.6297'
+        'https://api.open-meteo.com/v1/forecast?latitude=$weatherLat&longitude=$weatherLon'
         '&daily=weathercode&timezone=Asia%2FHo_Chi_Minh&forecast_days=16',
       );
       final res = await http.get(url).timeout(const Duration(seconds: 8));
@@ -142,7 +146,7 @@ class _CalendarViewState extends State<CalendarView> {
     try {
       final dateStr = '${date.year}-${date.month.toString().padLeft(2,'0')}-${date.day.toString().padLeft(2,'0')}';
       final url = Uri.parse(
-        'https://api.open-meteo.com/v1/forecast?latitude=10.8231&longitude=106.6297'
+        'https://api.open-meteo.com/v1/forecast?latitude=$weatherLat&longitude=$weatherLon'
         '&daily=temperature_2m_max,temperature_2m_min,weathercode,precipitation_sum,windspeed_10m_max,uv_index_max'
         '&timezone=Asia%2FHo_Chi_Minh&forecast_days=16',
       );
@@ -266,7 +270,6 @@ class _CalendarViewState extends State<CalendarView> {
                   lunar: lunar,
                   holidays: content.holidays.on(_selected),
                   events: _dayEvents,
-                  tasks: TaskStore.instance.tasksOn(_selected),
                   onPrev: _selected.isAfter(DateTime(_minYear, 1, 1)) ? () => _shiftDay(-1) : null,
                   onNext: _selected.isBefore(DateTime(_maxYear, 12, 31)) ? () => _shiftDay(1) : null,
                   onAddTask: () async {
@@ -379,17 +382,9 @@ class _CalendarViewState extends State<CalendarView> {
 
     if (_dayEvents.isNotEmpty) rows.add(_eventRow(_dayEvents));
 
-    // Việc cần làm cũng tạo chấm trên lưới → phải có dòng tương ứng ở đây.
+    // Việc cần làm cũng tạo chấm trên lưới → liệt kê ngay dưới lưới (xoá / xem ghi chú tại đây).
     final tasks = TaskStore.instance.tasksOn(_selected);
-    if (tasks.isNotEmpty) {
-      rows.add(_nodeCard(
-        leading: _nodeDot(AppColors.primaryDeep),
-        title: tasks.length == 1 ? tasks.first.title : '${tasks.length} việc cần làm',
-        lines: [
-          if (tasks.length == 1) 'Việc cần làm' else for (final t in tasks) t.title,
-        ],
-      ));
-    }
+    if (tasks.isNotEmpty) rows.add(_tasksCard(tasks));
 
     // Chèn khoảng hở giữa các dòng, không thêm ở đầu/cuối.
     return [
@@ -492,6 +487,63 @@ class _CalendarViewState extends State<CalendarView> {
         leading: _nodeDot(AppColors.tetRed),
         title: holidays.first.rule.name,
         lines: [for (final h in holidays.skip(1)) h.rule.name],
+      );
+
+  Widget _tasksCard(List<CalendarTask> tasks) => AppCard(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final t in tasks)
+              GestureDetector(
+                onTap: () {
+                  final note = t.note;
+                  if (note == null || note.trim().isEmpty) return;
+                  showDialog(
+                    context: context,
+                    builder: (ctx) => AlertDialog(
+                      title: Text(t.title, style: AppText.sans(size: 16, weight: FontWeight.w700)),
+                      content: Text(note.trim(), style: AppText.body),
+                      actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Đóng'))],
+                    ),
+                  );
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                  Container(
+                    width: 10,
+                    height: 10,
+                    decoration: BoxDecoration(
+                      color: Color(t.color ?? 0xFFFFC107),
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      t.title,
+                      style: AppText.sans(size: 13, weight: FontWeight.w600),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  if (t.priority != TaskPriority.none)
+                    Text(
+                      ['', '!', '!!', '!!!'][t.priority.index],
+                      style: AppText.sans(size: 12, color: AppColors.primaryDark, weight: FontWeight.w700),
+                    ),
+                  GestureDetector(
+                    onTap: () => TaskStore.instance.remove(t.id),
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 10),
+                      child: Icon(Icons.close, size: 14, color: AppColors.inkMuted),
+                    ),
+                  ),
+                ]),
+              ),
+            ),
+          ],
+        ),
       );
 
   Widget _eventRow(List<GEvent> events) {
@@ -819,7 +871,6 @@ class _DayCard extends StatelessWidget {
     required this.lunar,
     required this.holidays,
     required this.events,
-    required this.tasks,
     required this.onPrev,
     required this.onNext,
     required this.onAddTask,
@@ -829,7 +880,6 @@ class _DayCard extends StatelessWidget {
   final VietLunar lunar;
   final List<HolidayOccurrence> holidays;
   final List<GEvent> events;
-  final List<CalendarTask> tasks;
   final VoidCallback? onPrev;
   final VoidCallback? onNext;
   final VoidCallback onAddTask;
@@ -912,58 +962,7 @@ class _DayCard extends StatelessWidget {
                 ),
               ),
           ],
-          if (tasks.isNotEmpty) ...[
-            const SizedBox(height: 10),
-            for (final t in tasks)
-              GestureDetector(
-                onTap: () {
-                  final note = t.note;
-                  if (note == null || note.trim().isEmpty) return;
-                  showDialog(
-                    context: context,
-                    builder: (ctx) => AlertDialog(
-                      title: Text(t.title, style: AppText.sans(size: 16, weight: FontWeight.w700)),
-                      content: Text(note.trim(), style: AppText.body),
-                      actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Đóng'))],
-                    ),
-                  );
-                },
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 10),
-                  child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-                  Container(
-                    width: 10,
-                    height: 10,
-                    decoration: BoxDecoration(
-                      color: Color(t.color ?? 0xFFFFC107),
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      t.title,
-                      style: AppText.sans(size: 13, weight: FontWeight.w600),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-                  if (t.priority != TaskPriority.none)
-                    Text(
-                      ['', '!', '!!', '!!!'][t.priority.index],
-                      style: AppText.sans(size: 12, color: AppColors.primaryDark, weight: FontWeight.w700),
-                    ),
-                  GestureDetector(
-                    onTap: () => TaskStore.instance.remove(t.id),
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 10),
-                      child: Icon(Icons.close, size: 14, color: AppColors.inkMuted),
-                    ),
-                  ),
-                ]),
-              ),
-            ),
-          ],
-          if (tasks.isEmpty) const SizedBox(height: 10),
+          const SizedBox(height: 10),
           GestureDetector(
             onTap: onAddTask,
             behavior: HitTestBehavior.opaque,
