@@ -70,7 +70,8 @@ abstract final class AppTheme {
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
-        fillColor: AppColors.surface,
+        // bgAlt có tint màu theme → chữ ink luôn tương phản tốt, không dùng trắng thuần
+        fillColor: AppColors.bgAlt,
         contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -86,6 +87,15 @@ abstract final class AppTheme {
         ),
         labelStyle: AppText.sans(size: 14, color: AppColors.inkSoft),
         hintStyle: AppText.sans(size: 14, color: AppColors.inkMuted),
+        // Đảm bảo chữ gõ luôn dùng màu ink, không phụ thuộc M3 tonal derive
+        suffixStyle: TextStyle(color: AppColors.ink),
+        prefixStyle: TextStyle(color: AppColors.ink),
+        counterStyle: TextStyle(color: AppColors.inkSoft),
+      ),
+      textSelectionTheme: TextSelectionThemeData(
+        cursorColor: AppColors.primaryDeep,
+        selectionColor: AppColors.primaryBright.withValues(alpha: 0.4),
+        selectionHandleColor: AppColors.primaryDeep,
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,

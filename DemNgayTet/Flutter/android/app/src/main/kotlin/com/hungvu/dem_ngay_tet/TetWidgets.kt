@@ -35,7 +35,7 @@ object TetWidgets {
         "purple" to WidgetPalette(0xFF140B24.toInt(), 0xFF26173F.toInt(), 0xFFF7F3FF.toInt(), 0xFFD3C8EC.toInt(), 0xFF8E5CF7.toInt(), 0xFFFFFFFF.toInt(), R.drawable.widget_bg_purple, isDark = true),
         "green" to WidgetPalette(0xFFF3FBF4.toInt(), 0xFFDFF3E3.toInt(), 0xFF13261A.toInt(), 0xFF3F5B47.toInt(), 0xFF43A047.toInt(), 0xFF0B1F0D.toInt(), R.drawable.widget_bg_green),
         "skyBlue" to WidgetPalette(0xFFEFF8FF.toInt(), 0xFFD6EFFF.toInt(), 0xFF012B45.toInt(), 0xFF2E5F7A.toInt(), 0xFF039BE5.toInt(), 0xFF001B30.toInt(), R.drawable.widget_bg_skyblue),
-        "teal" to WidgetPalette(0xFFECFBF8.toInt(), 0xFFD0F5EE.toInt(), 0xFF01201C.toInt(), 0xFF2D6460.toInt(), 0xFF00897B.toInt(), 0xFF00201C.toInt(), R.drawable.widget_bg_teal),
+        "teal" to WidgetPalette(0xFFEDFFFE.toInt(), 0xFFCCFAF7.toInt(), 0xFF001B18.toInt(), 0xFF1D5B56.toInt(), 0xFF00C4B4.toInt(), 0xFF001B18.toInt(), R.drawable.widget_bg_teal),
     )
     private val WEEKDAYS = arrayOf("CHỦ NHẬT", "THỨ HAI", "THỨ BA", "THỨ TƯ", "THỨ NĂM", "THỨ SÁU", "THỨ BẢY")
     private val COUNTDOWN_RES = mapOf(
