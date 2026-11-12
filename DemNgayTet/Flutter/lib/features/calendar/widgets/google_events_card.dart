@@ -14,14 +14,6 @@ class GoogleEventsCard extends StatelessWidget {
   final DateTime date;
   final GoogleCalendarSync sync;
 
-  static String _hm(DateTime t) =>
-      '${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}';
-
-  static String _weekday(DateTime d) {
-    const days = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'CN'];
-    return days[d.weekday - 1];
-  }
-
   void _openDetail(BuildContext ctx, GEvent e) {
     showModalBottomSheet(
       context: ctx,
@@ -178,7 +170,6 @@ class _EventDetail extends StatelessWidget {
         ),
         child: Column(
           children: [
-            // Handle bar
             Container(
               margin: const EdgeInsets.only(top: 12, bottom: 4),
               width: 40,
@@ -188,10 +179,8 @@ class _EventDetail extends StatelessWidget {
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
-            // Header
             Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -207,19 +196,16 @@ class _EventDetail extends StatelessWidget {
               ),
             ),
             Divider(height: 1, color: AppColors.line),
-            // Body
             Expanded(
               child: ListView(
                 controller: ctrl,
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
                 children: [
-                  // Thời gian
                   _DetailRow(
                     icon: Icons.access_time_outlined,
                     child: Text(_timeLabel,
                         style: AppText.body.copyWith(height: 1.5)),
                   ),
-                  // Vị trí
                   if (e.location != null && e.location!.isNotEmpty) ...[
                     const SizedBox(height: 16),
                     _DetailRow(
@@ -227,7 +213,6 @@ class _EventDetail extends StatelessWidget {
                       child: Text(e.location!, style: AppText.body),
                     ),
                   ],
-                  // Google Meet
                   if (e.meetLink != null) ...[
                     const SizedBox(height: 16),
                     _DetailRow(
@@ -248,7 +233,6 @@ class _EventDetail extends StatelessWidget {
                       ),
                     ),
                   ],
-                  // Ghi chú / mô tả
                   if (e.description != null && e.description!.isNotEmpty) ...[
                     const SizedBox(height: 16),
                     _DetailRow(
@@ -259,7 +243,6 @@ class _EventDetail extends StatelessWidget {
                       ),
                     ),
                   ],
-                  // Lịch nguồn
                   if (e.calendarName != null) ...[
                     const SizedBox(height: 16),
                     _DetailRow(

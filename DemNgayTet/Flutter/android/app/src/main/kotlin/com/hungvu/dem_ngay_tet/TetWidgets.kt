@@ -34,6 +34,8 @@ object TetWidgets {
         "red" to WidgetPalette(0xFF1E0708.toInt(), 0xFF3A1013.toInt(), 0xFFFFF5F5.toInt(), 0xFFEBC6C6.toInt(), 0xFFEF5350.toInt(), 0xFFFFFFFF.toInt(), R.drawable.widget_bg_red, isDark = true),
         "purple" to WidgetPalette(0xFF140B24.toInt(), 0xFF26173F.toInt(), 0xFFF7F3FF.toInt(), 0xFFD3C8EC.toInt(), 0xFF8E5CF7.toInt(), 0xFFFFFFFF.toInt(), R.drawable.widget_bg_purple, isDark = true),
         "green" to WidgetPalette(0xFFF3FBF4.toInt(), 0xFFDFF3E3.toInt(), 0xFF13261A.toInt(), 0xFF3F5B47.toInt(), 0xFF43A047.toInt(), 0xFF0B1F0D.toInt(), R.drawable.widget_bg_green),
+        "skyBlue" to WidgetPalette(0xFFEFF8FF.toInt(), 0xFFD6EFFF.toInt(), 0xFF012B45.toInt(), 0xFF2E5F7A.toInt(), 0xFF039BE5.toInt(), 0xFF001B30.toInt(), R.drawable.widget_bg_skyblue),
+        "teal" to WidgetPalette(0xFFECFBF8.toInt(), 0xFFD0F5EE.toInt(), 0xFF01201C.toInt(), 0xFF2D6460.toInt(), 0xFF00897B.toInt(), 0xFF00201C.toInt(), R.drawable.widget_bg_teal),
     )
     private val WEEKDAYS = arrayOf("CHỦ NHẬT", "THỨ HAI", "THỨ BA", "THỨ TƯ", "THỨ NĂM", "THỨ SÁU", "THỨ BẢY")
     private val COUNTDOWN_RES = mapOf(
@@ -44,6 +46,8 @@ object TetWidgets {
         "red" to R.drawable.widget_countdown_red,
         "purple" to R.drawable.widget_countdown_purple,
         "green" to R.drawable.widget_countdown_green,
+        "skyBlue" to R.drawable.widget_countdown_skyblue,
+        "teal" to R.drawable.widget_countdown_teal,
     )
 
     // Hồ Chí Minh coordinates for weather
@@ -285,7 +289,7 @@ object TetWidgets {
                 val taskText = if (tasks.size == 1) tasks[0] else "${tasks[0]} +${tasks.size - 1}"
                 rv.setViewVisibility(R.id.task_label, View.VISIBLE)
                 rv.setTextViewText(R.id.task_label, taskText)
-                rv.setTextColor(R.id.task_label, p.inkSoft)
+                rv.setTextColor(R.id.task_label, p.accent)
             } else {
                 rv.setViewVisibility(R.id.task_label, View.GONE)
             }
@@ -349,7 +353,7 @@ object TetWidgets {
             val taskText = if (todayTasks.size == 1) todayTasks[0] else "${todayTasks[0]} +${todayTasks.size - 1}"
             v.setViewVisibility(R.id.task_label, View.VISIBLE)
             v.setTextViewText(R.id.task_label, taskText)
-            v.setTextColor(R.id.task_label, p.inkSoft)
+            v.setTextColor(R.id.task_label, p.accent)
         } else {
             v.setViewVisibility(R.id.task_label, View.GONE)
         }

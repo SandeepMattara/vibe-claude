@@ -166,6 +166,50 @@ class AppPalette {
     bad: Color(0xFFB3261E),
   );
 
+  /// Xanh dương sáng (sky blue), chữ đen (theo tông sáng).
+  static const skyBlue = AppPalette(
+    brightness: Brightness.light,
+    bg: Color(0xFFEFF8FF),
+    bgAlt: Color(0xFFD6EFFF),
+    surface: Color(0xFFFFFFFF),
+    surfaceWarm: Color(0xFFE5F4FF),
+    primary: Color(0xFF29B6F6),
+    primaryBright: Color(0xFF73D4FA),
+    primaryDeep: Color(0xFF039BE5),
+    primaryDark: Color(0xFF0277BD),
+    onPrimary: Color(0xFF001B30),
+    ink: Color(0xFF012B45),
+    inkSoft: Color(0xFF2E5F7A),
+    inkMuted: Color(0xFF7AAABB),
+    line: Color(0xFFBCDEEF),
+    lineStrong: Color(0xFF7DC3E8),
+    tetRed: Color(0xFFB3261E),
+    good: Color(0xFF2E7D32),
+    bad: Color(0xFFB3261E),
+  );
+
+  /// Xanh ngọc (teal), chữ đen (theo tông sáng).
+  static const teal = AppPalette(
+    brightness: Brightness.light,
+    bg: Color(0xFFECFBF8),
+    bgAlt: Color(0xFFD0F5EE),
+    surface: Color(0xFFFFFFFF),
+    surfaceWarm: Color(0xFFE0F8F3),
+    primary: Color(0xFF26A69A),
+    primaryBright: Color(0xFF4DB6AC),
+    primaryDeep: Color(0xFF00897B),
+    primaryDark: Color(0xFF00695C),
+    onPrimary: Color(0xFF00201C),
+    ink: Color(0xFF01201C),
+    inkSoft: Color(0xFF2D6460),
+    inkMuted: Color(0xFF7AAFAA),
+    line: Color(0xFFB2DED9),
+    lineStrong: Color(0xFF80C9C2),
+    tetRed: Color(0xFFB3261E),
+    good: Color(0xFF2E7D32),
+    bad: Color(0xFFB3261E),
+  );
+
   /// Hồng nhạt pastel, chữ đen (theo tông sáng).
   static const blush = AppPalette(
     brightness: Brightness.light,

@@ -13,13 +13,15 @@ enum AppThemeChoice {
   blush('Hồng nhạt'),
   red('Đỏ'),
   purple('Tím'),
-  green('Xanh lá');
+  green('Xanh lá'),
+  skyBlue('Xanh dương'),
+  teal('Xanh ngọc');
 
   const AppThemeChoice(this.label);
   final String label;
 
   /// Các màu tuỳ chọn hiện ở hàng chấm màu.
-  static const custom = [blush, pink, red, purple, green];
+  static const custom = [blush, pink, red, purple, green, skyBlue, teal];
 
   /// Bảng màu ứng với lựa chọn; [platformDark] chỉ dùng cho [system].
   AppPalette palette({required bool platformDark}) => switch (this) {
@@ -31,6 +33,8 @@ enum AppThemeChoice {
         red => AppPalette.red,
         purple => AppPalette.purple,
         green => AppPalette.green,
+        skyBlue => AppPalette.skyBlue,
+        teal => AppPalette.teal,
       };
 }
 

@@ -11,7 +11,7 @@
             <TextView android:id="@+id/lunar_info" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:textSize="12sp" android:maxLines="2"/>
             <TextView android:id="@+id/task_label" android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:textSize="11sp" android:textStyle="bold" android:maxLines="1"
+                android:textSize="13sp" android:textStyle="bold" android:maxLines="1"
                 android:layout_marginTop="2dp" android:ellipsize="end" android:visibility="gone"/>
         </LinearLayout>
         <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"

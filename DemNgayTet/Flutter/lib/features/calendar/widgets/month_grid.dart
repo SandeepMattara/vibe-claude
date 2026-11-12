@@ -82,7 +82,7 @@ class MonthGrid extends StatelessWidget {
 
   Widget _cell(DateTime d) {
     final inMonth = d.month == month;
-    final height = compact ? 44.0 : 72.0;
+    final height = compact ? 40.0 : 60.0;
     if (compact && !inMonth) return SizedBox(height: height);
 
     final valid = d.year >= minYear && d.year <= maxYear && VietCalendar.inRange(d.year);
@@ -122,7 +122,7 @@ class MonthGrid extends StatelessWidget {
           : 'Ngày ${d.day}/${d.month}, âm lịch ${lunar.day}/${lunar.month}${lunar.leap ? ' nhuận' : ''}',
       excludeSemantics: true,
       child: Padding(
-        padding: const EdgeInsets.all(2),
+        padding: const EdgeInsets.all(1),
         child: Opacity(
           opacity: valid ? 1 : .3,
           child: Material(
