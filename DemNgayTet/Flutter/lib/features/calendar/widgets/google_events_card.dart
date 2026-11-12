@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../google/google_calendar.dart';
+import 'meet_launcher.dart';
 
 /// Danh sách sự kiện lịch máy của ngày đang chọn.
 /// Mỗi row nhấn vào mở bottom-sheet chi tiết.
@@ -218,10 +218,7 @@ class _EventDetail extends StatelessWidget {
                     _DetailRow(
                       icon: Icons.videocam_outlined,
                       child: GestureDetector(
-                        onTap: () => launchUrl(
-                          Uri.parse(e.meetUrl!),
-                          mode: LaunchMode.externalApplication,
-                        ),
+                        onTap: () => openMeet(context, e),
                         child: Text(
                           'Tham gia Google Meet',
                           style: AppText.sans(

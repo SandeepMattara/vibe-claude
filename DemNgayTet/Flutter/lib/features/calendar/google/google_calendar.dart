@@ -56,7 +56,10 @@ class GEvent {
       return DateTime(m.year, m.month, m.day);
     }
     final start = allDay ? dayOf(rawStart) : rawStart;
-    final end = allDay ? dayOf(rawEnd) : rawEnd;
+    var end = allDay ? dayOf(rawEnd) : rawEnd;
+    // Plugin hay trả end == start cho sự kiện cả ngày → coi như hết vào 00:00 hôm sau
+    // (mốc kết thúc không tính), nếu không lưới tháng sẽ không đánh dấu ngày đó.
+    if (allDay && !end.isAfter(start)) end = start.add(const Duration(days: 1));
     final desc = e.description;
     final meetLink = desc != null ? _meetRe.firstMatch(desc)?.group(0) : null;
     return GEvent(

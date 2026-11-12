@@ -23,9 +23,12 @@ class SettingsScreen extends StatelessWidget {
       children: [
         const _Group(title: 'Giao diện', children: [_ThemePicker()]),
         const SizedBox(height: 24),
-        _Group(
+        // Gập lại mặc định: danh sách tài khoản lịch khá dài, mà người dùng chỉ
+        // mở ra khi cần bật/tắt một lịch nào đó.
+        const _Group(
           title: 'Lịch & sự kiện',
-          children: const [CalendarAccountsPanel()],
+          collapsible: true,
+          children: [CalendarAccountsPanel()],
         ),
         const SizedBox(height: 24),
         const DisclaimerNote(
@@ -37,29 +40,72 @@ class SettingsScreen extends StatelessWidget {
   }
 }
 
-class _Group extends StatelessWidget {
-  const _Group({required this.title, required this.children});
+/// Nhóm cài đặt. [collapsible] = true thì tiêu đề bấm được và nhóm **đóng sẵn**
+/// — nội dung chỉ dựng khi mở, nên nhóm nặng (vd danh sách lịch của máy) không
+/// tốn gì lúc vào màn.
+class _Group extends StatefulWidget {
+  const _Group({
+    required this.title,
+    required this.children,
+    this.collapsible = false,
+  });
 
   final String title;
   final List<Widget> children;
+  final bool collapsible;
+
+  @override
+  State<_Group> createState() => _GroupState();
+}
+
+class _GroupState extends State<_Group> {
+  late bool _open = !widget.collapsible;
 
   @override
   Widget build(BuildContext context) {
+    final header = Padding(
+      padding: const EdgeInsets.only(left: 4, bottom: 10),
+      child: Row(
+        children: [
+          Expanded(child: Eyebrow(widget.title)),
+          if (widget.collapsible)
+            Icon(
+              _open ? Icons.expand_less : Icons.expand_more,
+              size: 20,
+              color: AppColors.inkMuted,
+            ),
+        ],
+      ),
+    );
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Padding(padding: const EdgeInsets.only(left: 4, bottom: 10), child: Eyebrow(title)),
-        AppCard(
-          padding: EdgeInsets.zero,
-          child: Column(
-            children: [
-              for (final (i, c) in children.indexed) ...[
-                if (i > 0) Divider(height: 1, indent: 56, color: AppColors.line),
-                c,
+        if (widget.collapsible)
+          Semantics(
+            button: true,
+            expanded: _open,
+            label: widget.title,
+            excludeSemantics: true,
+            child: InkWell(
+              onTap: () => setState(() => _open = !_open),
+              child: header,
+            ),
+          )
+        else
+          header,
+        if (_open)
+          AppCard(
+            padding: EdgeInsets.zero,
+            child: Column(
+              children: [
+                for (final (i, c) in widget.children.indexed) ...[
+                  if (i > 0) Divider(height: 1, indent: 56, color: AppColors.line),
+                  c,
+                ],
               ],
-            ],
+            ),
           ),
-        ),
       ],
     );
   }

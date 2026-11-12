@@ -6,6 +6,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text.dart';
 import '../../../core/widgets/app_widgets.dart';
 import '../google/google_calendar.dart';
+import 'meet_launcher.dart';
 import '../logic/calendar_extras.dart';
 
 /// Chi tiết đầy đủ các sự kiện của một ngày — mở khi bấm vào dòng sự kiện dưới
@@ -76,7 +77,7 @@ class _EventCard extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.only(top: 6),
               child: OutlinedButton.icon(
-                onPressed: () => _open(event.meetUrl!),
+                onPressed: () => openMeet(context, event),
                 icon: const Icon(Icons.videocam_outlined, size: 16),
                 label: const Text('Tham gia Google Meet'),
                 style: OutlinedButton.styleFrom(

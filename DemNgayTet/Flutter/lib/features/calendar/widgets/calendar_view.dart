@@ -16,6 +16,9 @@ import '../logic/calendar_extras.dart';
 import '../logic/daily_reading.dart';
 import '../logic/holidays.dart';
 import '../logic/viet_calendar.dart';
+import '../logic/weather_codes.dart';
+import 'event_detail_screen.dart';
+import 'hourly_forecast_screen.dart';
 import 'lunar_converter_sheet.dart';
 import 'month_grid.dart';
 import 'rich_segments.dart';
@@ -129,7 +132,7 @@ class _CalendarViewState extends State<CalendarView> {
       final codes = daily['weathercode'] as List;
       final map = <String, String>{};
       for (var i = 0; i < dates.length; i++) {
-        map[dates[i]] = _weatherEmoji(codes[i] as int);
+        map[dates[i]] = weatherEmoji(codes[i] as int);
       }
       setState(() { _forecastByDay..clear()..addAll(map); });
     } catch (_) {}
@@ -159,8 +162,8 @@ class _CalendarViewState extends State<CalendarView> {
       final wind = (daily['windspeed_10m_max'] as List)[idx];
       final uv = (daily['uv_index_max'] as List)[idx];
       setState(() => _weather = _WeatherInfo(
-        emoji: _weatherEmoji(code),
-        label: _weatherLabel(code),
+        emoji: weatherEmoji(code),
+        label: weatherLabel(code),
         tMin: (tMin as num?)?.round() ?? 0,
         tMax: (tMax as num?)?.round() ?? 0,
         rain: (rain as num?)?.toDouble(),
@@ -172,33 +175,7 @@ class _CalendarViewState extends State<CalendarView> {
     }
   }
 
-  String _weatherEmoji(int code) {
-    if (code == 0) return '☀️';
-    if (code <= 2) return '🌤️';
-    if (code <= 3) return '☁️';
-    if (code <= 48) return '🌫️';
-    if (code <= 57) return '🌦️';
-    if (code <= 67) return '🌧️';
-    if (code <= 77) return '❄️';
-    if (code <= 82) return '🌦️';
-    if (code <= 86) return '🌨️';
-    if (code <= 99) return '⛈️';
-    return '🌡️';
-  }
 
-  String _weatherLabel(int code) {
-    if (code == 0) return 'Trời quang';
-    if (code <= 2) return 'Ít mây';
-    if (code <= 3) return 'Nhiều mây';
-    if (code <= 48) return 'Sương mù';
-    if (code <= 57) return 'Mưa phùn';
-    if (code <= 67) return 'Mưa';
-    if (code <= 77) return 'Tuyết';
-    if (code <= 82) return 'Mưa rào';
-    if (code <= 86) return 'Tuyết rào';
-    if (code <= 99) return 'Dông';
-    return 'Không rõ';
-  }
 
   Future<void> _loadEvents(DateTime day) async {
     final events = _gcal.eventsOn(day);
@@ -315,59 +292,17 @@ class _CalendarViewState extends State<CalendarView> {
                 );
               }),
               const SizedBox(height: 12),
+              // Mỗi node trên ô ngày có đúng một dòng thông tin ở đây — ô vừa
+              // có thời tiết vừa có sự kiện thì hiện đủ 2 dòng (xem [_nodeRows]).
               AnimatedSize(
                 duration: const Duration(milliseconds: 220),
                 curve: Curves.easeOut,
-                child: _weather == null
-                    ? const SizedBox(width: double.infinity)
-                    : _weather!.isLoading
-                        ? SizedBox(
-                            height: 4,
-                            child: LinearProgressIndicator(
-                              color: AppColors.primaryDark,
-                              backgroundColor: AppColors.line,
-                            ),
-                          )
-                        : AppCard(
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.center,
-                              children: [
-                                Text(_weather!.emoji, style: const TextStyle(fontSize: 28)),
-                                const SizedBox(width: 12),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      Text(
-                                        _weather!.label,
-                                        style: AppText.sans(size: 14, weight: FontWeight.w700),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                      ),
-                                      Text(
-                                        '${_weather!.tMin}° – ${_weather!.tMax}°C',
-                                        style: AppText.caption,
-                                        maxLines: 1,
-                                      ),
-                                      if (_weather!.rain != null && _weather!.rain! > 0 || _weather!.wind != null || _weather!.uv != null)
-                                        Text(
-                                          [
-                                            if (_weather!.rain != null && _weather!.rain! > 0) '🌧 ${_weather!.rain!.toStringAsFixed(1)} mm',
-                                            if (_weather!.wind != null) '💨 ${_weather!.wind!.round()} km/h',
-                                            if (_weather!.uv != null) '☀ UV ${_weather!.uv}',
-                                          ].join('  '),
-                                          style: AppText.caption,
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                    ],
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
+                alignment: Alignment.topCenter,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  children: _nodeRows(content),
+                ),
               ),
               const SizedBox(height: 16),
               _readingCard(content.dailyRules, lunar),
@@ -416,6 +351,155 @@ class _CalendarViewState extends State<CalendarView> {
 
   static String _fmt(DateTime d) =>
       '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year}';
+
+  /// Một dòng thông tin cho mỗi node của ngày đang chọn, theo đúng thứ tự node
+  /// vẽ trên ô lưới ([MonthGrid._cell]): thời tiết (emoji) hoặc ngày lễ (chấm
+  /// đỏ) trước, rồi sự kiện (chấm đậm). Ô có 2 node → ở đây có 2 dòng.
+  ///
+  /// Ngày không có node nào thì danh sách rỗng, [AnimatedSize] co lại hết.
+  List<Widget> _nodeRows(CalendarContent content) {
+    final rows = <Widget>[];
+
+    if (_weather != null) {
+      rows.add(
+        _weather!.isLoading
+            ? SizedBox(
+                height: 4,
+                child: LinearProgressIndicator(
+                  color: AppColors.primaryDark,
+                  backgroundColor: AppColors.line,
+                ),
+              )
+            : _weatherRow(_weather!),
+      );
+    }
+
+    final holidays = content.holidays.on(_selected);
+    if (holidays.isNotEmpty) rows.add(_holidayRow(holidays));
+
+    if (_dayEvents.isNotEmpty) rows.add(_eventRow(_dayEvents));
+
+    // Chèn khoảng hở giữa các dòng, không thêm ở đầu/cuối.
+    return [
+      for (final (i, r) in rows.indexed) ...[
+        if (i > 0) const SizedBox(height: 8),
+        r,
+      ],
+    ];
+  }
+
+  /// Khung chung cho mọi dòng node — giữ đúng dáng thẻ thời tiết vốn có.
+  ///
+  /// [onTap] khác null thì cả thẻ bấm được và có mũi tên ">" ở cuối, để nhìn là
+  /// biết dòng nào mở được trang chi tiết (thời tiết, sự kiện) và dòng nào
+  /// chỉ để đọc (ngày lễ).
+  Widget _nodeCard({
+    required Widget leading,
+    required String title,
+    List<String> lines = const [],
+    VoidCallback? onTap,
+    String? semanticHint,
+  }) {
+    final row = Row(
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        leading,
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                title,
+                style: AppText.sans(size: 14, weight: FontWeight.w700),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+              for (final l in lines)
+                Text(l, style: AppText.caption, maxLines: 2, overflow: TextOverflow.ellipsis),
+            ],
+          ),
+        ),
+        if (onTap != null) ...[
+          const SizedBox(width: 8),
+          Icon(Icons.chevron_right, size: 20, color: AppColors.inkMuted),
+        ],
+      ],
+    );
+
+    // AppCard đã có sẵn onTap (Material + InkWell + clip bo góc) — dùng luôn
+    // thay vì tự lồng thêm một InkWell nữa.
+    final card = AppCard(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      onTap: onTap,
+      child: row,
+    );
+    if (onTap == null) return card;
+    return Semantics(button: true, label: semanticHint ?? title, child: card);
+  }
+
+  /// Chấm tròn cùng màu/dáng với node trên ô lưới, để nhìn là biết dòng này
+  /// ứng với chấm nào.
+  static Widget _nodeDot(Color c) => Container(
+        width: 12,
+        height: 12,
+        margin: const EdgeInsets.symmetric(horizontal: 8),
+        decoration: BoxDecoration(shape: BoxShape.circle, color: c),
+      );
+
+  void _openHourly() {
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => HourlyForecastScreen(date: _selected),
+    ));
+  }
+
+  void _openEvents() {
+    Navigator.of(context).push(MaterialPageRoute(
+      builder: (_) => EventDetailScreen(date: _selected, events: _dayEvents),
+    ));
+  }
+
+  Widget _weatherRow(_WeatherInfo w) => _nodeCard(
+        onTap: _openHourly,
+        semanticHint: 'Xem thời tiết theo giờ',
+        leading: Text(w.emoji, style: const TextStyle(fontSize: 28)),
+        title: w.label,
+        lines: [
+          '${w.tMin}° – ${w.tMax}°C',
+          if ((w.rain != null && w.rain! > 0) || w.wind != null || w.uv != null)
+            [
+              if (w.rain != null && w.rain! > 0) '🌧 ${w.rain!.toStringAsFixed(1)} mm',
+              if (w.wind != null) '💨 ${w.wind!.round()} km/h',
+              if (w.uv != null) '☀ UV ${w.uv}',
+            ].join('  '),
+        ],
+      );
+
+  Widget _holidayRow(List<HolidayOccurrence> holidays) => _nodeCard(
+        leading: _nodeDot(AppColors.tetRed),
+        title: holidays.first.rule.name,
+        lines: [for (final h in holidays.skip(1)) h.rule.name],
+      );
+
+  Widget _eventRow(List<GEvent> events) {
+    final one = events.length == 1;
+    String line(GEvent e) {
+      final when = e.allDay ? 'Cả ngày' : '${_DayCard._fmtTime(e.start)} – ${_DayCard._fmtTime(e.end)}';
+      return one ? when : '$when · ${e.title}';
+    }
+
+    return _nodeCard(
+      onTap: _openEvents,
+      semanticHint: one ? 'Xem chi tiết sự kiện' : 'Xem ${events.length} sự kiện',
+      leading: _nodeDot(AppColors.primaryDeep),
+      title: one ? events.first.title : '${events.length} sự kiện',
+      lines: [
+        for (final e in events) line(e),
+        if (one && events.first.calendarName != null) events.first.calendarName!,
+      ],
+    );
+  }
 
   Widget _controls(VietLunar lunar) {
     const btnStyle = ButtonStyle(
@@ -469,7 +553,7 @@ class _CalendarViewState extends State<CalendarView> {
             textStyle: AppText.sans(size: 13.5, weight: FontWeight.w700),
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
-          child: const Text('Âm ↔ Dương'),
+          child: const Text('Âm ⇄ Dương'),
         ),
       ],
     );

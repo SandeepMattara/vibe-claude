@@ -17,4 +17,10 @@ class MainActivity : FlutterActivity() {
             }
         }
     }
+
+    // Rời app (về màn hình chính) → vẽ lại widget theo việc cần làm / lịch vừa đổi.
+    override fun onPause() {
+        super.onPause()
+        Thread { TetWidgets.refreshAll(applicationContext) }.start()
+    }
 }

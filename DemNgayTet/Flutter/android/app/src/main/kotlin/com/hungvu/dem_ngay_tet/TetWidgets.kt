@@ -4,8 +4,10 @@ import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
+import android.content.ContentUris
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.res.Configuration
 import android.graphics.Color
 import android.provider.CalendarContract
@@ -57,6 +59,8 @@ object TetWidgets {
     private const val PREF_WEATHER_TIME = "widget.weather_time"
     private const val PREF_AQI = "widget.aqi_cache"
     private const val PREF_AQI_TIME = "widget.aqi_time"
+    private const val PREF_FORECAST = "widget.forecast_cache"
+    private const val PREF_FORECAST_TIME = "widget.forecast_time"
 
     fun palette(ctx: Context): WidgetPalette {
         val prefs = ctx.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
@@ -101,41 +105,137 @@ object TetWidgets {
         return PendingIntent.getActivity(ctx, 0, i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
     }
 
-    /** Đọc sự kiện lịch trên máy cho ngày hôm nay. Trả về tên sự kiện đầu tiên hoặc null. */
-    private fun todayFirstEvent(ctx: Context): String? {
+    private const val DAY_MS = 24 * 60 * 60 * 1000L
+    private val TZ_VN = TimeZone.getTimeZone("Asia/Ho_Chi_Minh")
+    private val TZ_UTC = TimeZone.getTimeZone("UTC")
+
+    /** Khoá ngày dạng yyyymmdd. */
+    private fun dayKey(y: Int, m: Int, d: Int) = y * 10000 + m * 100 + d
+
+    private data class DevEvent(val title: String, val allDay: Boolean, val begin: Long, val days: Set<Int>)
+
+    /** Lịch đã chọn trong app: null = chưa kết nối, chứa "*" = mọi lịch. */
+    private fun calendarFilter(ctx: Context): Set<String>? {
+        val prefs = ctx.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
+        val raw = prefs.getString("flutter.calendar.widget_ids", null) ?: return null
+        return raw.split(',').filter { it.isNotBlank() }.toSet()
+    }
+
+    /**
+     * Sự kiện trên máy trong khoảng [fromMs, toMs), theo lịch đã chọn trong app.
+     * Đọc bảng Instances (không phải Events) để có cả các lần lặp của sự kiện định kỳ.
+     */
+    private fun deviceEvents(ctx: Context, fromMs: Long, toMs: Long): List<DevEvent> {
+        val filter = calendarFilter(ctx) ?: return emptyList()
+        if (ctx.checkSelfPermission(android.Manifest.permission.READ_CALENDAR) != PackageManager.PERMISSION_GRANTED) return emptyList()
         return try {
-            val startMs = Calendar.getInstance(TimeZone.getTimeZone("Asia/Ho_Chi_Minh")).also {
-                it.set(Calendar.HOUR_OF_DAY, 0); it.set(Calendar.MINUTE, 0); it.set(Calendar.SECOND, 0)
-            }.timeInMillis
-            val endMs = startMs + 24 * 60 * 60 * 1000L
-            val uri = CalendarContract.Events.CONTENT_URI
-            val projection = arrayOf(CalendarContract.Events.TITLE, CalendarContract.Events.DTSTART)
-            val selection = "${CalendarContract.Events.DTSTART} >= ? AND ${CalendarContract.Events.DTSTART} < ? AND ${CalendarContract.Events.DELETED} = 0"
-            val selArgs = arrayOf(startMs.toString(), endMs.toString())
-            val cursor = ctx.contentResolver.query(uri, projection, selection, selArgs, CalendarContract.Events.DTSTART)
-            cursor?.use {
-                if (it.moveToFirst()) it.getString(0)?.trim() else null
+            val uri = CalendarContract.Instances.CONTENT_URI.buildUpon().also {
+                ContentUris.appendId(it, fromMs - DAY_MS)
+                ContentUris.appendId(it, toMs + DAY_MS)
+            }.build()
+            val proj = arrayOf(
+                CalendarContract.Instances.TITLE, CalendarContract.Instances.BEGIN, CalendarContract.Instances.END,
+                CalendarContract.Instances.ALL_DAY, CalendarContract.Instances.CALENDAR_ID,
+            )
+            val out = mutableListOf<DevEvent>()
+            ctx.contentResolver.query(uri, proj, null, null, CalendarContract.Instances.BEGIN)?.use { c ->
+                while (c.moveToNext()) {
+                    if ("*" !in filter && c.getLong(4).toString() !in filter) continue
+                    val title = c.getString(0)?.trim().orEmpty()
+                    if (title.isEmpty()) continue
+                    val begin = c.getLong(1)
+                    val allDay = c.getInt(3) == 1
+                    var end = c.getLong(2)
+                    if (end <= begin) end = begin + if (allDay) DAY_MS else 1
+                    // Sự kiện cả ngày lưu mốc 00:00 UTC → tính ngày theo UTC, còn lại theo giờ VN.
+                    val cal = Calendar.getInstance(if (allDay) TZ_UTC else TZ_VN).apply {
+                        timeInMillis = begin
+                        set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+                    }
+                    val days = mutableSetOf<Int>()
+                    while (cal.timeInMillis < end && days.size < 62) {
+                        days.add(dayKey(cal.get(Calendar.YEAR), cal.get(Calendar.MONTH) + 1, cal.get(Calendar.DAY_OF_MONTH)))
+                        cal.add(Calendar.DAY_OF_MONTH, 1)
+                    }
+                    out.add(DevEvent(title, allDay, begin, days))
+                }
             }
+            out
         } catch (_: Exception) {
-            null
+            emptyList()
         }
     }
 
-    /** Đếm sự kiện lịch trên máy cho ngày hôm nay. */
-    private fun todayEventCount(ctx: Context): Int {
+    /** Mốc 00:00 giờ VN của ngày d/m/y. */
+    private fun vnMidnight(d: Int, m: Int, y: Int): Long =
+        Calendar.getInstance(TZ_VN).apply { clear(); set(y, m - 1, d) }.timeInMillis
+
+    /** Dòng "📅 Tên sự kiện +n" cho hôm nay; null nếu không có. */
+    private fun todayEventText(ctx: Context, d: Int, m: Int, y: Int): String? {
+        val from = vnMidnight(d, m, y)
+        val key = dayKey(y, m, d)
+        val today = deviceEvents(ctx, from, from + DAY_MS)
+            .filter { key in it.days }
+            .sortedWith(compareBy<DevEvent>({ !it.allDay }, { it.begin }))
+        if (today.isEmpty()) return null
+        return if (today.size > 1) "📅 ${today[0].title} +${today.size - 1}" else "📅 ${today[0].title}"
+    }
+
+    /** Ngày (yyyymmdd) có việc cần làm. */
+    private fun taskDays(ctx: Context): Set<Int> {
         return try {
-            val startMs = Calendar.getInstance(TimeZone.getTimeZone("Asia/Ho_Chi_Minh")).also {
-                it.set(Calendar.HOUR_OF_DAY, 0); it.set(Calendar.MINUTE, 0); it.set(Calendar.SECOND, 0)
-            }.timeInMillis
-            val endMs = startMs + 24 * 60 * 60 * 1000L
-            val uri = CalendarContract.Events.CONTENT_URI
-            val projection = arrayOf(CalendarContract.Events.TITLE)
-            val selection = "${CalendarContract.Events.DTSTART} >= ? AND ${CalendarContract.Events.DTSTART} < ? AND ${CalendarContract.Events.DELETED} = 0"
-            val selArgs = arrayOf(startMs.toString(), endMs.toString())
-            val cursor = ctx.contentResolver.query(uri, projection, selection, selArgs, null)
-            cursor?.use { it.count } ?: 0
+            val prefs = ctx.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
+            val json = prefs.getString("flutter.calendar.tasks", null) ?: return emptySet()
+            val arr = org.json.JSONArray(json)
+            val out = mutableSetOf<Int>()
+            for (i in 0 until arr.length()) {
+                val parts = arr.getJSONObject(i).optString("date", "").split("T")[0].split("-")
+                if (parts.size != 3) continue
+                val y = parts[0].toIntOrNull() ?: continue
+                val m = parts[1].toIntOrNull() ?: continue
+                val d = parts[2].toIntOrNull() ?: continue
+                out.add(dayKey(y, m, d))
+            }
+            out
         } catch (_: Exception) {
-            0
+            emptySet()
+        }
+    }
+
+    /** Dự báo 16 ngày (yyyymmdd → emoji) từ cache; [fetchForecast] làm mới cache. */
+    private fun cachedForecast(ctx: Context): Map<Int, String> {
+        val raw = ctx.getSharedPreferences("TetWidgetPrefs", Context.MODE_PRIVATE).getString(PREF_FORECAST, null) ?: return emptyMap()
+        return try {
+            val o = JSONObject(raw)
+            o.keys().asSequence().associate { it.toInt() to o.getString(it) }
+        } catch (_: Exception) {
+            emptyMap()
+        }
+    }
+
+    /** Tải dự báo theo ngày (cache 3 giờ). Trả true nếu cache vừa đổi. */
+    private fun fetchForecast(ctx: Context): Boolean {
+        val prefs = ctx.getSharedPreferences("TetWidgetPrefs", Context.MODE_PRIVATE)
+        if (System.currentTimeMillis() - prefs.getLong(PREF_FORECAST_TIME, 0L) < 3 * 3600_000L) return false
+        return try {
+            val url = URL("https://api.open-meteo.com/v1/forecast?latitude=$WEATHER_LAT&longitude=$WEATHER_LON&daily=weathercode&forecast_days=16&timezone=Asia%2FHo_Chi_Minh")
+            val conn = url.openConnection() as HttpURLConnection
+            conn.connectTimeout = 5000
+            conn.readTimeout = 5000
+            val json = conn.inputStream.bufferedReader().use { JSONObject(it.readText()) }
+            val daily = json.getJSONObject("daily")
+            val dates = daily.getJSONArray("time")
+            val codes = daily.getJSONArray("weathercode")
+            val out = JSONObject()
+            for (i in 0 until dates.length()) {
+                val k = dates.getString(i).replace("-", "")
+                out.put(k, weatherDesc(codes.getInt(i)).substringBefore(' '))
+            }
+            val old = prefs.getString(PREF_FORECAST, null)
+            prefs.edit().putString(PREF_FORECAST, out.toString()).putLong(PREF_FORECAST_TIME, System.currentTimeMillis()).apply()
+            old != out.toString()
+        } catch (_: Exception) {
+            false
         }
     }
 
@@ -266,19 +366,13 @@ object TetWidgets {
             setOnClickPendingIntent(R.id.root, openApp(ctx))
         }
 
-        // Item 6: event label ở bottom
-        try {
-            val firstEvent = todayFirstEvent(ctx)
-            val eventCount = if (firstEvent != null) todayEventCount(ctx) else 0
-            if (firstEvent != null && firstEvent.isNotEmpty()) {
-                val eventText = if (eventCount > 1) "📅 $firstEvent +${eventCount - 1}" else "📅 $firstEvent"
-                rv.setViewVisibility(R.id.event_label, View.VISIBLE)
-                rv.setTextViewText(R.id.event_label, eventText)
-                rv.setTextColor(R.id.event_label, p.inkSoft)
-            } else {
-                rv.setViewVisibility(R.id.event_label, View.GONE)
-            }
-        } catch (_: Exception) {
+        // Sự kiện hôm nay từ lịch trên máy (theo lịch đã chọn trong app)
+        val eventText = todayEventText(ctx, d, m, y)
+        if (eventText != null) {
+            rv.setViewVisibility(R.id.event_label, View.VISIBLE)
+            rv.setTextViewText(R.id.event_label, eventText)
+            rv.setTextColor(R.id.event_label, p.inkSoft)
+        } else {
             rv.setViewVisibility(R.id.event_label, View.GONE)
         }
 
@@ -358,6 +452,15 @@ object TetWidgets {
             v.setViewVisibility(R.id.task_label, View.GONE)
         }
 
+        val eventText = todayEventText(ctx, d, m, y)
+        if (eventText != null) {
+            v.setViewVisibility(R.id.event_label, View.VISIBLE)
+            v.setTextViewText(R.id.event_label, eventText)
+            v.setTextColor(R.id.event_label, p.inkSoft)
+        } else {
+            v.setViewVisibility(R.id.event_label, View.GONE)
+        }
+
         // Lưới 6×7 bắt đầu từ thứ Hai.
         val first = LunarCalc.jd(1, m, y)
         val offset = (first + 1) % 7 // jd%7: 0=T2 ... 6=CN
@@ -366,6 +469,11 @@ object TetWidgets {
         // Item 3: chọn drawable cho ô hôm nay theo theme
         val todayCellRes = if (p.isDark) R.drawable.widget_cell_today_dark else R.drawable.widget_cell_today
         var todayCellIndex = -1
+        // Ngày có sự kiện / việc cần làm → chấm; dự báo thời tiết → icon (giống lưới trong app).
+        val (fd, fm, fy) = LunarCalc.fromJd(start)
+        val gridFrom = vnMidnight(fd, fm, fy)
+        val markedDays = taskDays(ctx) + deviceEvents(ctx, gridFrom, gridFrom + 42 * DAY_MS).flatMap { it.days }
+        val forecast = cachedForecast(ctx)
         for (i in 0 until 42) {
             val jd = start + i
             val (sd, sm, sy) = LunarCalc.fromJd(jd)
@@ -379,7 +487,13 @@ object TetWidgets {
             if (isToday) todayCellIndex = i
             val ldText = if (ld.day == 1) "${ld.day}/${ld.month}" else "${ld.day}"
             // Thêm chấm tròn ● nếu hôm nay có việc cần làm
-            v.setTextViewText(ldId, if (isToday && todayTasks.isNotEmpty()) "● $ldText" else ldText)
+            v.setTextViewText(ldId, ldText)
+            val dk = dayKey(sy, sm, sd)
+            val mark = (forecast[dk].orEmpty()) + (if (dk in markedDays) "●" else "")
+            val dtId = ctx.resources.getIdentifier("dt$i", "id", ctx.packageName)
+            v.setViewVisibility(dtId, if (mark.isEmpty()) View.GONE else View.VISIBLE)
+            v.setTextViewText(dtId, mark)
+            v.setTextColor(dtId, if (isToday) p.onAccent else p.accent)
             val sunday = i % 7 == 6
             val main = when { isToday -> p.onAccent; !inMonth -> p.inkSoft and 0x66FFFFFF; sunday -> p.accent; else -> p.ink }
             v.setTextColor(sdId, main)
@@ -397,6 +511,12 @@ object TetWidgets {
 
         // Weather + AQI cho large widget
         Thread {
+            // Dự báo theo ngày vừa đổi → vẽ lại cả widget để icon trong lưới cập nhật.
+            if (fetchForecast(ctx)) {
+                val mgr = AppWidgetManager.getInstance(ctx)
+                mgr.getAppWidgetIds(ComponentName(ctx, TetLargeWidget::class.java)).forEach { mgr.updateAppWidget(it, buildLarge(ctx)) }
+                return@Thread
+            }
             val weather = fetchWeather(ctx)
             val aqi = fetchAqi(ctx)
             val mgr = AppWidgetManager.getInstance(ctx)

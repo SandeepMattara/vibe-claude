@@ -164,7 +164,8 @@ class _AccountSection extends StatefulWidget {
 }
 
 class _AccountSectionState extends State<_AccountSection> {
-  bool _expanded = true;
+  /// Đóng sẵn — mỗi account là một danh sách lịch dài, user mở đúng cái cần.
+  bool _expanded = false;
 
   @override
   Widget build(BuildContext context) {
@@ -218,7 +219,13 @@ class _CalendarRow extends StatelessWidget {
     final color = raw == null ? AppColors.primaryDark : Color(raw).withValues(alpha: 1);
 
     return InkWell(
-      onTap: id == null ? null : () => filter.toggle(id),
+      onTap: id == null
+          ? null
+          : () {
+              filter.toggle(id);
+              // Bỏ cache sự kiện để lưới tháng tải lại theo lựa chọn mới.
+              GoogleCalendarSync.instance.refresh();
+            },
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
         child: Row(

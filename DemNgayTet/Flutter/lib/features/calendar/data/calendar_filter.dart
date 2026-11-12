@@ -1,5 +1,6 @@
 import 'package:device_calendar/device_calendar.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Quản lý danh sách calendar được chọn để đồng bộ.
@@ -10,6 +11,10 @@ class CalendarFilter extends ChangeNotifier {
 
   static const _key = 'calendar.selected_ids';
   static const _connectedKey = 'calendar.device_sync';
+  // Widget màn hình chính (Kotlin) đọc key chuỗi này: '*' = mọi lịch, 'id1,id2' = các lịch
+  // đã chọn, không có key = chưa kết nối. StringList của Flutter bị mã hoá nên native khó đọc.
+  static const _widgetKey = 'calendar.widget_ids';
+  static const _widgets = MethodChannel('dem_ngay_tet/widgets');
 
   final _plugin = DeviceCalendarPlugin();
 
@@ -39,6 +44,19 @@ class CalendarFilter extends ChangeNotifier {
       final raw = prefs.getStringList(_key);
       _selectedIds = raw == null ? null : Set<String>.from(raw);
       _connected = prefs.getBool(_connectedKey) ?? false;
+      if (_connected && !prefs.containsKey(_widgetKey)) await _syncWidget(prefs);
+    } catch (_) {}
+  }
+
+  Future<void> _syncWidget(SharedPreferences prefs) async {
+    if (!_connected) {
+      await prefs.remove(_widgetKey);
+    } else {
+      final ids = _selectedIds;
+      await prefs.setString(_widgetKey, ids == null ? '*' : ids.join(','));
+    }
+    try {
+      await _widgets.invokeMethod<void>('refresh');
     } catch (_) {}
   }
 
@@ -73,6 +91,7 @@ class CalendarFilter extends ChangeNotifier {
         }
         final prefs = await SharedPreferences.getInstance();
         await prefs.setBool(_connectedKey, true);
+        await _syncWidget(prefs);
       } else {
         _error = 'Không tải được danh sách lịch.';
       }
@@ -105,6 +124,7 @@ class CalendarFilter extends ChangeNotifier {
       } else {
         await prefs.setStringList(_key, ids.toList());
       }
+      await _syncWidget(prefs);
     } catch (_) {}
   }
 
@@ -117,6 +137,7 @@ class CalendarFilter extends ChangeNotifier {
       final prefs = await SharedPreferences.getInstance();
       await prefs.remove(_connectedKey);
       await prefs.remove(_key);
+      await _syncWidget(prefs);
     } catch (_) {}
     notifyListeners();
   }
