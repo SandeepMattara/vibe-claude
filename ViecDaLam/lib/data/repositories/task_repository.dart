@@ -8,6 +8,7 @@ import '../../domain/task_summary.dart';
 import '../../domain/task_type.dart';
 import '../../domain/widget_sync.dart';
 import '../db/database.dart';
+import '../photo_store.dart';
 
 /// Lỗi nghiệp vụ, message hiển thị thẳng cho người dùng.
 class TaskException implements Exception {
@@ -23,13 +24,16 @@ class TaskRepository {
   TaskRepository(
     this._db,
     this._sync, {
+    PhotoStore? photos,
     DateTime Function()? clock,
     Uuid uuid = const Uuid(),
-  })  : _now = clock ?? DateTime.now,
+  })  : _photos = photos,
+        _now = clock ?? DateTime.now,
         _uuid = uuid;
 
   final AppDatabase _db;
   final WidgetSyncService _sync;
+  final PhotoStore? _photos;
   final DateTime Function() _now;
   final Uuid _uuid;
 
@@ -40,15 +44,29 @@ class TaskRepository {
           .watch()
           .map((list) => list..sort(compareForList));
 
+  /// Gồm cả việc đã lưu trữ (thống kê vẫn tính lịch sử của chúng).
+  Stream<List<TaskItem>> watchAllTasks() => _db.select(_db.tasks).watch();
+
   Future<List<TaskItem>> allTasks() => _db.select(_db.tasks).get();
 
   Future<TaskItem?> getTask(String id) =>
       (_db.select(_db.tasks)..where((t) => t.id.equals(id))).getSingleOrNull();
 
+  Stream<TaskItem?> watchTask(String id) =>
+      (_db.select(_db.tasks)..where((t) => t.id.equals(id)))
+          .watchSingleOrNull();
+
   Stream<List<EntryItem>> watchEntriesIn(DateRange range) =>
       _entriesIn(range).watch();
 
   Future<List<EntryItem>> entriesIn(DateRange range) => _entriesIn(range).get();
+
+  /// Lịch sử của một việc, mới nhất trước.
+  Stream<List<EntryItem>> watchEntriesForTask(String taskId) =>
+      (_db.select(_db.entries)
+            ..where((e) => e.taskId.equals(taskId))
+            ..orderBy([(e) => OrderingTerm.desc(e.timestamp)]))
+          .watch();
 
   SimpleSelectStatement<$EntriesTable, EntryItem> _entriesIn(DateRange r) =>
       _db.select(_db.entries)
@@ -104,7 +122,7 @@ class TaskRepository {
     await _afterWrite();
   }
 
-  /// Xóa hẳn việc và toàn bộ Entry. Trả về các đường dẫn ảnh để tầng ảnh xóa file.
+  /// Xóa hẳn việc, toàn bộ Entry và file ảnh. Trả về các ảnh đã xóa.
   Future<List<String>> deleteTaskPermanently(String id) async {
     final photos = await _db.transaction(() async {
       final rows = await (_db.select(_db.entries)
@@ -114,31 +132,36 @@ class TaskRepository {
       await (_db.delete(_db.tasks)..where((t) => t.id.equals(id))).go();
       return [for (final r in rows) r.photoPath!];
     });
+    // Xóa file sau khi DB đã commit: lỗi file không làm hỏng dữ liệu.
+    await _photos?.deleteAll(photos);
     await _afterWrite();
     return photos;
   }
 
   // ---------- Ghi: Entry ----------
 
-  /// Ghi một lần làm. Việc 1 lần/ngày đã làm hôm nay thì từ chối.
+  /// Ghi một lần làm, mặc định lúc này; [at] dùng khi bổ sung lần quên ghi.
+  /// Việc 1 lần/ngày đã có Entry trong ngày đó thì từ chối.
   Future<EntryItem> addEntry(TaskItem task,
-      {int? price, String? photoPath}) async {
+      {int? price, String? photoPath, DateTime? at}) async {
     if (task.hasPrice && (price == null || price <= 0)) {
       throw const TaskException('Số tiền phải lớn hơn 0');
     }
-    final now = _now();
+    final time = at ?? _now();
     final entry = EntryItem(
       id: _uuid.v4(),
       taskId: task.id,
-      timestamp: now,
+      timestamp: time,
       price: task.hasPrice ? price : null,
       photoPath: photoPath,
     );
     await _db.transaction(() async {
       if (task.type == TaskType.oncePerDay) {
-        final today = await entriesIn(dayRange(now));
-        if (today.any((e) => e.taskId == task.id)) {
-          throw const TaskException('Hôm nay việc này đã được ghi');
+        final sameDay = await entriesIn(dayRange(time));
+        if (sameDay.any((e) => e.taskId == task.id)) {
+          throw TaskException(at == null
+              ? 'Hôm nay việc này đã được ghi'
+              : 'Ngày này việc này đã được ghi');
         }
       }
       await _db.into(_db.entries).insert(entry);
@@ -147,15 +170,42 @@ class TaskRepository {
     return entry;
   }
 
-  /// Xóa Entry (cũng dùng cho Hoàn tác). Trả về photoPath nếu có.
-  Future<String?> deleteEntry(String id) async {
+  /// Sửa giờ/số tiền/ảnh. Ảnh cũ bị thay hoặc gỡ thì xóa file cũ.
+  Future<void> updateEntry(EntryItem entry) async {
+    if (entry.price != null && entry.price! <= 0) {
+      throw const TaskException('Số tiền phải lớn hơn 0');
+    }
+    final old = await (_db.select(_db.entries)
+          ..where((e) => e.id.equals(entry.id)))
+        .getSingleOrNull();
+    if (old == null) throw const TaskException('Lần ghi này không còn nữa');
+    await _db.update(_db.entries).replace(entry);
+    if (old.photoPath != null && old.photoPath != entry.photoPath) {
+      await _photos?.delete(old.photoPath);
+    }
+    await _afterWrite();
+  }
+
+  /// Xóa Entry (cũng dùng cho Hoàn tác) và file ảnh đi kèm.
+  Future<void> deleteEntry(String id) async {
     final row = await (_db.select(_db.entries)..where((e) => e.id.equals(id)))
         .getSingleOrNull();
-    if (row == null) return null;
+    if (row == null) return;
     await (_db.delete(_db.entries)..where((e) => e.id.equals(id))).go();
+    await _photos?.delete(row.photoPath);
     await _afterWrite();
-    return row.photoPath;
   }
+
+  // ---------- Cài đặt (không ảnh hưởng widget nên không sync) ----------
+
+  Future<String?> getSetting(String key) async =>
+      (await (_db.select(_db.settings)..where((s) => s.key.equals(key)))
+              .getSingleOrNull())
+          ?.value;
+
+  Future<void> setSetting(String key, String value) => _db
+      .into(_db.settings)
+      .insertOnConflictUpdate(SettingItem(key: key, value: value));
 
   // ---------- Tiện ích ----------
 

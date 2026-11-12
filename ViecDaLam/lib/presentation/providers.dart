@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/today.dart';
 import '../data/db/database.dart';
+import '../data/photo_store.dart';
 import '../data/repositories/task_repository.dart';
 import '../domain/period.dart';
 import '../domain/task_summary.dart';
@@ -16,8 +17,23 @@ final databaseProvider = Provider<AppDatabase>((ref) {
 final widgetSyncProvider =
     Provider<WidgetSyncService>((ref) => const NoopWidgetSyncService());
 
-final taskRepositoryProvider = Provider<TaskRepository>((ref) =>
-    TaskRepository(ref.watch(databaseProvider), ref.watch(widgetSyncProvider)));
+final photoStoreProvider = Provider<PhotoStore>((ref) => PhotoStore());
+
+final taskRepositoryProvider = Provider<TaskRepository>((ref) => TaskRepository(
+      ref.watch(databaseProvider),
+      ref.watch(widgetSyncProvider),
+      photos: ref.watch(photoStoreProvider),
+    ));
+
+final taskProvider = StreamProvider.family<TaskItem?, String>(
+    (ref, id) => ref.watch(taskRepositoryProvider).watchTask(id));
+
+final taskEntriesProvider = StreamProvider.family<List<EntryItem>, String>(
+    (ref, id) => ref.watch(taskRepositoryProvider).watchEntriesForTask(id));
+
+/// Thư mục documents, để vẽ ảnh từ đường dẫn tương đối.
+final photoBaseDirProvider = FutureProvider<String>(
+    (ref) async => (await ref.watch(photoStoreProvider).base()).path);
 
 final activeTasksProvider = StreamProvider<List<TaskItem>>(
     (ref) => ref.watch(taskRepositoryProvider).watchActiveTasks());
