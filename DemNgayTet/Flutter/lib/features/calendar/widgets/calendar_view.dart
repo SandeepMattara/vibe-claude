@@ -402,7 +402,9 @@ class _CalendarViewState extends State<CalendarView> {
   /// chỉ để đọc (ngày lễ).
   Widget _nodeCard({
     required Widget leading,
+    String? header,
     required String title,
+    Color? titleColor,
     List<String> lines = const [],
     VoidCallback? onTap,
     String? semanticHint,
@@ -417,9 +419,16 @@ class _CalendarViewState extends State<CalendarView> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
+              if (header != null)
+                Text(
+                  header,
+                  style: AppText.sans(size: 14, weight: FontWeight.w700),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
               Text(
                 title,
-                style: AppText.sans(size: 14, weight: FontWeight.w700),
+                style: AppText.sans(size: 14, weight: FontWeight.w700, color: titleColor),
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -471,7 +480,9 @@ class _CalendarViewState extends State<CalendarView> {
         onTap: _openHourly,
         semanticHint: 'Xem thời tiết theo giờ',
         leading: Text(w.emoji, style: const TextStyle(fontSize: 28)),
+        header: '📍 ${DeviceLocation.place}',
         title: w.label,
+        titleColor: AppColors.primaryDark,
         lines: [
           '${w.tMin}° – ${w.tMax}°C',
           if ((w.rain != null && w.rain! > 0) || w.wind != null || w.uv != null)

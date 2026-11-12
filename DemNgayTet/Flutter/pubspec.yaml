@@ -51,6 +51,8 @@ dependencies:
   timezone: ^0.9.4
   # Vị trí gần đúng để lấy thời tiết đúng nơi người dùng đang ở.
   geolocator: ^13.0.2
+  # Đổi toạ độ → tên quận/thành phố (geocoder của hệ điều hành).
+  geocoding: ^3.0.0
   # Giữ màn hình sáng khi app đang mở (Android: FLAG_KEEP_SCREEN_ON, iOS: idleTimerDisabled).
   wakelock_plus: ^1.2.8
 

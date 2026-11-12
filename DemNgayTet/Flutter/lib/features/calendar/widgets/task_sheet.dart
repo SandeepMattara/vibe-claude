@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/theme/app_colors.dart';
 import '../data/task_store.dart';
 
 Future<CalendarTask?> showTaskSheet(BuildContext context, {required DateTime initialDate}) {
@@ -106,8 +107,8 @@ class _TaskSheetState extends State<_TaskSheet> {
               child: Container(
                 width: 36,
                 height: 36,
-                decoration: const BoxDecoration(color: Color(0xFF007AFF), shape: BoxShape.circle),
-                child: const Icon(Icons.check, color: Colors.white, size: 20),
+                decoration: BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
+                child: Icon(Icons.check, color: AppColors.onPrimary, size: 20),
               ),
             ),
           ]),
@@ -116,12 +117,14 @@ class _TaskSheetState extends State<_TaskSheet> {
             decoration: BoxDecoration(color: const Color(0xFF2C2C2E), borderRadius: BorderRadius.circular(12)),
             child: TextField(
               controller: _titleCtrl,
-              style: const TextStyle(color: Colors.white, fontSize: 15),
-              decoration: const InputDecoration(
+              style: TextStyle(color: AppColors.ink, fontSize: 15),
+              decoration: InputDecoration(
                 hintText: 'Tiêu đề',
-                hintStyle: TextStyle(color: Colors.white38),
-                border: InputBorder.none,
-                contentPadding: EdgeInsets.fromLTRB(16, 14, 16, 14),
+                hintStyle: TextStyle(color: AppColors.inkMuted),
+                border: _fieldBorder,
+                enabledBorder: _fieldBorder,
+                focusedBorder: _fieldBorder,
+                contentPadding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
               ),
               autofocus: true,
             ),
@@ -131,13 +134,15 @@ class _TaskSheetState extends State<_TaskSheet> {
             decoration: BoxDecoration(color: const Color(0xFF2C2C2E), borderRadius: BorderRadius.circular(12)),
             child: TextField(
               controller: _noteCtrl,
-              style: const TextStyle(color: Colors.white, fontSize: 14),
+              style: TextStyle(color: AppColors.ink, fontSize: 14),
               maxLines: 3,
-              decoration: const InputDecoration(
+              decoration: InputDecoration(
                 hintText: 'Ghi chú',
-                hintStyle: TextStyle(color: Colors.white38),
-                border: InputBorder.none,
-                contentPadding: EdgeInsets.fromLTRB(16, 14, 16, 14),
+                hintStyle: TextStyle(color: AppColors.inkMuted),
+                border: _fieldBorder,
+                enabledBorder: _fieldBorder,
+                focusedBorder: _fieldBorder,
+                contentPadding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
               ),
             ),
           ),
@@ -199,12 +204,14 @@ class _TaskSheetState extends State<_TaskSheet> {
             ),
             child: TextField(
               controller: _locationCtrl,
-              style: const TextStyle(color: Colors.white, fontSize: 14),
-              decoration: const InputDecoration(
+              style: TextStyle(color: AppColors.ink, fontSize: 14),
+              decoration: InputDecoration(
                 hintText: 'Nhập vị trí',
-                hintStyle: TextStyle(color: Colors.white38),
-                border: InputBorder.none,
-                contentPadding: EdgeInsets.fromLTRB(16, 14, 16, 14),
+                hintStyle: TextStyle(color: AppColors.inkMuted),
+                border: _fieldBorder,
+                enabledBorder: _fieldBorder,
+                focusedBorder: _fieldBorder,
+                contentPadding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
               ),
             ),
           ),
@@ -233,3 +240,6 @@ class _RowItem extends StatelessWidget {
         ]),
       );
 }
+
+/// Ô nhập trong sheet: bo góc như khung, không viền (nền lấy theo theme).
+final _fieldBorder = OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none);
