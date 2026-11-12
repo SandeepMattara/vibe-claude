@@ -1,5 +1,6 @@
 import 'package:device_calendar/device_calendar.dart';
 import 'package:flutter/foundation.dart';
+import 'package:timezone/timezone.dart' as tz;
 
 import '../data/calendar_filter.dart';
 
@@ -155,8 +156,11 @@ class GoogleCalendarSync extends ChangeNotifier {
         notifyListeners();
         return;
       }
-      final from = TZDateTime.from(DateTime(year, month, 1), local);
-      final to = TZDateTime.from(DateTime(year, month + 1, 1), local);
+      // Dùng UTC, thêm 1 ngày đệm để không bỏ sót do lệch múi giờ UTC+7.
+      final startUtc = DateTime.utc(year, month, 1).subtract(const Duration(days: 1));
+      final endUtc = DateTime.utc(year, month + 1, 1).add(const Duration(days: 2));
+      final from = TZDateTime.from(startUtc, tz.UTC);
+      final to = TZDateTime.from(endUtc, tz.UTC);
       final filter = CalendarFilter.instance;
       final events = <GEvent>[];
       for (final cal in cals.data!) {

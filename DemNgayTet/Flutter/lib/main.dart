@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:timezone/data/latest.dart' as tz;
 
 import 'app/app_shell.dart';
 import 'app/routes.dart';
@@ -12,6 +13,7 @@ import 'features/calendar/data/task_store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  tz.initializeTimeZones(); // cần cho device_calendar TZDateTime
   await Future.wait([
     ThemeController.load(),
     CalendarFilter.instance.load(),
