@@ -219,7 +219,7 @@ class _EventDetail extends StatelessWidget {
                       icon: Icons.videocam_outlined,
                       child: GestureDetector(
                         onTap: () => launchUrl(
-                          Uri.parse(e.meetLink!),
+                          Uri.parse(e.meetUrl!),
                           mode: LaunchMode.externalApplication,
                         ),
                         child: Text(

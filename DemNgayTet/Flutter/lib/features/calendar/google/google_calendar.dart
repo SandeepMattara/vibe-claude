@@ -15,6 +15,7 @@ class GEvent {
     this.meetLink,
     this.description,
     this.calendarName,
+    this.accountName,
   });
 
   final String title;
@@ -25,10 +26,22 @@ class GEvent {
   final String? meetLink;
   final String? description;
   final String? calendarName;
+  final String? accountName;
+
+  /// Link Meet kèm `authuser` = email của lịch chứa sự kiện, để app Meet vào thẳng
+  /// đúng tài khoản thay vì bắt chọn khi máy có nhiều tài khoản Google.
+  String? get meetUrl {
+    final link = meetLink;
+    if (link == null) return null;
+    final acc = accountName;
+    if (acc == null || !acc.contains('@')) return link;
+    final uri = Uri.parse(link);
+    return uri.replace(queryParameters: {...uri.queryParameters, 'authuser': acc}).toString();
+  }
 
   static final _meetRe = RegExp(r'https://meet\.google\.com/[a-z0-9\-]+');
 
-  static GEvent? fromDeviceEvent(Event e, {String? calendarName}) {
+  static GEvent? fromDeviceEvent(Event e, {String? calendarName, String? accountName}) {
     final title = e.title?.trim();
     if (title == null || title.isEmpty) return null;
     final start = e.start?.toLocal();
@@ -45,6 +58,7 @@ class GEvent {
       meetLink: meetLink,
       description: desc?.trim().isEmpty == true ? null : desc?.trim(),
       calendarName: calendarName,
+      accountName: accountName,
     );
   }
 
@@ -171,7 +185,7 @@ class GoogleCalendarSync extends ChangeNotifier {
         );
         if (!res.isSuccess || res.data == null) continue;
         for (final e in res.data!) {
-          final g = GEvent.fromDeviceEvent(e, calendarName: cal.name);
+          final g = GEvent.fromDeviceEvent(e, calendarName: cal.name, accountName: cal.accountName);
           if (g != null) events.add(g);
         }
       }
