@@ -495,7 +495,11 @@ object TetWidgets {
         val (days, ty) = daysToTet(d, m, y)
         val countdownRes = COUNTDOWN_RES[key] ?: R.drawable.widget_countdown_light
         val v = RemoteViews(ctx.packageName, R.layout.widget_large)
-        v.setInt(R.id.root, "setBackgroundResource", p.bgRes)
+        // Widget tháng nền trong hơn widget nhỏ (75% thay vì 85%): bộ drawable widget_bg_large_*.
+        val largeBg = ctx.resources.getIdentifier(
+            ctx.resources.getResourceEntryName(p.bgRes).replace("widget_bg_", "widget_bg_large_"), "drawable", ctx.packageName,
+        ).takeIf { it != 0 } ?: p.bgRes
+        v.setInt(R.id.root, "setBackgroundResource", largeBg)
         // Tháng đang xem = tháng hiện tại + offset (bấm ‹ ›); ngày chọn mặc định là hôm nay.
         val wprefs = ctx.getSharedPreferences("TetWidgetPrefs", Context.MODE_PRIVATE)
         val viewOffset = wprefs.getInt(PREF_LARGE_OFFSET, 0)

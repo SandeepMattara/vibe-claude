@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nền widget tháng được chọn bằng getIdentifier (theo theme) → giữ khi shrink resources. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/widget_bg_large_*" />
