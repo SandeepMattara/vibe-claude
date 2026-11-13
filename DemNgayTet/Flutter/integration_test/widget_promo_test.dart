@@ -1,5 +1,3 @@
-import 'dart:io' show Platform;
-
 import 'package:dem_ngay_tet/main.dart' as app;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -33,7 +31,7 @@ void main() {
     await wait(t, 1);
     expect(title, findsOneWidget);
 
-    final button = find.text(Platform.isAndroid ? 'Thêm widget' : 'Xem cách thêm');
+    final button = find.text('Xem cách thêm');
     expect(button, findsOneWidget);
     await t.ensureVisible(button);
     await t.tap(button);
@@ -41,22 +39,11 @@ void main() {
     expect(find.text('Widget màn hình chính'), findsOneWidget);
     expect(find.text('Lịch tháng (lớn)'), findsOneWidget);
     expect(find.text('Đếm ngày Tết (nhỏ)'), findsOneWidget);
-
-    if (Platform.isAndroid) {
-      // Mỗi cỡ widget có nút "Thêm" gọi requestPinAppWidget; iOS không có nút này.
-      expect(find.text('Thêm'), findsNWidgets(2));
-      expect(find.text('Đã hiểu'), findsNothing);
-      await t.tap(find.text('Thêm').first);
-      await wait(t, 3);
-      // Launcher hỗ trợ ghim → sheet đóng, thẻ không hiện lại.
-      expect(find.text('Widget màn hình chính'), findsNothing);
-    } else {
-      expect(find.text('Thêm'), findsNothing);
-      expect(find.textContaining('"Thêm tiện ích"'), findsWidgets);
-      await t.ensureVisible(find.text('Đã hiểu'));
-      await t.tap(find.text('Đã hiểu'));
-      await wait(t, 2);
-    }
+    // Không có nút tự thêm widget — cả iOS và Android chỉ hướng dẫn thêm thủ công.
+    expect(find.text('Thêm'), findsNothing);
+    await t.ensureVisible(find.text('Đã hiểu'));
+    await t.tap(find.text('Đã hiểu'));
+    await wait(t, 2);
     expect(title, findsNothing);
     expect(prefs.getBool('widget_promo.dismissed'), isTrue);
   });
