@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../app/routes.dart';
+import '../../widget_promo/widget_promo.dart';
 import '../../../core/layout/responsive.dart';
 import '../../../core/location/device_location.dart';
 import '../../../core/lunar/lunar_core.dart';
@@ -71,6 +72,7 @@ class _CalendarViewState extends State<CalendarView> {
       if (t != _today && mounted) setState(() => _today = t);
     });
     _gcal.addListener(_onGcal);
+    WidgetPromo.instance.addListener(_onGcal);
     _gcal.restore();
     TaskStore.instance.load();
     TaskStore.instance.addListener(_onGcal);
@@ -90,6 +92,7 @@ class _CalendarViewState extends State<CalendarView> {
   void dispose() {
     _clock?.cancel();
     _gcal.removeListener(_onGcal);
+    WidgetPromo.instance.removeListener(_onGcal);
     TaskStore.instance.removeListener(_onGcal);
     _scroll.dispose();
     super.dispose();
@@ -312,6 +315,10 @@ class _CalendarViewState extends State<CalendarView> {
                   children: _nodeRows(content),
                 ),
               ),
+              if (WidgetPromo.instance.shouldShow) ...[
+                const SizedBox(height: 16),
+                const WidgetPromoCard(),
+              ],
               const SizedBox(height: 16),
               _readingCard(content.dailyRules, lunar),
               const SizedBox(height: 16),

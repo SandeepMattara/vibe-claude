@@ -4,6 +4,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text.dart';
 import '../../core/theme/theme_controller.dart';
 import '../../core/widgets/app_widgets.dart';
+import '../widget_promo/widget_promo.dart';
 import 'calendar_accounts_panel.dart';
 
 /// Cài đặt: giao diện sáng/tối.
@@ -29,6 +30,19 @@ class SettingsScreen extends StatelessWidget {
           title: 'Lịch & sự kiện',
           collapsible: true,
           children: [CalendarAccountsPanel()],
+        ),
+        const SizedBox(height: 24),
+        _Group(
+          title: 'Widget',
+          children: [
+            ListTile(
+              leading: Icon(Icons.widgets_outlined, color: AppColors.primaryDark),
+              title: Text('Widget màn hình chính', style: AppText.sans(size: 15.5, weight: FontWeight.w600)),
+              subtitle: Text('Lịch tháng và đếm ngày Tết ngoài màn hình chính', style: AppText.caption),
+              trailing: Icon(Icons.chevron_right, color: AppColors.inkMuted),
+              onTap: () => showWidgetGuide(context),
+            ),
+          ],
         ),
         const SizedBox(height: 24),
         const DisclaimerNote(

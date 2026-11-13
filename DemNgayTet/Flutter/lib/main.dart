@@ -11,6 +11,7 @@ import 'core/theme/app_theme.dart';
 import 'core/theme/theme_controller.dart';
 import 'features/calendar/data/calendar_filter.dart';
 import 'features/calendar/data/task_store.dart';
+import 'features/widget_promo/widget_promo.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,6 +20,7 @@ Future<void> main() async {
     ThemeController.load(),
     CalendarFilter.instance.load(),
     TaskStore.instance.load(),
+    WidgetPromo.instance.load(),
   ]);
   runApp(const DemNgayTetApp());
 }
