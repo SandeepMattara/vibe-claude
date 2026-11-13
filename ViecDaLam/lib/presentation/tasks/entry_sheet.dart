@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/day_calendar.dart';
 import '../../core/formatters.dart';
 import '../../data/db/database.dart';
 import '../../data/repositories/task_repository.dart';
@@ -76,41 +77,41 @@ class _EntrySheetState extends ConsumerState<_EntrySheet> {
     super.dispose();
   }
 
+  // Ngày giờ chọn trong picker là giờ treo tường GMT+7.
   Future<void> _pickDate() async {
-    final now = DateTime.now();
+    final w = vnWallClock(_time);
+    final today = vnWallClock(DateTime.now());
+    final lastDate = DateTime(today.year, today.month, today.day);
+    var initial = DateTime(w.year, w.month, w.day);
+    if (initial.isAfter(lastDate)) initial = lastDate;
     final d = await showDatePicker(
       context: context,
-      initialDate: _time.isAfter(now) ? now : _time,
+      initialDate: initial,
       firstDate: DateTime(2000),
-      lastDate: now,
+      lastDate: lastDate,
     );
     if (d == null) return;
     setState(
-      () => _time = DateTime(
+      () => _time = fromVnWallClock(
         d.year,
         d.month,
         d.day,
-        _time.hour,
-        _time.minute,
-        _time.second,
+        w.hour,
+        w.minute,
+        w.second,
       ),
     );
   }
 
   Future<void> _pickTime() async {
+    final w = vnWallClock(_time);
     final t = await showTimePicker(
       context: context,
-      initialTime: TimeOfDay.fromDateTime(_time),
+      initialTime: TimeOfDay(hour: w.hour, minute: w.minute),
     );
     if (t == null) return;
     setState(
-      () => _time = DateTime(
-        _time.year,
-        _time.month,
-        _time.day,
-        t.hour,
-        t.minute,
-      ),
+      () => _time = fromVnWallClock(w.year, w.month, w.day, t.hour, t.minute),
     );
   }
 
@@ -169,7 +170,7 @@ class _EntrySheetState extends ConsumerState<_EntrySheet> {
   Widget build(BuildContext context) {
     final task = widget.task;
     final theme = Theme.of(context);
-    final dateText = MaterialLocalizations.of(context).formatMediumDate(_time);
+    final dateText = formatDate(vnWallClock(_time));
     return Padding(
       padding: EdgeInsets.fromLTRB(
         20,
@@ -217,7 +218,6 @@ class _EntrySheetState extends ConsumerState<_EntrySheet> {
                 decoration: const InputDecoration(
                   labelText: 'Số tiền',
                   suffixText: '₫',
-                  border: OutlineInputBorder(),
                 ),
                 onChanged: (_) {
                   if (_error != null) setState(() => _error = null);

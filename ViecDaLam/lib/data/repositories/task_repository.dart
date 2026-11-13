@@ -3,12 +3,14 @@ import 'dart:developer' as dev;
 import 'package:drift/drift.dart';
 import 'package:uuid/uuid.dart';
 
+import '../../core/day_calendar.dart';
 import '../../domain/period.dart';
 import '../../domain/task_summary.dart';
 import '../../domain/task_type.dart';
 import '../../domain/widget_sync.dart';
 import '../db/database.dart';
 import '../photo_store.dart';
+import '../widget/widget_tap_inbox.dart';
 
 /// Lỗi nghiệp vụ, message hiển thị thẳng cho người dùng.
 class TaskException implements Exception {
@@ -26,15 +28,20 @@ class TaskRepository {
     this._sync, {
     PhotoStore? photos,
     DateTime Function()? clock,
+    DayCalendar Function()? calendar,
     Uuid uuid = const Uuid(),
   }) : _photos = photos,
        _now = clock ?? DateTime.now,
+       _calendar = calendar ?? (() => DayCalendar.standard),
        _uuid = uuid;
 
   final AppDatabase _db;
   final WidgetSyncService _sync;
   final PhotoStore? _photos;
   final DateTime Function() _now;
+
+  /// Ngày logic (GMT+7 + giờ reset) cho khóa "1 lần mỗi ngày".
+  final DayCalendar Function() _calendar;
   final Uuid _uuid;
 
   // ---------- Đọc ----------
@@ -165,7 +172,7 @@ class TaskRepository {
     );
     await _db.transaction(() async {
       if (task.type == TaskType.oncePerDay) {
-        final sameDay = await entriesIn(dayRange(time));
+        final sameDay = await entriesIn(dayRange(time, _calendar()));
         if (sameDay.any((e) => e.taskId == task.id)) {
           throw TaskException(
             at == null
@@ -178,6 +185,44 @@ class TaskRepository {
     });
     await _afterWrite();
     return entry;
+  }
+
+  /// Nạp các lần bấm "+" từ widget. Không có tiền/ảnh (người dùng bổ sung
+  /// sau trong app). Bỏ qua: id đã có, việc đã bị xóa, việc 1 lần/ngày đã có
+  /// lần ghi trong ngày đó. Cả đợt nằm trong một transaction, sync một lần.
+  Future<int> importWidgetTaps(List<WidgetTap> taps) async {
+    if (taps.isEmpty) return 0;
+    final cal = _calendar();
+    final added = await _db.transaction(() async {
+      var count = 0;
+      for (final tap in taps) {
+        final exists = await (_db.select(
+          _db.entries,
+        )..where((e) => e.id.equals(tap.id))).getSingleOrNull();
+        if (exists != null) continue;
+        final task = await getTask(tap.taskId);
+        if (task == null) continue;
+        if (task.type == TaskType.oncePerDay) {
+          final sameDay = await entriesIn(dayRange(tap.at, cal));
+          if (sameDay.any((e) => e.taskId == task.id)) continue;
+        }
+        await _db
+            .into(_db.entries)
+            .insert(
+              EntryItem(
+                id: tap.id,
+                taskId: task.id,
+                timestamp: tap.at,
+                price: null,
+                photoPath: null,
+              ),
+            );
+        count++;
+      }
+      return count;
+    });
+    await _afterWrite();
+    return added;
   }
 
   /// Sửa giờ/số tiền/ảnh. Ảnh cũ bị thay hoặc gỡ thì xóa file cũ.

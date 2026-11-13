@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../core/day_calendar.dart';
 import '../../core/formatters.dart';
 import '../../core/today.dart';
 import '../../domain/period.dart';
@@ -58,7 +59,7 @@ class StatsScreen extends ConsumerWidget {
                       child: Column(
                         children: [
                           Text(
-                            periodLabel(filter.type, filter.range),
+                            periodLabel(filter.type, filter.range, filter.cal),
                             style: Theme.of(context).textTheme.titleMedium,
                           ),
                           Text(
@@ -113,16 +114,19 @@ class StatsScreen extends ConsumerWidget {
   };
 }
 
-String periodLabel(PeriodType type, DateRange r) {
+/// Nhãn kỳ theo ngày logic (GMT+7 + giờ reset).
+String periodLabel(PeriodType type, DateRange r, DayCalendar cal) {
+  final first = cal.dateOf(r.start);
   switch (type) {
     case PeriodType.week:
-      final last = DateTime(r.end.year, r.end.month, r.end.day - 1);
+      final end = cal.dateOf(r.end);
+      final last = DateTime.utc(end.year, end.month, end.day - 1);
       final f = DateFormat('dd/MM', 'vi_VN');
-      return '${f.format(r.start)} – ${f.format(last)}/${last.year}';
+      return '${f.format(first)} – ${f.format(last)}/${last.year}';
     case PeriodType.month:
-      return 'Tháng ${r.start.month}/${r.start.year}';
+      return 'Tháng ${first.month}/${first.year}';
     case PeriodType.year:
-      return 'Năm ${r.start.year}';
+      return 'Năm ${first.year}';
   }
 }
 

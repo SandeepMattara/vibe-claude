@@ -1,31 +1,40 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/day_calendar.dart';
 import '../../core/today.dart';
 import '../../data/db/database.dart';
 import '../../domain/period.dart';
 import '../../domain/stats.dart';
 import '../providers.dart';
+import '../settings/settings_provider.dart';
 
 class StatsFilter {
-  const StatsFilter(this.type, this.anchor);
+  const StatsFilter(this.type, this.anchor, this.cal);
   final PeriodType type;
   final DateTime anchor;
+  final DayCalendar cal;
 
-  DateRange get range => rangeFor(type, anchor);
+  DateRange get range => rangeFor(type, anchor, cal);
+
+  StatsFilter copyWith({PeriodType? type, DateTime? anchor}) =>
+      StatsFilter(type ?? this.type, anchor ?? this.anchor, cal);
 }
 
 class StatsFilterNotifier extends Notifier<StatsFilter> {
   @override
-  StatsFilter build() => StatsFilter(PeriodType.week, ref.read(todayProvider));
-
-  void setType(PeriodType type) => state = StatsFilter(type, state.anchor);
-
-  void shift(int delta) => state = StatsFilter(
-    state.type,
-    shiftPeriod(state.type, state.anchor, delta),
+  StatsFilter build() => StatsFilter(
+    PeriodType.week,
+    ref.read(todayProvider),
+    ref.watch(calendarProvider),
   );
 
-  void goToNow() => state = StatsFilter(state.type, DateTime.now());
+  void setType(PeriodType type) => state = state.copyWith(type: type);
+
+  void shift(int delta) => state = state.copyWith(
+    anchor: shiftPeriod(state.type, state.anchor, delta, state.cal),
+  );
+
+  void goToNow() => state = state.copyWith(anchor: DateTime.now());
 }
 
 final statsFilterProvider = NotifierProvider<StatsFilterNotifier, StatsFilter>(

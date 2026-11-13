@@ -1,6 +1,8 @@
+import '../core/day_calendar.dart';
+
 enum PeriodType { week, month, year }
 
-/// Khoảng thời gian theo giờ địa phương: [start, end).
+/// Khoảng thời gian [start, end), so sánh theo mốc tuyệt đối.
 class DateRange {
   const DateRange(this.start, this.end);
   final DateTime start;
@@ -10,53 +12,61 @@ class DateRange {
 
   @override
   bool operator ==(Object other) =>
-      other is DateRange && other.start == start && other.end == end;
+      other is DateRange &&
+      other.start.isAtSameMomentAs(start) &&
+      other.end.isAtSameMomentAs(end);
 
   @override
-  int get hashCode => Object.hash(start, end);
+  int get hashCode =>
+      Object.hash(start.millisecondsSinceEpoch, end.millisecondsSinceEpoch);
 
   @override
   String toString() => 'DateRange($start, $end)';
 }
 
-DateTime startOfDay(DateTime t) => DateTime(t.year, t.month, t.day);
+/// Ngày logic chứa [t] (xem [DayCalendar]).
+DateRange dayRange(DateTime t, DayCalendar cal) {
+  final d = cal.dateOf(t);
+  return DateRange(
+    cal.startOf(d.year, d.month, d.day),
+    cal.startOf(d.year, d.month, d.day + 1),
+  );
+}
 
-/// Dùng DateTime(y, m, d + n) thay vì cộng Duration để không lệch giờ khi đổi DST.
-DateRange dayRange(DateTime t) =>
-    DateRange(startOfDay(t), DateTime(t.year, t.month, t.day + 1));
-
-DateRange rangeFor(PeriodType type, DateTime anchor) {
+DateRange rangeFor(PeriodType type, DateTime anchor, DayCalendar cal) {
+  final d = cal.dateOf(anchor);
   switch (type) {
     case PeriodType.week:
       // Tuần bắt đầu Thứ Hai (weekday = 1).
-      final monday = DateTime(
-        anchor.year,
-        anchor.month,
-        anchor.day - (anchor.weekday - 1),
-      );
+      final monday = d.day - (d.weekday - 1);
       return DateRange(
-        monday,
-        DateTime(monday.year, monday.month, monday.day + 7),
+        cal.startOf(d.year, d.month, monday),
+        cal.startOf(d.year, d.month, monday + 7),
       );
     case PeriodType.month:
       return DateRange(
-        DateTime(anchor.year, anchor.month),
-        DateTime(anchor.year, anchor.month + 1),
+        cal.startOf(d.year, d.month),
+        cal.startOf(d.year, d.month + 1),
       );
     case PeriodType.year:
-      return DateRange(DateTime(anchor.year), DateTime(anchor.year + 1));
+      return DateRange(cal.startOf(d.year), cal.startOf(d.year + 1));
   }
 }
 
-/// Lùi/tiến [delta] kỳ, trả về mốc đầu kỳ mới.
-DateTime shiftPeriod(PeriodType type, DateTime anchor, int delta) {
-  final start = rangeFor(type, anchor).start;
+/// Lùi/tiến [delta] kỳ, trả về thời điểm đầu kỳ mới.
+DateTime shiftPeriod(
+  PeriodType type,
+  DateTime anchor,
+  int delta,
+  DayCalendar cal,
+) {
+  final d = cal.dateOf(rangeFor(type, anchor, cal).start);
   switch (type) {
     case PeriodType.week:
-      return DateTime(start.year, start.month, start.day + 7 * delta);
+      return cal.startOf(d.year, d.month, d.day + 7 * delta);
     case PeriodType.month:
-      return DateTime(start.year, start.month + delta);
+      return cal.startOf(d.year, d.month + delta);
     case PeriodType.year:
-      return DateTime(start.year + delta);
+      return cal.startOf(d.year + delta);
   }
 }

@@ -8,6 +8,7 @@ import '../../domain/period.dart';
 import '../../domain/task_summary.dart';
 import '../photos/photo_widgets.dart';
 import '../providers.dart';
+import '../settings/settings_provider.dart';
 import 'entry_sheet.dart';
 import 'task_form_screen.dart';
 
@@ -76,7 +77,11 @@ class _BodyState extends ConsumerState<_Body> {
         .where((e) => !_removed.contains(e.id))
         .toList();
     final now = ref.watch(todayProvider);
-    final month = statFor(task.id, entries, rangeFor(PeriodType.month, now));
+    final month = statFor(
+      task.id,
+      entries,
+      rangeFor(PeriodType.month, now, ref.watch(calendarProvider)),
+    );
     final theme = Theme.of(context);
     var summary = 'Tháng này: ${month.count} lần';
     if (task.hasPrice) summary += ' · ${formatMoney(month.total)}';
@@ -163,7 +168,15 @@ class _EntryTile extends StatelessWidget {
                 child: Icon(Icons.check_circle_outline),
               ),
         title: Text(formatDateTime(entry.timestamp)),
-        subtitle: entry.price != null ? Text(formatMoney(entry.price!)) : null,
+        subtitle: entry.price != null
+            ? Text(formatMoney(entry.price!))
+            : task.hasPrice
+            // Lần ghi từ widget chưa có tiền: nhắc bấm vào để bổ sung.
+            ? Text(
+                'Chưa nhập tiền · bấm để thêm',
+                style: TextStyle(color: theme.colorScheme.error),
+              )
+            : null,
         trailing: const Icon(Icons.chevron_right),
         onTap: () => showEntrySheet(context, task, existing: entry),
       ),

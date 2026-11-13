@@ -8,11 +8,12 @@ import '../../data/repositories/task_repository.dart';
 import '../../domain/task_summary.dart';
 import '../../domain/task_type.dart';
 import '../providers.dart';
+import '../settings/settings_screen.dart';
 import 'entry_sheet.dart';
 import 'task_detail_screen.dart';
 import 'task_form_screen.dart';
 
-enum _Menu { backup, syncWidget }
+enum _Menu { settings, backup, syncWidget }
 
 class TaskListScreen extends ConsumerWidget {
   const TaskListScreen({super.key});
@@ -27,6 +28,13 @@ class TaskListScreen extends ConsumerWidget {
           PopupMenuButton<_Menu>(
             onSelected: (m) => _onMenu(context, ref, m),
             itemBuilder: (_) => const [
+              PopupMenuItem(
+                value: _Menu.settings,
+                child: ListTile(
+                  leading: Icon(Icons.settings_outlined),
+                  title: Text('Cài đặt'),
+                ),
+              ),
               PopupMenuItem(
                 value: _Menu.backup,
                 child: ListTile(
@@ -73,6 +81,10 @@ class TaskListScreen extends ConsumerWidget {
   Future<void> _onMenu(BuildContext context, WidgetRef ref, _Menu m) async {
     final messenger = ScaffoldMessenger.of(context);
     switch (m) {
+      case _Menu.settings:
+        await Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const SettingsScreen()));
       case _Menu.backup:
         messenger.showSnackBar(
           const SnackBar(
@@ -80,10 +92,23 @@ class TaskListScreen extends ConsumerWidget {
           ),
         );
       case _Menu.syncWidget:
-        await ref.read(widgetSyncProvider).sync();
-        messenger.showSnackBar(
-          const SnackBar(content: Text('Đã cập nhật widget')),
-        );
+        try {
+          final added = await ref.read(widgetTapInboxProvider).drain();
+          await ref.read(widgetSyncProvider).sync();
+          messenger.showSnackBar(
+            SnackBar(
+              content: Text(
+                added > 0
+                    ? 'Đã cập nhật widget (thêm $added lần ghi từ widget)'
+                    : 'Đã cập nhật widget',
+              ),
+            ),
+          );
+        } catch (e) {
+          messenger.showSnackBar(
+            SnackBar(content: Text('Không cập nhật được widget: $e')),
+          );
+        }
     }
   }
 }
@@ -169,7 +194,10 @@ class _TaskRow extends ConsumerWidget {
                 ? _DoneBadge(time: item.lastToday!)
                 : IconButton.filled(
                     iconSize: 30,
+                    // Nút "+" dùng màu thương hiệu của theme (primaryContainer).
                     style: IconButton.styleFrom(
+                      backgroundColor: theme.colorScheme.primaryContainer,
+                      foregroundColor: theme.colorScheme.onPrimaryContainer,
                       minimumSize: const Size(56, 56),
                     ),
                     tooltip: 'Ghi một lần',

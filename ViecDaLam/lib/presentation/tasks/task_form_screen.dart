@@ -168,7 +168,6 @@ class _TaskFormScreenState extends ConsumerState<TaskFormScreen> {
               style: Theme.of(context).textTheme.titleLarge,
               decoration: InputDecoration(
                 labelText: 'Tên công việc',
-                border: const OutlineInputBorder(),
                 errorText: _nameError,
               ),
               onChanged: (_) {

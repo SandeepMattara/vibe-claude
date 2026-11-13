@@ -1,3 +1,4 @@
+import '../core/day_calendar.dart';
 import '../data/db/database.dart';
 import 'period.dart';
 import 'task_type.dart';
@@ -24,13 +25,14 @@ TaskStat statFor(String taskId, Iterable<EntryItem> entries, DateRange range) {
   return TaskStat(count: count, total: total);
 }
 
-/// Lần gần nhất trong ngày của [now]; null nếu hôm nay chưa làm.
+/// Lần gần nhất trong ngày logic của [now]; null nếu hôm nay chưa làm.
 DateTime? lastEntryOnDay(
   String taskId,
   Iterable<EntryItem> entries,
   DateTime now,
+  DayCalendar cal,
 ) {
-  final today = dayRange(now);
+  final today = dayRange(now, cal);
   DateTime? last;
   for (final e in entries) {
     if (e.taskId != taskId || !today.contains(e.timestamp)) continue;
@@ -40,9 +42,14 @@ DateTime? lastEntryOnDay(
 }
 
 /// Khóa nút "+": việc 1 lần/ngày đã có Entry hôm nay.
-bool isLockedToday(TaskItem task, Iterable<EntryItem> entries, DateTime now) =>
+bool isLockedToday(
+  TaskItem task,
+  Iterable<EntryItem> entries,
+  DateTime now,
+  DayCalendar cal,
+) =>
     task.type == TaskType.oncePerDay &&
-    lastEntryOnDay(task.id, entries, now) != null;
+    lastEntryOnDay(task.id, entries, now, cal) != null;
 
 /// Thứ tự màn chính: favorite lên trên, rồi theo ngày tạo (cũ trước).
 int compareForList(TaskItem a, TaskItem b) {
@@ -72,15 +79,16 @@ List<TaskListItem> buildTaskList(
   List<TaskItem> tasks,
   List<EntryItem> monthEntries,
   DateTime now,
+  DayCalendar cal,
 ) {
   final sorted = [...tasks]..sort(compareForList);
-  final today = dayRange(now);
-  final month = rangeFor(PeriodType.month, now);
+  final today = dayRange(now, cal);
+  final month = rangeFor(PeriodType.month, now, cal);
   return [
     for (final t in sorted)
       TaskListItem(
         task: t,
-        lastToday: lastEntryOnDay(t.id, monthEntries, now),
+        lastToday: lastEntryOnDay(t.id, monthEntries, now, cal),
         todayCount: statFor(t.id, monthEntries, today).count,
         month: statFor(t.id, monthEntries, month),
       ),
