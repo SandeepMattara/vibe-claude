@@ -112,6 +112,11 @@ class _CalendarViewState extends State<CalendarView> {
   bool _forecastFetched = false;
 
   Future<void> _fetchWeather(DateTime date) async {
+    // Ảnh App Store: emoji thời tiết không vẽ được trên simulator iOS 26 → bỏ thời tiết.
+    if (const bool.fromEnvironment('SCREENSHOT')) {
+      if (mounted) setState(() => _weather = null);
+      return;
+    }
     // Lần đầu: xin quyền vị trí để lấy thời tiết đúng nơi đang ở.
     await DeviceLocation.resolve();
     if (!mounted) return;

@@ -45,7 +45,10 @@ abstract final class DeviceLocation {
     try {
       if (!await Geolocator.isLocationServiceEnabled()) return;
       var perm = await Geolocator.checkPermission();
-      if (perm == LocationPermission.denied) perm = await Geolocator.requestPermission();
+      // Chụp ảnh App Store (--dart-define=SCREENSHOT=true): không bật hộp hỏi quyền đè lên ảnh.
+      if (perm == LocationPermission.denied && !const bool.fromEnvironment('SCREENSHOT')) {
+        perm = await Geolocator.requestPermission();
+      }
       if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) return;
       final pos = await Geolocator.getLastKnownPosition() ??
           await Geolocator.getCurrentPosition(

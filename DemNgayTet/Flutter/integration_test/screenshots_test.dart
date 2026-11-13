@@ -5,9 +5,9 @@ import 'package:integration_test/integration_test.dart';
 
 /// Chụp các màn chính cho App Store (xem appstore/README.md):
 /// flutter drive --driver=test_driver/integration_test.dart
-///   --target=integration_test/screenshots_test.dart -d <simulator>
+///   --target=integration_test/screenshots_test.dart --dart-define=SCREENSHOT=true -d <simulator>
 void main() {
-  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   // Không dùng pumpAndSettle: trang chủ có hiệu ứng chạy liên tục.
   Future<void> wait(WidgetTester t, int seconds) async {
@@ -16,9 +16,12 @@ void main() {
     }
   }
 
+  // Không dùng binding.takeScreenshot: ảnh đó mất emoji (thời tiết) và thanh trạng thái.
+  // In mốc để script ngoài chụp bằng `xcrun simctl io screenshot` (xem appstore/shoot.sh).
   Future<void> shot(WidgetTester t, String name) async {
     await wait(t, 2);
-    await binding.takeScreenshot(name);
+    debugPrint('SHOT:$name');
+    await wait(t, 3);
   }
 
   Future<void> tab(WidgetTester t, String label) async {
@@ -40,6 +43,9 @@ void main() {
 
     await tab(t, 'Lịch âm');
     await wait(t, 4); // thời tiết
+    // Cuộn tới lưới tháng (thời tiết + chấm sự kiện), bỏ qua phần đầu trang.
+    await t.drag(find.byType(Scrollable).first, const Offset(0, -900));
+    await wait(t, 2);
     await shot(t, '02_calendar');
 
     await tab(t, 'Tử Vi');

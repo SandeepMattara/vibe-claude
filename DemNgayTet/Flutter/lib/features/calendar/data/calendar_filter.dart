@@ -60,7 +60,8 @@ class CalendarFilter extends ChangeNotifier {
 
   /// Gọi khi mở Settings — xin quyền và tải danh sách calendar.
   Future<void> loadCalendars() async {
-    if (_loading) return;
+    // Chụp ảnh App Store: không bật hộp hỏi quyền Lịch.
+    if (_loading || const bool.fromEnvironment('SCREENSHOT')) return;
     _loading = true;
     _error = null;
     notifyListeners();
