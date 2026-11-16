@@ -82,6 +82,9 @@ flutter:
     - assets/home/
     - assets/explore/
     - assets/calendar/
+    - assets/holidays/
+    - assets/bloc/
+    - assets/onthisday/
     - assets/hai_loc/
     - assets/khai_but/
     - assets/tien_tao/

@@ -1,0 +1,418 @@
+{
+ "note": "Ngày lễ, kỷ niệm tại Việt Nam. offDays = số ngày nghỉ hưởng nguyên lương theo luật.",
+ "notes": [
+  "Hàng tháng: mùng 1 và ngày Rằm (15) âm lịch là ngày cúng, ăn chay.",
+  "Tổng ngày nghỉ lễ hưởng nguyên lương: 11 ngày/năm (Tết Dương lịch 1, Tết Âm lịch 5, Giỗ Tổ Hùng Vương 1, 30/04 1, 01/05 1, Quốc khánh 2).",
+  "Nếu ngày lễ trùng ngày nghỉ hằng tuần thì được nghỉ bù.",
+  "Lịch nghỉ cụ thể từng năm (nghỉ bù, hoán đổi ngày làm việc) do Chính phủ công bố, nên kiểm tra lại mỗi năm."
+ ],
+ "items": [
+  {
+   "name": "Tết Dương lịch",
+   "solar": {
+    "day": 1,
+    "month": 1
+   },
+   "offDays": 1
+  },
+  {
+   "name": "Ngày Truyền thống học sinh, sinh viên",
+   "solar": {
+    "day": 9,
+    "month": 1
+   }
+  },
+  {
+   "name": "Ngày thành lập Đảng Cộng sản Việt Nam",
+   "solar": {
+    "day": 3,
+    "month": 2
+   }
+  },
+  {
+   "name": "Lễ tình nhân (Valentine)",
+   "solar": {
+    "day": 14,
+    "month": 2
+   }
+  },
+  {
+   "name": "Ngày Thầy thuốc Việt Nam",
+   "solar": {
+    "day": 27,
+    "month": 2
+   }
+  },
+  {
+   "name": "Ngày Quốc tế Phụ nữ",
+   "solar": {
+    "day": 8,
+    "month": 3
+   }
+  },
+  {
+   "name": "Ngày Quyền của người tiêu dùng thế giới",
+   "solar": {
+    "day": 15,
+    "month": 3
+   }
+  },
+  {
+   "name": "Ngày Quốc tế Hạnh phúc",
+   "solar": {
+    "day": 20,
+    "month": 3
+   }
+  },
+  {
+   "name": "Ngày thành lập Đoàn TNCS Hồ Chí Minh",
+   "solar": {
+    "day": 26,
+    "month": 3
+   }
+  },
+  {
+   "name": "Ngày Cá tháng Tư",
+   "solar": {
+    "day": 1,
+    "month": 4
+   }
+  },
+  {
+   "name": "Ngày Trái Đất",
+   "solar": {
+    "day": 22,
+    "month": 4
+   }
+  },
+  {
+   "name": "Ngày Giải phóng miền Nam, thống nhất đất nước",
+   "solar": {
+    "day": 30,
+    "month": 4
+   },
+   "offDays": 1
+  },
+  {
+   "name": "Ngày Quốc tế Lao động",
+   "solar": {
+    "day": 1,
+    "month": 5
+   },
+   "offDays": 1
+  },
+  {
+   "name": "Ngày Chiến thắng Điện Biên Phủ",
+   "solar": {
+    "day": 7,
+    "month": 5
+   }
+  },
+  {
+   "name": "Ngày thành lập Đội TNTP Hồ Chí Minh",
+   "solar": {
+    "day": 15,
+    "month": 5
+   }
+  },
+  {
+   "name": "Ngày sinh Chủ tịch Hồ Chí Minh",
+   "solar": {
+    "day": 19,
+    "month": 5
+   }
+  },
+  {
+   "name": "Ngày của Mẹ",
+   "nthWeekday": {
+    "month": 5,
+    "weekday": 7,
+    "n": 2
+   },
+   "note": "Chủ nhật thứ hai của tháng 5"
+  },
+  {
+   "name": "Ngày Quốc tế Thiếu nhi",
+   "solar": {
+    "day": 1,
+    "month": 6
+   }
+  },
+  {
+   "name": "Ngày của Cha",
+   "nthWeekday": {
+    "month": 6,
+    "weekday": 7,
+    "n": 3
+   },
+   "note": "Chủ nhật thứ ba của tháng 6"
+  },
+  {
+   "name": "Ngày Báo chí Cách mạng Việt Nam",
+   "solar": {
+    "day": 21,
+    "month": 6
+   }
+  },
+  {
+   "name": "Ngày Gia đình Việt Nam",
+   "solar": {
+    "day": 28,
+    "month": 6
+   }
+  },
+  {
+   "name": "Ngày Thương binh - Liệt sĩ",
+   "solar": {
+    "day": 27,
+    "month": 7
+   }
+  },
+  {
+   "name": "Ngày Cách mạng Tháng Tám thành công",
+   "solar": {
+    "day": 19,
+    "month": 8
+   }
+  },
+  {
+   "name": "Quốc khánh",
+   "solar": {
+    "day": 2,
+    "month": 9
+   },
+   "offDays": 2,
+   "note": "Nghỉ 02/09 và 1 ngày liền kề trước hoặc sau (theo công bố hằng năm)"
+  },
+  {
+   "name": "Ngày Khai giảng",
+   "solar": {
+    "day": 5,
+    "month": 9
+   }
+  },
+  {
+   "name": "Ngày Quốc tế Người cao tuổi",
+   "solar": {
+    "day": 1,
+    "month": 10
+   }
+  },
+  {
+   "name": "Ngày Giải phóng Thủ đô",
+   "solar": {
+    "day": 10,
+    "month": 10
+   }
+  },
+  {
+   "name": "Ngày Doanh nhân Việt Nam",
+   "solar": {
+    "day": 13,
+    "month": 10
+   }
+  },
+  {
+   "name": "Ngày Phụ nữ Việt Nam",
+   "solar": {
+    "day": 20,
+    "month": 10
+   }
+  },
+  {
+   "name": "Halloween",
+   "solar": {
+    "day": 31,
+    "month": 10
+   }
+  },
+  {
+   "name": "Ngày Độc thân",
+   "solar": {
+    "day": 11,
+    "month": 11
+   }
+  },
+  {
+   "name": "Ngày Truyền thống Mặt trận Tổ quốc Việt Nam",
+   "solar": {
+    "day": 18,
+    "month": 11
+   }
+  },
+  {
+   "name": "Ngày Nhà giáo Việt Nam",
+   "solar": {
+    "day": 20,
+    "month": 11
+   }
+  },
+  {
+   "name": "Ngày thành lập Hội Chữ thập đỏ Việt Nam",
+   "solar": {
+    "day": 23,
+    "month": 11
+   }
+  },
+  {
+   "name": "Ngày Thế giới phòng chống AIDS",
+   "solar": {
+    "day": 1,
+    "month": 12
+   }
+  },
+  {
+   "name": "Ngày Toàn quốc kháng chiến",
+   "solar": {
+    "day": 19,
+    "month": 12
+   }
+  },
+  {
+   "name": "Ngày thành lập Quân đội Nhân dân Việt Nam",
+   "solar": {
+    "day": 22,
+    "month": 12
+   }
+  },
+  {
+   "name": "Đêm Giáng sinh",
+   "solar": {
+    "day": 24,
+    "month": 12
+   }
+  },
+  {
+   "name": "Lễ Giáng sinh (Noel)",
+   "solar": {
+    "day": 25,
+    "month": 12
+   }
+  },
+  {
+   "name": "Ngày Táo Quân chầu trời (Ông Công - Ông Táo)",
+   "lunar": {
+    "day": 23,
+    "month": 12
+   }
+  },
+  {
+   "name": "Giao thừa",
+   "lunar": {
+    "day": 30,
+    "month": 12
+   },
+   "lastDayOfLunarYear": true,
+   "offDays": 1,
+   "note": "Ngày cuối tháng Chạp (29 hoặc 30), tính trong 5 ngày nghỉ Tết"
+  },
+  {
+   "name": "Tết Nguyên Đán",
+   "lunar": {
+    "day": 1,
+    "month": 1
+   },
+   "days": 4,
+   "offDays": 4,
+   "note": "Nghỉ 5 ngày: 1 ngày cuối năm và 4 ngày đầu năm"
+  },
+  {
+   "name": "Vía Ngọc Hoàng",
+   "lunar": {
+    "day": 9,
+    "month": 1
+   }
+  },
+  {
+   "name": "Tết Nguyên Tiêu (Rằm tháng Giêng)",
+   "lunar": {
+    "day": 15,
+    "month": 1
+   }
+  },
+  {
+   "name": "Vía Quan Âm",
+   "lunar": {
+    "day": 19,
+    "month": 2
+   }
+  },
+  {
+   "name": "Tết Hàn Thực",
+   "lunar": {
+    "day": 3,
+    "month": 3
+   }
+  },
+  {
+   "name": "Giỗ Tổ Hùng Vương",
+   "lunar": {
+    "day": 10,
+    "month": 3
+   },
+   "offDays": 1
+  },
+  {
+   "name": "Tết Thanh Minh",
+   "solarTerm": "Thanh minh",
+   "note": "Ngày bắt đầu tiết Thanh minh (khoảng đầu tháng 4 dương lịch)",
+   "month": 3
+  },
+  {
+   "name": "Lễ Phật Đản",
+   "lunar": {
+    "day": 15,
+    "month": 4
+   }
+  },
+  {
+   "name": "Tết Đoan Ngọ",
+   "lunar": {
+    "day": 5,
+    "month": 5
+   }
+  },
+  {
+   "name": "Lễ Thất Tịch",
+   "lunar": {
+    "day": 7,
+    "month": 7
+   }
+  },
+  {
+   "name": "Rằm tháng 7, Lễ Vu Lan (Xá tội vong nhân)",
+   "lunar": {
+    "day": 15,
+    "month": 7
+   }
+  },
+  {
+   "name": "Tết Trung Thu",
+   "lunar": {
+    "day": 15,
+    "month": 8
+   }
+  },
+  {
+   "name": "Tết Trùng Cửu",
+   "lunar": {
+    "day": 9,
+    "month": 9
+   }
+  },
+  {
+   "name": "Tết Thường Tân",
+   "lunar": {
+    "day": 10,
+    "month": 10
+   }
+  },
+  {
+   "name": "Tết Hạ Nguyên",
+   "lunar": {
+    "day": 15,
+    "month": 10
+   }
+  }
+ ]
+}

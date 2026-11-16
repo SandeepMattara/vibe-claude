@@ -3,21 +3,28 @@ import 'package:flutter/material.dart';
 import '../core/layout/responsive.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_text.dart';
+import 'routes.dart';
+import '../features/holidays/holidays_screen.dart';
 import '../features/calendar/calendar_screen.dart';
 import '../features/explore/explore_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/news/news_screen.dart';
+import '../features/onthisday/on_this_day_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/tuvi/tuvi_home_screen.dart';
 
 /// Một mục của menu chính.
 class _NavItem {
-  const _NavItem(this.icon, this.active, this.label, this.builder);
+  const _NavItem(this.icon, this.active, this.label, this.builder) : route = null;
+
+  /// Mục mở một trang riêng (toàn màn hình, không có thanh menu) thay vì đổi tab.
+  const _NavItem.page(this.icon, this.active, this.label, String this.route) : builder = null;
 
   final IconData icon;
   final IconData active;
   final String label;
-  final Widget Function() builder;
+  final Widget Function()? builder;
+  final String? route;
 }
 
 /// Khung điều hướng chính: bottom bar trên iPhone, navigation rail trên iPad.
@@ -45,6 +52,9 @@ class _AppShellState extends State<AppShell> {
     _NavItem(Icons.calendar_month_outlined, Icons.calendar_month, 'Lịch âm', () => const CalendarScreen()),
     _NavItem(Icons.auto_awesome_outlined, Icons.auto_awesome, 'Tử Vi', () => const TuViHomeScreen()),
     _NavItem(Icons.menu_book_outlined, Icons.menu_book, 'Cẩm nang', () => const NewsScreen()),
+    _NavItem(Icons.celebration_outlined, Icons.celebration, 'Ngày lễ', () => const HolidaysScreen()),
+    _NavItem.page(Icons.auto_stories_outlined, Icons.auto_stories, 'Lịch bloc', AppRoutes.bloc),
+    _NavItem(Icons.history_edu_outlined, Icons.history_edu, 'Ngày xửa ngày xưa', () => const OnThisDayScreen()),
     _NavItem(Icons.explore_outlined, Icons.explore, 'Khám phá', () => const ExploreScreen()),
     _NavItem(Icons.settings_outlined, Icons.settings, 'Cài đặt', () => const SettingsScreen()),
   ];
@@ -58,10 +68,17 @@ class _AppShellState extends State<AppShell> {
   bool get _hasMore => _items.length > _maxBottom;
   int get _directCount => _hasMore ? _maxBottom - 1 : _items.length;
 
-  void _select(int i) => setState(() {
-        _index = i;
-        _built.add(i);
-      });
+  void _select(int i) {
+    final route = _items[i].route;
+    if (route != null) {
+      Navigator.of(context).pushNamed(route);
+      return;
+    }
+    setState(() {
+      _index = i;
+      _built.add(i);
+    });
+  }
 
   Future<void> _openMore() async {
     final box = _moreKey.currentContext?.findRenderObject() as RenderBox?;
@@ -109,7 +126,8 @@ class _AppShellState extends State<AppShell> {
     final body = IndexedStack(
       index: _index,
       children: [
-        for (var i = 0; i < _items.length; i++) _built.contains(i) ? _items[i].builder() : const SizedBox.shrink(),
+        for (var i = 0; i < _items.length; i++)
+          _built.contains(i) ? _items[i].builder?.call() ?? const SizedBox.shrink() : const SizedBox.shrink(),
       ],
     );
 

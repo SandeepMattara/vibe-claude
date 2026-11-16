@@ -50,9 +50,11 @@ class DailyRules {
       (json['button'] as String).replaceAll('{d}', '$day').replaceAll('{m}', '$month');
 
   /// Chi của tháng tiết khí chứa ngày [jd]: Lập xuân mở tháng Dần, Kinh trập
-  /// mở tháng Mão… Dùng cùng mốc 0h giờ VN với dòng "Tiết khí" trên thẻ ngày.
+  /// mở tháng Mão… Ngày có tiết mới bắt đầu (dù vào giờ nào) đã tính sang tháng mới,
+  /// như lịch in — nên xét tiết khí ở cuối ngày (0h hôm sau), không phải 0h đầu ngày.
+  /// Vì vậy ngày giao tiết "trùng trực" với hôm trước (VD 4/1 và 5/1/2026 đều Trực Mãn).
   static int monthBranch(int jd) {
-    final term = VietCalendar.solarTerms.indexOf(VietCalendar.solarTerm(jd));
+    final term = VietCalendar.solarTerms.indexOf(VietCalendar.solarTerm(jd + 1));
     return (((term + 3) ~/ 2) + 2) % 12;
   }
 

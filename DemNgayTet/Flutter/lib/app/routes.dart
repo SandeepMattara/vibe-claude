@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../features/about/privacy_screen.dart';
+import '../features/bloc/bloc_screen.dart';
 import '../features/calendar/calendar_screen.dart';
 import '../features/calendar/tet_2027_screen.dart';
 import '../features/calendar/van_nien_screen.dart';
@@ -45,10 +46,12 @@ abstract final class AppRoutes {
   static const xinXam = '/tu-vi/xin-xam';
   static const ngayTot = '/tu-vi/ngay-tot';
   static const banDoi = '/tu-vi/ban-doi';
+  static const bloc = '/lich-bloc';
 
   static Route<dynamic>? onGenerateRoute(RouteSettings s) {
     final Widget? page = switch (s.name) {
       calendar => const CalendarScreen(),
+      bloc => const BlocScreen(),
       vanNien => VanNienScreen(year: s.arguments as int? ?? 2027),
       tet2027 => const Tet2027Screen(),
       haiLoc => const HaiLocScreen(),
