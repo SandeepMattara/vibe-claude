@@ -79,6 +79,7 @@ Ghi chú: App Store đã tự tìm theo tên + phụ đề nên không lặp l�
 | SKU | `macothat-ios-001` |
 | Phiên bản | 1.0.0 (build 1) – đã upload lên TestFlight |
 | Giá | Miễn phí |
+| Khu vực phân phối | Tất cả **trừ China mainland** (sách/truyện ở Trung Quốc cần giấy phép xuất bản – Apple từ chối theo 2.1) |
 | Thiết bị | Chỉ iPhone |
 | Copyright | `2026 Tran Anh Khoa` |
 | Support URL | link trang `support.html` sau khi đưa lên web |
@@ -86,7 +87,7 @@ Ghi chú: App Store đã tự tìm theo tên + phụ đề nên không lặp l�
 
 ## Xếp hạng độ tuổi — Age Rating
 
-- **Horror/Fear Themes (Chủ đề kinh dị/sợ hãi): Frequent/Intense** – nội dung chính là truyện ma.
+- **Horror/Fear Themes (Chủ đề kinh dị/sợ hãi): Frequent** – bắt buộc (Apple từ chối theo 2.3.6 khi chọn thấp hơn).
 - **Mature/Suggestive Themes:** Infrequent/Mild (vài truyện có chuyện tình cảm, ngoại tình).
 - **Violence (cartoon / realistic):** Infrequent/Mild (truyện có chi tiết chết chóc, án mạng được kể lại).
 - Các mục còn lại (tình dục, ngôn từ thô tục, cờ bạc, thuốc, rượu…): **None**.

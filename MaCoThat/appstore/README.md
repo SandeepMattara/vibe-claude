@@ -66,3 +66,11 @@ flutter drive --driver=test_driver/integration_test.dart \
 cd ../appstore && /usr/bin/python3 make_screenshots.py
 ```
 Chế độ `SCREENSHOT=true` ẩn quảng cáo.
+
+## Lần duyệt 1 (13/11/2026) bị từ chối – cách đã xử lý
+
+| Lỗi | Nguyên nhân | Sửa (không cần build mới) |
+|---|---|---|
+| 5.1.2(i) – tracking không có ATT | Nhãn App Privacy khai Advertising Data / Device ID / Coarse Location dùng để tracking, trong khi bản 1.0 không có quảng cáo | App Privacy → khai lại **Data Not Collected** (xem `app_privacy.md`) |
+| 2.1 – China mainland | Có nội dung sách/truyện, cần giấy phép xuất bản Trung Quốc | Pricing and Availability → **bỏ chọn China mainland** |
+| 2.3.6 – Age Rating | Chọn mức kinh dị thấp hơn thực tế | Age Rating → **Horror/Fear Themes = Frequent** |
