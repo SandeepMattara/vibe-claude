@@ -142,7 +142,9 @@ class _LibraryScreenState extends State<LibraryScreen> {
                 _MenuTile(
                   name: kAiFilmName,
                   emoji: '👻',
-                  pills: const ['Phim AI'],
+                  pills: const [],
+                  badges: const ['Độc đáo', 'Mới mẻ'],
+                  highlight: true,
                   onTap: () => Navigator.of(context)
                       .push(
                         MaterialPageRoute(
@@ -479,9 +481,17 @@ class _MenuTile extends StatelessWidget {
     required this.pills,
     required this.onTap,
     this.emoji,
+    this.badges = const [],
+    this.highlight = false,
   });
 
   final String? emoji;
+
+  /// Tag nổi (màu đậm), đứng trước [pills].
+  final List<String> badges;
+
+  /// Mục nổi bật: khung viền màu, nền gradient, quầng sáng.
+  final bool highlight;
 
   final String name;
   final List<String> pills;
@@ -489,10 +499,13 @@ class _MenuTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
+    final row = InkWell(
       onTap: onTap,
+      borderRadius: BorderRadius.circular(14),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+        padding: highlight
+            ? const EdgeInsets.all(10)
+            : const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         child: IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -510,12 +523,17 @@ class _MenuTile extends StatelessWidget {
                         fontSize: 15,
                         height: 1.35,
                         fontWeight: FontWeight.bold,
+                        color: null,
                       ),
                     ),
                     const SizedBox(height: 8),
                     Wrap(
                       spacing: 6,
-                      children: [for (final p in pills) Pill(p)],
+                      runSpacing: 4,
+                      children: [
+                        for (final b in badges) Pill(b, accent: true),
+                        for (final p in pills) Pill(p),
+                      ],
                     ),
                   ],
                 ),
@@ -525,13 +543,39 @@ class _MenuTile extends StatelessWidget {
         ),
       ),
     );
+    if (!highlight) return row;
+    return Container(
+      margin: const EdgeInsets.fromLTRB(12, 6, 12, 8),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: kHotRed, width: 1.5),
+        gradient: LinearGradient(
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
+          colors: [
+            kHotRed.withValues(alpha: 0.28),
+            kHotRed.withValues(alpha: 0.06),
+          ],
+        ),
+        boxShadow: [
+          BoxShadow(color: kHotRed.withValues(alpha: 0.45), blurRadius: 16),
+        ],
+      ),
+      child: Material(type: MaterialType.transparency, child: row),
+    );
   }
 }
 
+/// Đỏ tươi cho mục nổi bật (Phim Ma AI).
+const kHotRed = Color(0xFFE53935);
+
 class Pill extends StatelessWidget {
-  const Pill(this.text, {super.key});
+  const Pill(this.text, {super.key, this.accent = false});
 
   final String text;
+
+  /// Màu đậm (tag nổi bật).
+  final bool accent;
 
   @override
   Widget build(BuildContext context) {
@@ -539,12 +583,16 @@ class Pill extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       decoration: BoxDecoration(
-        color: scheme.secondaryContainer,
+        color: accent ? kHotRed : scheme.secondaryContainer,
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
         text,
-        style: TextStyle(fontSize: 11, color: scheme.onSecondaryContainer),
+        style: TextStyle(
+          fontSize: 11,
+          color: accent ? Colors.white : scheme.onSecondaryContainer,
+          fontWeight: accent ? FontWeight.w600 : null,
+        ),
       ),
     );
   }

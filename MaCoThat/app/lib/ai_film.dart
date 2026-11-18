@@ -9,10 +9,23 @@ const kAiFilmName = 'Phim Ma AI Có Thật';
 
 /// Danh sách lấy từ các video đã upload của tài khoản archive.org
 /// [_account] — upload phim mới với identifier bắt đầu bằng `macothat-`
-/// là app tự hiện, không cần build lại. Dự phòng: tìm theo creator.
+/// là app tự hiện, không cần build lại. Gộp thêm kết quả tìm theo
+/// identifier vì hai nguồn của archive.org cập nhật lệch nhau.
 const _account = '@vicky_htconex';
-const _creator = 'ma có thật';
 const _idPrefix = 'macothat-';
+
+/// Gắn subject (tag) này cho item trên archive.org là app ẩn phim đó.
+const _hideTag = 'an';
+
+/// subject có thể là chuỗi (nhiều tag cách bằng `;`) hoặc danh sách.
+bool _isHidden(Object? subject) {
+  final tags = switch (subject) {
+    final List l => l.map((e) => '$e'),
+    final String s => s.split(';'),
+    _ => const <String>[],
+  };
+  return tags.any((t) => t.trim().toLowerCase() == _hideTag);
+}
 
 class AiFilm {
   AiFilm(this.id, this.title, this.published);
@@ -84,16 +97,24 @@ class AiFilmRepo {
 
   /// Tải danh sách mới nhất từ archive.org, mới nhất trước.
   static Future<List<AiFilm>> refresh() async {
-    List<Map> docs;
-    try {
-      docs = await _accountUploads();
-    } catch (_) {
-      docs = await _searchByCreator();
+    // Hai nguồn cập nhật lệch nhau (có khi vài giờ): lấy cả hai rồi gộp.
+    final got = await Future.wait([
+      _accountUploads().then<List<Map>?>((v) => v, onError: (_) => null),
+      _searchById().then<List<Map>?>((v) => v, onError: (_) => null),
+    ]);
+    if (got.every((v) => v == null)) throw 'Không tải được danh sách';
+    final byId = <String, AiFilm>{};
+    final hidden = <String>{};
+    for (final d in got.expand((v) => v ?? const <Map>[])) {
+      final id = '${d['identifier']}';
+      if (!id.startsWith(_idPrefix)) continue;
+      // Một nguồn đã thấy tag ẩn là ẩn, khỏi chờ nguồn kia cập nhật.
+      if (_isHidden(d['subject'])) hidden.add(id);
+      byId.putIfAbsent(id, () => AiFilm.fromJson(d));
     }
-    final list = [
-      for (final d in docs)
-        if ('${d['identifier']}'.startsWith(_idPrefix)) AiFilm.fromJson(d),
-    ]..sort((a, b) => b.published.compareTo(a.published));
+    byId.removeWhere((id, _) => hidden.contains(id));
+    final list = byId.values.toList()
+      ..sort((a, b) => b.published.compareTo(a.published));
     if (list.isNotEmpty) {
       items = list;
       await (await _file).writeAsString(
@@ -127,11 +148,11 @@ class AiFilmRepo {
     ];
   }
 
-  /// Dự phòng: tìm theo creator (index tìm kiếm cũ, có thể trễ vài giờ).
-  static Future<List<Map>> _searchByCreator() async {
+  /// Tìm theo identifier `macothat-*` (index tìm kiếm cũ).
+  static Future<List<Map>> _searchById() async {
     final uri = Uri.https('archive.org', '/advancedsearch.php', {
-      'q': 'creator:"$_creator"',
-      'fl[]': ['identifier', 'title', 'publicdate'],
+      'q': 'identifier:$_idPrefix* AND mediatype:movies',
+      'fl[]': ['identifier', 'title', 'publicdate', 'subject'],
       'sort[]': 'publicdate desc',
       'rows': '500',
       'output': 'json',

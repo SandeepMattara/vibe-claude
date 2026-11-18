@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:video_player/video_player.dart';
@@ -20,6 +21,9 @@ class AiFilmListScreen extends StatefulWidget {
 class _AiFilmListScreenState extends State<AiFilmListScreen> {
   List<AiFilm> _items = AiFilmRepo.items;
 
+  /// Đang tự cập nhật lúc mở mục (thanh chạy dưới tiêu đề).
+  bool _syncing = true;
+
   @override
   void initState() {
     super.initState();
@@ -31,6 +35,7 @@ class _AiFilmListScreenState extends State<AiFilmListScreen> {
 
   Future<void> _refresh({bool quiet = false}) async {
     final before = {for (final f in _items) f.id};
+    if (mounted) setState(() => _syncing = true);
     try {
       final v = await AiFilmRepo.refresh();
       if (!mounted) return;
@@ -44,6 +49,7 @@ class _AiFilmListScreenState extends State<AiFilmListScreen> {
         _toast('Không tải được danh sách. Kiểm tra kết nối mạng.');
       }
     }
+    if (mounted) setState(() => _syncing = false);
   }
 
   void _toast(String s) => ScaffoldMessenger.of(context)
@@ -54,7 +60,15 @@ class _AiFilmListScreenState extends State<AiFilmListScreen> {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
-      appBar: AppBar(title: const Text(kAiFilmName)),
+      appBar: AppBar(
+        title: const Text(kAiFilmName),
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(3),
+          child: _syncing
+              ? const LinearProgressIndicator(minHeight: 3)
+              : const SizedBox(height: 3),
+        ),
+      ),
       bottomNavigationBar: const BannerAdView(),
       body: RefreshIndicator(
         onRefresh: _refresh,
@@ -141,6 +155,7 @@ class AiFilmPlayerScreen extends StatefulWidget {
 class _AiFilmPlayerScreenState extends State<AiFilmPlayerScreen> {
   VideoPlayerController? _c;
   Object? _error;
+  bool _fullscreen = false;
 
   @override
   void initState() {
@@ -166,12 +181,6 @@ class _AiFilmPlayerScreenState extends State<AiFilmPlayerScreen> {
     }
   }
 
-  @override
-  void dispose() {
-    _c?.dispose();
-    super.dispose();
-  }
-
   void _toggle() {
     final c = _c;
     if (c == null) return;
@@ -185,6 +194,30 @@ class _AiFilmPlayerScreenState extends State<AiFilmPlayerScreen> {
 
   String _fmt(Duration d) =>
       '${d.inMinutes}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
+
+  void _toggleFullscreen() {
+    setState(() => _fullscreen = !_fullscreen);
+    if (_fullscreen) {
+      SystemChrome.setPreferredOrientations([
+        DeviceOrientation.landscapeLeft,
+        DeviceOrientation.landscapeRight,
+      ]);
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+    } else {
+      SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+    }
+  }
+
+  @override
+  void dispose() {
+    if (_fullscreen) {
+      SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+      SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+    }
+    _c?.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -283,10 +316,20 @@ class _AiFilmPlayerScreenState extends State<AiFilmPlayerScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: 8),
                     Text(
                       '${_fmt(c.value.position)} / ${_fmt(c.value.duration)}',
-                      style: const TextStyle(color: Colors.white70),
+                      style: const TextStyle(
+                        color: Colors.white70,
+                        fontSize: 12,
+                      ),
+                    ),
+                    IconButton(
+                      color: Colors.white,
+                      icon: Icon(
+                        _fullscreen ? Icons.fullscreen_exit : Icons.fullscreen,
+                      ),
+                      onPressed: _toggleFullscreen,
                     ),
                   ],
                 ),
