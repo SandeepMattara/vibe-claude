@@ -60,3 +60,4 @@ MaCoThat/appstore/raw/
 DemNgayTet/data/raw/
 # Bản tải thô Wikipedia (~9 MB, tải lại bằng crawler/onthisday_vi_vn_world.py fetch-vi)
 DemNgayTet/crawler/on_this_day_vi.json
+TaskMerge/release/

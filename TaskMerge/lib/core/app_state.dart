@@ -1,0 +1,507 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+
+import 'blazeup_api.dart';
+import 'github_api.dart';
+import 'http_util.dart';
+import 'store.dart';
+
+const kDefaultRepos = '''
+blazeup-mobile-app:dev
+blazeup-mobile-common-widgets:dev_new
+blazeup-mobile-expense:dev
+blazeup-mobile-expense-lib:dev
+blazeup-mobile-messaging:dev
+blazeup-mobile-messaging-lib:dev
+blazeup-mobile-vms-attendance-lib:dev''';
+
+const kFallbackTypes = ['Bug', 'Feature', 'Enhancement', 'Story', 'Epic'];
+
+/// Nhóm · Priority · Type · Assignee dùng khi tạo task.
+class MergeMeta {
+  MergeMeta({
+    this.projectId,
+    this.statusId,
+    this.priorityId,
+    this.type = 'Bug',
+    this.assignee,
+    this.milestoneId,
+  });
+  String? projectId;
+  String? statusId;
+  String? priorityId;
+  String type;
+  Person? assignee;
+  String? milestoneId;
+
+  MergeMeta copy() => MergeMeta(
+    projectId: projectId,
+    statusId: statusId,
+    priorityId: priorityId,
+    type: type,
+    assignee: assignee,
+    milestoneId: milestoneId,
+  );
+}
+
+/// Danh sách chọn của 1 project (status / priority / type).
+class ProjectOptions {
+  ProjectOptions(this.statuses, this.priorities, this.types);
+  final List<Taxonomy> statuses;
+  final List<Taxonomy> priorities;
+  final List<String> types;
+
+  String? get defaultStatusId =>
+      (statuses.where((x) => x.isDefault).firstOrNull ?? statuses.firstOrNull)
+          ?.id;
+
+  /// High (không phải Highest) → bất kỳ "high" → mặc định của project.
+  String? get highPriorityId =>
+      (priorities
+                  .where(
+                    (p) =>
+                        p.name.toLowerCase().contains('high') &&
+                        !p.name.toLowerCase().contains('highest'),
+                  )
+                  .firstOrNull ??
+              priorities
+                  .where((p) => p.name.toLowerCase().contains('high'))
+                  .firstOrNull ??
+              priorities.where((p) => p.isDefault).firstOrNull)
+          ?.id;
+
+  String get bugType => types.firstWhere(
+    (t) => t.toLowerCase() == 'bug',
+    orElse: () => types.first,
+  );
+}
+
+enum MergeStep { working, done, failed }
+
+/// Kết quả đã làm cho 1 nhánh: giữ lại để bấm lại không tạo task trùng.
+class MergeRecord {
+  MergeRecord({
+    this.taskNumber,
+    this.taskTitle,
+    this.prUrl,
+    this.merged = false,
+  });
+  String? taskNumber;
+
+  /// Title của task (dùng cho commit message khi merge).
+  String? taskTitle;
+  String? prUrl;
+  bool merged;
+
+  int? get prNumber =>
+      prUrl == null ? null : int.tryParse(prUrl!.split('/').last);
+
+  Map<String, dynamic> toJson() => {
+    'task': taskNumber,
+    'title': taskTitle,
+    'pr': prUrl,
+    'merged': merged,
+  };
+  static MergeRecord fromJson(Map m) => MergeRecord(
+    taskNumber: str(m['task']),
+    taskTitle: str(m['title']),
+    prUrl: str(m['pr']),
+    merged: m['merged'] == true,
+  );
+}
+
+class AppState extends ChangeNotifier {
+  static const _settingsKey = 'settings';
+  static const _recordsKey = 'merge_records';
+
+  final blazeup = BlazeupApi();
+
+  String githubToken = '';
+  String githubLogin = '';
+  String branchHandle = '';
+  String reposText = kDefaultRepos;
+  String defaultProjectId = '';
+  String _savedPriorityId = '';
+  String _savedType = '';
+  String _savedAssigneeId = '';
+  String _savedAssigneeName = '';
+  String _savedMilestoneId = '';
+
+  /// Mặc định cho mọi lần Merge.
+  MergeMeta defaults = MergeMeta();
+  List<Taxonomy> projects = [];
+  final Map<String, ProjectOptions> _options = {};
+  bool defaultsLoading = false;
+  String? defaultsError;
+
+  /// Trạng thái merge đang chạy theo nhánh (key) + lỗi nếu có.
+  final Map<String, MergeStep> mergeSteps = {};
+  final Map<String, String> mergeErrors = {};
+
+  bool ready = false;
+  bool loading = false;
+  List<PendingBranch> branches = [];
+  List<String> errors = [];
+  final Map<String, MergeRecord> records = {};
+
+  List<RepoConfig> get repos => reposText
+      .split('\n')
+      .map(RepoConfig.parse)
+      .whereType<RepoConfig>()
+      .toList();
+
+  String get effectiveHandle => branchHandle.trim().isNotEmpty
+      ? branchHandle.trim()
+      : blazeup.email.split('@').first;
+
+  /// Token lấy tự động từ `gh auth token` (máy tính đã đăng nhập gh).
+  String ghCliToken = '';
+
+  String get effectiveGithubToken =>
+      githubToken.isNotEmpty ? githubToken : ghCliToken;
+
+  bool get usingGhCli => githubToken.isEmpty && ghCliToken.isNotEmpty;
+
+  bool get hasGithub => effectiveGithubToken.isNotEmpty;
+
+  /// Trên Mac/Windows/Linux: đọc token của GitHub CLI nếu có, không cần dán.
+  Future<void> loadGhCliToken() async {
+    if (!(Platform.isMacOS || Platform.isWindows || Platform.isLinux)) return;
+    const candidates = [
+      '/opt/homebrew/bin/gh',
+      '/usr/local/bin/gh',
+      '/usr/bin/gh',
+      'gh',
+    ];
+    for (final gh in candidates) {
+      try {
+        if (gh.startsWith('/') && !File(gh).existsSync()) continue;
+        final r = await Process.run(gh, [
+          'auth',
+          'token',
+        ], runInShell: Platform.isWindows);
+        final t = r.exitCode == 0 ? (r.stdout as String).trim() : '';
+        if (t.isEmpty) continue;
+        ghCliToken = t;
+        if (githubLogin.isEmpty) {
+          try {
+            githubLogin = await GithubApi(t).login();
+          } catch (_) {}
+        }
+        return;
+      } catch (_) {}
+    }
+  }
+
+  Future<void> init() async {
+    final s = await Store.readJson(_settingsKey);
+    githubToken = str(s['githubToken']) ?? '';
+    githubLogin = str(s['githubLogin']) ?? '';
+    branchHandle = str(s['branchHandle']) ?? '';
+    reposText = str(s['repos']) ?? kDefaultRepos;
+    defaultProjectId = str(s['projectId']) ?? '';
+    _savedPriorityId = str(s['priorityId']) ?? '';
+    _savedType = str(s['taskType']) ?? '';
+    _savedAssigneeId = str(s['assigneeId']) ?? '';
+    _savedAssigneeName = str(s['assigneeName']) ?? '';
+    _savedMilestoneId = str(s['milestoneId']) ?? '';
+    final r = await Store.readJson(_recordsKey);
+    r.forEach((k, v) {
+      if (v is Map) records[k] = MergeRecord.fromJson(v);
+    });
+    await Future.wait([blazeup.restore(), loadGhCliToken()]);
+    ready = true;
+    notifyListeners();
+  }
+
+  Future<void> saveSettings() async {
+    await Store.writeJson(_settingsKey, {
+      'githubToken': githubToken,
+      'githubLogin': githubLogin,
+      'branchHandle': branchHandle,
+      'repos': reposText,
+      'projectId': defaultProjectId,
+      'priorityId': _savedPriorityId,
+      'taskType': _savedType,
+      'assigneeId': _savedAssigneeId,
+      'assigneeName': _savedAssigneeName,
+      'milestoneId': _savedMilestoneId,
+    });
+    notifyListeners();
+  }
+
+  Future<void> saveRecord(String key, MergeRecord r) async {
+    records[key] = r;
+    await Store.writeJson(
+      _recordsKey,
+      records.map((k, v) => MapEntry(k, v.toJson())),
+    );
+    notifyListeners();
+  }
+
+  void changed() => notifyListeners();
+
+  Future<void> logout() async {
+    await blazeup.logout();
+    branches = [];
+    notifyListeners();
+  }
+
+  /// Quét mọi repo, lấy nhánh của mình đang chờ merge.
+  Future<void> refresh() async {
+    if (!hasGithub || loading) return;
+    loading = true;
+    errors = [];
+    notifyListeners();
+    final gh = GithubApi(effectiveGithubToken);
+    final handle = effectiveHandle;
+    final found = <PendingBranch>[];
+    await Future.wait(
+      repos.map((repo) async {
+        try {
+          found.addAll(await gh.pendingBranches(repo, handle));
+        } catch (e) {
+          errors.add('${repo.name}: $e');
+        }
+      }),
+    );
+    found.sort(
+      (a, b) =>
+          (b.lastDate ?? DateTime(0)).compareTo(a.lastDate ?? DateTime(0)),
+    );
+    branches = found;
+    loading = false;
+    notifyListeners();
+  }
+
+  // ---------------- Mặc định tạo task ----------------
+
+  String projectName(String? id) =>
+      projects.where((p) => p.id == id).firstOrNull?.name ?? '…';
+
+  /// Milestone của project (bỏ cái đã đóng/hoàn thành).
+  List<Taxonomy> milestonesOf(String? projectId) {
+    final all =
+        projects.where((p) => p.id == projectId).firstOrNull?.milestones ??
+        const <Taxonomy>[];
+    return all.where((m) {
+      final st = (m.status ?? '').toUpperCase();
+      return !st.contains('COMPLET') && !st.contains('CLOSE');
+    }).toList();
+  }
+
+  String? milestoneName(String? projectId, String? id) => id == null
+      ? null
+      : projects
+            .where((p) => p.id == projectId)
+            .firstOrNull
+            ?.milestones
+            .where((m) => m.id == id)
+            .firstOrNull
+            ?.name;
+
+  Future<ProjectOptions> optionsFor(String projectId) async {
+    final cached = _options[projectId];
+    if (cached != null) return cached;
+    final r = await Future.wait([
+      blazeup.settings('STATUS', projectId),
+      blazeup.settings('PRIORITY', projectId),
+      blazeup.settings('TASK_TYPE', projectId),
+    ]);
+    final types = r[2].map((t) => t.name).toSet().toList();
+    final o = ProjectOptions(
+      r[0],
+      r[1],
+      types.isEmpty ? kFallbackTypes : types,
+    );
+    _options[projectId] = o;
+    return o;
+  }
+
+  ProjectOptions? cachedOptions(String? projectId) =>
+      projectId == null ? null : _options[projectId];
+
+  /// Tải project + giá trị mặc định (đã lưu, hoặc High / Bug / tôi).
+  Future<void> loadDefaults() async {
+    if (defaultsLoading || !blazeup.isLoggedIn) return;
+    defaultsLoading = true;
+    defaultsError = null;
+    notifyListeners();
+    try {
+      if (projects.isEmpty) {
+        projects = await blazeup.projects()
+          ..sort(
+            (a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()),
+          );
+      }
+      String? pid = projects.any((p) => p.id == defaultProjectId)
+          ? defaultProjectId
+          : null;
+      pid ??= projects
+          .where(
+            (p) => RegExp(
+              r'blazeup.*mobile',
+              caseSensitive: false,
+            ).hasMatch(p.name),
+          )
+          .firstOrNull
+          ?.id;
+      pid ??= projects.firstOrNull?.id;
+      if (pid == null) throw ApiException('Không có project nào');
+      final o = await optionsFor(pid);
+      defaults = MergeMeta(
+        projectId: pid,
+        statusId: o.defaultStatusId,
+        priorityId: o.priorities.any((p) => p.id == _savedPriorityId)
+            ? _savedPriorityId
+            : o.highPriorityId,
+        type: o.types.contains(_savedType) ? _savedType : o.bugType,
+        milestoneId: milestonesOf(pid).any((m) => m.id == _savedMilestoneId)
+            ? _savedMilestoneId
+            : null,
+        assignee: _savedAssigneeId.isNotEmpty
+            ? Person(_savedAssigneeId, _savedAssigneeName)
+            : blazeup.me,
+      );
+    } catch (e) {
+      defaultsError = 'Không tải được mặc định: $e';
+    } finally {
+      defaultsLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> saveDefaults(MergeMeta m) async {
+    defaults = m.copy();
+    defaultProjectId = m.projectId ?? '';
+    _savedPriorityId = m.priorityId ?? '';
+    _savedType = m.type;
+    _savedMilestoneId = m.milestoneId ?? '';
+    final isMe = m.assignee?.id == blazeup.me?.id;
+    _savedAssigneeId = isMe ? '' : (m.assignee?.id ?? '');
+    _savedAssigneeName = isMe ? '' : (m.assignee?.name ?? '');
+    await saveSettings();
+  }
+
+  // ---------------- Merge ----------------
+
+  static String _toHtml(String text) {
+    String esc(String v) => v
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;');
+    return text
+        .split('\n')
+        .map((l) => l.trim().isEmpty ? '<p><br></p>' : '<p>${esc(l)}</p>')
+        .join();
+  }
+
+  /// Tạo task (nếu chưa có) rồi tạo/cập nhật PR với title = mã task.
+  /// Bấm lại sau lỗi sẽ không tạo task trùng.
+  Future<bool> mergeBranch(
+    PendingBranch b, {
+    String? title,
+    String? description,
+    MergeMeta? meta,
+  }) async {
+    final m = meta ?? defaults;
+    final t = (title ?? b.defaultTitle).trim();
+    final d = (description ?? b.defaultDescription).trim();
+    mergeSteps[b.key] = MergeStep.working;
+    mergeErrors.remove(b.key);
+    notifyListeners();
+    final rec = records[b.key] ?? MergeRecord();
+    try {
+      if (m.projectId == null || m.assignee == null) {
+        throw ApiException('Chưa có mặc định (nhóm / assignee)');
+      }
+      if (t.isEmpty) throw ApiException('Title trống');
+      if (rec.taskNumber == null) {
+        final task = await blazeup.createTask(
+          title: t,
+          description: _toHtml(d),
+          projectId: m.projectId!,
+          statusId: m.statusId,
+          priorityId: m.priorityId,
+          taskType: m.type,
+          assigneeId: m.assignee!.id,
+          milestoneId: m.milestoneId,
+        );
+        rec.taskNumber = task.taskNumber;
+        rec.taskTitle = t;
+        await saveRecord(b.key, rec);
+      }
+      final gh = GithubApi(effectiveGithubToken);
+      final body = d.isEmpty ? t : '$t\n\n$d';
+      rec.prUrl = b.openPrUrl != null
+          ? await gh.updatePullRequest(
+              repo: b.repo,
+              prUrl: b.openPrUrl!,
+              title: rec.taskNumber!,
+              body: body,
+            )
+          : await gh.createPullRequest(
+              repo: b.repo,
+              branch: b.branch,
+              title: rec.taskNumber!,
+              body: body,
+            );
+      await saveRecord(b.key, rec);
+      mergeSteps[b.key] = MergeStep.done;
+      notifyListeners();
+      return true;
+    } catch (e) {
+      mergeSteps[b.key] = MergeStep.failed;
+      mergeErrors[b.key] = e.toString();
+      notifyListeners();
+      return false;
+    }
+  }
+
+  /// Commit message mặc định khi merge: "TASK-ID title-task".
+  String mergeTitleFor(PendingBranch b) {
+    final r = records[b.key];
+    return '${r?.taskNumber ?? ''} ${r?.taskTitle ?? b.defaultTitle}'.trim();
+  }
+
+  /// Extended: "TASK-ID Merge pull request #N from owner/branch".
+  String mergeMessageFor(PendingBranch b) {
+    final r = records[b.key];
+    return '${r?.taskNumber ?? ''} Merge pull request #${r?.prNumber ?? ''} '
+            'from ${b.repo.owner}/${b.branch}'
+        .trim();
+  }
+
+  /// Merge PR trên GitHub với commit message tự đặt.
+  Future<bool> mergeOnGithub(
+    PendingBranch b, {
+    required String title,
+    required String message,
+  }) async {
+    final rec = records[b.key];
+    final number = rec?.prNumber;
+    if (rec == null || number == null) return false;
+    mergeSteps[b.key] = MergeStep.working;
+    mergeErrors.remove(b.key);
+    notifyListeners();
+    try {
+      await GithubApi(effectiveGithubToken).mergePullRequest(
+        repo: b.repo,
+        number: number,
+        title: title,
+        message: message,
+      );
+      rec.merged = true;
+      await saveRecord(b.key, rec);
+      mergeSteps[b.key] = MergeStep.done;
+      notifyListeners();
+      return true;
+    } catch (e) {
+      mergeSteps[b.key] = MergeStep.failed;
+      mergeErrors[b.key] = e.toString();
+      notifyListeners();
+      return false;
+    }
+  }
+}
