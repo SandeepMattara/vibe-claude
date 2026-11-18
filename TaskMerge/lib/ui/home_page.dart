@@ -155,12 +155,13 @@ class _HomePageState extends State<HomePage> {
     final priority =
         o?.priorities.where((p) => p.id == d.priorityId).firstOrNull?.name ??
         '—';
+    // Luôn hiện đủ các cột, kể cả Milestone khi chưa chọn (—).
     return [
-      s.projectName(d.projectId),
-      ?s.milestoneName(d.projectId, d.milestoneId),
-      priority,
-      d.type,
-      d.assignee?.name ?? '—',
+      'Nhóm: ${s.projectName(d.projectId)}',
+      'Milestone: ${s.milestoneName(d.projectId, d.milestoneId) ?? '—'}',
+      'Priority: $priority',
+      'Type: ${d.type}',
+      'Assignee: ${d.assignee?.name ?? '—'}',
     ].join('  ·  ');
   }
 
@@ -362,7 +363,7 @@ class _DefaultsBar extends StatelessWidget {
         children: [
           Icon(Icons.tune, size: 18, color: t.colorScheme.onSurfaceVariant),
           const SizedBox(width: 8),
-          Text('Mặc định: ', style: t.textTheme.labelMedium),
+          Text('Mặc định  ', style: t.textTheme.labelMedium),
           Expanded(
             child: Text(
               text,
