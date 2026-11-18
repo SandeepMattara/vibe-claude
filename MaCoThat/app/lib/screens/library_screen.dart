@@ -5,10 +5,12 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../ads.dart';
+import '../ai_film.dart';
 import '../audio.dart';
 import '../favorites.dart';
 import '../models.dart';
 import '../video.dart';
+import 'ai_film_screens.dart';
 import 'audio_list_screen.dart';
 import 'audio_player_screen.dart';
 import 'collection_screen.dart';
@@ -135,6 +137,20 @@ class _LibraryScreenState extends State<LibraryScreen> {
                   ),
                 ),
               ),
+              // Số 1: Phim Ma AI.
+              if (hit(kAiFilmName))
+                _MenuTile(
+                  name: kAiFilmName,
+                  emoji: '👻',
+                  pills: const ['Phim AI'],
+                  onTap: () => Navigator.of(context)
+                      .push(
+                        MaterialPageRoute(
+                          builder: (_) => const AiFilmListScreen(),
+                        ),
+                      )
+                      .then((_) => _refreshResume()),
+                ),
               for (final s in stories)
                 _StoryTile(
                   story: s,
