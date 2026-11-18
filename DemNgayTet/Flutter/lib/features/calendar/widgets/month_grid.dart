@@ -21,6 +21,9 @@ class MonthGrid extends StatelessWidget {
     this.eventKeys = const {},
     this.forecastByDay = const {},
     this.compact = false,
+    this.accentColor,
+    this.eventDotColors,
+    this.eventDotColor,
   });
 
   final int year;
@@ -40,6 +43,16 @@ class MonthGrid extends StatelessWidget {
   /// Dự báo thời tiết theo ngày: 'YYYY-MM-DD' -> emoji (☀️/🌧️/...).
   final Map<String, String> forecastByDay;
   final bool compact;
+
+  /// Màu nhấn của lịch đang active: dùng cho ô ngày được chọn và chấm sự kiện.
+  final Color? accentColor;
+
+  /// Màu chấm cho từng ngày: `tháng*100+ngày` → Color.
+  /// Nếu có, dùng màu này thay vì accentColor.
+  final Map<int, Color>? eventDotColors;
+
+  /// Màu chấm fallback khi eventDotColors không có ngày đó.
+  final Color? eventDotColor;
 
   static const weekdayLabels = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
 
@@ -94,7 +107,8 @@ class MonthGrid extends StatelessWidget {
     final dayKey = '${d.year}-${d.month.toString().padLeft(2,'0')}-${d.day.toString().padLeft(2,'0')}';
     final weatherEmoji = (!compact && inMonth) ? forecastByDay[dayKey] : null;
 
-    final Color? bg = isSelected ? AppColors.primary : (isToday ? AppColors.bgAlt : null);
+    final selectedBg = accentColor ?? AppColors.primary;
+    final Color? bg = isSelected ? selectedBg : (isToday ? AppColors.bgAlt : null);
     final Color dayColor = isSelected
         ? AppColors.onPrimary
         : holiday
@@ -154,8 +168,16 @@ class MonthGrid extends StatelessWidget {
                         weatherEmoji: weatherEmoji,
                         dotColors: [
                           if (holiday) AppColors.tetRed,
-                          // Ô đang chọn có nền màu chính → chấm phải dùng màu chữ trên nền đó mới thấy.
-                          if (hasEvent) isSelected ? AppColors.onPrimary : AppColors.primaryDeep,
+                          if (hasEvent) ...[
+                            // Per-day color takes priority; otherwise use accentColor or primaryDeep.
+                            if (isSelected)
+                              AppColors.onPrimary
+                            else
+                              eventDotColors?[d.month * 100 + d.day] ??
+                                eventDotColor ??
+                                accentColor ??
+                                AppColors.primaryDeep,
+                          ],
                         ],
                         cellBg: bg ?? AppColors.surface,
                       ),

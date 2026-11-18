@@ -9,6 +9,7 @@ import 'app/routes.dart';
 import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_controller.dart';
+import 'core/widget_bridge/calendar_widget_bridge.dart';
 import 'features/calendar/data/calendar_filter.dart';
 import 'features/calendar/data/task_store.dart';
 import 'features/widget_promo/widget_promo.dart';
@@ -22,6 +23,9 @@ Future<void> main() async {
     TaskStore.instance.load(),
     WidgetPromo.instance.load(),
   ]);
+  // Ghi sự kiện lịch gia đình / công giáo / phật giáo vào SharedPreferences
+  // để AppDelegate.WidgetBridge.sync() chép sang App Group cho WidgetKit.
+  CalendarWidgetBridge.sync().ignore();
   runApp(const DemNgayTetApp());
 }
 

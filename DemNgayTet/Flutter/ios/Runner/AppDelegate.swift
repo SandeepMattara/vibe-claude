@@ -35,7 +35,8 @@ import WidgetKit
 /// Chép các key shared_preferences mà widget cần sang App Group (widget không đọc được
 /// UserDefaults của app), rồi yêu cầu WidgetKit vẽ lại.
 enum WidgetBridge {
-  static let keys = ["settings.theme", "calendar.widget_ids", "calendar.tasks", "weather.lat", "weather.lon"]
+  static let keys = ["settings.theme", "calendar.widget_ids", "calendar.tasks", "weather.lat", "weather.lon",
+                     "calendar.family_events", "calendar.catholic_events", "calendar.buddhist_events"]
 
   static func sync() {
     if let group = UserDefaults(suiteName: "group.com.hdc.saptet") {

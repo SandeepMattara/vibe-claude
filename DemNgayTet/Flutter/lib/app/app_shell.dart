@@ -5,8 +5,11 @@ import '../core/theme/app_colors.dart';
 import '../core/theme/app_text.dart';
 import 'routes.dart';
 import '../features/holidays/holidays_screen.dart';
-import '../features/calendar/calendar_screen.dart';
+import '../features/calendar/multi_calendar_screen.dart';
 import '../features/explore/explore_screen.dart';
+import '../features/family/family_screen.dart';
+import '../features/catholic/catholic_screen.dart';
+import '../features/buddhist/buddhist_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/news/news_screen.dart';
 import '../features/onthisday/on_this_day_screen.dart';
@@ -38,7 +41,8 @@ class AppShell extends StatefulWidget {
   static void goTo(BuildContext context, int index) =>
       context.findAncestorStateOfType<_AppShellState>()?._select(index);
 
-  static const tabHome = 0, tabCalendar = 1, tabTuVi = 2, tabNews = 3, tabExplore = 4, tabSettings = 5;
+  static const tabHome = 0, tabCalendar = 1, tabTuVi = 2, tabNews = 3, tabExplore = 4;
+  static const tabFamily = 5, tabCatholic = 6, tabBuddhist = 7, tabSettings = 11;
 
   @override
   State<AppShell> createState() => _AppShellState();
@@ -49,10 +53,13 @@ class _AppShellState extends State<AppShell> {
 
   static final _items = [
     _NavItem(Icons.home_outlined, Icons.home_rounded, 'Trang chủ', () => const HomeScreen()),
-    _NavItem(Icons.calendar_month_outlined, Icons.calendar_month, 'Lịch âm', () => const CalendarScreen()),
+    _NavItem(Icons.calendar_month_outlined, Icons.calendar_month, 'Lịch âm', () => const MultiCalendarScreen()),
     _NavItem(Icons.auto_awesome_outlined, Icons.auto_awesome, 'Tử Vi', () => const TuViHomeScreen()),
     _NavItem(Icons.menu_book_outlined, Icons.menu_book, 'Cẩm nang', () => const NewsScreen()),
     _NavItem(Icons.celebration_outlined, Icons.celebration, 'Ngày lễ', () => const HolidaysScreen()),
+    _NavItem(Icons.people_outline, Icons.people, 'Gia đình', () => const FamilyScreen()),
+    _NavItem(Icons.church_outlined, Icons.church, 'Công Giáo', () => const CatholicScreen()),
+    _NavItem(Icons.brightness_high_outlined, Icons.brightness_high, 'Phật giáo', () => const BuddhistScreen()),
     _NavItem.page(Icons.auto_stories_outlined, Icons.auto_stories, 'Lịch bloc', AppRoutes.bloc),
     _NavItem(Icons.history_edu_outlined, Icons.history_edu, 'Ngày xửa ngày xưa', () => const OnThisDayScreen()),
     _NavItem(Icons.explore_outlined, Icons.explore, 'Khám phá', () => const ExploreScreen()),

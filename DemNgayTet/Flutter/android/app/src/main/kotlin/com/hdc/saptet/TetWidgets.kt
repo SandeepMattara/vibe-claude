@@ -62,12 +62,86 @@ object TetWidgets {
     private const val PREF_FORECAST = "widget.forecast_cache"
     private const val PREF_LARGE_OFFSET = "large.month_offset"
     private const val PREF_LARGE_SELECTED = "large.selected"
+    private const val PREF_CAL_TYPE = "widget.cal_type"
     const val ACTION_PREV = "com.hdc.saptet.widget.PREV"
     const val ACTION_NEXT = "com.hdc.saptet.widget.NEXT"
     const val ACTION_TODAY = "com.hdc.saptet.widget.TODAY"
     const val ACTION_SELECT = "com.hdc.saptet.widget.SELECT"
+    const val ACTION_CAL_PREV = "com.hdc.saptet.widget.CAL_PREV"
+    const val ACTION_CAL_NEXT = "com.hdc.saptet.widget.CAL_NEXT"
     const val EXTRA_DAY = "day"
     private const val PREF_FORECAST_TIME = "widget.forecast_time"
+
+    private val CAL_NAMES = arrayOf("Công việc", "Gia đình", "Công Giáo", "Phật giáo")
+    private val CAL_ACCENT_LIGHT = intArrayOf(0xFF1565C0.toInt(), 0xFFE65100.toInt(), 0xFF7B1FA2.toInt(), 0xFFF57F17.toInt())
+    private val CAL_ACCENT_DARK  = intArrayOf(0xFF42A5F5.toInt(), 0xFFFF8A65.toInt(), 0xFFFF6D00.toInt(), 0xFFFFCA28.toInt())
+
+    private fun calType(ctx: Context): Int {
+        return ctx.getSharedPreferences("TetWidgetPrefs", Context.MODE_PRIVATE).getInt(PREF_CAL_TYPE, 0)
+    }
+
+    private fun calAccent(ctx: Context, isDark: Boolean): Int {
+        val t = calType(ctx)
+        return if (isDark) CAL_ACCENT_DARK[t] else CAL_ACCENT_LIGHT[t]
+    }
+
+    /** Parse flutter.calendar.*_events JSON → Set<yyyymmdd int> for given month. */
+    private fun calEventDaysInMonth(ctx: Context, type: Int, year: Int, month: Int): Set<Int> {
+        if (type == 0) return emptySet() // work: use device calendar
+        val key = when (type) {
+            1 -> "flutter.calendar.family_events"
+            2 -> "flutter.calendar.catholic_events"
+            3 -> "flutter.calendar.buddhist_events"
+            else -> return emptySet()
+        }
+        return try {
+            val prefs = ctx.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
+            val json = prefs.getString(key, null) ?: return emptySet()
+            val arr = org.json.JSONArray(json)
+            val out = mutableSetOf<Int>()
+            for (i in 0 until arr.length()) {
+                val dayStr = arr.getJSONObject(i).optString("day", "")
+                if (dayStr.length == 8) {
+                    val y = dayStr.substring(0, 4).toIntOrNull() ?: continue
+                    val m = dayStr.substring(4, 6).toIntOrNull() ?: continue
+                    val d = dayStr.substring(6, 8).toIntOrNull() ?: continue
+                    if (y == year && m == month) out.add(dayKey(y, m, d))
+                }
+            }
+            out
+        } catch (_: Exception) {
+            emptySet()
+        }
+    }
+
+    /** Same as calEventDaysInMonth but for a 42-cell grid range (may span 3 months). */
+    private fun calEventDaysInRange(ctx: Context, type: Int, startJd: Int, count: Int): Set<Int> {
+        if (type == 0) return emptySet()
+        val key = when (type) {
+            1 -> "flutter.calendar.family_events"
+            2 -> "flutter.calendar.catholic_events"
+            3 -> "flutter.calendar.buddhist_events"
+            else -> return emptySet()
+        }
+        return try {
+            val prefs = ctx.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
+            val json = prefs.getString(key, null) ?: return emptySet()
+            val arr = org.json.JSONArray(json)
+            val out = mutableSetOf<Int>()
+            for (i in 0 until arr.length()) {
+                val dayStr = arr.getJSONObject(i).optString("day", "")
+                if (dayStr.length == 8) {
+                    val y = dayStr.substring(0, 4).toIntOrNull() ?: continue
+                    val m = dayStr.substring(4, 6).toIntOrNull() ?: continue
+                    val d = dayStr.substring(6, 8).toIntOrNull() ?: continue
+                    out.add(dayKey(y, m, d))
+                }
+            }
+            out
+        } catch (_: Exception) {
+            emptySet()
+        }
+    }
 
     fun palette(ctx: Context): WidgetPalette {
         val prefs = ctx.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
@@ -106,6 +180,11 @@ object TetWidgets {
 
     private fun countdownText(days: Int, year: Int) =
         if (days == 0) "Chúc mừng năm mới!" else "Còn $days ngày tới Tết ${LunarCalc.yearCanChi(year)}"
+
+    private fun smallAction(ctx: Context, action: String, req: Int): PendingIntent {
+        val i = Intent(ctx, TetSmallWidget::class.java).setAction(action)
+        return PendingIntent.getBroadcast(ctx, req, i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+    }
 
     private fun openApp(ctx: Context): PendingIntent {
         val i = Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
@@ -388,6 +467,8 @@ object TetWidgets {
     fun buildSmall(ctx: Context): RemoteViews {
         val p = palette(ctx)
         val key = paletteKey(ctx)
+        val calT = calType(ctx)
+        val calColor = calAccent(ctx, p.isDark)
         val t = todayVn()
         val d = t[0]; val m = t[1]; val y = t[2]; val wd = t[3]
         val l = LunarCalc.fromSolar(d, m, y)
@@ -404,6 +485,14 @@ object TetWidgets {
             setTextColor(R.id.countdown, p.onAccent)
             setInt(R.id.countdown, "setBackgroundResource", countdownRes)
             setOnClickPendingIntent(R.id.root, openApp(ctx))
+            // Calendar type switcher: ‹ prev  |  label→next  |  next ›
+            setTextViewText(R.id.cal_label, CAL_NAMES[calT])
+            setTextColor(R.id.cal_label, calColor)
+            setTextColor(R.id.cal_prev, calColor)
+            setTextColor(R.id.cal_next, calColor)
+            setOnClickPendingIntent(R.id.cal_prev, smallAction(ctx, ACTION_CAL_PREV, 10))
+            setOnClickPendingIntent(R.id.cal_next, smallAction(ctx, ACTION_CAL_NEXT, 11))
+            setOnClickPendingIntent(R.id.cal_label, smallAction(ctx, ACTION_CAL_NEXT, 12))
         }
 
         // Sự kiện hôm nay từ lịch trên máy (theo lịch đã chọn trong app)
@@ -469,6 +558,7 @@ object TetWidgets {
     fun onLargeAction(ctx: Context, action: String, day: Int) {
         val prefs = ctx.getSharedPreferences("TetWidgetPrefs", Context.MODE_PRIVATE)
         val off = prefs.getInt(PREF_LARGE_OFFSET, 0)
+        val curCalT = prefs.getInt(PREF_CAL_TYPE, 0)
         val e = prefs.edit()
         when (action) {
             ACTION_PREV -> e.putInt(PREF_LARGE_OFFSET, off - 1).putInt(PREF_LARGE_SELECTED, 0)
@@ -480,15 +570,36 @@ object TetWidgets {
                 val months = (day / 10000 - t[2]) * 12 + (day / 100 % 100 - t[1])
                 e.putInt(PREF_LARGE_OFFSET, months).putInt(PREF_LARGE_SELECTED, day)
             }
+            ACTION_CAL_PREV -> e.putInt(PREF_CAL_TYPE, (curCalT - 1 + CAL_NAMES.size) % CAL_NAMES.size)
+            ACTION_CAL_NEXT -> e.putInt(PREF_CAL_TYPE, (curCalT + 1) % CAL_NAMES.size)
         }
         e.commit()
         val mgr = AppWidgetManager.getInstance(ctx)
+        mgr.getAppWidgetIds(ComponentName(ctx, TetLargeWidget::class.java)).forEach { mgr.updateAppWidget(it, buildLarge(ctx)) }
+        // Also refresh small widgets when cal type changes
+        if (action == ACTION_CAL_PREV || action == ACTION_CAL_NEXT) {
+            mgr.getAppWidgetIds(ComponentName(ctx, TetSmallWidget::class.java)).forEach { mgr.updateAppWidget(it, buildSmall(ctx)) }
+        }
+    }
+
+    /** Xử lý action từ widget nhỏ (chuyển loại lịch). */
+    fun onSmallAction(ctx: Context, action: String) {
+        val prefs = ctx.getSharedPreferences("TetWidgetPrefs", Context.MODE_PRIVATE)
+        val curCalT = prefs.getInt(PREF_CAL_TYPE, 0)
+        when (action) {
+            ACTION_CAL_PREV -> prefs.edit().putInt(PREF_CAL_TYPE, (curCalT - 1 + CAL_NAMES.size) % CAL_NAMES.size).commit()
+            ACTION_CAL_NEXT -> prefs.edit().putInt(PREF_CAL_TYPE, (curCalT + 1) % CAL_NAMES.size).commit()
+        }
+        val mgr = AppWidgetManager.getInstance(ctx)
+        mgr.getAppWidgetIds(ComponentName(ctx, TetSmallWidget::class.java)).forEach { mgr.updateAppWidget(it, buildSmall(ctx)) }
         mgr.getAppWidgetIds(ComponentName(ctx, TetLargeWidget::class.java)).forEach { mgr.updateAppWidget(it, buildLarge(ctx)) }
     }
 
     fun buildLarge(ctx: Context): RemoteViews {
         val p = palette(ctx)
         val key = paletteKey(ctx)
+        val calT = calType(ctx)
+        val calColor = calAccent(ctx, p.isDark)
         val t = todayVn()
         val d = t[0]; val m = t[1]; val y = t[2]
         val l = LunarCalc.fromSolar(d, m, y)
@@ -515,6 +626,14 @@ object TetWidgets {
         v.setOnClickPendingIntent(R.id.prev, largeAction(ctx, ACTION_PREV, 1))
         v.setOnClickPendingIntent(R.id.next, largeAction(ctx, ACTION_NEXT, 2))
         v.setOnClickPendingIntent(R.id.title, largeAction(ctx, ACTION_TODAY, 3))
+        // Calendar type switcher: ‹ prev  |  label→next  |  next ›
+        v.setTextViewText(R.id.cal_label, CAL_NAMES[calT])
+        v.setTextColor(R.id.cal_label, calColor)
+        v.setTextColor(R.id.cal_prev, calColor)
+        v.setTextColor(R.id.cal_next, calColor)
+        v.setOnClickPendingIntent(R.id.cal_prev, largeAction(ctx, ACTION_CAL_PREV, 7))
+        v.setOnClickPendingIntent(R.id.cal_next, largeAction(ctx, ACTION_CAL_NEXT, 8))
+        v.setOnClickPendingIntent(R.id.cal_label, largeAction(ctx, ACTION_CAL_NEXT, 9))
         val todayJd = LunarCalc.jd(d, m, y)
         v.setTextViewText(R.id.lunar_info,
             "${l.day}/${l.month}${if (l.leap) " nhuận" else ""} · năm ${LunarCalc.yearCanChi(l.year)}")
@@ -535,9 +654,10 @@ object TetWidgets {
         // Ngày có sự kiện / việc cần làm → chấm; dự báo thời tiết → icon (giống lưới trong app).
         val (fd, fm, fy) = LunarCalc.fromJd(start)
         val gridFrom = vnMidnight(fd, fm, fy)
-        val gridEvents = deviceEvents(ctx, gridFrom, gridFrom + 42 * DAY_MS)
-        val tasksMap = tasksByDay(ctx)
-        val markedDays = tasksMap.keys + gridEvents.flatMap { it.days }
+        val gridEvents = if (calT == 0) deviceEvents(ctx, gridFrom, gridFrom + 42 * DAY_MS) else emptyList()
+        val tasksMap = if (calT == 0) tasksByDay(ctx) else emptyMap()
+        val calSourceDays = if (calT > 0) calEventDaysInRange(ctx, calT, start, 42) else emptySet()
+        val markedDays = tasksMap.keys + gridEvents.flatMap { it.days } + calSourceDays
         val forecast = cachedForecast(ctx)
         for (i in 0 until 42) {
             val jd = start + i
@@ -578,20 +698,51 @@ object TetWidgets {
             }
         }
         // Sự kiện của ngày đang chọn: chỉ tiêu đề, mỗi sự kiện một dòng, tối đa 2 dòng
-        // (bỏ trùng — cùng một ngày lễ có ở nhiều lịch).
         if (selectedKey != 0) {
-            val titles = (gridEvents.filter { selectedKey in it.days }.sortedWith(compareBy<DevEvent>({ !it.allDay }, { it.begin })).map { it.title } +
-                tasksMap[selectedKey].orEmpty()).distinct()
+            val selTitles: List<String> = if (calT == 0) {
+                (gridEvents.filter { selectedKey in it.days }.sortedWith(compareBy<DevEvent>({ !it.allDay }, { it.begin })).map { it.title } +
+                    tasksMap[selectedKey].orEmpty()).distinct()
+            } else {
+                // For non-work calendars, look up events from flutter prefs for selected day
+                val selKey = when (calT) {
+                    1 -> "flutter.calendar.family_events"
+                    2 -> "flutter.calendar.catholic_events"
+                    3 -> "flutter.calendar.buddhist_events"
+                    else -> ""
+                }
+                try {
+                    val prefs = ctx.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
+                    val json = prefs.getString(selKey, null)
+                    if (json != null) {
+                        val arr = org.json.JSONArray(json)
+                        val list = mutableListOf<String>()
+                        for (i in 0 until arr.length()) {
+                            val o = arr.getJSONObject(i)
+                            val dayStr = o.optString("day", "")
+                            if (dayStr.length == 8) {
+                                val y2 = dayStr.substring(0, 4).toIntOrNull() ?: continue
+                                val m2 = dayStr.substring(4, 6).toIntOrNull() ?: continue
+                                val d2 = dayStr.substring(6, 8).toIntOrNull() ?: continue
+                                if (dayKey(y2, m2, d2) == selectedKey) {
+                                    val title = o.optString("title", "").trim()
+                                    if (title.isNotEmpty()) list.add(title)
+                                }
+                            }
+                        }
+                        list
+                    } else emptyList()
+                } catch (_: Exception) { emptyList() }
+            }
             val date = "${selectedKey % 100}/${selectedKey / 100 % 100}"
             val text = when {
-                titles.isEmpty() -> "$date · Không có sự kiện"
-                titles.size == 1 -> "$date · ${titles[0]}"
-                titles.size == 2 -> "$date · ${titles[0]}\n${titles[1]}"
-                else -> "$date · ${titles[0]}\n${titles[1]} +${titles.size - 2}"
+                selTitles.isEmpty() -> "$date · Không có sự kiện"
+                selTitles.size == 1 -> "$date · ${selTitles[0]}"
+                selTitles.size == 2 -> "$date · ${selTitles[0]}\n${selTitles[1]}"
+                else -> "$date · ${selTitles[0]}\n${selTitles[1]} +${selTitles.size - 2}"
             }
             v.setViewVisibility(R.id.sel_events, View.VISIBLE)
             v.setTextViewText(R.id.sel_events, text)
-            v.setTextColor(R.id.sel_events, if (titles.isEmpty()) p.inkSoft else p.accent)
+            v.setTextColor(R.id.sel_events, if (selTitles.isEmpty()) p.inkSoft else calColor)
         } else {
             v.setViewVisibility(R.id.sel_events, View.GONE)
         }
@@ -647,6 +798,13 @@ class TetSmallWidget : AppWidgetProvider() {
     override fun onUpdate(ctx: Context, mgr: AppWidgetManager, ids: IntArray) {
         ids.forEach { mgr.updateAppWidget(it, TetWidgets.buildSmall(ctx)) }
     }
+
+    override fun onReceive(ctx: Context, intent: Intent) {
+        when (val a = intent.action) {
+            TetWidgets.ACTION_CAL_PREV, TetWidgets.ACTION_CAL_NEXT -> TetWidgets.onSmallAction(ctx, a)
+            else -> super.onReceive(ctx, intent)
+        }
+    }
 }
 
 /** Widget lớn: lịch tháng âm dương + số ngày tới Tết. */
@@ -657,7 +815,8 @@ class TetLargeWidget : AppWidgetProvider() {
 
     override fun onReceive(ctx: Context, intent: Intent) {
         when (val a = intent.action) {
-            TetWidgets.ACTION_PREV, TetWidgets.ACTION_NEXT, TetWidgets.ACTION_TODAY, TetWidgets.ACTION_SELECT ->
+            TetWidgets.ACTION_PREV, TetWidgets.ACTION_NEXT, TetWidgets.ACTION_TODAY, TetWidgets.ACTION_SELECT,
+            TetWidgets.ACTION_CAL_PREV, TetWidgets.ACTION_CAL_NEXT ->
                 TetWidgets.onLargeAction(ctx, a, intent.getIntExtra(TetWidgets.EXTRA_DAY, 0))
             else -> super.onReceive(ctx, intent)
         }

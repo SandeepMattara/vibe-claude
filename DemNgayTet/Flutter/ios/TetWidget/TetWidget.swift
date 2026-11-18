@@ -19,7 +19,7 @@ struct SmallView: View {
     @Environment(\.colorScheme) var scheme
 
     var body: some View {
-        let p = WPalette.current(scheme)
+        let p = WPalette.current(scheme, type: entry.calendarType)
         let d = VnDay(entry.date), l = d.lunar, t = d.tet
         let tasks = entry.tasks[d.key] ?? []
         VStack(spacing: 1) {
@@ -57,7 +57,7 @@ struct LargeView: View {
     @Environment(\.colorScheme) var scheme
 
     var body: some View {
-        let p = WPalette.current(scheme)
+        let p = WPalette.current(scheme, type: entry.calendarType)
         let today = VnDay(entry.date), l = today.lunar, t = today.tet
         let offset = LargeState.offset
         let m0 = today.year * 12 + (today.month - 1) + offset
@@ -77,8 +77,15 @@ struct LargeView: View {
                     HStack(spacing: 0) {
                         ShiftButton(delta: -1) { arrow("‹", p) }
                         ShiftButton(delta: 0) {
-                            Text("Tháng \(vm), \(String(vy))").font(.system(size: 16, weight: .bold, design: .serif)).foregroundColor(p.ink)
-                                .lineLimit(1).minimumScaleFactor(0.8)
+                            VStack(spacing: 1) {
+                                Text("Tháng \(vm), \(String(vy))").font(.system(size: 16, weight: .bold, design: .serif)).foregroundColor(p.ink)
+                                    .lineLimit(1).minimumScaleFactor(0.8)
+                                if entry.calendarType != .work {
+                                    Text(entry.calendarType.nameVi)
+                                        .font(.system(size: 9, weight: .semibold))
+                                        .foregroundColor(p.accent)
+                                }
+                            }
                         }
                         ShiftButton(delta: 1) { arrow("›", p) }
                     }
@@ -172,7 +179,7 @@ struct LargeView: View {
 
 struct TetSmallWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "TetSmallWidget", provider: TetProvider()) { SmallView(entry: $0) }
+        AppIntentConfiguration(kind: "TetSmallWidget", intent: CalendarTypeIntent.self, provider: TetProvider()) { SmallView(entry: $0) }
             .configurationDisplayName("Lịch âm · Đếm ngày Tết")
             .description("Lịch âm hôm nay, số ngày tới Tết, thời tiết và sự kiện.")
             .supportedFamilies([.systemSmall])
@@ -181,7 +188,7 @@ struct TetSmallWidget: Widget {
 
 struct TetLargeWidget: Widget {
     var body: some WidgetConfiguration {
-        StaticConfiguration(kind: "TetLargeWidget", provider: TetProvider()) { LargeView(entry: $0) }
+        AppIntentConfiguration(kind: "TetLargeWidget", intent: CalendarTypeIntent.self, provider: TetProvider()) { LargeView(entry: $0) }
             .configurationDisplayName("Lịch tháng · Đếm ngày Tết")
             .description("Lịch tháng âm dương, chạm ngày để xem sự kiện.")
             .supportedFamilies([.systemLarge])

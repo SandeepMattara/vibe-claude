@@ -3,40 +3,70 @@
     android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical" android:padding="10dp" android:background="@drawable/widget_bg_light">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal"
-        android:gravity="center_vertical">
-        <!-- Cột trái rộng đúng bằng dòng tháng → âm lịch / không khí canh giữa theo dòng tháng. -->
+        android:gravity="top">
+        <!-- Cột trái: dòng 1 sát trái, dòng 2+3 căn giữa theo width cột -->
         <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:orientation="vertical" android:gravity="center_horizontal">
+            android:layout_marginTop="-3dp"
+            android:orientation="vertical" android:paddingLeft="2dp">
+            <!-- Dòng 1: ‹ Tháng X, Y › — sát lề trái -->
             <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:orientation="horizontal" android:gravity="center_vertical">
+                android:orientation="horizontal" android:gravity="center_vertical"
+                android:baselineAligned="false">
                 <TextView android:id="@+id/prev" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:paddingLeft="2dp" android:paddingRight="10dp" android:paddingTop="2dp" android:paddingBottom="2dp"
-                    android:text="‹" android:textSize="22sp" android:textStyle="bold" android:includeFontPadding="false"/>
+                    android:paddingLeft="0dp" android:paddingRight="8dp"
+                    android:paddingTop="0dp" android:paddingBottom="2dp" android:includeFontPadding="false"
+                    android:text="‹" android:textSize="20sp" android:textStyle="bold"
+                    android:layout_gravity="center_vertical"/>
                 <TextView android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="17sp" android:textStyle="bold" android:fontFamily="serif" android:maxLines="1"/>
+                    android:textSize="13sp" android:textStyle="bold" android:fontFamily="serif" android:maxLines="1" android:includeFontPadding="false"
+                    android:layout_gravity="center_vertical"/>
                 <TextView android:id="@+id/next" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:paddingLeft="10dp" android:paddingRight="6dp" android:paddingTop="2dp" android:paddingBottom="2dp"
-                    android:text="›" android:textSize="22sp" android:textStyle="bold" android:includeFontPadding="false"/>
+                    android:paddingLeft="8dp" android:paddingRight="0dp"
+                    android:paddingTop="0dp" android:paddingBottom="2dp" android:includeFontPadding="false"
+                    android:text="›" android:textSize="20sp" android:textStyle="bold"
+                    android:layout_gravity="center_vertical"/>
             </LinearLayout>
-            <TextView android:id="@+id/lunar_info" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:textSize="12sp" android:maxLines="2"/>
-            <TextView android:id="@+id/aqi_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                android:layout_marginTop="4dp" android:textSize="10sp" android:maxLines="1" android:visibility="gone"/>
+            <!-- Dòng 2: âm lịch — căn giữa theo cột -->
+            <TextView android:id="@+id/lunar_info" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textSize="11sp" android:maxLines="2" android:gravity="center_horizontal" android:includeFontPadding="false"/>
+            <!-- Dòng 3: ‹ Lịch X › — căn giữa theo cột -->
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:orientation="horizontal" android:gravity="center_horizontal"
+                android:baselineAligned="false">
+                <TextView android:id="@+id/cal_prev" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="‹" android:textSize="20sp" android:textStyle="bold"
+                    android:paddingLeft="0dp" android:paddingRight="8dp"
+                    android:paddingTop="0dp" android:paddingBottom="2dp" android:includeFontPadding="false"
+                    android:layout_gravity="center_vertical"/>
+                <TextView android:id="@+id/cal_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textSize="13sp" android:textStyle="bold" android:maxLines="1" android:includeFontPadding="false"
+                    android:layout_gravity="center_vertical"/>
+                <TextView android:id="@+id/cal_next" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="›" android:textSize="20sp" android:textStyle="bold"
+                    android:paddingLeft="8dp" android:paddingRight="0dp"
+                    android:paddingTop="0dp" android:paddingBottom="2dp" android:includeFontPadding="false"
+                    android:layout_gravity="center_vertical"/>
+            </LinearLayout>
         </LinearLayout>
-        <!-- Đệm đẩy cột phải sát lề; widget không cho dùng <View> trơn nên dùng FrameLayout rỗng. -->
         <FrameLayout android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+        <!-- Cột phải: countdown + thời tiết + không khí -->
         <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_marginLeft="8dp" android:orientation="vertical" android:gravity="end">
             <FrameLayout android:id="@+id/countdown_wrapper"
                 android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:background="@drawable/widget_countdown_light">
                 <TextView android:id="@+id/countdown" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:paddingLeft="10dp" android:paddingRight="10dp"
-                    android:paddingTop="6dp" android:paddingBottom="6dp" android:gravity="center"
-                    android:textSize="12sp" android:textStyle="bold" android:maxLines="2"/>
+                    android:paddingLeft="7dp" android:paddingRight="7dp"
+                    android:paddingTop="4dp" android:paddingBottom="4dp" android:gravity="center"
+                    android:textSize="10sp" android:textStyle="bold" android:maxLines="2"/>
             </FrameLayout>
             <TextView android:id="@+id/weather_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
                 android:layout_marginTop="4dp" android:textSize="10sp" android:maxLines="1"
+                android:gravity="end" android:visibility="gone"/>
+            <TextView android:id="@+id/aqi_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="2dp" android:textSize="9sp" android:maxLines="1"
                 android:gravity="end" android:visibility="gone"/>
         </LinearLayout>
     </LinearLayout>

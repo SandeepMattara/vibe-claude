@@ -55,6 +55,9 @@ dependencies:
   geocoding: ^3.0.0
   # Giữ màn hình sáng khi app đang mở (Android: FLAG_KEEP_SCREEN_ON, iOS: idleTimerDisabled).
   wakelock_plus: ^1.2.8
+  # Phase 1: Lịch Gia Đình, Công Giáo, Phật Giáo — lưu trữ dữ liệu cá nhân.
+  sqflite: ^2.3.3+1
+  path: ^1.9.0
 
 dev_dependencies:
   flutter_test:
