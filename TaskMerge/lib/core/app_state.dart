@@ -86,6 +86,7 @@ class MergeRecord {
     this.taskTitle,
     this.prUrl,
     this.merged = false,
+    this.createdAt,
   });
   String? taskNumber;
 
@@ -93,6 +94,9 @@ class MergeRecord {
   String? taskTitle;
   String? prUrl;
   bool merged;
+
+  /// Thời điểm tạo task (để lọc báo cáo theo ngày).
+  DateTime? createdAt;
 
   int? get prNumber =>
       prUrl == null ? null : int.tryParse(prUrl!.split('/').last);
@@ -102,12 +106,16 @@ class MergeRecord {
     'title': taskTitle,
     'pr': prUrl,
     'merged': merged,
+    if (createdAt != null) 'createdAt': createdAt!.toIso8601String(),
   };
   static MergeRecord fromJson(Map m) => MergeRecord(
     taskNumber: str(m['task']),
     taskTitle: str(m['title']),
     prUrl: str(m['pr']),
     merged: m['merged'] == true,
+    createdAt: m['createdAt'] != null
+        ? DateTime.tryParse(m['createdAt'] as String)
+        : null,
   );
 }
 
@@ -430,6 +438,7 @@ class AppState extends ChangeNotifier {
         );
         rec.taskNumber = task.taskNumber;
         rec.taskTitle = t;
+        rec.createdAt = DateTime.now();
         await saveRecord(b.key, rec);
       }
       final gh = GithubApi(effectiveGithubToken);

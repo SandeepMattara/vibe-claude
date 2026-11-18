@@ -98,6 +98,21 @@ class PendingBranch {
   }
 }
 
+class MergedPR {
+  MergedPR({
+    required this.title,
+    required this.url,
+    required this.number,
+    required this.repoName,
+    this.mergedAt,
+  });
+  final String title;
+  final String url;
+  final int number;
+  final String repoName;
+  final DateTime? mergedAt;
+}
+
 class GithubApi {
   GithubApi(this.token);
   final String token;
@@ -273,6 +288,49 @@ class GithubApi {
       );
     }
     decodeOrThrow(res, service: 'GitHub merge');
+  }
+
+  /// PR đã merge của `login` trong 7 ngày gần nhất (GitHub Search API).
+  Future<List<MergedPR>> mergedPRsSince(String login, DateTime since) async {
+    final dateStr =
+        '${since.year}-${since.month.toString().padLeft(2, '0')}-${since.day.toString().padLeft(2, '0')}';
+    final q = 'is:pr is:merged author:$login merged:>=$dateStr';
+    final out = <MergedPR>[];
+    for (var page = 1; page <= 5; page++) {
+      final j = await _get('/search/issues', {
+        'q': q,
+        'per_page': '100',
+        'page': '$page',
+        'sort': 'updated',
+        'order': 'desc',
+      });
+      if (j is! Map) break;
+      final items = j['items'];
+      if (items is! List || (items as List).isEmpty) break;
+      for (final item in items.whereType<Map>()) {
+        final pr = item['pull_request'];
+        final mergedAtStr = pr is Map ? str(pr['merged_at']) : null;
+        final repoUrl = str(item['repository_url']) ?? '';
+        out.add(MergedPR(
+          title: str(item['title']) ?? '',
+          url: str(item['html_url']) ?? '',
+          number: item['number'] is num
+              ? (item['number'] as num).toInt()
+              : 0,
+          repoName: repoUrl.split('/').last,
+          mergedAt: mergedAtStr != null
+              ? DateTime.tryParse(mergedAtStr)?.toLocal()
+              : null,
+        ));
+      }
+      final total = j['total_count'];
+      if (out.length >= (total is num ? total.toInt() : 0)) break;
+    }
+    out.sort(
+      (a, b) =>
+          (b.mergedAt ?? DateTime(0)).compareTo(a.mergedAt ?? DateTime(0)),
+    );
+    return out;
   }
 
   /// Tạo PR, trả về URL để mở trên trình duyệt.

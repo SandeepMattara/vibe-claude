@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../core/app_state.dart';
@@ -34,6 +35,24 @@ class _HomePageState extends State<HomePage> {
         _openSettings();
       }
     });
+  }
+
+  Future<void> _showStats() async {
+    if (mounted) {
+      await showDialog(
+        context: context,
+        builder: (_) => _StatsDialog(state: s),
+      );
+    }
+  }
+
+  Future<void> _showReport() async {
+    if (mounted) {
+      await showDialog(
+        context: context,
+        builder: (_) => _DailyReportDialog(state: s),
+      );
+    }
   }
 
   Future<void> _openSettings() async {
@@ -207,6 +226,16 @@ class _HomePageState extends State<HomePage> {
           appBar: AppBar(
             title: const Text('Task Merge'),
             actions: [
+              IconButton(
+                tooltip: 'Thống kê 7 ngày',
+                onPressed: _showStats,
+                icon: const Icon(Icons.bar_chart_outlined),
+              ),
+              IconButton(
+                tooltip: 'Báo cáo cuối ngày',
+                onPressed: _showReport,
+                icon: const Icon(Icons.summarize_outlined),
+              ),
               IconButton(
                 tooltip: 'Tải lại',
                 onPressed: s.loading ? null : s.refresh,
@@ -615,4 +644,499 @@ class _Empty extends StatelessWidget {
       ),
     ),
   );
+}
+
+// ─── Stats (GitHub-based) ────────────────────────────────────────────────────
+
+class _GhDayGroup {
+  _GhDayGroup({required this.key, required this.label, required this.prs});
+  final String key;
+  final String label;
+  final List<MergedPR> prs;
+}
+
+class _StatsDialog extends StatefulWidget {
+  const _StatsDialog({required this.state});
+  final AppState state;
+
+  @override
+  State<_StatsDialog> createState() => _StatsDialogState();
+}
+
+class _StatsDialogState extends State<_StatsDialog> {
+  List<_GhDayGroup> _groups = [];
+  bool _loading = true;
+  String? _error;
+  final Set<String> _expanded = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final gh = GithubApi(widget.state.effectiveGithubToken);
+      // Lấy login từ state; nếu trống thì fetch từ API.
+      var login = widget.state.githubLogin.trim();
+      if (login.isEmpty) {
+        login = await gh.login();
+        widget.state.githubLogin = login;
+      }
+      if (login.isEmpty) throw Exception('GitHub login not found. Please check your token in Settings.');
+      final since = DateTime.now().subtract(const Duration(days: 6));
+      final sinceDay = DateTime(since.year, since.month, since.day);
+      final prs = await gh.mergedPRsSince(login, sinceDay);
+      final groups = _groupByDay(prs);
+      if (mounted) {
+        setState(() {
+          _groups = groups;
+          _loading = false;
+          if (groups.isNotEmpty) _expanded.add(groups.first.key);
+        });
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _error = e.toString();
+          _loading = false;
+        });
+      }
+    }
+  }
+
+  List<_GhDayGroup> _groupByDay(List<MergedPR> prs) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final Map<String, List<MergedPR>> byDay = {};
+    for (final pr in prs) {
+      final d = pr.mergedAt;
+      final key = d == null
+          ? 'unknown'
+          : '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+      byDay.putIfAbsent(key, () => []).add(pr);
+    }
+    final dated = byDay.entries
+        .where((e) => e.key != 'unknown')
+        .toList()
+      ..sort((a, b) => b.key.compareTo(a.key));
+    final groups = <_GhDayGroup>[];
+    for (final entry in dated.take(7)) {
+      final parts = entry.key.split('-');
+      final date = DateTime(
+        int.parse(parts[0]),
+        int.parse(parts[1]),
+        int.parse(parts[2]),
+      );
+      final diff = today.difference(date).inDays;
+      final label = diff == 0
+          ? 'Today'
+          : diff == 1
+          ? 'Yesterday'
+          : '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}';
+      groups.add(_GhDayGroup(key: entry.key, label: label, prs: entry.value));
+    }
+    return groups;
+  }
+
+  String _buildReport(List<MergedPR> prs, String label) {
+    final buf = StringBuffer();
+    buf.writeln('Report - $label');
+    buf.writeln();
+    buf.writeln('✅ Merged to dev (${prs.length}):');
+    for (final pr in prs) {
+      buf.writeln('• ${pr.title}');
+      buf.writeln('  ${pr.repoName}  ${pr.url}');
+    }
+    return buf.toString().trim();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    return AlertDialog(
+      title: Row(
+        children: [
+          const Expanded(child: Text('Stats — Last 7 days')),
+          if (!_loading)
+            IconButton(
+              tooltip: 'Refresh',
+              icon: const Icon(Icons.refresh, size: 20),
+              onPressed: _load,
+              visualDensity: VisualDensity.compact,
+            ),
+        ],
+      ),
+      content: SizedBox(
+        width: 640,
+        height: 500,
+        child: _loading
+            ? const Center(child: CircularProgressIndicator())
+            : _error != null
+            ? Center(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      _error!,
+                      style: TextStyle(color: t.colorScheme.error),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 12),
+                    FilledButton.icon(
+                      onPressed: _load,
+                      icon: const Icon(Icons.refresh),
+                      label: const Text('Retry'),
+                    ),
+                  ],
+                ),
+              )
+            : _groups.isEmpty
+            ? const Center(
+                child: Text(
+                  'No PRs merged in the last 7 days.',
+                  textAlign: TextAlign.center,
+                ),
+              )
+            : ListView.builder(
+                itemCount: _groups.length,
+                itemBuilder: (context, i) {
+                  final g = _groups[i];
+                  final isExpanded = _expanded.contains(g.key);
+                  final report = _buildReport(g.prs, g.label);
+                  return Card(
+                    margin: const EdgeInsets.symmetric(vertical: 4),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(12, 8, 8, 4),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              // Dòng 1: expand + label + chip
+                              InkWell(
+                                onTap: () => setState(() {
+                                  if (isExpanded) {
+                                    _expanded.remove(g.key);
+                                  } else {
+                                    _expanded.add(g.key);
+                                  }
+                                }),
+                                borderRadius: BorderRadius.circular(6),
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      isExpanded
+                                          ? Icons.expand_less
+                                          : Icons.expand_more,
+                                      size: 20,
+                                      color: t.colorScheme.onSurfaceVariant,
+                                    ),
+                                    const SizedBox(width: 6),
+                                    Text(
+                                      g.label,
+                                      style: t.textTheme.titleSmall,
+                                    ),
+                                    const SizedBox(width: 8),
+                                    _Chip(
+                                      text: '✅ ${g.prs.length} merged',
+                                      strong: true,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              // Dòng 2: buttons
+                              Row(
+                                children: [
+                                  TextButton.icon(
+                                    onPressed: () => showDialog(
+                                      context: context,
+                                      builder: (_) =>
+                                          _ReportDialog(text: report),
+                                    ),
+                                    icon: const Icon(
+                                      Icons.summarize_outlined,
+                                      size: 16,
+                                    ),
+                                    label: const Text('Báo cáo'),
+                                    style: TextButton.styleFrom(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                      ),
+                                      visualDensity: VisualDensity.compact,
+                                    ),
+                                  ),
+                                  IconButton(
+                                    tooltip: 'Copy báo cáo',
+                                    visualDensity: VisualDensity.compact,
+                                    icon: const Icon(Icons.copy, size: 18),
+                                    onPressed: () async {
+                                      await Clipboard.setData(
+                                        ClipboardData(text: report),
+                                      );
+                                      if (context.mounted) {
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(
+                                          SnackBar(
+                                            content: Text(
+                                              'Copied report for ${g.label}',
+                                            ),
+                                          ),
+                                        );
+                                      }
+                                    },
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                        if (isExpanded) ...[
+                          Divider(
+                            height: 1,
+                            color: t.colorScheme.outlineVariant,
+                          ),
+                          for (final pr in g.prs) _PrRow(pr: pr),
+                        ],
+                      ],
+                    ),
+                  );
+                },
+              ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Close'),
+        ),
+      ],
+    );
+  }
+}
+
+class _PrRow extends StatelessWidget {
+  const _PrRow({required this.pr});
+  final MergedPR pr;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(40, 6, 12, 6),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text('✅'),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(pr.title, style: t.textTheme.bodyMedium),
+                Text(
+                  '${pr.repoName}  ${pr.url.replaceFirst('https://github.com/', 'github.com/')}',
+                  style: t.textTheme.bodySmall?.copyWith(
+                    color: t.colorScheme.onSurfaceVariant,
+                  ),
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ─── Daily Report (GitHub-based) ─────────────────────────────────────────────
+
+class _DailyReportDialog extends StatefulWidget {
+  const _DailyReportDialog({required this.state});
+  final AppState state;
+
+  @override
+  State<_DailyReportDialog> createState() => _DailyReportDialogState();
+}
+
+class _DailyReportDialogState extends State<_DailyReportDialog> {
+  String? _text;
+  bool _loading = true;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final gh = GithubApi(widget.state.effectiveGithubToken);
+      var login = widget.state.githubLogin.trim();
+      if (login.isEmpty) {
+        login = await gh.login();
+        widget.state.githubLogin = login;
+      }
+      if (login.isEmpty) {
+        throw Exception('GitHub login not found.');
+      }
+      final now = DateTime.now();
+      final today = DateTime(now.year, now.month, now.day);
+      final prs = await gh.mergedPRsSince(login, today);
+      final dateStr =
+          '${now.day.toString().padLeft(2, '0')}/'
+          '${now.month.toString().padLeft(2, '0')}/${now.year}';
+      final buf = StringBuffer();
+      buf.writeln('Daily Report - $dateStr');
+      buf.writeln();
+      if (prs.isEmpty) {
+        buf.writeln('No PRs merged today.');
+      } else {
+        buf.writeln('✅ Merged to dev (${prs.length}):');
+        for (final pr in prs) {
+          buf.writeln('• ${pr.title}');
+          buf.writeln('  ${pr.repoName}  ${pr.url}');
+        }
+      }
+      if (mounted) {
+        setState(() {
+          _text = buf.toString().trim();
+          _loading = false;
+        });
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _error = e.toString();
+          _loading = false;
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context);
+    return AlertDialog(
+      title: Row(
+        children: [
+          const Expanded(child: Text('Daily Report')),
+          if (!_loading)
+            IconButton(
+              tooltip: 'Refresh',
+              icon: const Icon(Icons.refresh, size: 20),
+              onPressed: _load,
+              visualDensity: VisualDensity.compact,
+            ),
+        ],
+      ),
+      content: SizedBox(
+        width: 580,
+        child: _loading
+            ? const SizedBox(
+                height: 120,
+                child: Center(child: CircularProgressIndicator()),
+              )
+            : _error != null
+            ? Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    _error!,
+                    style: TextStyle(color: t.colorScheme.error),
+                  ),
+                  const SizedBox(height: 12),
+                  FilledButton.icon(
+                    onPressed: _load,
+                    icon: const Icon(Icons.refresh),
+                    label: const Text('Retry'),
+                  ),
+                ],
+              )
+            : SingleChildScrollView(
+                child: SelectableText(
+                  _text ?? '',
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    fontFamily: 'monospace',
+                    height: 1.6,
+                  ),
+                ),
+              ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Close'),
+        ),
+        if (_text != null)
+          FilledButton.icon(
+            onPressed: () async {
+              await Clipboard.setData(ClipboardData(text: _text!));
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Copied to clipboard!')),
+                );
+              }
+            },
+            icon: const Icon(Icons.copy, size: 18),
+            label: const Text('Copy'),
+          ),
+      ],
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+
+class _ReportDialog extends StatelessWidget {
+  const _ReportDialog({required this.text});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: const Text('Daily Report'),
+      content: SizedBox(
+        width: 580,
+        child: SingleChildScrollView(
+          child: SelectableText(
+            text,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              fontFamily: 'monospace',
+              height: 1.6,
+            ),
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Close'),
+        ),
+        FilledButton.icon(
+          onPressed: () async {
+            await Clipboard.setData(ClipboardData(text: text));
+            if (context.mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text('Copied to clipboard!')),
+              );
+            }
+          },
+          icon: const Icon(Icons.copy, size: 18),
+          label: const Text('Copy'),
+        ),
+      ],
+    );
+  }
 }
