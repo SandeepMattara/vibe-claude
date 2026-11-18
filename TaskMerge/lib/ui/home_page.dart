@@ -123,9 +123,9 @@ class _HomePageState extends State<HomePage> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Merge ${todo.length} nhánh?'),
+        title: Text('Tạo ${todo.length} task & PR?'),
         content: Text(
-          'Tạo ${todo.length} task và ${todo.length} pull request theo mặc định:\n'
+          'Tạo ${todo.length} task và ${todo.length} pull request theo mặc định (chưa merge vào dev):\n'
           '${_defaultsText()}',
         ),
         actions: [
@@ -135,7 +135,7 @@ class _HomePageState extends State<HomePage> {
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Merge'),
+            child: const Text('Tạo task & PR'),
           ),
         ],
       ),
@@ -298,8 +298,8 @@ class _HomePageState extends State<HomePage> {
                       : const Icon(Icons.merge_type),
                   label: Text(
                     selectedItems.isNotEmpty
-                        ? 'Merge ${selectedItems.length} đã chọn'
-                        : 'Merge all (${pending.length})',
+                        ? 'Tạo task & PR (${selectedItems.length} đã chọn)'
+                        : 'Tạo task & PR tất cả (${pending.length})',
                   ),
                 ),
         );
@@ -531,7 +531,7 @@ class _BranchCard extends StatelessWidget {
                             working
                                 ? 'Đang tạo…'
                                 : taskNumber == null
-                                ? 'Merge'
+                                ? 'Tạo task & PR'
                                 : 'Tạo PR tiếp',
                           ),
                         ),
