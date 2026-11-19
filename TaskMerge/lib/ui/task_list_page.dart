@@ -45,9 +45,7 @@ class _TaskListPageState extends State<TaskListPage>
         projects = await api.projects();
       }
       // Chỉ lấy task từ project "Blazeup - Mobile App"
-      final filtered = projects.where((p) =>
-          p.name.toLowerCase().contains('blazeup') &&
-          p.name.toLowerCase().contains('mobile')).toList();
+      final filtered = projects.where((p) => p.name == 'Blazeup - Mobile App').toList();
       final ids = (filtered.isNotEmpty ? filtered : projects).map((p) => p.id).toList();
       final tasks = await api.myTasks(ids);
       if (mounted) setState(() {
@@ -310,13 +308,30 @@ class _TaskCard extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(task.title, style: t.textTheme.bodyMedium),
-            if (task.projectName != null) ...[
+            if (task.assigneeName != null || task.projectName != null) ...[
               const SizedBox(height: 4),
-              Text(
-                task.projectName!,
-                style: t.textTheme.bodySmall?.copyWith(
-                  color: t.colorScheme.onSurfaceVariant,
-                ),
+              Row(
+                children: [
+                  if (task.assigneeName != null) ...[
+                    Icon(Icons.person_outline, size: 13, color: t.colorScheme.onSurfaceVariant),
+                    const SizedBox(width: 3),
+                    Text(
+                      task.assigneeName!,
+                      style: t.textTheme.bodySmall?.copyWith(
+                        color: t.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                  if (task.assigneeName != null && task.projectName != null)
+                    Text('  ·  ', style: t.textTheme.bodySmall?.copyWith(color: t.colorScheme.outlineVariant)),
+                  if (task.projectName != null)
+                    Text(
+                      task.projectName!,
+                      style: t.textTheme.bodySmall?.copyWith(
+                        color: t.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                ],
               ),
             ],
           ],

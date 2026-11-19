@@ -111,6 +111,7 @@ class TaskItem {
     this.projectId,
     this.projectName,
     this.priorityName,
+    this.assigneeName,
   });
   final String id;
   final String taskNumber;
@@ -122,6 +123,7 @@ class TaskItem {
   final String? projectId;
   final String? projectName;
   final String? priorityName;
+  final String? assigneeName;
 }
 
 /// Phiên BlazeUp: đăng nhập email/mật khẩu (giống app), lưu cả mật khẩu để
@@ -412,6 +414,8 @@ class BlazeupApi {
           final project = j['project'];
           final projectId = str(project is Map ? project['_id'] : null);
           final projectName = str(project is Map ? project['name'] : null);
+          final assignee = j['assignee'];
+          final assigneeName = str(assignee is Map ? assignee['legalName'] ?? assignee['name'] : null);
           out.add(TaskItem(
             id: id,
             taskNumber: taskNum ?? id,
@@ -423,6 +427,7 @@ class BlazeupApi {
             projectId: projectId,
             projectName: projectName,
             priorityName: priorityName,
+            assigneeName: assigneeName,
           ));
         }
         final total = json is Map ? (json['total'] as num?)?.toInt() ?? 0 : 0;
