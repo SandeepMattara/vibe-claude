@@ -330,7 +330,7 @@ class BlazeupApi {
       (h) => http.get(
         _uri('/project-api/project-settings', {
           'type': type,
-          'projectIds': projectId,
+          'projectIds[]': projectId,
         }),
         headers: h,
       ),
@@ -448,7 +448,7 @@ class BlazeupApi {
       (h) => http.patch(
         _uri('/project-api/task/$taskId'),
         headers: h,
-        body: jsonEncode({'status': statusId}),
+        body: jsonEncode({'status': {'_id': statusId}}),
       ),
     );
   }
