@@ -44,7 +44,11 @@ class _TaskListPageState extends State<TaskListPage>
       if (projects.isEmpty) {
         projects = await api.projects();
       }
-      final ids = projects.map((p) => p.id).toList();
+      // Chỉ lấy task từ project "Blazeup - Mobile App"
+      final filtered = projects.where((p) =>
+          p.name.toLowerCase().contains('blazeup') &&
+          p.name.toLowerCase().contains('mobile')).toList();
+      final ids = (filtered.isNotEmpty ? filtered : projects).map((p) => p.id).toList();
       final tasks = await api.myTasks(ids);
       if (mounted) setState(() {
         _tasks = tasks;
