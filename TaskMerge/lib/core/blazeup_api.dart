@@ -417,7 +417,13 @@ class BlazeupApi {
           final projectId = str(project is Map ? project['_id'] : null);
           final projectName = str(project is Map ? project['name'] : null);
           final assignee = j['assignee'];
-          final assigneeName = str(assignee is Map ? assignee['legalName'] ?? assignee['name'] : null);
+          final assignees = j['assignees'];
+          final firstAssignee = assignee is Map
+              ? assignee
+              : (assignees is List && assignees.isNotEmpty ? assignees.first : null);
+          final assigneeName = str(firstAssignee is Map
+              ? firstAssignee['legalName'] ?? firstAssignee['name']
+              : null);
           final createdAt = DateTime.tryParse(str(j['createdAt']) ?? '')?.toLocal();
           out.add(TaskItem(
             id: id,
