@@ -1,8 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../../core/widget_bridge/calendar_widget_bridge.dart';
 
 enum TaskType { event, todo }
 enum TaskPriority { none, low, medium, high }
@@ -18,6 +19,7 @@ class CalendarTask {
     this.priority = TaskPriority.none,
     this.color,
     required this.createdAt,
+    this.calendar = 'work',
   });
 
   final String id;
@@ -30,6 +32,9 @@ class CalendarTask {
   final int? color;
   final DateTime createdAt;
 
+  /// Lịch chứa việc này: 'work' | 'family' | 'catholic' | 'buddhist'.
+  final String calendar;
+
   Map<String, dynamic> toJson() => {
     'id': id,
     'date': date.toIso8601String(),
@@ -40,6 +45,7 @@ class CalendarTask {
     'priority': priority.index,
     'color': color,
     'createdAt': createdAt.toIso8601String(),
+    'calendar': calendar,
   };
 
   factory CalendarTask.fromJson(Map<String, dynamic> j) => CalendarTask(
@@ -52,6 +58,7 @@ class CalendarTask {
     priority: TaskPriority.values[j['priority'] as int? ?? 0],
     color: j['color'] as int?,
     createdAt: DateTime.parse(j['createdAt'] as String),
+    calendar: j['calendar'] as String? ?? 'work',
   );
 }
 
@@ -60,21 +67,24 @@ class TaskStore extends ChangeNotifier {
   static final instance = TaskStore._();
 
   static const _key = 'calendar.tasks';
-  static const _widgetChannel = MethodChannel('dem_ngay_tet/widgets');
   final _tasks = <CalendarTask>[];
   bool _loaded = false;
 
-  List<CalendarTask> tasksOn(DateTime d) {
-    final day = DateTime(d.year, d.month, d.day);
-    return _tasks.where((t) {
-      final td = DateTime(t.date.year, t.date.month, t.date.day);
-      return td == day;
-    }).toList()..sort((a, b) => a.createdAt.compareTo(b.createdAt));
+  /// Mọi việc của mọi lịch.
+  List<CalendarTask> get all => List.unmodifiable(_tasks);
+
+  List<CalendarTask> tasksIn(String calendar) => _tasks.where((t) => t.calendar == calendar).toList();
+
+  List<CalendarTask> tasksOn(DateTime d, {String calendar = 'work'}) {
+    return _tasks
+        .where((t) => t.calendar == calendar && t.date.year == d.year && t.date.month == d.month && t.date.day == d.day)
+        .toList()
+      ..sort((a, b) => a.createdAt.compareTo(b.createdAt));
   }
 
-  Set<int> taskDayKeys(int year, int month) {
+  Set<int> taskDayKeys(int year, int month, {String calendar = 'work'}) {
     return _tasks
-        .where((t) => t.date.year == year && t.date.month == month)
+        .where((t) => t.calendar == calendar && t.date.year == year && t.date.month == month)
         .map((t) => t.date.month * 100 + t.date.day)
         .toSet();
   }
@@ -99,6 +109,14 @@ class TaskStore extends ChangeNotifier {
     await _save();
   }
 
+  Future<void> update(CalendarTask task) async {
+    final i = _tasks.indexWhere((t) => t.id == task.id);
+    if (i < 0) return;
+    _tasks[i] = task;
+    notifyListeners();
+    await _save();
+  }
+
   Future<void> remove(String id) async {
     _tasks.removeWhere((t) => t.id == id);
     notifyListeners();
@@ -110,8 +128,6 @@ class TaskStore extends ChangeNotifier {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_key, jsonEncode(_tasks.map((t) => t.toJson()).toList()));
     } catch (_) {}
-    try {
-      await _widgetChannel.invokeMethod('refresh');
-    } catch (_) {}
+    CalendarWidgetBridge.sync().ignore();
   }
 }

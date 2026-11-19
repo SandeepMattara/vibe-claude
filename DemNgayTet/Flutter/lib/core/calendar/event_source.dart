@@ -1,5 +1,18 @@
 import 'package:flutter/material.dart';
 
+import '../widget_bridge/calendar_widget_bridge.dart';
+
+/// Báo các màn lịch tải lại khi dữ liệu người dùng nhập đổi (sự kiện, người thân, cài đặt).
+abstract final class CalendarData {
+  static final changed = ValueNotifier<int>(0);
+
+  /// Gọi sau khi thêm / sửa / xoá; đồng thời cập nhật widget màn hình chính.
+  static void notify() {
+    changed.value++;
+    CalendarWidgetBridge.sync().ignore();
+  }
+}
+
 class CalendarDayEvent {
   const CalendarDayEvent({
     required this.date,

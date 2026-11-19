@@ -32,20 +32,20 @@
                 android:textSize="11sp" android:maxLines="2" android:gravity="center_horizontal" android:includeFontPadding="false"/>
             <!-- Dòng 3: ‹ Lịch X › — căn giữa theo cột -->
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:layout_marginTop="1dp"
                 android:orientation="horizontal" android:gravity="center_horizontal"
                 android:baselineAligned="false">
                 <TextView android:id="@+id/cal_prev" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:text="‹" android:textSize="20sp" android:textStyle="bold"
-                    android:paddingLeft="0dp" android:paddingRight="8dp"
+                    android:paddingLeft="1dp" android:paddingRight="7dp"
                     android:paddingTop="0dp" android:paddingBottom="2dp" android:includeFontPadding="false"
                     android:layout_gravity="center_vertical"/>
                 <TextView android:id="@+id/cal_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:textStyle="bold" android:maxLines="1" android:includeFontPadding="false"
+                    android:textSize="12sp" android:textStyle="bold" android:maxLines="1" android:includeFontPadding="false"
                     android:layout_gravity="center_vertical"/>
                 <TextView android:id="@+id/cal_next" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:text="›" android:textSize="20sp" android:textStyle="bold"
-                    android:paddingLeft="8dp" android:paddingRight="0dp"
+                    android:paddingLeft="7dp" android:paddingRight="1dp"
                     android:paddingTop="0dp" android:paddingBottom="2dp" android:includeFontPadding="false"
                     android:layout_gravity="center_vertical"/>
             </LinearLayout>
@@ -94,7 +94,7 @@
             <LinearLayout android:id="@+id/cell0" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd0" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld0" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt0" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -103,7 +103,7 @@
             <LinearLayout android:id="@+id/cell1" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd1" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld1" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt1" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -112,7 +112,7 @@
             <LinearLayout android:id="@+id/cell2" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd2" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld2" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt2" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -121,7 +121,7 @@
             <LinearLayout android:id="@+id/cell3" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd3" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld3" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt3" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -130,7 +130,7 @@
             <LinearLayout android:id="@+id/cell4" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd4" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld4" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt4" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -139,7 +139,7 @@
             <LinearLayout android:id="@+id/cell5" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd5" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld5" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt5" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -148,7 +148,7 @@
             <LinearLayout android:id="@+id/cell6" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd6" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld6" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt6" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -160,7 +160,7 @@
             <LinearLayout android:id="@+id/cell7" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd7" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld7" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt7" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -169,7 +169,7 @@
             <LinearLayout android:id="@+id/cell8" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd8" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld8" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt8" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -178,7 +178,7 @@
             <LinearLayout android:id="@+id/cell9" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd9" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld9" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt9" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -187,7 +187,7 @@
             <LinearLayout android:id="@+id/cell10" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd10" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld10" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt10" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -196,7 +196,7 @@
             <LinearLayout android:id="@+id/cell11" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd11" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld11" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt11" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -205,7 +205,7 @@
             <LinearLayout android:id="@+id/cell12" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd12" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld12" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt12" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -214,7 +214,7 @@
             <LinearLayout android:id="@+id/cell13" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd13" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld13" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt13" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -226,7 +226,7 @@
             <LinearLayout android:id="@+id/cell14" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd14" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld14" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt14" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -235,7 +235,7 @@
             <LinearLayout android:id="@+id/cell15" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd15" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld15" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt15" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -244,7 +244,7 @@
             <LinearLayout android:id="@+id/cell16" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd16" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld16" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt16" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -253,7 +253,7 @@
             <LinearLayout android:id="@+id/cell17" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd17" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld17" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt17" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -262,7 +262,7 @@
             <LinearLayout android:id="@+id/cell18" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd18" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld18" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt18" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -271,7 +271,7 @@
             <LinearLayout android:id="@+id/cell19" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd19" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld19" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt19" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -280,7 +280,7 @@
             <LinearLayout android:id="@+id/cell20" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd20" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld20" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt20" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -292,7 +292,7 @@
             <LinearLayout android:id="@+id/cell21" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd21" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld21" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt21" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -301,7 +301,7 @@
             <LinearLayout android:id="@+id/cell22" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd22" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld22" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt22" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -310,7 +310,7 @@
             <LinearLayout android:id="@+id/cell23" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd23" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld23" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt23" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -319,7 +319,7 @@
             <LinearLayout android:id="@+id/cell24" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd24" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld24" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt24" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -328,7 +328,7 @@
             <LinearLayout android:id="@+id/cell25" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd25" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld25" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt25" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -337,7 +337,7 @@
             <LinearLayout android:id="@+id/cell26" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd26" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld26" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt26" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -346,7 +346,7 @@
             <LinearLayout android:id="@+id/cell27" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd27" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld27" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt27" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -358,7 +358,7 @@
             <LinearLayout android:id="@+id/cell28" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd28" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld28" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt28" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -367,7 +367,7 @@
             <LinearLayout android:id="@+id/cell29" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd29" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld29" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt29" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -376,7 +376,7 @@
             <LinearLayout android:id="@+id/cell30" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd30" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld30" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt30" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -385,7 +385,7 @@
             <LinearLayout android:id="@+id/cell31" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd31" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld31" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt31" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -394,7 +394,7 @@
             <LinearLayout android:id="@+id/cell32" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd32" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld32" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt32" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -403,7 +403,7 @@
             <LinearLayout android:id="@+id/cell33" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd33" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld33" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt33" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -412,7 +412,7 @@
             <LinearLayout android:id="@+id/cell34" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd34" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld34" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt34" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -424,7 +424,7 @@
             <LinearLayout android:id="@+id/cell35" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd35" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld35" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt35" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -433,7 +433,7 @@
             <LinearLayout android:id="@+id/cell36" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd36" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld36" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt36" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -442,7 +442,7 @@
             <LinearLayout android:id="@+id/cell37" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd37" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld37" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt37" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -451,7 +451,7 @@
             <LinearLayout android:id="@+id/cell38" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd38" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld38" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt38" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -460,7 +460,7 @@
             <LinearLayout android:id="@+id/cell39" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd39" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld39" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt39" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -469,7 +469,7 @@
             <LinearLayout android:id="@+id/cell40" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd40" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld40" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt40" android:layout_width="wrap_content" android:layout_height="wrap_content"
@@ -478,7 +478,7 @@
             <LinearLayout android:id="@+id/cell41" android:layout_width="0dp" android:layout_height="match_parent"
                 android:layout_weight="1" android:orientation="vertical" android:gravity="center">
                 <TextView android:id="@+id/sd41" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:textSize="13sp" android:includeFontPadding="false"/>
+                    android:textSize="12sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/ld41" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:textSize="8.5sp" android:includeFontPadding="false"/>
                 <TextView android:id="@+id/dt41" android:layout_width="wrap_content" android:layout_height="wrap_content"

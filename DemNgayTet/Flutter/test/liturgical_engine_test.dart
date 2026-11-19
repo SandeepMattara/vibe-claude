@@ -23,13 +23,11 @@ void main() {
       2035: (3, 25),
     };
 
-    final engine = LiturgicalEngine.instance;
-
     for (final entry in known.entries) {
       final year = entry.key;
       final (month, day) = entry.value;
       test('Easter $year = $day/$month', () {
-        final d = engine.easterFor(year);
+        final d = LiturgicalEngine.easterFor(year);
         expect(d.month, month, reason: 'month mismatch for year $year');
         expect(d.day, day, reason: 'day mismatch for year $year');
       });
@@ -37,11 +35,9 @@ void main() {
   });
 
   group('LiturgicalEngine.sundayCycleForYear', () {
-    final engine = LiturgicalEngine.instance;
-
-    test('2024-2025 → Cycle C', () => expect(engine.sundayCycleForYear(2024), 'C'));
-    test('2025-2026 → Cycle A', () => expect(engine.sundayCycleForYear(2025), 'A'));
-    test('2026-2027 → Cycle B', () => expect(engine.sundayCycleForYear(2026), 'B'));
+    test('2024-2025 → Cycle C', () => expect(LiturgicalEngine.sundayCycleForYear(2024), 'C'));
+    test('2025-2026 → Cycle A', () => expect(LiturgicalEngine.sundayCycleForYear(2025), 'A'));
+    test('2026-2027 → Cycle B', () => expect(LiturgicalEngine.sundayCycleForYear(2026), 'B'));
   });
 
   group('LiturgicalEngine.dayInfo', () {

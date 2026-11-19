@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../data/catholic_calendar_data.dart';
+
 enum LiturgicalSeason { advent, christmas, lent, easter, ordinary }
 
 enum LiturgicalColor { purple, white, red, rose, green }
@@ -15,6 +17,7 @@ class LiturgicalDay {
     this.name,
     this.sundayCycle,
     this.ferialCycle,
+    this.text,
   });
 
   final DateTime date;
@@ -24,6 +27,9 @@ class LiturgicalDay {
   final String? name;
   final String? sundayCycle; // 'A', 'B', 'C' — only for Sundays
   final String? ferialCycle; // 'I', 'II' — weekdays
+
+  /// Nội dung đầy đủ theo lịch netdepconggiao (null khi tính bằng công thức).
+  final String? text;
 }
 
 extension LiturgicalColorExt on LiturgicalColor {
@@ -93,10 +99,11 @@ class LiturgicalEngine {
         : nextSunday;
   }
 
-  /// Sunday cycle: A when liturgical year starts in a year where year % 3 == 1.
+  /// Sunday cycle of the liturgical year starting at Advent of [liturgicalStartYear]:
+  /// A when the following civil year % 3 == 1 (2025-2026 → A).
   static String sundayCycleForYear(int liturgicalStartYear) {
-    final r = liturgicalStartYear % 3;
-    return ['C', 'A', 'B'][r]; // 0→C, 1→A, 2→B
+    final r = (liturgicalStartYear + 1) % 3;
+    return ['C', 'A', 'B'][r];
   }
 
   static String ferialCycleForYear(int liturgicalStartYear) =>
@@ -119,9 +126,7 @@ class LiturgicalEngine {
     final sacredHeart = easter.add(const Duration(days: 68));
 
     final advent = _firstSundayOfAdvent(year);
-    final advent2 = advent.add(const Duration(days: 7));
     final advent3 = advent.add(const Duration(days: 14)); // Gaudete Sunday (rose)
-    final advent4 = advent.add(const Duration(days: 21));
 
     final christTheKing = advent.subtract(const Duration(days: 7));
 
@@ -248,18 +253,82 @@ class LiturgicalEngine {
   static String _key(DateTime d) =>
       '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
 
+  /// Ngày phụng vụ: ưu tiên lịch netdepconggiao (nạp bằng
+  /// [CatholicCalendarData.ensureLoaded]); năm chưa có dữ liệu thì tính bằng công thức.
   LiturgicalDay? dayInfo(DateTime d) {
-    final year = d.year;
-    _cache[year] ??= _buildYear(year);
-    return _cache[year]![_key(d)];
+    final computed = _computed(d);
+    final web = CatholicCalendarData.day(d);
+    if (web == null || computed == null) return computed;
+    return _fromWeb(web, computed);
   }
 
   List<LiturgicalDay> feastDaysInMonth(int year, int month) {
+    if (CatholicCalendarData.hasYear(year)) {
+      return [
+        for (final w in CatholicCalendarData.daysInMonth(year, month))
+          if (w.notable) _fromWeb(w, _computed(w.date)!),
+      ];
+    }
     _cache[year] ??= _buildYear(year);
     return _cache[year]!.values
         .where((d) => d.date.month == month && (d.name != null || d.rank == FeastRank.solemnity))
         .toList()
       ..sort((a, b) => a.date.compareTo(b.date));
+  }
+
+  LiturgicalDay? _computed(DateTime d) {
+    _cache[d.year] ??= _buildYear(d.year);
+    return _cache[d.year]![_key(d)];
+  }
+
+  static LiturgicalDay _fromWeb(LichDay w, LiturgicalDay base) {
+    final rank = switch (w.rank) {
+      LeRank.trong => FeastRank.solemnity,
+      LeRank.kinh => FeastRank.feast,
+      LeRank.nho => FeastRank.memorial,
+      LeRank.thuong => w.notable && !w.uppercase ? FeastRank.optionalMemorial : FeastRank.feria,
+    };
+    final season = seasonFromText(w.text) ?? base.season;
+    return LiturgicalDay(
+      date: base.date,
+      season: season,
+      color: colorFromText(w.text, rank, season) ?? base.color,
+      rank: rank,
+      name: w.notable ? w.title : null,
+      sundayCycle: base.sundayCycle,
+      ferialCycle: base.ferialCycle,
+      text: w.text,
+    );
+  }
+
+  static LiturgicalSeason? seasonFromText(String text) {
+    final t = text.toLowerCase();
+    if (t.contains('mùa vọng')) return LiturgicalSeason.advent;
+    if (t.contains('mùa chay') || t.contains('tuần thánh') || t.contains('lễ tro')) return LiturgicalSeason.lent;
+    if (t.contains('phục sinh')) return LiturgicalSeason.easter;
+    if (t.contains('giáng sinh')) return LiturgicalSeason.christmas;
+    if (t.contains('thường niên')) return LiturgicalSeason.ordinary;
+    return null;
+  }
+
+  /// Màu áo lễ suy từ tên lễ (web không ghi màu).
+  static LiturgicalColor? colorFromText(String text, FeastRank rank, LiturgicalSeason season) {
+    final t = text.toLowerCase();
+    if (t.contains('gaudete') || t.contains('laetare') ||
+        t.contains('chúa nhật iii mùa vọng') || t.contains('chúa nhật iv mùa chay')) {
+      return LiturgicalColor.rose;
+    }
+    if (t.contains('lễ lá') || t.contains('thứ sáu tuần thánh') || t.contains('hiện xuống') ||
+        t.contains('tử đạo') || t.contains('tông đồ') || t.contains('tử vì đạo')) {
+      return LiturgicalColor.red;
+    }
+    if (t.contains('đã qua đời') || t.contains('lễ tro')) return LiturgicalColor.purple;
+    if (rank != FeastRank.feria) return LiturgicalColor.white;
+    return switch (season) {
+      LiturgicalSeason.advent || LiturgicalSeason.lent => LiturgicalColor.purple,
+      LiturgicalSeason.christmas || LiturgicalSeason.easter => LiturgicalColor.white,
+      LiturgicalSeason.ordinary => LiturgicalColor.green,
+    };
   }
 
   bool isFastDay(DateTime d) {

@@ -44,17 +44,6 @@ struct WPalette {
         return all[key]!
     }
 
-    /// Trả palette với màu nhấn đổi theo loại lịch (non-work).
-    static func current(_ scheme: ColorScheme, type: CalendarType) -> WPalette {
-        var p = current(scheme)
-        if type != .work {
-            let acc = Color(hex: type.accentHex)
-            p = WPalette(bg: p.bg, surface: p.surface, ink: p.ink, inkSoft: p.inkSoft,
-                         accent: acc, onAccent: p.onAccent, isDark: p.isDark)
-        }
-        return p
-    }
-
     /// Viền ô đếm ngược: màu nhấn pha trắng (như Android).
     var accentSoft: Color { accent.opacity(0.55) }
 }
@@ -67,16 +56,8 @@ extension Color {
 
 // MARK: - Loại lịch
 
-enum CalendarType: String, AppEnum {
+enum CalendarType: Int, CaseIterable {
     case work, family, catholic, buddhist
-
-    static var typeDisplayRepresentation: TypeDisplayRepresentation { "Loại lịch" }
-    static var caseDisplayRepresentations: [CalendarType: DisplayRepresentation] = [
-        .work:     "Công việc",
-        .family:   "Gia đình",
-        .catholic: "Công Giáo",
-        .buddhist: "Phật giáo",
-    ]
 
     var nameVi: String {
         switch self {
@@ -87,12 +68,13 @@ enum CalendarType: String, AppEnum {
         }
     }
 
-    var accentHex: UInt32 {
+    /// Màu riêng của từng lịch, khớp CAL_ACCENT_* trong TetWidgets.kt.
+    func accent(dark: Bool) -> Color {
         switch self {
-        case .work:     return 0x1565C0
-        case .family:   return 0xE65100
-        case .catholic: return 0xFF6D00
-        case .buddhist: return 0xF57F17
+        case .work:     return Color(hex: dark ? 0x42A5F5 : 0x1565C0)
+        case .family:   return Color(hex: dark ? 0xFF8A65 : 0xE65100)
+        case .catholic: return Color(hex: dark ? 0xFF6D00 : 0x7B1FA2)
+        case .buddhist: return Color(hex: dark ? 0xFFCA28 : 0xF57F17)
         }
     }
 
@@ -104,14 +86,34 @@ enum CalendarType: String, AppEnum {
         case .buddhist: return "calendar.buddhist_events"
         }
     }
+
+    /// Loại lịch đang xem trên widget (chung cho widget nhỏ và lớn, như Android).
+    static var current: CalendarType {
+        get { CalendarType(rawValue: Shared.local.integer(forKey: "widget.cal_type")) ?? .work }
+        set { Shared.local.set(newValue.rawValue, forKey: "widget.cal_type") }
+    }
+
+    static func shift(_ delta: Int) {
+        let n = allCases.count
+        current = CalendarType(rawValue: ((current.rawValue + delta) % n + n) % n) ?? .work
+    }
 }
 
-struct CalendarTypeIntent: WidgetConfigurationIntent {
-    static var title: LocalizedStringResource = "Loại lịch"
-    static var description = IntentDescription("Chọn lịch muốn hiển thị trên widget.")
+struct SwitchCalendarIntent: AppIntent {
+    static var title: LocalizedStringResource = "Đổi loại lịch"
+    @Parameter(title: "Bước") var delta: Int
+    init() {}
+    init(delta: Int) { self.delta = delta }
+    func perform() async throws -> some IntentResult {
+        CalendarType.shift(delta)
+        return .result()
+    }
+}
 
-    @Parameter(title: "Loại lịch", default: .work)
-    var calendarType: CalendarType
+struct CalendarButton<Content: View>: View {
+    let delta: Int
+    @ViewBuilder let content: () -> Content
+    var body: some View { Button(intent: SwitchCalendarIntent(delta: delta), label: content).buttonStyle(.plain) }
 }
 
 // MARK: - Ngày
@@ -189,7 +191,8 @@ enum WidgetEvents {
         guard let raw = Shared.string("calendar.tasks"), let data = raw.data(using: .utf8),
               let arr = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] else { return [:] }
         var out: [Int: [String]] = [:]
-        for o in arr {
+        // Công việc của lịch khác đã được app gộp vào mảng sự kiện của lịch đó.
+        for o in arr where ((o["calendar"] as? String) ?? "work") == "work" {
             let parts = ((o["date"] as? String) ?? "").split(separator: "T").first?.split(separator: "-") ?? []
             guard parts.count == 3, let y = Int(parts[0]), let m = Int(parts[1]), let d = Int(parts[2]) else { continue }
             let title = ((o["title"] as? String) ?? "").trimmingCharacters(in: .whitespacesAndNewlines)
@@ -201,29 +204,19 @@ enum WidgetEvents {
 
 // MARK: - Sự kiện lịch gia đình / công giáo / phật giáo
 
-struct CalendarEvent {
-    let day: Int
-    let title: String
-    let color: UInt32
-}
-
 enum CalendarEvents {
-    // JSON từ Flutter: array of {day: "YYYYMMDD", title: "...", color: "0xFFxxxxxx"}
-    static func load(for type: CalendarType) -> [CalendarEvent] {
-        guard let key = type.eventsKey,
-              let raw = Shared.string(key),
-              let data = raw.data(using: .utf8),
-              let arr = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]]
-        else { return [] }
-        return arr.compactMap { o in
-            guard let dayStr = o["day"] as? String, let day = Int(dayStr),
-                  let title = o["title"] as? String else { return nil }
-            let colorStr = (o["color"] as? String ?? "0xFFE65100")
-                .replacingOccurrences(of: "0xFF", with: "")
-                .replacingOccurrences(of: "0xff", with: "")
-            let color = UInt32(colorStr, radix: 16) ?? 0xE65100
-            return CalendarEvent(day: day, title: title, color: color)
+    /// JSON app ghi ra: mảng {day: "yyyymmdd", title, color} → yyyymmdd → tiêu đề (bỏ trùng).
+    static func load(for type: CalendarType) -> [Int: [String]] {
+        guard let key = type.eventsKey, let raw = Shared.string(key), let data = raw.data(using: .utf8),
+              let arr = try? JSONSerialization.jsonObject(with: data) as? [[String: Any]] else { return [:] }
+        var out: [Int: [String]] = [:]
+        for o in arr {
+            guard let day = Int((o["day"] as? String) ?? ""),
+                  let title = (o["title"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines), !title.isEmpty
+            else { continue }
+            if !(out[day]?.contains(title) ?? false) { out[day, default: []].append(title) }
         }
+        return out
     }
 }
 
@@ -384,30 +377,44 @@ struct TetEntry: TimelineEntry {
     var events: [DevEvent] = []
     var tasks: [Int: [String]] = [:]
     var calendarType: CalendarType = .work
-    var calendarEvents: [CalendarEvent] = []
+    /// Sự kiện của lịch Gia đình / Công Giáo / Phật giáo (rỗng với lịch Công việc).
+    var calendarEvents: [Int: [String]] = [:]
+
+    /// Ngày có chấm trên lưới.
+    var markedDays: Set<Int> {
+        calendarType == .work ? Set(tasks.keys).union(events.flatMap(\.days)) : Set(calendarEvents.keys)
+    }
+
+    /// Tiêu đề trong một ngày theo loại lịch đang chọn.
+    func titles(on key: Int) -> [String] {
+        if calendarType != .work { return calendarEvents[key] ?? [] }
+        var out: [String] = []
+        for t in events.filter({ $0.days.contains(key) }).map(\.title) + (tasks[key] ?? []) where !out.contains(t) {
+            out.append(t)
+        }
+        return out
+    }
 }
 
-struct TetProvider: AppIntentTimelineProvider {
-    typealias Intent = CalendarTypeIntent
-
+struct TetProvider: TimelineProvider {
     func placeholder(in context: Context) -> TetEntry { TetEntry(date: Date()) }
 
-    func snapshot(for configuration: CalendarTypeIntent, in context: Context) async -> TetEntry {
-        entry(WidgetWeather.cached(), type: configuration.calendarType)
+    func getSnapshot(in context: Context, completion: @escaping (TetEntry) -> Void) {
+        completion(entry(WidgetWeather.cached()))
     }
 
-    func timeline(for configuration: CalendarTypeIntent, in context: Context) async -> Timeline<TetEntry> {
-        let w = await withCheckedContinuation { cont in
-            WidgetWeather.refresh { cont.resume(returning: $0) }
+    func getTimeline(in context: Context, completion: @escaping (Timeline<TetEntry>) -> Void) {
+        WidgetWeather.refresh { w in
+            let midnight = VnDay.calendar.startOfDay(for: Date().addingTimeInterval(86400)).addingTimeInterval(5)
+            let next = min(midnight, Date().addingTimeInterval(3600))
+            completion(Timeline(entries: [entry(w)], policy: .after(next)))
         }
-        let midnight = VnDay.calendar.startOfDay(for: Date().addingTimeInterval(86400)).addingTimeInterval(5)
-        let next = min(midnight, Date().addingTimeInterval(3600))
-        return Timeline(entries: [entry(w, type: configuration.calendarType)], policy: .after(next))
     }
 
-    private func entry(_ w: WidgetWeather.Data, type: CalendarType = .work) -> TetEntry {
+    private func entry(_ w: WidgetWeather.Data) -> TetEntry {
         let now = Date()
         let t = VnDay(now)
+        let type = CalendarType.current
         let m0 = t.year * 12 + (t.month - 1) + LargeState.offset
         let first = LunarCalc.jd(1, m0 % 12 + 1, m0 / 12)
         let gridStart = first - (first + 1) % 7
@@ -415,11 +422,10 @@ struct TetProvider: AppIntentTimelineProvider {
         let s = LunarCalc.fromJd(lo)
         let from = VnDay.calendar.date(from: DateComponents(year: s.year, month: s.month, day: s.day))!
         let to = from.addingTimeInterval(Double(hi - lo) * 86400)
-        var e = TetEntry(date: now, weather: w,
-                         events: WidgetEvents.load(from: from, to: to),
-                         tasks: WidgetEvents.tasks(),
-                         calendarType: type,
-                         calendarEvents: CalendarEvents.load(for: type))
-        return e
+        return TetEntry(date: now, weather: w,
+                        events: type == .work ? WidgetEvents.load(from: from, to: to) : [],
+                        tasks: type == .work ? WidgetEvents.tasks() : [:],
+                        calendarType: type,
+                        calendarEvents: CalendarEvents.load(for: type))
     }
 }

@@ -7,23 +7,23 @@ import '../../core/theme/app_text.dart';
 import 'add_event_screen.dart';
 import 'add_person_screen.dart';
 import 'models/family_models.dart';
+import '../../core/calendar/event_source.dart';
 import '../../core/calendar/source_calendar_view.dart';
 import '../../core/calendar/sources/family_source.dart';
 
-class FamilyScreen extends StatefulWidget {
-  const FamilyScreen({super.key});
+/// Nội dung lịch Gia đình trong tab Lịch âm: lịch tháng + danh sách người thân.
+class FamilyCalendarBody extends StatefulWidget {
+  const FamilyCalendarBody({super.key, required this.accentColor, this.onSelectedChanged});
+
+  final Color accentColor;
+  final ValueChanged<DateTime>? onSelectedChanged;
 
   @override
-  State<FamilyScreen> createState() => _FamilyScreenState();
+  State<FamilyCalendarBody> createState() => _FamilyCalendarBodyState();
 }
 
-class _FamilyScreenState extends State<FamilyScreen> with SingleTickerProviderStateMixin {
-  late TabController _tab;
-  @override
-  void initState() {
-    super.initState();
-    _tab = TabController(length: 2, vsync: this);
-  }
+class _FamilyCalendarBodyState extends State<FamilyCalendarBody> with SingleTickerProviderStateMixin {
+  late final TabController _tab = TabController(length: 2, vsync: this);
 
   @override
   void dispose() {
@@ -33,71 +33,47 @@ class _FamilyScreenState extends State<FamilyScreen> with SingleTickerProviderSt
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Lịch Gia Đình'),
-        bottom: TabBar(
+    return Column(
+      children: [
+        TabBar(
           controller: _tab,
-          tabs: const [
-            Tab(text: 'Lịch'),
-            Tab(text: 'Người thân'),
-          ],
+          labelColor: widget.accentColor,
+          indicatorColor: widget.accentColor,
+          tabs: const [Tab(text: 'Lịch'), Tab(text: 'Người thân')],
         ),
-      ),
-      body: TabBarView(
-        controller: _tab,
-        children: [
-          const _CalendarTab(),
-          const _PersonsTab(),
-        ],
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _addSheet,
-        child: const Icon(Icons.add),
-      ),
-    );
-  }
-
-  Future<void> _addSheet() async {
-    final choice = await showModalBottomSheet<String>(
-      context: context,
-      builder: (ctx) => SafeArea(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            ListTile(
-              leading: const Icon(Icons.event),
-              title: const Text(S.addFamilyEvent),
-              onTap: () => Navigator.pop(ctx, 'event'),
-            ),
-            ListTile(
-              leading: const Icon(Icons.person_add_outlined),
-              title: const Text(S.addPerson),
-              onTap: () => Navigator.pop(ctx, 'person'),
-            ),
-          ],
+        Expanded(
+          child: TabBarView(
+            controller: _tab,
+            children: [
+              SourceCalendarView(
+                source: const FamilySource(),
+                accentColor: widget.accentColor,
+                onSelectedChanged: widget.onSelectedChanged,
+              ),
+              const _PersonsTab(),
+            ],
+          ),
         ),
-      ),
+      ],
     );
-    if (choice == null || !mounted) return;
-    if (choice == 'event') {
-      await Navigator.push(context, MaterialPageRoute(builder: (_) => const AddEventScreen()));
-    } else {
-      await Navigator.push(context, MaterialPageRoute(builder: (_) => const AddPersonScreen()));
-    }
-    setState(() {});
   }
 }
 
-// ── Calendar tab ──────────────────────────────────────────────────────────────
+/// Mở form thêm sự kiện gia đình; lưu xong báo các màn lịch + widget cập nhật.
+Future<void> openAddFamilyEvent(BuildContext context, {DateTime? date}) async {
+  final saved = await Navigator.push<bool>(
+    context,
+    MaterialPageRoute(builder: (_) => AddEventScreen(initialDate: date)),
+  );
+  if (saved == true) CalendarData.notify();
+}
 
-class _CalendarTab extends StatelessWidget {
-  const _CalendarTab();
-
-  @override
-  Widget build(BuildContext context) {
-    return SourceCalendarView(source: const FamilySource());
-  }
+Future<void> openAddPerson(BuildContext context, {Person? person}) async {
+  final saved = await Navigator.push<bool>(
+    context,
+    MaterialPageRoute(builder: (_) => AddPersonScreen(person: person)),
+  );
+  if (saved == true) CalendarData.notify();
 }
 
 // ── Persons tab ───────────────────────────────────────────────────────────────
@@ -115,7 +91,14 @@ class _PersonsTabState extends State<_PersonsTab> {
   @override
   void initState() {
     super.initState();
+    CalendarData.changed.addListener(_load);
     _load();
+  }
+
+  @override
+  void dispose() {
+    CalendarData.changed.removeListener(_load);
+    super.dispose();
   }
 
   Future<void> _load() async {
@@ -137,10 +120,7 @@ class _PersonsTabState extends State<_PersonsTab> {
             FilledButton.icon(
               icon: const Icon(Icons.person_add_outlined),
               label: const Text(S.addPerson),
-              onPressed: () async {
-                await Navigator.push(context, MaterialPageRoute(builder: (_) => const AddPersonScreen()));
-                _load();
-              },
+              onPressed: () => openAddPerson(context),
             ),
           ],
         ),
@@ -150,17 +130,17 @@ class _PersonsTabState extends State<_PersonsTab> {
       onRefresh: _load,
       child: ListView.builder(
         itemCount: _persons.length,
-        itemBuilder: (_, i) => _PersonTile(person: _persons[i], onChanged: _load),
+        padding: const EdgeInsets.only(bottom: 96),
+        itemBuilder: (_, i) => _PersonTile(person: _persons[i]),
       ),
     );
   }
 }
 
 class _PersonTile extends StatelessWidget {
-  const _PersonTile({required this.person, required this.onChanged});
+  const _PersonTile({required this.person});
 
   final Person person;
-  final VoidCallback onChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -177,10 +157,7 @@ class _PersonTile extends StatelessWidget {
         children: [
           IconButton(
             icon: const Icon(Icons.edit_outlined, size: 20),
-            onPressed: () async {
-              await Navigator.push(context, MaterialPageRoute(builder: (_) => AddPersonScreen(person: p)));
-              onChanged();
-            },
+            onPressed: () => openAddPerson(context, person: p),
           ),
           IconButton(
             icon: Icon(Icons.delete_outline, size: 20, color: AppColors.bad),
@@ -198,7 +175,7 @@ class _PersonTile extends StatelessWidget {
               );
               if (ok == true) {
                 await AppDatabase.instance.deletePerson(p.id);
-                onChanged();
+                CalendarData.notify();
               }
             },
           ),

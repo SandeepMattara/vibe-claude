@@ -85,63 +85,32 @@ object TetWidgets {
         return if (isDark) CAL_ACCENT_DARK[t] else CAL_ACCENT_LIGHT[t]
     }
 
-    /** Parse flutter.calendar.*_events JSON → Set<yyyymmdd int> for given month. */
-    private fun calEventDaysInMonth(ctx: Context, type: Int, year: Int, month: Int): Set<Int> {
-        if (type == 0) return emptySet() // work: use device calendar
+    /** Sự kiện của lịch Gia đình / Công Giáo / Phật giáo do app ghi ra: yyyymmdd → tiêu đề. */
+    private fun calEvents(ctx: Context, type: Int): Map<Int, List<String>> {
         val key = when (type) {
             1 -> "flutter.calendar.family_events"
             2 -> "flutter.calendar.catholic_events"
             3 -> "flutter.calendar.buddhist_events"
-            else -> return emptySet()
+            else -> return emptyMap()
         }
         return try {
             val prefs = ctx.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
-            val json = prefs.getString(key, null) ?: return emptySet()
-            val arr = org.json.JSONArray(json)
-            val out = mutableSetOf<Int>()
+            val arr = org.json.JSONArray(prefs.getString(key, null) ?: return emptyMap())
+            val out = mutableMapOf<Int, MutableList<String>>()
             for (i in 0 until arr.length()) {
-                val dayStr = arr.getJSONObject(i).optString("day", "")
-                if (dayStr.length == 8) {
-                    val y = dayStr.substring(0, 4).toIntOrNull() ?: continue
-                    val m = dayStr.substring(4, 6).toIntOrNull() ?: continue
-                    val d = dayStr.substring(6, 8).toIntOrNull() ?: continue
-                    if (y == year && m == month) out.add(dayKey(y, m, d))
-                }
+                val o = arr.getJSONObject(i)
+                val k = o.optString("day", "").toIntOrNull() ?: continue
+                val title = o.optString("title", "").trim()
+                if (title.isNotEmpty()) out.getOrPut(k) { mutableListOf() }.apply { if (title !in this) add(title) }
             }
             out
         } catch (_: Exception) {
-            emptySet()
+            emptyMap()
         }
     }
 
-    /** Same as calEventDaysInMonth but for a 42-cell grid range (may span 3 months). */
-    private fun calEventDaysInRange(ctx: Context, type: Int, startJd: Int, count: Int): Set<Int> {
-        if (type == 0) return emptySet()
-        val key = when (type) {
-            1 -> "flutter.calendar.family_events"
-            2 -> "flutter.calendar.catholic_events"
-            3 -> "flutter.calendar.buddhist_events"
-            else -> return emptySet()
-        }
-        return try {
-            val prefs = ctx.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
-            val json = prefs.getString(key, null) ?: return emptySet()
-            val arr = org.json.JSONArray(json)
-            val out = mutableSetOf<Int>()
-            for (i in 0 until arr.length()) {
-                val dayStr = arr.getJSONObject(i).optString("day", "")
-                if (dayStr.length == 8) {
-                    val y = dayStr.substring(0, 4).toIntOrNull() ?: continue
-                    val m = dayStr.substring(4, 6).toIntOrNull() ?: continue
-                    val d = dayStr.substring(6, 8).toIntOrNull() ?: continue
-                    out.add(dayKey(y, m, d))
-                }
-            }
-            out
-        } catch (_: Exception) {
-            emptySet()
-        }
-    }
+    /** Công việc thuộc lịch Công việc (bản cũ không có trường `calendar`). */
+    private fun isWorkTask(o: JSONObject) = o.optString("calendar", "work").ifEmpty { "work" } == "work"
 
     fun palette(ctx: Context): WidgetPalette {
         val prefs = ctx.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
@@ -277,6 +246,7 @@ object TetWidgets {
             val out = mutableMapOf<Int, MutableList<String>>()
             for (i in 0 until arr.length()) {
                 val o = arr.getJSONObject(i)
+                if (!isWorkTask(o)) continue
                 val parts = o.optString("date", "").split("T")[0].split("-")
                 if (parts.size != 3) continue
                 val y = parts[0].toIntOrNull() ?: continue
@@ -344,6 +314,7 @@ object TetWidgets {
             val titles = mutableListOf<String>()
             for (i in 0 until arr.length()) {
                 val obj = arr.getJSONObject(i)
+                if (!isWorkTask(obj)) continue
                 val dateStr = obj.optString("date", "")
                 // date format: "2026-11-11T00:00:00.000" or "2026-11-11"
                 val parts = dateStr.split("T")[0].split("-")
@@ -495,8 +466,10 @@ object TetWidgets {
             setOnClickPendingIntent(R.id.cal_label, smallAction(ctx, ACTION_CAL_NEXT, 12))
         }
 
-        // Sự kiện hôm nay từ lịch trên máy (theo lịch đã chọn trong app)
-        val eventText = todayEventText(ctx, d, m, y)
+        // Sự kiện hôm nay của loại lịch đang chọn (Công việc: lịch trên máy + việc cần làm).
+        val eventText = if (calT == 0) todayEventText(ctx, d, m, y) else calEvents(ctx, calT)[dayKey(y, m, d)]?.let {
+            if (it.size > 1) "📅 ${it[0]} +${it.size - 1}" else "📅 ${it[0]}"
+        }
         if (eventText != null) {
             rv.setViewVisibility(R.id.event_label, View.VISIBLE)
             rv.setTextViewText(R.id.event_label, eventText)
@@ -507,7 +480,7 @@ object TetWidgets {
 
         // Việc cần làm hôm nay
         try {
-            val tasks = todayTasks(ctx)
+            val tasks = if (calT == 0) todayTasks(ctx) else emptyList()
             if (tasks.isNotEmpty()) {
                 val taskText = if (tasks.size == 1) tasks[0] else "${tasks[0]} +${tasks.size - 1}"
                 rv.setViewVisibility(R.id.task_label, View.VISIBLE)
@@ -656,7 +629,8 @@ object TetWidgets {
         val gridFrom = vnMidnight(fd, fm, fy)
         val gridEvents = if (calT == 0) deviceEvents(ctx, gridFrom, gridFrom + 42 * DAY_MS) else emptyList()
         val tasksMap = if (calT == 0) tasksByDay(ctx) else emptyMap()
-        val calSourceDays = if (calT > 0) calEventDaysInRange(ctx, calT, start, 42) else emptySet()
+        val calMap = if (calT > 0) calEvents(ctx, calT) else emptyMap()
+        val calSourceDays = calMap.keys
         val markedDays = tasksMap.keys + gridEvents.flatMap { it.days } + calSourceDays
         val forecast = cachedForecast(ctx)
         for (i in 0 until 42) {
@@ -703,35 +677,7 @@ object TetWidgets {
                 (gridEvents.filter { selectedKey in it.days }.sortedWith(compareBy<DevEvent>({ !it.allDay }, { it.begin })).map { it.title } +
                     tasksMap[selectedKey].orEmpty()).distinct()
             } else {
-                // For non-work calendars, look up events from flutter prefs for selected day
-                val selKey = when (calT) {
-                    1 -> "flutter.calendar.family_events"
-                    2 -> "flutter.calendar.catholic_events"
-                    3 -> "flutter.calendar.buddhist_events"
-                    else -> ""
-                }
-                try {
-                    val prefs = ctx.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
-                    val json = prefs.getString(selKey, null)
-                    if (json != null) {
-                        val arr = org.json.JSONArray(json)
-                        val list = mutableListOf<String>()
-                        for (i in 0 until arr.length()) {
-                            val o = arr.getJSONObject(i)
-                            val dayStr = o.optString("day", "")
-                            if (dayStr.length == 8) {
-                                val y2 = dayStr.substring(0, 4).toIntOrNull() ?: continue
-                                val m2 = dayStr.substring(4, 6).toIntOrNull() ?: continue
-                                val d2 = dayStr.substring(6, 8).toIntOrNull() ?: continue
-                                if (dayKey(y2, m2, d2) == selectedKey) {
-                                    val title = o.optString("title", "").trim()
-                                    if (title.isNotEmpty()) list.add(title)
-                                }
-                            }
-                        }
-                        list
-                    } else emptyList()
-                } catch (_: Exception) { emptyList() }
+                calMap[selectedKey].orEmpty()
             }
             val date = "${selectedKey % 100}/${selectedKey / 100 % 100}"
             val text = when {

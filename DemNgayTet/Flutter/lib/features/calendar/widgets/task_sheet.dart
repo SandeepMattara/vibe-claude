@@ -3,18 +3,20 @@ import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
 import '../data/task_store.dart';
 
-Future<CalendarTask?> showTaskSheet(BuildContext context, {required DateTime initialDate}) {
+/// Mở form tạo việc; trả về việc mới (chưa lưu) thuộc lịch [calendar].
+Future<CalendarTask?> showTaskSheet(BuildContext context, {required DateTime initialDate, String calendar = 'work'}) {
   return showModalBottomSheet<CalendarTask>(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.transparent,
-    builder: (_) => _TaskSheet(initialDate: initialDate),
+    builder: (_) => _TaskSheet(initialDate: initialDate, calendar: calendar),
   );
 }
 
 class _TaskSheet extends StatefulWidget {
-  const _TaskSheet({required this.initialDate});
+  const _TaskSheet({required this.initialDate, required this.calendar});
   final DateTime initialDate;
+  final String calendar;
   @override
   State<_TaskSheet> createState() => _TaskSheetState();
 }
@@ -58,6 +60,7 @@ class _TaskSheetState extends State<_TaskSheet> {
       priority: _priority,
       color: _color,
       createdAt: DateTime.now(),
+      calendar: widget.calendar,
     );
     Navigator.pop(context, task);
   }

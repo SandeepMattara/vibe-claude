@@ -1,58 +1,36 @@
 import 'package:flutter/material.dart';
 
-import '../../core/calendar/source_calendar_view.dart';
-import '../../core/calendar/sources/buddhist_source.dart';
+import '../../core/calendar/event_source.dart';
 import '../../core/lunar/lunar_core.dart';
-import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text.dart';
 import 'logic/buddhist_engine.dart' as be;
+import 'yearly_holidays_sheet.dart';
 
-class BuddhistScreen extends StatelessWidget {
-  const BuddhistScreen({super.key});
-
-  static const _accent = Color(0xFFF57F17);
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Lịch Phật Giáo'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.tune_outlined),
-            tooltip: 'Cài đặt ngày chay',
-            onPressed: () => _openFastSettings(context),
-          ),
-        ],
-      ),
-      body: SourceCalendarView(
-        source: const BuddhistSource(),
-        headerExtension: const _BuddhistHeader(),
-      ),
-    );
-  }
-
-  static Future<void> _openFastSettings(BuildContext context) async {
-    await showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      builder: (_) => const _FastSettingsSheet(),
-    );
-  }
-}
+/// Mở cài đặt lịch ăn chay (nút trên app bar khi đang xem lịch Phật giáo).
+Future<void> showFastSettings(BuildContext context) => showModalBottomSheet(
+  context: context,
+  isScrollControlled: true,
+  builder: (_) => const _FastSettingsSheet(),
+);
 
 // ── Header ────────────────────────────────────────────────────────────────────
 
-class _BuddhistHeader extends StatelessWidget {
-  const _BuddhistHeader();
+/// Đầu lịch Phật giáo: Phật lịch, An cư, câu kinh hôm nay, lễ tiếp theo.
+class BuddhistHeader extends StatelessWidget {
+  const BuddhistHeader({super.key, required this.accentColor});
+
+  final Color accentColor;
 
   @override
   Widget build(BuildContext context) {
     final now = LunarCore.nowVn();
+    final today = DateTime.now();
     final buddYear = be.buddhistYear(now.year);
     final isAnCu = be.BuddhistEngine.instance.isAnCu(now);
     final quote = be.todayBuddhistQuote(now);
-    final source = be.todayBuddhistQuoteSource(now);
+    final quoteSource = be.todayBuddhistQuoteSource(now);
+    final nextEvent = be.BuddhistEngine.instance.eventsForYear(now.year).where((e) => e.solar.isAfter(today)).firstOrNull;
+
     return Card(
       margin: EdgeInsets.zero,
       child: Padding(
@@ -62,18 +40,18 @@ class _BuddhistHeader extends StatelessWidget {
           children: [
             Row(
               children: [
-                const Icon(Icons.brightness_high, color: Color(0xFFF57F17), size: 20),
+                Icon(Icons.brightness_high, color: accentColor, size: 20),
                 const SizedBox(width: 8),
-                Text('Phật lịch $buddYear', style: AppText.bodyStrong.copyWith(color: const Color(0xFFF57F17))),
+                Text('Phật lịch $buddYear', style: AppText.bodyStrong.copyWith(color: accentColor)),
                 if (isAnCu) ...[
                   const SizedBox(width: 10),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                     decoration: BoxDecoration(
-                      color: const Color(0xFFF57F17).withValues(alpha: .15),
+                      color: accentColor.withValues(alpha: .15),
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: Text('An cư Kiết hạ', style: AppText.sans(size: 11, color: const Color(0xFFF57F17), weight: FontWeight.w700)),
+                    child: Text('An cư Kiết hạ', style: AppText.sans(size: 11, color: accentColor, weight: FontWeight.w700)),
                   ),
                 ],
               ],
@@ -83,7 +61,30 @@ class _BuddhistHeader extends StatelessWidget {
             const SizedBox(height: 8),
             Text('"$quote"', style: AppText.body.copyWith(fontStyle: FontStyle.italic, fontSize: 13)),
             const SizedBox(height: 4),
-            Text('— $source', style: AppText.caption),
+            Text('— $quoteSource', style: AppText.caption),
+            if (nextEvent != null) ...[
+              const SizedBox(height: 8),
+              const Divider(height: 1),
+              const SizedBox(height: 8),
+              Text(
+                'Lễ tiếp theo: ${nextEvent.name} · '
+                '${nextEvent.solar.day.toString().padLeft(2, '0')}/${nextEvent.solar.month.toString().padLeft(2, '0')}',
+                style: AppText.caption.copyWith(color: accentColor, fontWeight: FontWeight.w800, fontSize: 14),
+              ),
+            ],
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton.icon(
+                onPressed: () => showYearlyHolidaysSheet(context, now.year),
+                icon: const Icon(Icons.list, size: 16),
+                label: const Text('Xem tất cả ngày lễ'),
+                style: TextButton.styleFrom(
+                  foregroundColor: accentColor,
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                  textStyle: const TextStyle(fontSize: 12),
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -127,6 +128,7 @@ class _FastSettingsSheetState extends State<_FastSettingsSheet> {
           .toList();
     }
     await be.BuddhistEngine.instance.saveSettings(_schedule, customDays: custom);
+    CalendarData.notify();
     if (mounted) Navigator.pop(context);
   }
 

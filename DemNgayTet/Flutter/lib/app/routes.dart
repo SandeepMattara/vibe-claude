@@ -2,11 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../features/about/privacy_screen.dart';
 import '../features/bloc/bloc_screen.dart';
-import '../features/buddhist/buddhist_screen.dart';
 import '../features/calendar/calendar_screen.dart';
 import '../features/calendar/multi_calendar_screen.dart';
-import '../features/catholic/catholic_screen.dart';
-import '../features/family/family_screen.dart';
 import '../features/calendar/tet_2027_screen.dart';
 import '../features/calendar/van_nien_screen.dart';
 import '../features/games/bau_cua_screen.dart';
@@ -60,9 +57,9 @@ abstract final class AppRoutes {
     final Widget? page = switch (s.name) {
       calendar => const CalendarScreen(),
       multiCalendar => const MultiCalendarScreen(),
-      familyCalendar => const FamilyScreen(),
-      catholicCalendar => const CatholicScreen(),
-      buddhistCalendar => const BuddhistScreen(),
+      familyCalendar => const MultiCalendarScreen(initialIndex: MultiCalendarScreen.family),
+      catholicCalendar => const MultiCalendarScreen(initialIndex: MultiCalendarScreen.catholic),
+      buddhistCalendar => const MultiCalendarScreen(initialIndex: MultiCalendarScreen.buddhist),
       bloc => const BlocScreen(),
       vanNien => VanNienScreen(year: s.arguments as int? ?? 2027),
       tet2027 => const Tet2027Screen(),

@@ -155,6 +155,35 @@ class AppDatabase {
     await (await db).delete('ledger_entries', where: 'id = ?', whereArgs: [id]);
   }
 
+  // ── Backup ───────────────────────────────────────────────────────────────
+
+  static const _backupTables = {'persons': 'persons', 'familyEvents': 'family_events', 'ledger': 'ledger_entries'};
+
+  /// Raw rows of every user table, keyed like the backup JSON.
+  Future<Map<String, List<Map<String, Object?>>>> exportAll() async {
+    final d = await db;
+    return {
+      for (final e in _backupTables.entries) e.key: await d.query(e.value),
+    };
+  }
+
+  /// Upserts rows by id; [replace] clears the tables first. Unknown columns are dropped.
+  Future<void> importAll(Map<String, dynamic> data, {bool replace = false}) async {
+    final d = await db;
+    await d.transaction((txn) async {
+      for (final e in _backupTables.entries) {
+        final cols = (await txn.rawQuery('PRAGMA table_info(${e.value})')).map((r) => r['name'] as String).toSet();
+        if (replace) await txn.delete(e.value);
+        for (final row in (data[e.key] as List? ?? const [])) {
+          if (row is! Map) continue;
+          final clean = {for (final kv in row.entries) if (cols.contains(kv.key)) kv.key as String: kv.value};
+          if (clean['id'] == null) continue;
+          await txn.insert(e.value, clean, conflictAlgorithm: ConflictAlgorithm.replace);
+        }
+      }
+    });
+  }
+
   // ── Auto-generate events from Person ─────────────────────────────────────
 
   Future<void> _regeneratePersonEvents(Database d, Person p) async {

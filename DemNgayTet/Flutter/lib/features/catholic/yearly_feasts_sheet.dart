@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_text.dart';
+import 'data/catholic_calendar_data.dart';
 import 'logic/liturgical_engine.dart';
+import 'loi_chua_reader.dart';
 
 void showYearlyFeastsSheet(BuildContext context, int year) {
   showModalBottomSheet(
@@ -23,20 +25,32 @@ class _YearlyFeastsSheet extends StatefulWidget {
 }
 
 class _YearlyFeastsSheetState extends State<_YearlyFeastsSheet> {
-  late List<LiturgicalDay> _feasts;
-  late int _nextIndex; // index in _feasts list (not listview items which include headers)
+  List<LiturgicalDay> _feasts = [];
+  int _nextIndex = -1; // index in _feasts list (not listview items which include headers)
+  bool _loaded = false;
+  bool _scrolled = false;
 
   @override
   void initState() {
     super.initState();
-    _feasts = [];
-    for (var m = 1; m <= 12; m++) {
-      _feasts.addAll(LiturgicalEngine.instance.feastDaysInMonth(widget.year, m));
-    }
-    _feasts.sort((a, b) => a.date.compareTo(b.date));
+    _load();
+  }
 
-    final today = DateTime.now();
-    _nextIndex = _feasts.indexWhere((d) => !d.date.isBefore(DateTime(today.year, today.month, today.day)));
+  Future<void> _load() async {
+    await CatholicCalendarData.ensureLoaded();
+    final feasts = <LiturgicalDay>[];
+    for (var m = 1; m <= 12; m++) {
+      feasts.addAll(LiturgicalEngine.instance.feastDaysInMonth(widget.year, m));
+    }
+    feasts.sort((a, b) => a.date.compareTo(b.date));
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    if (!mounted) return;
+    setState(() {
+      _feasts = feasts;
+      _nextIndex = feasts.indexWhere((d) => !d.date.isBefore(today) && d.rank != FeastRank.feria);
+      _loaded = true;
+    });
   }
 
   /// Build a flat list of items: either a month-header string or a LiturgicalDay.
@@ -59,6 +73,7 @@ class _YearlyFeastsSheetState extends State<_YearlyFeastsSheet> {
     final todayMidnight = DateTime(today.year, today.month, today.day);
     final nextFeast = _nextIndex >= 0 ? _feasts[_nextIndex] : null;
     final scheme = Theme.of(context).colorScheme;
+    final accent = catholicAccent(context);
     final items = _buildItems();
 
     // Index in items list that corresponds to nextFeast
@@ -71,8 +86,9 @@ class _YearlyFeastsSheetState extends State<_YearlyFeastsSheet> {
       minChildSize: 0.5,
       maxChildSize: 0.95,
       builder: (ctx, scrollCtrl) {
-        // Auto-scroll after first frame
-        if (nextItemIndex > 0) {
+        // Auto-scroll after the list is loaded
+        if (_loaded && !_scrolled && nextItemIndex > 0) {
+          _scrolled = true;
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (!scrollCtrl.hasClients) return;
             // Approx: header ~36px, tile ~64px
@@ -115,7 +131,9 @@ class _YearlyFeastsSheetState extends State<_YearlyFeastsSheet> {
               ),
               const SizedBox(height: 4),
               Expanded(
-                child: ListView.builder(
+                child: !_loaded
+                    ? Center(child: CircularProgressIndicator(color: accent))
+                    : ListView.builder(
                   controller: scrollCtrl,
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
                   itemCount: items.length,
@@ -140,7 +158,7 @@ class _YearlyFeastsSheetState extends State<_YearlyFeastsSheet> {
                       feast: feast,
                       isNext: isNext,
                       isPast: isPast,
-                      accentColor: const Color(0xFFFF6D00),
+                      accentColor: accent,
                     );
                   },
                 ),

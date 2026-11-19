@@ -23,10 +23,11 @@ Future<void> main() async {
     TaskStore.instance.load(),
     WidgetPromo.instance.load(),
   ]);
-  // Ghi sự kiện lịch gia đình / công giáo / phật giáo vào SharedPreferences
-  // để AppDelegate.WidgetBridge.sync() chép sang App Group cho WidgetKit.
-  CalendarWidgetBridge.sync().ignore();
   runApp(const DemNgayTetApp());
+  // Ghi sự kiện lịch gia đình / công giáo / phật giáo ra cho widget (sau khung hình đầu,
+  // không chặn lúc mở app); lưu/xoá công việc thì đồng bộ lại.
+  WidgetsBinding.instance.addPostFrameCallback((_) => CalendarWidgetBridge.sync().ignore());
+  TaskStore.instance.addListener(CalendarWidgetBridge.schedule);
 }
 
 class DemNgayTetApp extends StatefulWidget {
@@ -65,6 +66,7 @@ class _DemNgayTetAppState extends State<DemNgayTetApp> with WidgetsBindingObserv
     super.didChangeAppLifecycleState(state);
     if (state == AppLifecycleState.resumed) {
       WakelockPlus.enable();
+      CalendarWidgetBridge.schedule();
     } else {
       WakelockPlus.disable();
     }

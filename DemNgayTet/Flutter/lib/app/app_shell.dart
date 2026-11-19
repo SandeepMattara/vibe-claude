@@ -7,9 +7,7 @@ import 'routes.dart';
 import '../features/holidays/holidays_screen.dart';
 import '../features/calendar/multi_calendar_screen.dart';
 import '../features/explore/explore_screen.dart';
-import '../features/family/family_screen.dart';
-import '../features/catholic/catholic_screen.dart';
-import '../features/buddhist/buddhist_screen.dart';
+import '../features/data_backup/data_overview_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/news/news_screen.dart';
 import '../features/onthisday/on_this_day_screen.dart';
@@ -18,16 +16,20 @@ import '../features/tuvi/tuvi_home_screen.dart';
 
 /// Một mục của menu chính.
 class _NavItem {
-  const _NavItem(this.icon, this.active, this.label, this.builder) : route = null;
+  const _NavItem(this.icon, this.active, this.label, this.builder) : route = null, calendar = null;
 
   /// Mục mở một trang riêng (toàn màn hình, không có thanh menu) thay vì đổi tab.
-  const _NavItem.page(this.icon, this.active, this.label, String this.route) : builder = null;
+  const _NavItem.page(this.icon, this.active, this.label, String this.route) : builder = null, calendar = null;
+
+  /// Mục mở tab Lịch âm với loại lịch [calendar] (chỉ số trong [MultiCalendarScreen]).
+  const _NavItem.calendar(this.icon, this.active, this.label, int this.calendar) : builder = null, route = null;
 
   final IconData icon;
   final IconData active;
   final String label;
   final Widget Function()? builder;
   final String? route;
+  final int? calendar;
 }
 
 /// Khung điều hướng chính: bottom bar trên iPhone, navigation rail trên iPad.
@@ -42,7 +44,7 @@ class AppShell extends StatefulWidget {
       context.findAncestorStateOfType<_AppShellState>()?._select(index);
 
   static const tabHome = 0, tabCalendar = 1, tabTuVi = 2, tabNews = 3, tabExplore = 4;
-  static const tabFamily = 5, tabCatholic = 6, tabBuddhist = 7, tabSettings = 11;
+  static const tabFamily = 5, tabCatholic = 6, tabBuddhist = 7, tabData = 11, tabSettings = 12;
 
   @override
   State<AppShell> createState() => _AppShellState();
@@ -57,12 +59,13 @@ class _AppShellState extends State<AppShell> {
     _NavItem(Icons.auto_awesome_outlined, Icons.auto_awesome, 'Tử Vi', () => const TuViHomeScreen()),
     _NavItem(Icons.menu_book_outlined, Icons.menu_book, 'Cẩm nang', () => const NewsScreen()),
     _NavItem(Icons.celebration_outlined, Icons.celebration, 'Ngày lễ', () => const HolidaysScreen()),
-    _NavItem(Icons.people_outline, Icons.people, 'Gia đình', () => const FamilyScreen()),
-    _NavItem(Icons.church_outlined, Icons.church, 'Công Giáo', () => const CatholicScreen()),
-    _NavItem(Icons.brightness_high_outlined, Icons.brightness_high, 'Phật giáo', () => const BuddhistScreen()),
+    _NavItem.calendar(Icons.people_outline, Icons.people, 'Gia đình', MultiCalendarScreen.family),
+    _NavItem.calendar(Icons.church_outlined, Icons.church, 'Công Giáo', MultiCalendarScreen.catholic),
+    _NavItem.calendar(Icons.brightness_high_outlined, Icons.brightness_high, 'Phật giáo', MultiCalendarScreen.buddhist),
     _NavItem.page(Icons.auto_stories_outlined, Icons.auto_stories, 'Lịch bloc', AppRoutes.bloc),
     _NavItem(Icons.history_edu_outlined, Icons.history_edu, 'Ngày xửa ngày xưa', () => const OnThisDayScreen()),
     _NavItem(Icons.explore_outlined, Icons.explore, 'Khám phá', () => const ExploreScreen()),
+    _NavItem(Icons.inventory_2_outlined, Icons.inventory_2, 'Dữ liệu đã nhập', () => const DataOverviewScreen()),
     _NavItem(Icons.settings_outlined, Icons.settings, 'Cài đặt', () => const SettingsScreen()),
   ];
 
@@ -76,6 +79,12 @@ class _AppShellState extends State<AppShell> {
   int get _directCount => _hasMore ? _maxBottom - 1 : _items.length;
 
   void _select(int i) {
+    // Gia đình / Công Giáo / Phật giáo là các loại lịch của tab Lịch âm.
+    final calendar = _items[i].calendar;
+    if (calendar != null) {
+      MultiCalendarScreen.selection.value = calendar;
+      i = AppShell.tabCalendar;
+    }
     final route = _items[i].route;
     if (route != null) {
       Navigator.of(context).pushNamed(route);

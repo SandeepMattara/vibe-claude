@@ -4,6 +4,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/lunar/lunar_core.dart';
 import '../data/buddhist_holidays.dart';
 
+export '../data/buddhist_holidays.dart' show buddhistYear;
+
 class BuddhistEvent {
   const BuddhistEvent({
     required this.solar,
@@ -179,7 +181,6 @@ class BuddhistEngine {
         e.solar.year == day.year && e.solar.month == day.month && e.solar.day == day.day).toList();
 
   /// Returns true if [date] falls within An cư Kiết hạ (15/4 âm to 15/7 âm) for [date.year].
-  int buddhistYear(int solarYear) => solarYear + 544;
 
   bool isAnCu(DateTime date) {
     final start = LunarCore.toSolar(15, 4, date.year, leap: false);
@@ -209,4 +210,3 @@ String todayBuddhistQuoteSource(DateTime date) {
   return kBuddhistQuotes[idx].source;
 }
 
-int buddhistYear(int solarYear) => solarYear + 544;
