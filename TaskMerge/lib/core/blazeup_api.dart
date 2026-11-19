@@ -446,9 +446,9 @@ class BlazeupApi {
   Future<void> updateTaskStatus(String taskId, String statusId) async {
     await _authed(
       (h) => http.patch(
-        _uri('/project-api/task/$taskId'),
+        _uri('/project-api/task/multiple'),
         headers: h,
-        body: jsonEncode({'status': {'_id': statusId}}),
+        body: jsonEncode({'ids': [taskId], 'status': statusId}),
       ),
     );
   }

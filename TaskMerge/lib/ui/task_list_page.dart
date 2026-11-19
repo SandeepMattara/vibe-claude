@@ -121,9 +121,13 @@ class _TaskListPageState extends State<TaskListPage>
         );
       }
     } catch (e) {
+      debugPrint('[changeStatus] error: $e');
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Lỗi cập nhật: $e')),
+          SnackBar(
+            content: Text('Lỗi cập nhật: $e'),
+            duration: const Duration(seconds: 6),
+          ),
         );
       }
     }
