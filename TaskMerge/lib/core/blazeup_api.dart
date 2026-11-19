@@ -106,6 +106,8 @@ class TaskItem {
     required this.title,
     required this.statusId,
     required this.statusName,
+    this.statusColor,
+    this.statusBg,
     this.projectId,
     this.projectName,
     this.priorityName,
@@ -115,6 +117,8 @@ class TaskItem {
   final String title;
   String statusId;
   String statusName;
+  String? statusColor;
+  String? statusBg;
   final String? projectId;
   final String? projectName;
   final String? priorityName;
@@ -367,45 +371,66 @@ class BlazeupApi {
 
   // ---------------- Task list ----------------
 
-  Future<List<TaskItem>> myTasks({int page = 1, int limit = 100}) async {
+  /// Fetch tasks theo danh sách project, lọc theo assignee là mình.
+  /// projectIds: list _id của project (lấy từ Taxonomy.id).
+  Future<List<TaskItem>> myTasks(List<String> projectIds) async {
     final myId = me?.id;
     if (myId == null) throw ApiException('Chưa đăng nhập');
-    final json = await _authed(
-      (h) => http.get(
-        _uri('/project-api/task', {
-          'assigneeIds[]': myId,
-          'page': '$page',
-          'limit': '$limit',
-        }),
-        headers: h,
-      ),
-    );
+    if (projectIds.isEmpty) throw ApiException('Chưa có project nào được cấu hình');
+
     final out = <TaskItem>[];
-    for (final j in envelopeList(json)) {
-      final id = str(j['_id'] ?? j['id']);
-      if (id == null) continue;
-      final taskNum = str(j['id'] ?? j['taskId'] ?? j['taskNumber']);
-      final title = str(j['title']);
-      if (title == null) continue;
-      final status = j['status'];
-      final statusId = str(status is Map ? status['_id'] ?? status['id'] : null) ?? '';
-      final statusName = str(status is Map ? status['name'] : null) ?? '';
-      final priority = j['priority'];
-      final priorityName = str(priority is Map ? priority['name'] : null);
-      final project = j['project'];
-      final projectId = str(project is Map ? project['_id'] ?? project['id'] : null);
-      final projectName = str(project is Map ? project['projectName'] ?? project['name'] : null);
-      out.add(TaskItem(
-        id: id,
-        taskNumber: taskNum ?? id,
-        title: title,
-        statusId: statusId,
-        statusName: statusName,
-        projectId: projectId,
-        projectName: projectName,
-        priorityName: priorityName,
-      ));
-    }
+    // Fetch từng project (tối đa 200 task/project)
+    await Future.wait(projectIds.map((pid) async {
+      for (var page = 1; page <= 5; page++) {
+        final json = await _authed(
+          (h) => http.get(
+            _uri('/project-api/task', {
+              'projectIds': pid,
+              'assigneeIds[]': myId,
+              'flat': 'true',
+              'page': '$page',
+              'limit': '100',
+            }),
+            headers: h,
+          ),
+        );
+        final raw = envelopeList(json);
+        if (raw.isEmpty) break;
+        for (final j in raw) {
+          final id = str(j['_id']);
+          if (id == null) continue;
+          final taskNum = str(j['id'] ?? j['taskId']);
+          final title = str(j['title']);
+          if (title == null) continue;
+          final status = j['status'];
+          final statusId = str(status is Map ? status['_id'] : null) ?? '';
+          final statusName = str(status is Map ? status['name'] : null) ?? '';
+          final statusColor = str(status is Map ? status['colorCode'] : null);
+          final statusBg = str(status is Map ? status['backgroundColor'] : null);
+          final priority = j['priority'];
+          final priorityName = str(priority is Map ? priority['name'] : null);
+          final project = j['project'];
+          final projectId = str(project is Map ? project['_id'] : null);
+          final projectName = str(project is Map ? project['name'] : null);
+          out.add(TaskItem(
+            id: id,
+            taskNumber: taskNum ?? id,
+            title: title,
+            statusId: statusId,
+            statusName: statusName,
+            statusColor: statusColor,
+            statusBg: statusBg,
+            projectId: projectId,
+            projectName: projectName,
+            priorityName: priorityName,
+          ));
+        }
+        final total = json is Map ? (json['total'] as num?)?.toInt() ?? 0 : 0;
+        if (out.length >= total || raw.length < 100) break;
+      }
+    }));
+
+    out.sort((a, b) => a.taskNumber.compareTo(b.taskNumber));
     return out;
   }
 

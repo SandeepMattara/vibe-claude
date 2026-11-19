@@ -39,7 +39,13 @@ class _TaskListPageState extends State<TaskListPage>
       _error = null;
     });
     try {
-      final tasks = await api.myTasks();
+      // Dùng projects đã load trong state; nếu chưa có thì fetch.
+      var projects = widget.state.projects;
+      if (projects.isEmpty) {
+        projects = await api.projects();
+      }
+      final ids = projects.map((p) => p.id).toList();
+      final tasks = await api.myTasks(ids);
       if (mounted) setState(() {
         _tasks = tasks;
         _loading = false;
@@ -56,14 +62,15 @@ class _TaskListPageState extends State<TaskListPage>
     switch (tabIndex) {
       case 1:
         return _tasks
-            .where((t) => t.statusName.toLowerCase().contains('new'))
+            .where((t) => t.statusName.toUpperCase() == 'NEW' ||
+                t.statusName.toLowerCase().contains('new'))
             .toList();
       case 2:
         return _tasks
             .where((t) =>
                 t.statusName.toLowerCase().contains('progress') ||
                 t.statusName.toLowerCase().contains('doing') ||
-                t.statusName.toLowerCase().contains('in progress'))
+                t.statusName.toUpperCase() == 'IN PROGRESS')
             .toList();
       default:
         return _tasks;
@@ -103,6 +110,8 @@ class _TaskListPageState extends State<TaskListPage>
       setState(() {
         task.statusId = picked.id;
         task.statusName = picked.name;
+        task.statusColor = null;
+        task.statusBg = null;
       });
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -132,10 +141,10 @@ class _TaskListPageState extends State<TaskListPage>
         ],
         bottom: TabBar(
           controller: _tab,
-          tabs: const [
-            Tab(text: 'Tất cả'),
-            Tab(text: 'New'),
-            Tab(text: 'In Progress'),
+          tabs: [
+            Tab(text: 'Tất cả (${_tasks.length})'),
+            Tab(text: 'New (${_filtered(1).length})'),
+            Tab(text: 'In Progress (${_filtered(2).length})'),
           ],
         ),
       ),
@@ -202,18 +211,21 @@ class _TaskCard extends StatelessWidget {
   final TaskItem task;
   final VoidCallback onChangeStatus;
 
+  Color? _parseHex(String? hex) {
+    if (hex == null) return null;
+    final s = hex.replaceFirst('#', '');
+    if (s.length != 6) return null;
+    final v = int.tryParse('FF$s', radix: 16);
+    return v == null ? null : Color(v);
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
-    final statusLower = task.statusName.toLowerCase();
-    final isNew = statusLower.contains('new');
-    final isInProgress = statusLower.contains('progress') ||
-        statusLower.contains('doing');
-    final statusColor = isNew
-        ? t.colorScheme.secondary
-        : isInProgress
-        ? t.colorScheme.primary
-        : t.colorScheme.onSurfaceVariant;
+    final fgColor = _parseHex(task.statusColor);
+    final bgColor = _parseHex(task.statusBg);
+    final fallbackFg = t.colorScheme.primary;
+    final fallbackBg = t.colorScheme.primaryContainer;
 
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 5),
@@ -222,14 +234,14 @@ class _TaskCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Row(
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                if (task.taskNumber.isNotEmpty) ...[
+                if (task.taskNumber.isNotEmpty)
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 3,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(
                       color: t.colorScheme.surfaceContainerHighest,
                       borderRadius: BorderRadius.circular(6),
@@ -243,20 +255,15 @@ class _TaskCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 8),
-                ],
                 GestureDetector(
                   onTap: onChangeStatus,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 3,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(
-                      color: statusColor.withValues(alpha: 0.15),
+                      color: bgColor ?? fallbackBg.withValues(alpha: 0.5),
                       borderRadius: BorderRadius.circular(6),
                       border: Border.all(
-                        color: statusColor.withValues(alpha: 0.4),
+                        color: (fgColor ?? fallbackFg).withValues(alpha: 0.4),
                       ),
                     ),
                     child: Row(
@@ -267,26 +274,22 @@ class _TaskCard extends StatelessWidget {
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w500,
-                            color: statusColor,
+                            color: fgColor ?? fallbackFg,
                           ),
                         ),
-                        const SizedBox(width: 4),
+                        const SizedBox(width: 2),
                         Icon(
                           Icons.arrow_drop_down,
                           size: 16,
-                          color: statusColor,
+                          color: fgColor ?? fallbackFg,
                         ),
                       ],
                     ),
                   ),
                 ),
-                if (task.priorityName != null) ...[
-                  const SizedBox(width: 8),
+                if (task.priorityName != null)
                   Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 3,
-                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(
                       color: t.colorScheme.surfaceContainerHighest,
                       borderRadius: BorderRadius.circular(6),
@@ -299,7 +302,6 @@ class _TaskCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                ],
               ],
             ),
             const SizedBox(height: 8),
