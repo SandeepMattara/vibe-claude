@@ -112,6 +112,7 @@ class TaskItem {
     this.projectName,
     this.priorityName,
     this.assigneeName,
+    this.createdAt,
   });
   final String id;
   final String taskNumber;
@@ -124,6 +125,7 @@ class TaskItem {
   final String? projectName;
   final String? priorityName;
   final String? assigneeName;
+  final DateTime? createdAt;
 }
 
 /// Phiên BlazeUp: đăng nhập email/mật khẩu (giống app), lưu cả mật khẩu để
@@ -416,6 +418,7 @@ class BlazeupApi {
           final projectName = str(project is Map ? project['name'] : null);
           final assignee = j['assignee'];
           final assigneeName = str(assignee is Map ? assignee['legalName'] ?? assignee['name'] : null);
+          final createdAt = DateTime.tryParse(str(j['createdAt']) ?? '')?.toLocal();
           out.add(TaskItem(
             id: id,
             taskNumber: taskNum ?? id,
@@ -428,6 +431,7 @@ class BlazeupApi {
             projectName: projectName,
             priorityName: priorityName,
             assigneeName: assigneeName,
+            createdAt: createdAt,
           ));
         }
         final total = json is Map ? (json['total'] as num?)?.toInt() ?? 0 : 0;
@@ -435,7 +439,7 @@ class BlazeupApi {
       }
     }));
 
-    out.sort((a, b) => a.taskNumber.compareTo(b.taskNumber));
+    out.sort((a, b) => (b.createdAt ?? DateTime(0)).compareTo(a.createdAt ?? DateTime(0)));
     return out;
   }
 
