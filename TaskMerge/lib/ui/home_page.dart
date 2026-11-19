@@ -6,6 +6,7 @@ import '../core/app_state.dart';
 import '../core/github_api.dart';
 import 'merge_dialog.dart';
 import 'settings_page.dart';
+import 'task_list_page.dart';
 
 Future<void> openUrl(String url) =>
     launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
@@ -35,6 +36,13 @@ class _HomePageState extends State<HomePage> {
         _openSettings();
       }
     });
+  }
+
+  Future<void> _openTaskList() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => TaskListPage(state: s)),
+    );
   }
 
   Future<void> _showStats() async {
@@ -226,6 +234,11 @@ class _HomePageState extends State<HomePage> {
           appBar: AppBar(
             title: const Text('Task Merge'),
             actions: [
+              IconButton(
+                tooltip: 'Danh sách task BlazeUp',
+                onPressed: _openTaskList,
+                icon: const Icon(Icons.checklist_outlined),
+              ),
               IconButton(
                 tooltip: 'Thống kê 7 ngày',
                 onPressed: _showStats,

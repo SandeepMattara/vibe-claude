@@ -99,6 +99,27 @@ class CreatedTask {
   final String taskNumber;
 }
 
+class TaskItem {
+  TaskItem({
+    required this.id,
+    required this.taskNumber,
+    required this.title,
+    required this.statusId,
+    required this.statusName,
+    this.projectId,
+    this.projectName,
+    this.priorityName,
+  });
+  final String id;
+  final String taskNumber;
+  final String title;
+  String statusId;
+  String statusName;
+  final String? projectId;
+  final String? projectName;
+  final String? priorityName;
+}
+
 /// Phiên BlazeUp: đăng nhập email/mật khẩu (giống app), lưu cả mật khẩu để
 /// token hết hạn (401) thì tự đăng nhập lại.
 class BlazeupApi {
@@ -342,6 +363,60 @@ class BlazeupApi {
       out.add(Person(id, name, email: str(j['workEmail'] ?? j['email'])));
     }
     return out;
+  }
+
+  // ---------------- Task list ----------------
+
+  Future<List<TaskItem>> myTasks({int page = 1, int limit = 100}) async {
+    final myId = me?.id;
+    if (myId == null) throw ApiException('Chưa đăng nhập');
+    final json = await _authed(
+      (h) => http.get(
+        _uri('/project-api/task', {
+          'assigneeIds[]': myId,
+          'page': '$page',
+          'limit': '$limit',
+        }),
+        headers: h,
+      ),
+    );
+    final out = <TaskItem>[];
+    for (final j in envelopeList(json)) {
+      final id = str(j['_id'] ?? j['id']);
+      if (id == null) continue;
+      final taskNum = str(j['id'] ?? j['taskId'] ?? j['taskNumber']);
+      final title = str(j['title']);
+      if (title == null) continue;
+      final status = j['status'];
+      final statusId = str(status is Map ? status['_id'] ?? status['id'] : null) ?? '';
+      final statusName = str(status is Map ? status['name'] : null) ?? '';
+      final priority = j['priority'];
+      final priorityName = str(priority is Map ? priority['name'] : null);
+      final project = j['project'];
+      final projectId = str(project is Map ? project['_id'] ?? project['id'] : null);
+      final projectName = str(project is Map ? project['projectName'] ?? project['name'] : null);
+      out.add(TaskItem(
+        id: id,
+        taskNumber: taskNum ?? id,
+        title: title,
+        statusId: statusId,
+        statusName: statusName,
+        projectId: projectId,
+        projectName: projectName,
+        priorityName: priorityName,
+      ));
+    }
+    return out;
+  }
+
+  Future<void> updateTaskStatus(String taskId, String statusId) async {
+    await _authed(
+      (h) => http.patch(
+        _uri('/project-api/task/$taskId'),
+        headers: h,
+        body: jsonEncode({'status': statusId}),
+      ),
+    );
   }
 
   Future<CreatedTask> createTask({
