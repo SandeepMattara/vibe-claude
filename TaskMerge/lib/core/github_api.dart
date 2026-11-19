@@ -105,12 +105,24 @@ class MergedPR {
     required this.number,
     required this.repoName,
     this.mergedAt,
+    this.body,
   });
   final String title;
   final String url;
   final int number;
   final String repoName;
   final DateTime? mergedAt;
+  final String? body;
+
+  /// Dòng đầu tiên có nội dung của body PR (thường là commit message).
+  String? get firstBodyLine {
+    if (body == null || body!.trim().isEmpty) return null;
+    return body!
+        .split('\n')
+        .map((l) => l.trim())
+        .where((l) => l.isNotEmpty && !l.startsWith('-') && l.length > 4)
+        .firstOrNull;
+  }
 }
 
 class GithubApi {
@@ -321,6 +333,7 @@ class GithubApi {
           mergedAt: mergedAtStr != null
               ? DateTime.tryParse(mergedAtStr)?.toLocal()
               : null,
+          body: str(item['body']),
         ));
       }
       final total = j['total_count'];

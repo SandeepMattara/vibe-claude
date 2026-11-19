@@ -764,6 +764,7 @@ class _StatsDialogState extends State<_StatsDialog> {
     buf.writeln('✅ Merged to dev (${prs.length}):');
     for (final pr in prs) {
       buf.writeln('• ${pr.title}');
+      if (pr.firstBodyLine != null) buf.writeln('  ${pr.firstBodyLine}');
       buf.writeln('  ${pr.repoName}  ${pr.url}');
     }
     return buf.toString().trim();
@@ -952,6 +953,15 @@ class _PrRow extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(pr.title, style: t.textTheme.bodyMedium),
+                if (pr.firstBodyLine != null)
+                  Text(
+                    pr.firstBodyLine!,
+                    style: t.textTheme.bodySmall?.copyWith(
+                      color: t.colorScheme.onSurface,
+                    ),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 Text(
                   '${pr.repoName}  ${pr.url.replaceFirst('https://github.com/', 'github.com/')}',
                   style: t.textTheme.bodySmall?.copyWith(
@@ -1019,6 +1029,7 @@ class _DailyReportDialogState extends State<_DailyReportDialog> {
         buf.writeln('✅ Merged to dev (${prs.length}):');
         for (final pr in prs) {
           buf.writeln('• ${pr.title}');
+          if (pr.firstBodyLine != null) buf.writeln('  ${pr.firstBodyLine}');
           buf.writeln('  ${pr.repoName}  ${pr.url}');
         }
       }
