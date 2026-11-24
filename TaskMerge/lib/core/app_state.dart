@@ -284,10 +284,12 @@ class AppState extends ChangeNotifier {
 
   /// Record đang giữ là của vòng trước đã merge xong (app tự merge, hoặc merge
   /// tay trên GitHub) → nhánh bước sang vòng mới: task + PR mới.
+  ///
+  /// Chỉ tin vào chính PR đang lưu: nếu chỉ dựa vào cờ `merged` của record thì
+  /// ngay sau khi merge vòng 2, nhánh (dữ liệu còn cũ) lại bị coi là vòng mới.
   static bool isNewRound(PendingBranch b, MergeRecord r) {
-    final url = r.prUrl;
-    if (url != null && b.mergedPrUrls.contains(url)) return true;
-    return r.merged && b.mergedPrAt != null;
+    final n = r.prNumber;
+    return n != null && b.mergedPrNumbers.contains(n);
   }
 
   void changed() => notifyListeners();

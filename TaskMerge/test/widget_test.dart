@@ -164,7 +164,7 @@ void main() {
 
   group('vòng mới sau khi PR đã merge', () {
     PendingBranch after({
-      Set<String> mergedUrls = const {},
+      Set<int> mergedPrs = const {},
       DateTime? mergedAt,
       String? openPr,
     }) => PendingBranch(
@@ -172,7 +172,7 @@ void main() {
       branch: 'feat/hung.vu/again',
       commits: [CommitInfo('c3', 'Việc 3', null)],
       mergedPrAt: mergedAt,
-      mergedPrUrls: mergedUrls,
+      mergedPrNumbers: mergedPrs,
       openPrUrl: openPr,
     );
 
@@ -182,8 +182,18 @@ void main() {
         prUrl: 'https://github.com/me/repo/pull/1',
         merged: true,
       );
+      // Trước khi tải lại, dữ liệu nhánh chưa biết PR#1 đã merge → giữ nguyên
+      // trạng thái "đã merge", không nhảy về nút tạo task.
       expect(
         AppState.isNewRound(after(mergedAt: DateTime(2026, 11, 24)), r),
+        isFalse,
+      );
+      // Sau khi tải lại: nhánh báo PR#1 đã merge → vòng mới.
+      expect(
+        AppState.isNewRound(
+          after(mergedPrs: {1}, mergedAt: DateTime(2026, 11, 24)),
+          r,
+        ),
         isTrue,
       );
     });
@@ -193,10 +203,7 @@ void main() {
         taskNumber: 'BU-1',
         prUrl: 'https://github.com/me/repo/pull/1',
       );
-      final b = after(
-        mergedUrls: {'https://github.com/me/repo/pull/1'},
-        mergedAt: DateTime(2026, 11, 24),
-      );
+      final b = after(mergedPrs: {1}, mergedAt: DateTime(2026, 11, 24));
       expect(AppState.isNewRound(b, r), isTrue);
     });
 
@@ -206,11 +213,128 @@ void main() {
         prUrl: 'https://github.com/me/repo/pull/2',
       );
       final b = after(
-        mergedUrls: {'https://github.com/me/repo/pull/1'},
+        mergedPrs: {1},
         mergedAt: DateTime(2026, 11, 24),
         openPr: 'https://github.com/me/repo/pull/2',
       );
       expect(AppState.isNewRound(b, r), isFalse);
+    });
+  });
+
+  // Ba case theo đúng kịch bản dùng thật trên nhánh A.
+  group('nhánh A qua từng vòng', () {
+    final repo = RepoConfig.parse('me/repo:dev')!;
+    const branch = 'feat/hung.vu/a';
+
+    CommitInfo cm(String sha, String msg) => CommitInfo(sha, msg, null);
+
+    PendingBranch build({
+      required List<CommitInfo> commits,
+      Set<String> mergedHeads = const {},
+      Set<int> mergedPrs = const {},
+      String? openPr,
+    }) => PendingBranch(
+      repo: repo,
+      branch: branch,
+      commits: commits,
+      totalCommits: commits.length,
+      mergedPrAt: mergedPrs.isEmpty ? null : DateTime(2026, 11, 24, 15),
+      mergedHeadShas: mergedHeads,
+      mergedPrNumbers: mergedPrs,
+      openPrUrl: openPr,
+    );
+
+    test('case 1: nhánh A có 2 commit → hiện với đúng 2 commit', () {
+      final a = build(commits: [cm('c1', 'Việc 1'), cm('c2', 'Việc 2')]);
+      expect(
+        GithubApi.isFullyMerged(commits: a.commits, mergedHeadShas: const {}),
+        isFalse,
+      );
+      expect(a.totalCommits, 2);
+      expect(a.commitsAfterMerge.length, 2);
+      expect(a.defaultDescription, contains('- Việc 1'));
+      expect(a.defaultDescription, contains('- Việc 2'));
+    });
+
+    test('case 2: làm thêm 3 commit → hiện lại với đủ 5 commit', () {
+      final a = build(
+        commits: [for (var i = 1; i <= 5; i++) cm('c$i', 'Việc $i')],
+      );
+      expect(a.totalCommits, 5);
+      expect(a.commitsAfterMerge.length, 5);
+      final lines = a.defaultDescription.split('\n');
+      for (var i = 1; i <= 5; i++) {
+        expect(lines, contains('- Việc $i'));
+      }
+    });
+
+    test('case 3: merge 2 commit xong, làm thêm 3 → hiện lại 3 commit, '
+        'tạo task mới rồi merge tiếp được', () {
+      // Vòng 1: 2 commit, tạo task + PR #1, merge vào dev.
+      final round1 = build(commits: [cm('c1', 'Việc 1'), cm('c2', 'Việc 2')]);
+      final rec = MergeRecord(
+        taskNumber: 'BU-1',
+        taskTitle: 'Việc 1',
+        prUrl: 'https://github.com/me/repo/pull/1',
+      );
+      expect(
+        AppState.isNewRound(round1, rec),
+        isFalse,
+        reason: 'PR#1 chưa merge',
+      );
+      rec.merged = true;
+
+      // Ngay sau khi merge, dữ liệu nhánh còn cũ → vẫn là "đã merge", không
+      // được nhảy về trạng thái tạo task.
+      expect(AppState.isNewRound(round1, rec), isFalse);
+
+      // Tải lại sau khi push thêm 3 commit: c1,c2 đã vào dev nên compare chỉ
+      // còn c3,c4,c5; PR #1 đã merge với head = c2.
+      final round2 = build(
+        commits: [cm('c3', 'Việc 3'), cm('c4', 'Việc 4'), cm('c5', 'Việc 5')],
+        mergedHeads: {'c2'},
+        mergedPrs: {1},
+      );
+      expect(
+        GithubApi.isFullyMerged(
+          commits: round2.commits,
+          mergedHeadShas: round2.mergedHeadShas,
+        ),
+        isFalse,
+        reason: 'còn commit mới → không được biến mất',
+      );
+      expect(round2.totalCommits, 3);
+      expect(round2.commitsAfterMerge.map((c) => c.sha), ['c3', 'c4', 'c5']);
+      expect(round2.defaultTitle, 'Việc 3');
+      expect(round2.defaultDescription, isNot(contains('- Việc 1')));
+
+      // Record cũ (PR #1 đã merge) → vòng mới: hiện lại nút tạo task & PR.
+      expect(AppState.isNewRound(round2, rec), isTrue);
+
+      // Vòng 2: task mới + PR #2 → chưa merge nên không còn là vòng mới nữa,
+      // nút chuyển sang "Merge trên GitHub".
+      final rec2 = MergeRecord(
+        taskNumber: 'BU-2',
+        taskTitle: 'Việc 3',
+        prUrl: 'https://github.com/me/repo/pull/2',
+      );
+      expect(AppState.isNewRound(round2, rec2), isFalse);
+      rec2.merged = true;
+      expect(
+        AppState.isNewRound(round2, rec2),
+        isFalse,
+        reason: 'vừa merge PR#2, dữ liệu nhánh còn cũ',
+      );
+
+      // Tải lại sau vòng 2: tip nhánh (c5) chính là head của PR #2 đã merge
+      // → nhánh hết việc, biến mất khỏi danh sách.
+      expect(
+        GithubApi.isFullyMerged(
+          commits: [cm('c3', 'Việc 3'), cm('c4', 'Việc 4'), cm('c5', 'Việc 5')],
+          mergedHeadShas: {'c2', 'c5'},
+        ),
+        isTrue,
+      );
     });
   });
 }

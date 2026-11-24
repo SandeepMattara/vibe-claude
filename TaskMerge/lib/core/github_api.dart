@@ -70,7 +70,7 @@ class PendingBranch {
     int? totalCommits,
     this.mergedPrAt,
     this.mergedHeadShas = const {},
-    this.mergedPrUrls = const {},
+    this.mergedPrNumbers = const {},
     this.openPrUrl,
     this.openPrTitle,
     this.files = const [],
@@ -93,8 +93,8 @@ class PendingBranch {
   /// vào nhánh gốc rồi, chính xác hơn so theo ngày.
   final Set<String> mergedHeadShas;
 
-  /// Link những PR của nhánh này đã merge (để biết PR app lưu đã xong chưa).
-  final Set<String> mergedPrUrls;
+  /// Số hiệu những PR của nhánh này đã merge (để biết PR app lưu xong chưa).
+  final Set<int> mergedPrNumbers;
   final String? openPrUrl;
   final String? openPrTitle;
 
@@ -316,9 +316,9 @@ class GithubApi {
         .map((p) => p['head'] is Map ? str((p['head'] as Map)['sha']) : null)
         .whereType<String>()
         .toSet();
-    final mergedUrls = merged
-        .map((p) => str(p['html_url']))
-        .whereType<String>()
+    final mergedNumbers = merged
+        .map((p) => p['number'] is num ? (p['number'] as num).toInt() : null)
+        .whereType<int>()
         .toSet();
     final mergedAt = merged
         .map((p) => DateTime.tryParse(str(p['merged_at']) ?? '')?.toLocal())
@@ -340,7 +340,7 @@ class GithubApi {
       totalCommits: total,
       mergedPrAt: mergedAt,
       mergedHeadShas: mergedHeads,
-      mergedPrUrls: mergedUrls,
+      mergedPrNumbers: mergedNumbers,
       openPrUrl: open.isEmpty ? null : str(open.first['html_url']),
       openPrTitle: open.isEmpty ? null : str(open.first['title']),
       files: files,
