@@ -179,8 +179,12 @@ class MergedPR {
 }
 
 class GithubApi {
-  GithubApi(this.token);
+  GithubApi(this.token, {http.Client? client})
+    : _client = client ?? http.Client();
   final String token;
+
+  /// Tiêm được client để test không cần mạng.
+  final http.Client _client;
 
   Map<String, String> get _headers => {
     'Accept': 'application/vnd.github+json',
@@ -192,7 +196,7 @@ class GithubApi {
       Uri.https('api.github.com', path, q);
 
   Future<dynamic> _get(String path, [Map<String, String>? q]) async {
-    final res = await http
+    final res = await _client
         .get(_uri(path, q), headers: _headers)
         .timeout(requestTimeout);
     return decodeOrThrow(res, service: 'GitHub');
@@ -243,7 +247,7 @@ class GithubApi {
   }
 
   /// Chỉ các loại nhánh harness cho phép (feature/… cũ không tính).
-  RegExp _branchPattern(String handle) => RegExp(
+  static RegExp branchPattern(String handle) => RegExp(
     '^(feat|fix|refactor|chore|docs|perf|test|hotfix|build|ci)/'
     '${RegExp.escape(handle)}/',
     caseSensitive: false,
@@ -264,12 +268,12 @@ class GithubApi {
     }
     final totalRaw = first['total_commits'];
     final total = totalRaw is num ? totalRaw.toInt() : ahead.toInt();
-    final commits = _commitsOf(first['commits']);
+    final commits = commitsFromJson(first['commits']);
     // Nhánh > 250 commit: đọc tiếp các trang còn lại, giữ thứ tự cũ → mới.
     for (var page = 2; commits.length < total && page <= 40; page++) {
       final more = await _get(path, {'per_page': '250', 'page': '$page'});
       if (more is! Map) break;
-      final next = _commitsOf(more['commits']);
+      final next = commitsFromJson(more['commits']);
       if (next.isEmpty) break;
       final seen = commits.map((c) => c.sha).toSet();
       final fresh = next.where((c) => !seen.contains(c.sha)).toList();
@@ -285,7 +289,8 @@ class GithubApi {
     return (commits, total, files);
   }
 
-  List<CommitInfo> _commitsOf(dynamic raw) {
+  /// Đọc mảng `commits` của compare API thành [CommitInfo].
+  static List<CommitInfo> commitsFromJson(dynamic raw) {
     final out = <CommitInfo>[];
     if (raw is! List) return out;
     for (final c in raw.whereType<Map>()) {
@@ -372,7 +377,7 @@ class GithubApi {
     RepoConfig repo,
     String handle,
   ) async {
-    final pattern = _branchPattern(handle);
+    final pattern = branchPattern(handle);
     final mine = (await _branches(repo)).where(pattern.hasMatch).toList();
     final found = await Future.wait(mine.map((b) => pendingBranch(repo, b)));
     final out = found.whereType<PendingBranch>().toList();
@@ -392,7 +397,7 @@ class GithubApi {
   }) async {
     final number = int.tryParse(prUrl.split('/').last);
     if (number == null) return prUrl;
-    final res = await http
+    final res = await _client
         .patch(
           _uri('/repos/${repo.fullName}/pulls/$number'),
           headers: _headers,
@@ -410,7 +415,7 @@ class GithubApi {
     required String title,
     required String message,
   }) async {
-    final res = await http
+    final res = await _client
         .put(
           _uri('/repos/${repo.fullName}/pulls/$number/merge'),
           headers: _headers,
@@ -480,7 +485,7 @@ class GithubApi {
     required String title,
     required String body,
   }) async {
-    final res = await http
+    final res = await _client
         .post(
           _uri('/repos/${repo.fullName}/pulls'),
           headers: _headers,

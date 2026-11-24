@@ -1,0 +1,395 @@
+import 'dart:convert';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:task_merge/core/github_api.dart';
+import 'package:task_merge/core/http_util.dart';
+
+/// Giả lập GitHub API: không ra mạng, chỉ trả JSON theo đường dẫn.
+GithubApi apiWith(
+  Map<String, dynamic> Function(http.Request req) handler, {
+  List<String>? log,
+}) {
+  final client = MockClient((req) async {
+    log?.add('${req.method} ${req.url.path}?${req.url.query}');
+    final r = handler(req);
+    return http.Response(
+      jsonEncode(r['body']),
+      (r['status'] ?? 200) as int,
+      headers: {'content-type': 'application/json'},
+    );
+  });
+  return GithubApi('token', client: client);
+}
+
+Map<String, dynamic> commitJson(String sha, String msg, String date) => {
+  'sha': sha,
+  'commit': {
+    'message': msg,
+    'author': {'date': date},
+    'committer': {'date': date},
+  },
+};
+
+Map<String, dynamic> prJson(
+  int number, {
+  String? mergedAt,
+  String state = 'closed',
+  String headSha = 'x',
+}) => {
+  'number': number,
+  'state': state,
+  'merged_at': mergedAt,
+  'html_url': 'https://github.com/me/repo/pull/$number',
+  'title': 'BU-$number',
+  'head': {'sha': headSha, 'ref': 'feat/hung.vu/a'},
+};
+
+void main() {
+  final repo = RepoConfig.parse('me/repo:dev')!;
+  const branch = 'feat/hung.vu/a';
+
+  group('pendingBranch đọc đúng số commit', () {
+    test('nhánh 5 commit, chưa từng merge → trả đủ 5', () async {
+      final api = apiWith((req) {
+        if (req.url.path.contains('/compare/')) {
+          return {
+            'body': {
+              'ahead_by': 5,
+              'total_commits': 5,
+              'commits': [
+                for (var i = 1; i <= 5; i++)
+                  commitJson('c$i', 'Việc $i', '2026-11-2${i}T02:00:00Z'),
+              ],
+              'files': [
+                {'filename': 'lib/a.dart', 'additions': 4, 'deletions': 1},
+              ],
+            },
+          };
+        }
+        return {'body': <dynamic>[]};
+      });
+      final b = await api.pendingBranch(repo, branch);
+      expect(b, isNotNull);
+      expect(b!.commits.length, 5);
+      expect(b.totalCommits, 5);
+      expect(b.commitsAfterMerge.length, 5);
+      expect(b.files, ['lib/a.dart (+4/-1)']);
+      expect(b.openPrUrl, isNull);
+    });
+
+    test('nhánh hơn 250 commit → đọc tiếp trang 2, không bị cắt', () async {
+      final log = <String>[];
+      final api = apiWith((req) {
+        if (req.url.path.contains('/compare/')) {
+          final page = int.parse(req.url.queryParameters['page'] ?? '1');
+          final start = (page - 1) * 250 + 1;
+          final end = page == 1 ? 250 : 260;
+          return {
+            'body': {
+              'ahead_by': 260,
+              'total_commits': 260,
+              'commits': [
+                for (var i = start; i <= end; i++)
+                  commitJson('c$i', 'Việc $i', '2026-11-24T02:00:00Z'),
+              ],
+            },
+          };
+        }
+        return {'body': <dynamic>[]};
+      }, log: log);
+      final b = await api.pendingBranch(repo, branch);
+      expect(b!.commits.length, 260);
+      expect(b.totalCommits, 260);
+      expect(b.commits.first.sha, 'c1');
+      expect(b.commits.last.sha, 'c260');
+      expect(
+        log.where((l) => l.contains('/compare/')).length,
+        2,
+        reason: 'gọi đúng 2 trang',
+      );
+    });
+
+    test('trang sau trả lại commit cũ → dừng, không lặp vô hạn', () async {
+      final api = apiWith((req) {
+        if (req.url.path.contains('/compare/')) {
+          return {
+            'body': {
+              'ahead_by': 300,
+              'total_commits': 300,
+              'commits': [
+                for (var i = 1; i <= 2; i++)
+                  commitJson('c$i', 'Việc $i', '2026-11-24T02:00:00Z'),
+              ],
+            },
+          };
+        }
+        return {'body': <dynamic>[]};
+      });
+      final b = await api.pendingBranch(repo, branch);
+      expect(b!.commits.length, 2);
+      expect(
+        b.totalCommits,
+        300,
+        reason: 'giữ số GitHub báo để UI cảnh báo đọc thiếu',
+      );
+    });
+  });
+
+  group('pendingBranch với nhánh đã từng merge', () {
+    Map<String, dynamic> compareBody(List<String> shas, {int? total}) => {
+      'ahead_by': shas.length,
+      'total_commits': total ?? shas.length,
+      'commits': [
+        for (final s in shas) commitJson(s, 'Việc $s', '2026-11-24T02:00:00Z'),
+      ],
+    };
+
+    test(
+      'merge commit: 2 commit cũ đã vào dev, 3 commit mới → vẫn hiện',
+      () async {
+        final api = apiWith((req) {
+          if (req.url.path.contains('/compare/')) {
+            return {
+              'body': compareBody(['c3', 'c4', 'c5']),
+            };
+          }
+          if (req.url.queryParameters['state'] == 'closed') {
+            return {
+              'body': [
+                prJson(1, mergedAt: '2026-11-23T10:00:00Z', headSha: 'c2'),
+              ],
+            };
+          }
+          return {'body': <dynamic>[]};
+        });
+        final b = await api.pendingBranch(repo, branch);
+        expect(b, isNotNull);
+        expect(b!.totalCommits, 3);
+        expect(b.commitsAfterMerge.map((c) => c.sha), ['c3', 'c4', 'c5']);
+        expect(b.mergedPrNumbers, {1});
+        expect(b.mergedPrAt, isNotNull);
+      },
+    );
+
+    test('squash merge, chưa làm gì thêm → biến mất khỏi danh sách', () async {
+      final api = apiWith((req) {
+        if (req.url.path.contains('/compare/')) {
+          return {
+            'body': compareBody(['c1', 'c2']),
+          };
+        }
+        if (req.url.queryParameters['state'] == 'closed') {
+          return {
+            'body': [
+              prJson(1, mergedAt: '2026-11-23T10:00:00Z', headSha: 'c2'),
+            ],
+          };
+        }
+        return {'body': <dynamic>[]};
+      });
+      expect(await api.pendingBranch(repo, branch), isNull);
+    });
+
+    test('squash merge rồi làm thêm → chỉ lấy commit mới làm task', () async {
+      final api = apiWith((req) {
+        if (req.url.path.contains('/compare/')) {
+          return {
+            'body': compareBody(['c1', 'c2', 'c3', 'c4']),
+          };
+        }
+        if (req.url.queryParameters['state'] == 'closed') {
+          return {
+            'body': [
+              prJson(1, mergedAt: '2026-11-23T10:00:00Z', headSha: 'c2'),
+            ],
+          };
+        }
+        return {'body': <dynamic>[]};
+      });
+      final b = await api.pendingBranch(repo, branch);
+      expect(b!.commitsAfterMerge.map((c) => c.sha), ['c3', 'c4']);
+      expect(b.defaultDescription, isNot(contains('Việc c1')));
+    });
+
+    test('nhánh không còn gì đi trước dev → null', () async {
+      final api = apiWith((req) {
+        if (req.url.path.contains('/compare/')) {
+          return {
+            'body': {'ahead_by': 0, 'total_commits': 0, 'commits': <dynamic>[]},
+          };
+        }
+        return {'body': <dynamic>[]};
+      });
+      expect(await api.pendingBranch(repo, branch), isNull);
+    });
+
+    test(
+      'PR đang mở được đính kèm, PR đóng không merge được ghi nhận',
+      () async {
+        final api = apiWith((req) {
+          if (req.url.path.contains('/compare/')) {
+            return {
+              'body': compareBody(['c1']),
+            };
+          }
+          if (req.url.queryParameters['state'] == 'closed') {
+            return {
+              'body': [prJson(7, state: 'closed')],
+            };
+          }
+          return {
+            'body': [prJson(8, state: 'open')],
+          };
+        });
+        final b = await api.pendingBranch(repo, branch);
+        expect(b!.closedPrNumbers, {7});
+        expect(b.mergedPrNumbers, isEmpty);
+        expect(b.openPrUrl, 'https://github.com/me/repo/pull/8');
+        expect(b.openPrTitle, 'BU-8');
+      },
+    );
+  });
+
+  group('pendingBranches lọc theo handle', () {
+    test('chỉ quét nhánh đúng mẫu của mình', () async {
+      final compared = <String>[];
+      final api = apiWith((req) {
+        if (req.url.path.endsWith('/branches')) {
+          return {
+            'body': [
+              {'name': 'dev'},
+              {'name': 'feat/hung.vu/a'},
+              {'name': 'feature/hung.vu/cu'},
+              {'name': 'fix/nam.tran/b'},
+            ],
+          };
+        }
+        if (req.url.path.contains('/compare/')) {
+          compared.add(req.url.path.split('...').last);
+          return {
+            'body': {
+              'ahead_by': 1,
+              'total_commits': 1,
+              'commits': [commitJson('c1', 'Việc 1', '2026-11-24T02:00:00Z')],
+            },
+          };
+        }
+        return {'body': <dynamic>[]};
+      });
+      final list = await api.pendingBranches(repo, 'hung.vu');
+      expect(list.map((b) => b.branch), ['feat/hung.vu/a']);
+      expect(compared, ['feat/hung.vu/a']);
+    });
+  });
+
+  group('tạo và merge PR', () {
+    test('PR đã tồn tại (422) → dùng lại PR đang mở', () async {
+      final api = apiWith((req) {
+        if (req.method == 'POST') {
+          return {
+            'status': 422,
+            'body': {'message': 'A pull request already exists'},
+          };
+        }
+        return {
+          'body': [prJson(8, state: 'open')],
+        };
+      });
+      final url = await api.createPullRequest(
+        repo: repo,
+        branch: branch,
+        title: 'BU-1',
+        body: 'mô tả',
+      );
+      expect(url, 'https://github.com/me/repo/pull/8');
+    });
+
+    test('tạo PR thành công trả link PR mới', () async {
+      final api = apiWith((req) {
+        expect(req.method, 'POST');
+        final sent = jsonDecode(req.body) as Map;
+        expect(sent['head'], branch);
+        expect(sent['base'], 'dev');
+        expect(sent['title'], 'BU-2');
+        return {
+          'status': 201,
+          'body': {'html_url': 'https://github.com/me/repo/pull/9'},
+        };
+      });
+      expect(
+        await api.createPullRequest(
+          repo: repo,
+          branch: branch,
+          title: 'BU-2',
+          body: 'mô tả',
+        ),
+        'https://github.com/me/repo/pull/9',
+      );
+    });
+
+    test('merge gửi đúng merge_method và commit message', () async {
+      String? sentBody;
+      final api = apiWith((req) {
+        sentBody = req.body;
+        return {
+          'body': {'merged': true},
+        };
+      });
+      await api.mergePullRequest(
+        repo: repo,
+        number: 9,
+        title: 'BU-2 Việc 3',
+        message: 'BU-2 Merge pull request #9 from me/$branch',
+      );
+      final sent = jsonDecode(sentBody!) as Map;
+      expect(sent['merge_method'], 'merge');
+      expect(sent['commit_title'], 'BU-2 Việc 3');
+      expect(sent['commit_message'], contains('Merge pull request #9'));
+    });
+
+    test('merge bị chặn (405) → báo lỗi dễ hiểu', () async {
+      final api = apiWith(
+        (req) => {
+          'status': 405,
+          'body': {'message': 'Pull Request is not mergeable'},
+        },
+      );
+      expect(
+        () => api.mergePullRequest(
+          repo: repo,
+          number: 9,
+          title: 't',
+          message: 'm',
+        ),
+        throwsA(
+          isA<ApiException>().having(
+            (e) => e.message,
+            'message',
+            contains('chưa merge được'),
+          ),
+        ),
+      );
+    });
+
+    test('token hỏng (401) → báo tạo token mới', () async {
+      final api = apiWith(
+        (req) => {
+          'status': 401,
+          'body': {'message': 'Bad credentials'},
+        },
+      );
+      expect(
+        api.login(),
+        throwsA(
+          isA<ApiException>().having(
+            (e) => e.message,
+            'message',
+            contains('hết hạn'),
+          ),
+        ),
+      );
+    });
+  });
+}

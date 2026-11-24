@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:task_merge/core/app_state.dart';
+import 'package:task_merge/core/blazeup_api.dart';
 import 'package:task_merge/core/github_api.dart';
 
 void main() {
@@ -378,6 +379,265 @@ void main() {
       expect(
         AppState.isNewRound(branchWithClosed(closed: {7}), MergeRecord()),
         isFalse,
+      );
+    });
+  });
+
+  group('lọc nhánh theo handle', () {
+    test('nhận đúng các loại nhánh hợp lệ', () {
+      final p = GithubApi.branchPattern('hung.vu');
+      for (final type in [
+        'feat',
+        'fix',
+        'refactor',
+        'chore',
+        'docs',
+        'perf',
+        'test',
+        'hotfix',
+        'build',
+        'ci',
+      ]) {
+        expect(p.hasMatch('$type/hung.vu/abc'), isTrue, reason: type);
+      }
+      expect(
+        p.hasMatch('FEAT/Hung.Vu/abc'),
+        isTrue,
+        reason: 'không phân biệt hoa thường',
+      );
+    });
+
+    test('bỏ nhánh không đúng mẫu hoặc của người khác', () {
+      final p = GithubApi.branchPattern('hung.vu');
+      expect(p.hasMatch('feature/hung.vu/abc'), isFalse);
+      expect(p.hasMatch('feat/nam.tran/abc'), isFalse);
+      expect(p.hasMatch('dev'), isFalse);
+      expect(p.hasMatch('feat/hung.vu'), isFalse, reason: 'thiếu phần mô tả');
+      // Dấu chấm trong handle phải được escape, không khớp ký tự bất kỳ.
+      expect(p.hasMatch('feat/hungxvu/abc'), isFalse);
+    });
+  });
+
+  group('đọc commit từ JSON của compare API', () {
+    test('lấy sha, message, ngày author và committer', () {
+      final list = GithubApi.commitsFromJson([
+        {
+          'sha': 'abc1234567',
+          'commit': {
+            'message': 'Fix login\n\nchi tiết',
+            'author': {'date': '2026-11-24T02:00:00Z'},
+            'committer': {'date': '2026-11-24T03:00:00Z'},
+          },
+        },
+      ]);
+      expect(list.length, 1);
+      expect(list.first.sha, 'abc1234567');
+      expect(list.first.shortSha, 'abc1234');
+      expect(list.first.subject, 'Fix login');
+      expect(list.first.date!.isUtc, isFalse, reason: 'đổi sang giờ máy');
+      expect(list.first.newestDate, list.first.committedAt);
+    });
+
+    test('bỏ qua phần tử hỏng, chịu được thiếu trường', () {
+      final list = GithubApi.commitsFromJson([
+        {'sha': 'x1'},
+        'rác',
+        {
+          'sha': 'x2',
+          'commit': {'message': 'Chỉ có message'},
+        },
+      ]);
+      expect(list.map((c) => c.sha), ['x2']);
+      expect(list.first.date, isNull);
+      expect(list.first.newestDate, isNull);
+    });
+
+    test('JSON không phải list thì trả danh sách rỗng', () {
+      expect(GithubApi.commitsFromJson(null), isEmpty);
+      expect(GithubApi.commitsFromJson({'commits': <dynamic>[]}), isEmpty);
+    });
+  });
+
+  group('nhánh chưa có commit nào đọc được', () {
+    test('defaultTitle lùi về tên nhánh', () {
+      final b = PendingBranch(
+        repo: RepoConfig.parse('me/repo:dev')!,
+        branch: 'feat/hung.vu/empty',
+        commits: const [],
+      );
+      expect(b.defaultTitle, 'feat/hung.vu/empty');
+      expect(b.defaultDescription, isEmpty);
+      expect(b.lastDate, isNull);
+      expect(b.key, 'me/repo#feat/hung.vu/empty');
+    });
+  });
+
+  group('commit message khi merge', () {
+    test('title là mã task cộng title task, message theo mẫu merge', () {
+      final s = AppState();
+      final b = PendingBranch(
+        repo: RepoConfig.parse('me/repo:dev')!,
+        branch: 'feat/hung.vu/a',
+        commits: [CommitInfo('c1', 'Việc 1', null)],
+      );
+      s.records[b.key] = MergeRecord(
+        taskNumber: 'BU-123',
+        taskTitle: 'Việc 1',
+        prUrl: 'https://github.com/me/repo/pull/9',
+      );
+      expect(s.mergeTitleFor(b), 'BU-123 Việc 1');
+      expect(
+        s.mergeMessageFor(b),
+        'BU-123 Merge pull request #9 from me/feat/hung.vu/a',
+      );
+    });
+
+    test('chưa có record thì dùng title mặc định của nhánh', () {
+      final s = AppState();
+      final b = PendingBranch(
+        repo: RepoConfig.parse('me/repo:dev')!,
+        branch: 'feat/hung.vu/a',
+        commits: [CommitInfo('c1', 'Việc 1', null)],
+      );
+      expect(s.mergeTitleFor(b), 'Việc 1');
+    });
+  });
+
+  group('lưu và đọc lại record', () {
+    test('toJson rồi fromJson giữ nguyên dữ liệu', () {
+      final r = MergeRecord(
+        taskNumber: 'BU-1',
+        taskTitle: 'Việc 1',
+        prUrl: 'https://github.com/me/repo/pull/3',
+        merged: true,
+        createdAt: DateTime(2026, 11, 24, 9, 30),
+      );
+      final back = MergeRecord.fromJson(r.toJson());
+      expect(back.taskNumber, 'BU-1');
+      expect(back.taskTitle, 'Việc 1');
+      expect(back.prUrl, r.prUrl);
+      expect(back.merged, isTrue);
+      expect(back.createdAt, DateTime(2026, 11, 24, 9, 30));
+      expect(back.prNumber, 3);
+    });
+
+    test('record rỗng: prNumber null, chưa merged', () {
+      final back = MergeRecord.fromJson(MergeRecord().toJson());
+      expect(back.prNumber, isNull);
+      expect(back.merged, isFalse);
+      expect(back.createdAt, isNull);
+    });
+  });
+
+  group('mặc định tạo task', () {
+    test('chọn High (không lấy Highest) và type Bug', () {
+      final o = ProjectOptions(
+        [Taxonomy('s1', 'Open', isDefault: true), Taxonomy('s2', 'Doing')],
+        [
+          Taxonomy('p0', 'Highest'),
+          Taxonomy('p1', 'High'),
+          Taxonomy('p2', 'Low', isDefault: true),
+        ],
+        ['Feature', 'Bug', 'Story'],
+      );
+      expect(o.defaultStatusId, 's1');
+      expect(o.highPriorityId, 'p1');
+      expect(o.bugType, 'Bug');
+    });
+
+    test(
+      'không có High thì lấy priority mặc định, không có Bug lấy cái đầu',
+      () {
+        final o = ProjectOptions(
+          [Taxonomy('s1', 'Open')],
+          [Taxonomy('p1', 'Low'), Taxonomy('p2', 'Medium', isDefault: true)],
+          ['Feature', 'Story'],
+        );
+        expect(
+          o.defaultStatusId,
+          's1',
+          reason: 'không có isDefault thì lấy cái đầu',
+        );
+        expect(o.highPriorityId, 'p2');
+        expect(o.bugType, 'Feature');
+      },
+    );
+  });
+
+  group('milestone của project', () {
+    test('bỏ milestone đã đóng hoặc hoàn thành', () {
+      final s = AppState();
+      s.projects = [
+        Taxonomy(
+          'prj',
+          'BlazeUp Mobile',
+          milestones: [
+            Taxonomy('m1', 'Sprint 1', status: 'COMPLETED'),
+            Taxonomy('m2', 'Sprint 2', status: 'OPEN'),
+            Taxonomy('m3', 'Sprint 3', status: 'CLOSED'),
+            Taxonomy('m4', 'Sprint 4'),
+          ],
+        ),
+      ];
+      expect(s.milestonesOf('prj').map((m) => m.id), ['m2', 'm4']);
+      expect(s.milestoneName('prj', 'm2'), 'Sprint 2');
+      expect(s.milestoneName('prj', null), isNull);
+      expect(s.milestonesOf('khac'), isEmpty);
+    });
+  });
+
+  group('handle và token', () {
+    test('handle lấy phần trước @ của email BlazeUp khi chưa đặt', () {
+      final s = AppState();
+      s.blazeup.email = 'hung.vu@terralogic.com';
+      expect(s.effectiveHandle, 'hung.vu');
+      s.branchHandle = '  nam.tran  ';
+      expect(s.effectiveHandle, 'nam.tran');
+    });
+
+    test('ưu tiên token dán tay, không có thì dùng token gh CLI', () {
+      final s = AppState();
+      expect(s.hasGithub, isFalse);
+      s.ghCliToken = 'gho_cli';
+      expect(s.effectiveGithubToken, 'gho_cli');
+      expect(s.usingGhCli, isTrue);
+      s.githubToken = 'ghp_tay';
+      expect(s.effectiveGithubToken, 'ghp_tay');
+      expect(s.usingGhCli, isFalse);
+      expect(s.hasGithub, isTrue);
+    });
+  });
+
+  group('cấu hình repo nhiều dòng', () {
+    test('bỏ dòng trống và dòng ghi chú', () {
+      final s = AppState();
+      s.reposText = 'blazeup-mobile-app:dev\n\n# ghi chú\nme/other:dev_new';
+      expect(s.repos.map((r) => r.toString()), [
+        'blazeupai/blazeup-mobile-app:dev',
+        'me/other:dev_new',
+      ]);
+    });
+  });
+
+  group('dòng đầu body PR trong báo cáo', () {
+    test('bỏ dòng gạch đầu dòng và dòng quá ngắn', () {
+      final pr = MergedPR(
+        title: 'BU-1',
+        url: 'https://github.com/me/repo/pull/1',
+        number: 1,
+        repoName: 'repo',
+        body: '- bỏ\nok\nSửa màn hình login\n- lib/a.dart (+1/-0)',
+      );
+      expect(pr.firstBodyLine, 'Sửa màn hình login');
+      expect(
+        MergedPR(
+          title: 't',
+          url: 'u',
+          number: 2,
+          repoName: 'repo',
+          body: '   ',
+        ).firstBodyLine,
+        isNull,
       );
     });
   });
