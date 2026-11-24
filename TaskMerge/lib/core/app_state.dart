@@ -274,11 +274,19 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Nhánh còn phải tạo task/PR: chưa có record, hoặc vòng trước đã merge
-  /// xong mà nhánh lại có commit mới hơn lần merge đó.
+  /// Nhánh còn phải tạo task/PR: chưa có record, hoặc PR của vòng trước đã
+  /// merge xong mà nhánh lại còn commit mới.
   bool needsTask(PendingBranch b) {
     final r = records[b.key];
     if (r == null || r.prUrl == null) return true;
+    return isNewRound(b, r);
+  }
+
+  /// Record đang giữ là của vòng trước đã merge xong (app tự merge, hoặc merge
+  /// tay trên GitHub) → nhánh bước sang vòng mới: task + PR mới.
+  static bool isNewRound(PendingBranch b, MergeRecord r) {
+    final url = r.prUrl;
+    if (url != null && b.mergedPrUrls.contains(url)) return true;
     return r.merged && b.mergedPrAt != null;
   }
 

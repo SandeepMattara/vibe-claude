@@ -69,6 +69,8 @@ class PendingBranch {
     required this.commits,
     int? totalCommits,
     this.mergedPrAt,
+    this.mergedHeadShas = const {},
+    this.mergedPrUrls = const {},
     this.openPrUrl,
     this.openPrTitle,
     this.files = const [],
@@ -86,6 +88,13 @@ class PendingBranch {
 
   /// Lần merge PR gần nhất của nhánh này (nếu nhánh từng được merge).
   final DateTime? mergedPrAt;
+
+  /// Head sha của những PR đã merge của nhánh — mốc để biết commit nào đã
+  /// vào nhánh gốc rồi, chính xác hơn so theo ngày.
+  final Set<String> mergedHeadShas;
+
+  /// Link những PR của nhánh này đã merge (để biết PR app lưu đã xong chưa).
+  final Set<String> mergedPrUrls;
   final String? openPrUrl;
   final String? openPrTitle;
 
@@ -96,13 +105,18 @@ class PendingBranch {
 
   DateTime? get lastDate => commits.isEmpty ? null : commits.last.date;
 
-  /// Commit mới hơn lần merge trước (phần việc chưa có task/PR nào).
+  /// Commit chưa nằm trong PR nào đã merge (phần việc chưa có task/PR).
+  ///
+  /// Compare trả commit theo thứ tự cũ → mới, nên mọi commit đứng sau head
+  /// của PR đã merge gần nhất là việc mới. Nhánh merge kiểu merge-commit thì
+  /// commit cũ không còn trong danh sách, lúc đó cả danh sách đều là việc mới.
   List<CommitInfo> get commitsAfterMerge {
-    final at = mergedPrAt;
-    if (at == null) return commits;
-    return commits
-        .where((c) => (c.newestDate ?? DateTime(0)).isAfter(at))
-        .toList();
+    if (mergedHeadShas.isEmpty) return commits;
+    var cut = -1;
+    for (var i = 0; i < commits.length; i++) {
+      if (mergedHeadShas.contains(commits[i].sha)) cut = i;
+    }
+    return cut < 0 ? commits : commits.sublist(cut + 1);
   }
 
   /// Title mặc định của task: message commit đầu tiên trên nhánh.
@@ -219,7 +233,7 @@ class GithubApi {
     final j = await _get('/repos/${repo.fullName}/pulls', {
       'state': state,
       'head': '${repo.owner}:$branch',
-      'per_page': '10',
+      'per_page': '100',
     });
     return j is List ? j.whereType<Map>().toList() : const [];
   }
@@ -295,18 +309,27 @@ class GithubApi {
     final (commits, total, files) = await _compare(repo, branch);
     if (commits.isEmpty && total <= 0) return null;
     final closed = await _pulls(repo, branch, 'closed');
-    final mergedAt = closed
+    final merged = closed.where((p) => p['merged_at'] != null).toList();
+    // So bằng sha chứ không bằng ngày: commit viết trước lúc merge nhưng push
+    // sau vẫn phải tính là việc mới.
+    final mergedHeads = merged
+        .map((p) => p['head'] is Map ? str((p['head'] as Map)['sha']) : null)
+        .whereType<String>()
+        .toSet();
+    final mergedUrls = merged
+        .map((p) => str(p['html_url']))
+        .whereType<String>()
+        .toSet();
+    final mergedAt = merged
         .map((p) => DateTime.tryParse(str(p['merged_at']) ?? '')?.toLocal())
         .whereType<DateTime>()
         .fold<DateTime?>(
           null,
           (acc, d) => acc == null || d.isAfter(acc) ? d : acc,
         );
-    // Đã merge rồi (kể cả squash: nhánh vẫn "ahead") và không có commit nào
-    // mới hơn lần merge đó → coi như xong. Còn commit mới hơn thì vẫn phải
-    // hiện để làm task/PR tiếp.
-    if (mergedAt != null &&
-        !commits.any((c) => (c.newestDate ?? DateTime(0)).isAfter(mergedAt))) {
+    // Tip của nhánh đã nằm trong một PR đã merge (kể cả squash: nhánh vẫn
+    // "ahead" nhưng không có gì mới) → xong.
+    if (isFullyMerged(commits: commits, mergedHeadShas: mergedHeads)) {
       return null;
     }
     final open = await _pulls(repo, branch, 'open');
@@ -316,10 +339,22 @@ class GithubApi {
       commits: commits,
       totalCommits: total,
       mergedPrAt: mergedAt,
+      mergedHeadShas: mergedHeads,
+      mergedPrUrls: mergedUrls,
       openPrUrl: open.isEmpty ? null : str(open.first['html_url']),
       openPrTitle: open.isEmpty ? null : str(open.first['title']),
       files: files,
     );
+  }
+
+  /// Nhánh coi như đã merge xong khi commit mới nhất của nó chính là head của
+  /// một PR đã merge. Tách riêng để test được không cần mạng.
+  static bool isFullyMerged({
+    required List<CommitInfo> commits,
+    required Set<String> mergedHeadShas,
+  }) {
+    if (commits.isEmpty) return true;
+    return mergedHeadShas.contains(commits.last.sha);
   }
 
   /// Nhánh của mình (`<loại>/<handle>/<mô-tả>`) còn commit chưa vào nhánh gốc

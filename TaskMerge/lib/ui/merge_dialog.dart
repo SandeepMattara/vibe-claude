@@ -279,7 +279,7 @@ class _EditMergeDialogState extends State<EditMergeDialog> {
         final rec = s.records[b.key];
         final running = step == MergeStep.working;
         // Vòng trước đã merge mà nhánh còn commit mới → làm task/PR mới.
-        final newRound = (rec?.merged ?? false) && b.mergedPrAt != null;
+        final newRound = rec != null && AppState.isNewRound(b, rec);
         final done = !newRound && rec?.prUrl != null;
         final taskLocked = !newRound && rec?.taskNumber != null;
         return AlertDialog(

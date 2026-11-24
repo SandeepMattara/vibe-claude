@@ -455,7 +455,7 @@ class _BranchCard extends StatelessWidget {
     final t = Theme.of(context);
     // Vòng trước đã merge xong mà nhánh lại có commit mới → coi như vòng mới:
     // bỏ qua record cũ để nút "Tạo task & PR" hiện lại.
-    final newRound = (record?.merged ?? false) && branch.mergedPrAt != null;
+    final newRound = record != null && AppState.isNewRound(branch, record!);
     final prUrl = newRound
         ? branch.openPrUrl
         : (record?.prUrl ?? branch.openPrUrl);
