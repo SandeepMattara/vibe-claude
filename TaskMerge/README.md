@@ -15,3 +15,20 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+
+## Build bản chạy
+
+Bản Windows và bản macOS dùng chung toàn bộ code Dart/UI, chỉ khác phần runner:
+cả hai đều có tên app **Task Merge**, icon từ `assets/icon.png`, cửa sổ 800×600
+canh giữa màn hình, và tự lấy token từ GitHub CLI (`gh auth token`) nếu máy đã
+`gh auth login`.
+
+- **macOS / Android:** `./build_release.sh` → `release/macos/Task Merge.app`,
+  `release/android/Task Merge.apk`
+- **Windows:** `build_windows.bat` → `release/windows/Task Merge.exe`
+
+Yêu cầu khi build trên Windows:
+
+1. Visual Studio (workload *Desktop development with C++*).
+2. Bật **Developer Mode** (`start ms-settings:developers`) — Flutter cần symlink
+   để build plugin.
