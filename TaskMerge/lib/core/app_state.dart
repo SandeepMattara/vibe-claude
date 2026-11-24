@@ -176,15 +176,19 @@ class AppState extends ChangeNotifier {
   /// Trên Mac/Windows/Linux: đọc token của GitHub CLI nếu có, không cần dán.
   Future<void> loadGhCliToken() async {
     if (!(Platform.isMacOS || Platform.isWindows || Platform.isLinux)) return;
-    const candidates = [
-      '/opt/homebrew/bin/gh',
-      '/usr/local/bin/gh',
-      '/usr/bin/gh',
-      'gh',
-    ];
+    final candidates = Platform.isWindows
+        ? _windowsGhCandidates()
+        : const [
+            '/opt/homebrew/bin/gh',
+            '/usr/local/bin/gh',
+            '/usr/bin/gh',
+            'gh',
+          ];
     for (final gh in candidates) {
       try {
-        if (gh.startsWith('/') && !File(gh).existsSync()) continue;
+        if (gh.contains(Platform.pathSeparator) && !File(gh).existsSync()) {
+          continue;
+        }
         final r = await Process.run(gh, [
           'auth',
           'token',
@@ -200,6 +204,28 @@ class AppState extends ChangeNotifier {
         return;
       } catch (_) {}
     }
+  }
+
+  /// Các vị trí cài GitHub CLI hay gặp trên Windows (khi PATH chưa có `gh`).
+  List<String> _windowsGhCandidates() {
+    final env = Platform.environment;
+    final sep = Platform.pathSeparator;
+    final paths = <String>[];
+    void add(String? base, List<String> parts) {
+      if (base == null || base.isEmpty) return;
+      paths.add([base, ...parts].join(sep));
+    }
+
+    add(env['ProgramFiles'], ['GitHub CLI', 'gh.exe']);
+    add(env['ProgramW6432'], ['GitHub CLI', 'gh.exe']);
+    add(env['ProgramFiles(x86)'], ['GitHub CLI', 'gh.exe']);
+    add(env['LOCALAPPDATA'], ['Programs', 'GitHub CLI', 'gh.exe']);
+    add(env['LOCALAPPDATA'], ['Microsoft', 'WinGet', 'Links', 'gh.exe']);
+    add(env['ChocolateyInstall'], ['bin', 'gh.exe']);
+    add(env['ProgramData'], ['chocolatey', 'bin', 'gh.exe']);
+    add(env['SCOOP'], ['shims', 'gh.exe']);
+    add(env['USERPROFILE'], ['scoop', 'shims', 'gh.exe']);
+    return [...paths, 'gh'];
   }
 
   Future<void> init() async {
@@ -246,6 +272,14 @@ class AppState extends ChangeNotifier {
       records.map((k, v) => MapEntry(k, v.toJson())),
     );
     notifyListeners();
+  }
+
+  /// Nhánh còn phải tạo task/PR: chưa có record, hoặc vòng trước đã merge
+  /// xong mà nhánh lại có commit mới hơn lần merge đó.
+  bool needsTask(PendingBranch b) {
+    final r = records[b.key];
+    if (r == null || r.prUrl == null) return true;
+    return r.merged && b.mergedPrAt != null;
   }
 
   void changed() => notifyListeners();
@@ -414,16 +448,23 @@ class AppState extends ChangeNotifier {
     MergeMeta? meta,
   }) async {
     final m = meta ?? defaults;
-    final t = (title ?? b.defaultTitle).trim();
-    final d = (description ?? b.defaultDescription).trim();
     mergeSteps[b.key] = MergeStep.working;
     mergeErrors.remove(b.key);
     notifyListeners();
-    final rec = records[b.key] ?? MergeRecord();
+    // Nhánh đã merge xong vòng trước mà vẫn còn commit mới → làm vòng mới
+    // (task + PR mới) thay vì sửa lại PR cũ đã merge.
+    final old = records[b.key];
+    final rec = (old == null || old.merged) ? MergeRecord() : old;
     try {
       if (m.projectId == null || m.assignee == null) {
         throw ApiException('Chưa có mặc định (nhóm / assignee)');
       }
+      final gh = GithubApi(effectiveGithubToken);
+      // Đọc lại nhánh ngay trước khi tạo task: danh sách trong app có thể cũ
+      // (vừa push thêm commit) nên mô tả task sẽ thiếu commit.
+      final fresh = await _reload(gh, b);
+      final t = (title ?? fresh.defaultTitle).trim();
+      final d = (description ?? fresh.defaultDescription).trim();
       if (t.isEmpty) throw ApiException('Title trống');
       if (rec.taskNumber == null) {
         final task = await blazeup.createTask(
@@ -441,18 +482,17 @@ class AppState extends ChangeNotifier {
         rec.createdAt = DateTime.now();
         await saveRecord(b.key, rec);
       }
-      final gh = GithubApi(effectiveGithubToken);
       final body = d.isEmpty ? t : '$t\n\n$d';
-      rec.prUrl = b.openPrUrl != null
+      rec.prUrl = fresh.openPrUrl != null
           ? await gh.updatePullRequest(
-              repo: b.repo,
-              prUrl: b.openPrUrl!,
+              repo: fresh.repo,
+              prUrl: fresh.openPrUrl!,
               title: rec.taskNumber!,
               body: body,
             )
           : await gh.createPullRequest(
-              repo: b.repo,
-              branch: b.branch,
+              repo: fresh.repo,
+              branch: fresh.branch,
               title: rec.taskNumber!,
               body: body,
             );
@@ -465,6 +505,22 @@ class AppState extends ChangeNotifier {
       mergeErrors[b.key] = e.toString();
       notifyListeners();
       return false;
+    }
+  }
+
+  /// Đọc lại 1 nhánh từ GitHub; lỗi hoặc nhánh hết commit thì giữ bản cũ.
+  Future<PendingBranch> _reload(GithubApi gh, PendingBranch b) async {
+    try {
+      final fresh = await gh.pendingBranch(b.repo, b.branch);
+      if (fresh == null) return b;
+      final i = branches.indexWhere((x) => x.key == b.key);
+      if (i >= 0) {
+        branches[i] = fresh;
+        notifyListeners();
+      }
+      return fresh;
+    } catch (_) {
+      return b;
     }
   }
 
