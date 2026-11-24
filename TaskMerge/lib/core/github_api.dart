@@ -71,6 +71,7 @@ class PendingBranch {
     this.mergedPrAt,
     this.mergedHeadShas = const {},
     this.mergedPrNumbers = const {},
+    this.closedPrNumbers = const {},
     this.openPrUrl,
     this.openPrTitle,
     this.files = const [],
@@ -95,6 +96,9 @@ class PendingBranch {
 
   /// Số hiệu những PR của nhánh này đã merge (để biết PR app lưu xong chưa).
   final Set<int> mergedPrNumbers;
+
+  /// PR của nhánh bị đóng mà không merge — PR đó coi như bỏ, phải làm PR mới.
+  final Set<int> closedPrNumbers;
   final String? openPrUrl;
   final String? openPrTitle;
 
@@ -310,16 +314,20 @@ class GithubApi {
     if (commits.isEmpty && total <= 0) return null;
     final closed = await _pulls(repo, branch, 'closed');
     final merged = closed.where((p) => p['merged_at'] != null).toList();
+    int? numberOf(Map p) =>
+        p['number'] is num ? (p['number'] as num).toInt() : null;
+    final closedNumbers = closed
+        .where((p) => p['merged_at'] == null)
+        .map(numberOf)
+        .whereType<int>()
+        .toSet();
     // So bằng sha chứ không bằng ngày: commit viết trước lúc merge nhưng push
     // sau vẫn phải tính là việc mới.
     final mergedHeads = merged
         .map((p) => p['head'] is Map ? str((p['head'] as Map)['sha']) : null)
         .whereType<String>()
         .toSet();
-    final mergedNumbers = merged
-        .map((p) => p['number'] is num ? (p['number'] as num).toInt() : null)
-        .whereType<int>()
-        .toSet();
+    final mergedNumbers = merged.map(numberOf).whereType<int>().toSet();
     final mergedAt = merged
         .map((p) => DateTime.tryParse(str(p['merged_at']) ?? '')?.toLocal())
         .whereType<DateTime>()
@@ -341,6 +349,7 @@ class GithubApi {
       mergedPrAt: mergedAt,
       mergedHeadShas: mergedHeads,
       mergedPrNumbers: mergedNumbers,
+      closedPrNumbers: closedNumbers,
       openPrUrl: open.isEmpty ? null : str(open.first['html_url']),
       openPrTitle: open.isEmpty ? null : str(open.first['title']),
       files: files,

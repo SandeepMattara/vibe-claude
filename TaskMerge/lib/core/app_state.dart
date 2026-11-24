@@ -287,9 +287,12 @@ class AppState extends ChangeNotifier {
   ///
   /// Chỉ tin vào chính PR đang lưu: nếu chỉ dựa vào cờ `merged` của record thì
   /// ngay sau khi merge vòng 2, nhánh (dữ liệu còn cũ) lại bị coi là vòng mới.
+  /// PR bị đóng mà không merge cũng tính là xong vòng — phần việc đó phải có
+  /// task + PR mới.
   static bool isNewRound(PendingBranch b, MergeRecord r) {
     final n = r.prNumber;
-    return n != null && b.mergedPrNumbers.contains(n);
+    if (n == null) return false;
+    return b.mergedPrNumbers.contains(n) || b.closedPrNumbers.contains(n);
   }
 
   void changed() => notifyListeners();
@@ -461,10 +464,7 @@ class AppState extends ChangeNotifier {
     mergeSteps[b.key] = MergeStep.working;
     mergeErrors.remove(b.key);
     notifyListeners();
-    // Nhánh đã merge xong vòng trước mà vẫn còn commit mới → làm vòng mới
-    // (task + PR mới) thay vì sửa lại PR cũ đã merge.
     final old = records[b.key];
-    final rec = (old == null || old.merged) ? MergeRecord() : old;
     try {
       if (m.projectId == null || m.assignee == null) {
         throw ApiException('Chưa có mặc định (nhóm / assignee)');
@@ -473,6 +473,9 @@ class AppState extends ChangeNotifier {
       // Đọc lại nhánh ngay trước khi tạo task: danh sách trong app có thể cũ
       // (vừa push thêm commit) nên mô tả task sẽ thiếu commit.
       final fresh = await _reload(gh, b);
+      // PR của vòng trước đã merge, hoặc bị đóng mà không merge → vòng mới:
+      // task mới + PR mới, thay vì sửa lại PR cũ.
+      final rec = (old == null || isNewRound(fresh, old)) ? MergeRecord() : old;
       final t = (title ?? fresh.defaultTitle).trim();
       final d = (description ?? fresh.defaultDescription).trim();
       if (t.isEmpty) throw ApiException('Title trống');

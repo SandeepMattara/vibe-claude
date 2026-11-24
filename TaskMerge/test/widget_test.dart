@@ -337,4 +337,48 @@ void main() {
       );
     });
   });
+
+  group('PR bị đóng mà không merge', () {
+    final repo = RepoConfig.parse('me/repo:dev')!;
+
+    PendingBranch branchWithClosed({
+      Set<int> merged = const {},
+      Set<int> closed = const {},
+      String? openPr,
+    }) => PendingBranch(
+      repo: repo,
+      branch: 'feat/hung.vu/closed',
+      commits: [CommitInfo('c1', 'Việc 1', null)],
+      mergedPrNumbers: merged,
+      closedPrNumbers: closed,
+      openPrUrl: openPr,
+    );
+
+    test('PR đóng không merge → vòng mới, tạo task mới', () {
+      final r = MergeRecord(
+        taskNumber: 'BU-1',
+        prUrl: 'https://github.com/me/repo/pull/7',
+      );
+      expect(AppState.isNewRound(branchWithClosed(closed: {7}), r), isTrue);
+    });
+
+    test('PR vẫn mở → không phải vòng mới', () {
+      final r = MergeRecord(
+        taskNumber: 'BU-1',
+        prUrl: 'https://github.com/me/repo/pull/8',
+      );
+      final b = branchWithClosed(
+        closed: {7},
+        openPr: 'https://github.com/me/repo/pull/8',
+      );
+      expect(AppState.isNewRound(b, r), isFalse);
+    });
+
+    test('record chưa có PR → chưa tính vòng nào', () {
+      expect(
+        AppState.isNewRound(branchWithClosed(closed: {7}), MergeRecord()),
+        isFalse,
+      );
+    });
+  });
 }
