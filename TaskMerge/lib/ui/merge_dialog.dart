@@ -278,8 +278,10 @@ class _EditMergeDialogState extends State<EditMergeDialog> {
         final step = s.mergeSteps[b.key];
         final rec = s.records[b.key];
         final running = step == MergeStep.working;
-        final done = rec?.prUrl != null;
-        final taskLocked = rec?.taskNumber != null;
+        // Vòng trước đã merge mà nhánh còn commit mới → làm task/PR mới.
+        final newRound = rec != null && AppState.isNewRound(b, rec);
+        final done = !newRound && rec?.prUrl != null;
+        final taskLocked = !newRound && rec?.taskNumber != null;
         return AlertDialog(
           title: const Text('Sửa trước khi Merge'),
           content: SizedBox(

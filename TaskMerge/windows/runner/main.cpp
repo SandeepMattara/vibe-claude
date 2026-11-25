@@ -5,6 +5,36 @@
 #include "flutter_window.h"
 #include "utils.h"
 
+namespace {
+
+// Dua cua so ra giua man hinh, giong cach macOS mo app o giua.
+void CenterWindowOnWorkArea(HWND window) {
+  if (!window) {
+    return;
+  }
+  RECT window_rect{};
+  if (!::GetWindowRect(window, &window_rect)) {
+    return;
+  }
+  HMONITOR monitor = ::MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST);
+  MONITORINFO monitor_info{};
+  monitor_info.cbSize = sizeof(monitor_info);
+  if (!::GetMonitorInfoW(monitor, &monitor_info)) {
+    return;
+  }
+  const RECT& work = monitor_info.rcWork;
+  const int width = window_rect.right - window_rect.left;
+  const int height = window_rect.bottom - window_rect.top;
+  int left = work.left + ((work.right - work.left) - width) / 2;
+  int top = work.top + ((work.bottom - work.top) - height) / 2;
+  if (left < work.left) left = work.left;
+  if (top < work.top) top = work.top;
+  ::SetWindowPos(window, nullptr, left, top, 0, 0,
+                 SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+}
+
+}  // namespace
+
 int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
                       _In_ wchar_t *command_line, _In_ int show_command) {
   // Attach to console when present (e.g., 'flutter run') or create a
@@ -25,11 +55,13 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   project.set_dart_entrypoint_arguments(std::move(command_line_arguments));
 
   FlutterWindow window(project);
+  // Cung kich thuoc voi ban macOS: cua so 800x600 (logical pixels).
   Win32Window::Point origin(10, 10);
-  Win32Window::Size size(1280, 720);
+  Win32Window::Size size(800, 600);
   if (!window.Create(L"Task Merge", origin, size)) {
     return EXIT_FAILURE;
   }
+  CenterWindowOnWorkArea(window.GetHandle());
   window.SetQuitOnClose(true);
 
   ::MSG msg;

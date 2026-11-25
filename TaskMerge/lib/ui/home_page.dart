@@ -22,12 +22,19 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final Set<String> _selected = {};
   bool _bulkRunning = false;
+  AppLifecycleListener? _lifecycle;
 
   AppState get s => widget.state;
 
   @override
   void initState() {
     super.initState();
+    // Quay lại cửa sổ app sau khi push commit → tải lại luôn, khỏi bấm tay.
+    _lifecycle = AppLifecycleListener(
+      onResume: () {
+        if (s.hasGithub && !s.loading) s.refresh();
+      },
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       s.loadDefaults();
       if (s.hasGithub) {
@@ -36,6 +43,12 @@ class _HomePageState extends State<HomePage> {
         _openSettings();
       }
     });
+  }
+
+  @override
+  void dispose() {
+    _lifecycle?.dispose();
+    super.dispose();
   }
 
   Future<void> _openTaskList() async {
@@ -145,7 +158,7 @@ class _HomePageState extends State<HomePage> {
   Future<void> _mergeNow(PendingBranch b) => s.mergeBranch(b);
 
   Future<void> _mergeMany(List<PendingBranch> items) async {
-    final todo = items.where((b) => s.records[b.key]?.prUrl == null).toList();
+    final todo = items.where(s.needsTask).toList();
     if (todo.isEmpty) return;
     final ok = await showDialog<bool>(
       context: context,
@@ -221,9 +234,7 @@ class _HomePageState extends State<HomePage> {
       listenable: s,
       builder: (context, _) {
         final items = s.branches;
-        final pending = items
-            .where((b) => s.records[b.key]?.prUrl == null)
-            .toList();
+        final pending = items.where(s.needsTask).toList();
         final selectedItems = pending
             .where((b) => _selected.contains(b.key))
             .toList();
@@ -455,10 +466,15 @@ class _BranchCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
-    final prUrl = record?.prUrl ?? branch.openPrUrl;
-    final taskNumber = record?.taskNumber;
-    final done = record?.prUrl != null;
-    final merged = record?.merged ?? false;
+    // Vòng trước đã merge xong mà nhánh lại có commit mới → coi như vòng mới:
+    // bỏ qua record cũ để nút "Tạo task & PR" hiện lại.
+    final newRound = record != null && AppState.isNewRound(branch, record!);
+    final prUrl = newRound
+        ? branch.openPrUrl
+        : (record?.prUrl ?? branch.openPrUrl);
+    final taskNumber = newRound ? null : record?.taskNumber;
+    final done = !newRound && record?.prUrl != null;
+    final merged = !newRound && (record?.merged ?? false);
     final working = step == MergeStep.working;
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 6),
@@ -483,6 +499,9 @@ class _BranchCard extends StatelessWidget {
                     children: [
                       _Chip(text: branch.repo.name),
                       _Chip(text: '→ ${branch.repo.base}'),
+                      _Chip(text: '${branch.totalCommits} commit'),
+                      if (branch.mergedPrAt != null)
+                        _Chip(text: 'đã merge trước đó'),
                       if (taskNumber != null)
                         _Chip(text: taskNumber, strong: true),
                     ],
@@ -498,7 +517,7 @@ class _BranchCard extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 6),
-                  for (final c in branch.commits.reversed.take(5))
+                  for (final c in branch.commits.reversed.take(10))
                     Padding(
                       padding: const EdgeInsets.only(top: 2),
                       child: Text(
@@ -508,10 +527,18 @@ class _BranchCard extends StatelessWidget {
                         style: t.textTheme.bodySmall,
                       ),
                     ),
-                  if (branch.commits.length > 5)
+                  if (branch.commits.length > 10)
                     Text(
-                      '… và ${branch.commits.length - 5} commit khác',
+                      '… và ${branch.commits.length - 10} commit khác',
                       style: t.textTheme.bodySmall,
+                    ),
+                  if (branch.totalCommits > branch.commits.length)
+                    Text(
+                      'GitHub báo ${branch.totalCommits} commit nhưng chỉ đọc '
+                      'được ${branch.commits.length} — bấm Tải lại.',
+                      style: t.textTheme.bodySmall?.copyWith(
+                        color: t.colorScheme.error,
+                      ),
                     ),
                   if (error != null)
                     Padding(
@@ -701,7 +728,11 @@ class _StatsDialogState extends State<_StatsDialog> {
         login = await gh.login();
         widget.state.githubLogin = login;
       }
-      if (login.isEmpty) throw Exception('GitHub login not found. Please check your token in Settings.');
+      if (login.isEmpty) {
+        throw Exception(
+          'GitHub login not found. Please check your token in Settings.',
+        );
+      }
       final since = DateTime.now().subtract(const Duration(days: 6));
       final sinceDay = DateTime(since.year, since.month, since.day);
       final prs = await gh.mergedPRsSince(login, sinceDay);
@@ -734,9 +765,7 @@ class _StatsDialogState extends State<_StatsDialog> {
           : '${d.year}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
       byDay.putIfAbsent(key, () => []).add(pr);
     }
-    final dated = byDay.entries
-        .where((e) => e.key != 'unknown')
-        .toList()
+    final dated = byDay.entries.where((e) => e.key != 'unknown').toList()
       ..sort((a, b) => b.key.compareTo(a.key));
     final groups = <_GhDayGroup>[];
     for (final entry in dated.take(7)) {
@@ -895,8 +924,9 @@ class _StatsDialogState extends State<_StatsDialog> {
                                         ClipboardData(text: report),
                                       );
                                       if (context.mounted) {
-                                        ScaffoldMessenger.of(context)
-                                            .showSnackBar(
+                                        ScaffoldMessenger.of(
+                                          context,
+                                        ).showSnackBar(
                                           SnackBar(
                                             content: Text(
                                               'Copied report for ${g.label}',
@@ -1076,10 +1106,7 @@ class _DailyReportDialogState extends State<_DailyReportDialog> {
             ? Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    _error!,
-                    style: TextStyle(color: t.colorScheme.error),
-                  ),
+                  Text(_error!, style: TextStyle(color: t.colorScheme.error)),
                   const SizedBox(height: 12),
                   FilledButton.icon(
                     onPressed: _load,
