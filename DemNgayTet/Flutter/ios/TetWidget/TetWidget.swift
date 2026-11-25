@@ -86,7 +86,7 @@ struct LargeView: View {
         let m0 = today.year * 12 + (today.month - 1) + offset
         let vy = m0 / 12, vm = m0 % 12 + 1
         let first = LunarCalc.jd(1, vm, vy)
-        let start = first - (first + 1) % 7 // bắt đầu từ thứ Hai
+        let start = first - first % 7 // jd%7: 0=T2 … 6=CN
         let next = vm == 12 ? LunarCalc.jd(1, 1, vy + 1) : LunarCalc.jd(1, vm + 1, vy)
         let rows = start + 35 < next ? 6 : 5
         let saved = LargeState.selected

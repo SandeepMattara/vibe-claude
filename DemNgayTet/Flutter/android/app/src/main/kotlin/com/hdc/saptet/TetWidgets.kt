@@ -618,7 +618,7 @@ object TetWidgets {
 
         // Lưới 6×7 bắt đầu từ thứ Hai.
         val first = LunarCalc.jd(1, vm, vy)
-        val offset = (first + 1) % 7 // jd%7: 0=T2 ... 6=CN
+        val offset = first % 7 // jd%7: 0=T2 ... 6=CN
         val start = first - offset
         val nextMonth = if (vm == 12) LunarCalc.jd(1, 1, vy + 1) else LunarCalc.jd(1, vm + 1, vy)
         // Item 3: chọn drawable cho ô hôm nay theo theme

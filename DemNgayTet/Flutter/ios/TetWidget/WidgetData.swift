@@ -417,7 +417,7 @@ struct TetProvider: TimelineProvider {
         let type = CalendarType.current
         let m0 = t.year * 12 + (t.month - 1) + LargeState.offset
         let first = LunarCalc.jd(1, m0 % 12 + 1, m0 / 12)
-        let gridStart = first - (first + 1) % 7
+        let gridStart = first - first % 7
         let lo = min(gridStart, t.jd), hi = max(gridStart + 42, t.jd + 1)
         let s = LunarCalc.fromJd(lo)
         let from = VnDay.calendar.date(from: DateComponents(year: s.year, month: s.month, day: s.day))!
