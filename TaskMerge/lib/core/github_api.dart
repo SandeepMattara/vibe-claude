@@ -211,6 +211,19 @@ class GithubApi {
         if (cmp is! Map) return;
         final ahead = cmp['ahead_by'];
         if (ahead is! num || ahead <= 0) return;
+        // Bỏ qua nhánh sync production→dev (tên chứa "local-merges", "sync-prod", v.v.)
+        final branchLower = branch.toLowerCase();
+        if (branchLower.contains('local-merges') ||
+            branchLower.contains('sync-prod') ||
+            branchLower.contains('production-local') ||
+            branchLower.contains('merge-production')) return;
+        // Bỏ qua nhánh mà toàn bộ commit đều là merge commit
+        final rawCommits = cmp['commits'];
+        if (rawCommits is List && rawCommits.isNotEmpty) {
+          final msgs = rawCommits.whereType<Map>().map((c) =>
+              str(c['commit'] is Map ? c['commit']['message'] : null) ?? '').toList();
+          if (msgs.isNotEmpty && msgs.every((m) => m.startsWith('Merge '))) return;
+        }
         final open = await _pulls(repo, branch, 'open');
         final commits = <CommitInfo>[];
         final raw = cmp['commits'];
