@@ -49,101 +49,23 @@ object Ads {
     val locked get() = sp.getBoolean(K_LOCKED, false)
     private val sinceVideo get() = sp.getInt(K_SINCE, 0)
 
-    /** Banner luôn hiện, không bao giờ tự tắt; chỗ được giữ sẵn từ đầu để không giật layout. */
-    fun bannerReserved() = true
+    fun bannerReserved() = false
 
     fun init(context: Context) {
         app = context.applicationContext
     }
 
-    fun start(activity: Activity) {
-        if (!started.compareAndSet(false, true)) return
-        val info = UserMessagingPlatform.getConsentInformation(activity)
-        val params = ConsentRequestParameters.Builder().setTagForUnderAgeOfConsent(false).build()
-        info.requestConsentInfoUpdate(activity, params, {
-            UserMessagingPlatform.loadAndShowConsentFormIfRequired(activity) {
-                afterConsent(activity)
-            }
-        }, {
-            afterConsent(activity)      // lỗi mạng: vẫn thử, canRequestAds quyết định
-        })
-    }
+    fun start(activity: Activity) { /* ads disabled */ }
 
-    private fun afterConsent(activity: Activity) {
-        val info = UserMessagingPlatform.getConsentInformation(activity)
-        privacyOptionsRequired = info.privacyOptionsRequirementStatus ==
-            com.google.android.ump.ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
-        if (!info.canRequestAds()) return
-        MobileAds.initialize(activity) {
-            canShowAds = true
-            loadRewarded()
-        }
-    }
+    fun showPrivacyOptions(activity: Activity) { }
 
-    fun showPrivacyOptions(activity: Activity) {
-        UserMessagingPlatform.showPrivacyOptionsForm(activity) { }
-    }
+    private fun loadRewarded() { }
 
-    // ------------------------------------------------------------------ video thưởng
+    fun recordExport() { }
 
-    private fun loadRewarded() {
-        if (!canShowAds || rewarded != null || loadingRewarded) return
-        loadingRewarded = true
-        RewardedAd.load(app, BuildConfig.REWARDED_ID, AdRequest.Builder().build(), object : RewardedAdLoadCallback() {
-            override fun onAdLoaded(ad: RewardedAd) {
-                rewarded = ad; loadingRewarded = false; lastLoadFailed = false
-                if (promptWhenReady && locked) { promptWhenReady = false; showRewardPrompt = true }
-            }
-            override fun onAdFailedToLoad(e: LoadAdError) { rewarded = null; loadingRewarded = false; lastLoadFailed = true; promptWhenReady = false }
-        })
-    }
+    fun showIfDue() { }
 
-    /** Gọi sau mỗi lần xuất ảnh thành công: đủ [EXPORTS_PER_VIDEO] ảnh thì khoá cho tới khi xem video. */
-    fun recordExport() {
-        val since = sinceVideo + 1
-        sp.edit().putInt(K_COUNT, exportCount + 1).putInt(K_SINCE, since).apply()
-        if (since >= EXPORTS_PER_VIDEO) sp.edit().putBoolean(K_LOCKED, true).apply()
-        loadRewarded()
-    }
+    fun gateExport(): Boolean = true
 
-    /** Gọi khi người dùng đã đóng thông báo "Đã lưu": đang khoá thì buộc xem video (chỉ khi video đã sẵn sàng). */
-    fun showIfDue() {
-        if (!locked) return
-        if (rewarded != null) showRewardPrompt = true else { promptWhenReady = true; loadRewarded() }
-    }
-
-    /**
-     * Có cho xuất ảnh không? Đang khoá: video sẵn sàng → hiện lời mời bắt buộc và chặn; video đang tải → chặn
-     * và tự hiện lời mời khi tải xong. Chỉ cho qua khi quảng cáo không dùng được (chưa bật, hết quảng cáo, mất mạng).
-     */
-    fun gateExport(): Boolean {
-        if (!locked || !canShowAds) return true
-        if (rewarded != null) { showRewardPrompt = true; return false }
-        if (loadingRewarded) { promptWhenReady = true; return false }
-        if (lastLoadFailed) { loadRewarded(); return true }
-        promptWhenReady = true
-        loadRewarded()
-        return false
-    }
-
-    fun presentRewarded(activity: Activity) {
-        val ad = rewarded ?: return
-        rewarded = null
-        var earned = false
-        ad.fullScreenContentCallback = object : FullScreenContentCallback() {
-            override fun onAdDismissedFullScreenContent() {
-                if (!earned && locked) promptWhenReady = true      // đóng sớm: phải xem lại
-                loadRewarded()
-            }
-            override fun onAdFailedToShowFullScreenContent(e: AdError) {
-                if (locked) promptWhenReady = true
-                loadRewarded()
-            }
-        }
-        ad.show(activity) {
-            earned = true
-            // xem xong mới reset bộ đếm và mở khoá
-            sp.edit().putInt(K_SHOWN, videosShown + 1).putInt(K_SINCE, 0).putBoolean(K_LOCKED, false).apply()
-        }
-    }
+    fun presentRewarded(activity: Activity) { }
 }
