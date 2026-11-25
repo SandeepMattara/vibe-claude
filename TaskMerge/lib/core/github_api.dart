@@ -211,8 +211,6 @@ class GithubApi {
         if (cmp is! Map) return;
         final ahead = cmp['ahead_by'];
         if (ahead is! num || ahead <= 0) return;
-        final closed = await _pulls(repo, branch, 'closed');
-        if (closed.any((p) => p['merged_at'] != null)) return;
         final open = await _pulls(repo, branch, 'open');
         final commits = <CommitInfo>[];
         final raw = cmp['commits'];

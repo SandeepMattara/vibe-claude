@@ -279,6 +279,16 @@ class AppState extends ChangeNotifier {
           (b.lastDate ?? DateTime(0)).compareTo(a.lastDate ?? DateTime(0)),
     );
     branches = found;
+    // Case 3: nhánh đã merge lần trước nhưng có commit mới → reset để tạo task/PR mới.
+    for (final b in found) {
+      final rec = records[b.key];
+      if (rec != null && rec.merged == true) {
+        rec.merged = false;
+        rec.prUrl = null;
+        rec.taskNumber = null;
+        rec.taskTitle = null;
+      }
+    }
     loading = false;
     notifyListeners();
   }
