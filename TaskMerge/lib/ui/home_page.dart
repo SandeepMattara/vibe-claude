@@ -499,7 +499,7 @@ class _BranchCard extends StatelessWidget {
                     children: [
                       _Chip(text: branch.repo.name),
                       _Chip(text: '→ ${branch.repo.base}'),
-                      _Chip(text: '${branch.totalCommits} commit'),
+                      _Chip(text: '${branch.totalCommits ?? branch.commits.length} commit'),
                       if (branch.mergedPrAt != null)
                         _Chip(text: 'đã merge trước đó'),
                       if (taskNumber != null)
@@ -532,7 +532,7 @@ class _BranchCard extends StatelessWidget {
                       '… và ${branch.commits.length - 10} commit khác',
                       style: t.textTheme.bodySmall,
                     ),
-                  if (branch.totalCommits > branch.commits.length)
+                  if ((branch.totalCommits ?? 0) > branch.commits.length)
                     Text(
                       'GitHub báo ${branch.totalCommits} commit nhưng chỉ đọc '
                       'được ${branch.commits.length} — bấm Tải lại.',
