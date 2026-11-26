@@ -15,7 +15,11 @@ blazeup-mobile-expense-lib:dev
 blazeup-mobile-messaging:dev
 blazeup-mobile-messaging-lib:dev
 blazeup-mobile-vms-attendance-lib:dev
-blazeup-mobile-support:dev''';
+blazeup-mobile-support:dev
+blazeup-mobile-support-lib:dev''';
+
+/// Repo mới thêm sau này: tự bổ sung một lần vào danh sách đã lưu của người dùng.
+const _kAutoAddRepos = ['blazeup-mobile-support', 'blazeup-mobile-support-lib'];
 
 const kFallbackTypes = ['Bug', 'Feature', 'Enhancement', 'Story', 'Epic'];
 
@@ -235,9 +239,14 @@ class AppState extends ChangeNotifier {
     githubLogin = str(s['githubLogin']) ?? '';
     branchHandle = str(s['branchHandle']) ?? '';
     reposText = str(s['repos']) ?? kDefaultRepos;
-    final addSupport = s['reposAddedSupport'] != true &&
-        !reposText.contains('blazeup-mobile-support');
-    if (addSupport) reposText = '${reposText.trimRight()}\nblazeup-mobile-support:dev';
+    final added = {...?(s['reposAutoAdded'] as List?)?.whereType<String>()};
+    if (s['reposAddedSupport'] == true) added.add('blazeup-mobile-support');
+    final autoAddPending = _kAutoAddRepos.any((r) => !added.contains(r));
+    for (final r in _kAutoAddRepos) {
+      if (added.contains(r)) continue;
+      final has = repos.any((c) => c.name == r);
+      if (!has) reposText = '${reposText.trimRight()}\n$r:dev';
+    }
     defaultProjectId = str(s['projectId']) ?? '';
     _savedPriorityId = str(s['priorityId']) ?? '';
     _savedType = str(s['taskType']) ?? '';
@@ -249,7 +258,7 @@ class AppState extends ChangeNotifier {
       if (v is Map) records[k] = MergeRecord.fromJson(v);
     });
     await Future.wait([blazeup.restore(), loadGhCliToken()]);
-    if (s['reposAddedSupport'] != true) await saveSettings();
+    if (autoAddPending) await saveSettings();
     ready = true;
     notifyListeners();
   }
@@ -260,7 +269,7 @@ class AppState extends ChangeNotifier {
       'githubLogin': githubLogin,
       'branchHandle': branchHandle,
       'repos': reposText,
-      'reposAddedSupport': true,
+      'reposAutoAdded': _kAutoAddRepos,
       'projectId': defaultProjectId,
       'priorityId': _savedPriorityId,
       'taskType': _savedType,
