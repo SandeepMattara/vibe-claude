@@ -14,7 +14,8 @@ blazeup-mobile-expense:dev
 blazeup-mobile-expense-lib:dev
 blazeup-mobile-messaging:dev
 blazeup-mobile-messaging-lib:dev
-blazeup-mobile-vms-attendance-lib:dev''';
+blazeup-mobile-vms-attendance-lib:dev
+blazeup-mobile-support:dev''';
 
 const kFallbackTypes = ['Bug', 'Feature', 'Enhancement', 'Story', 'Epic'];
 
@@ -234,6 +235,9 @@ class AppState extends ChangeNotifier {
     githubLogin = str(s['githubLogin']) ?? '';
     branchHandle = str(s['branchHandle']) ?? '';
     reposText = str(s['repos']) ?? kDefaultRepos;
+    final addSupport = s['reposAddedSupport'] != true &&
+        !reposText.contains('blazeup-mobile-support');
+    if (addSupport) reposText = '${reposText.trimRight()}\nblazeup-mobile-support:dev';
     defaultProjectId = str(s['projectId']) ?? '';
     _savedPriorityId = str(s['priorityId']) ?? '';
     _savedType = str(s['taskType']) ?? '';
@@ -245,6 +249,7 @@ class AppState extends ChangeNotifier {
       if (v is Map) records[k] = MergeRecord.fromJson(v);
     });
     await Future.wait([blazeup.restore(), loadGhCliToken()]);
+    if (s['reposAddedSupport'] != true) await saveSettings();
     ready = true;
     notifyListeners();
   }
@@ -255,6 +260,7 @@ class AppState extends ChangeNotifier {
       'githubLogin': githubLogin,
       'branchHandle': branchHandle,
       'repos': reposText,
+      'reposAddedSupport': true,
       'projectId': defaultProjectId,
       'priorityId': _savedPriorityId,
       'taskType': _savedType,
