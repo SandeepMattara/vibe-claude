@@ -111,8 +111,10 @@ class TaskItem {
     this.projectId,
     this.projectName,
     this.priorityName,
+    this.assigneeId,
     this.assigneeName,
     this.createdAt,
+    this.milestones,
   });
   final String id;
   final String taskNumber;
@@ -124,8 +126,24 @@ class TaskItem {
   final String? projectId;
   final String? projectName;
   final String? priorityName;
+  final String? assigneeId;
   final String? assigneeName;
   final DateTime? createdAt;
+
+  /// Milestone đang gắn (id → tên); null khi BlazeUp không trả trường này.
+  Map<String, String?>? milestones;
+
+  bool get isCompleted {
+    final s = statusName.trim().toLowerCase();
+    return s == 'completed' || s == 'complete';
+  }
+}
+
+/// Kết quả lấy task: [total] là số BlazeUp báo, có thể lớn hơn số đã tải.
+class TaskPage {
+  TaskPage(this.items, this.total);
+  final List<TaskItem> items;
+  final int total;
 }
 
 /// Phiên BlazeUp: đăng nhập email/mật khẩu (giống app), lưu cả mật khẩu để
@@ -375,86 +393,150 @@ class BlazeupApi {
 
   // ---------------- Task list ----------------
 
-  /// Fetch tasks theo danh sách project, lọc theo assignee là mình.
-  /// projectIds: list _id của project (lấy từ Taxonomy.id).
-  Future<List<TaskItem>> myTasks(List<String> projectIds) async {
-    final myId = me?.id;
-    if (myId == null) throw ApiException('Chưa đăng nhập');
-    if (projectIds.isEmpty) throw ApiException('Chưa có project nào được cấu hình');
+  /// Task của project (mọi người được giao), lọc theo milestone nếu có.
+  Future<TaskPage> tasks({
+    required List<String> projectIds,
+    String? milestoneId,
+    int maxPages = 10,
+  }) async {
+    if (me == null) throw ApiException('Chưa đăng nhập');
+    if (projectIds.isEmpty)
+      throw ApiException('Chưa có project nào được cấu hình');
 
     final out = <TaskItem>[];
-    // Fetch từng project (tối đa 200 task/project)
-    await Future.wait(projectIds.map((pid) async {
-      for (var page = 1; page <= 5; page++) {
-        final json = await _authed(
-          (h) => http.get(
-            _uri('/project-api/task', {
-              'projectIds': pid,
-              'assigneeIds[]': myId,
-              'flat': 'true',
-              'page': '$page',
-              'limit': '100',
-            }),
-            headers: h,
-          ),
-        );
-        final raw = envelopeList(json);
-        if (raw.isEmpty) break;
-        for (final j in raw) {
-          final id = str(j['_id']);
-          if (id == null) continue;
-          final taskNum = str(j['id'] ?? j['taskId']);
-          final title = str(j['title']);
-          if (title == null) continue;
-          final status = j['status'];
-          final statusId = str(status is Map ? status['_id'] : null) ?? '';
-          final statusName = str(status is Map ? status['name'] : null) ?? '';
-          final statusColor = str(status is Map ? status['colorCode'] : null);
-          final statusBg = str(status is Map ? status['backgroundColor'] : null);
-          final priority = j['priority'];
-          final priorityName = str(priority is Map ? priority['name'] : null);
-          final project = j['project'];
-          final projectId = str(project is Map ? project['_id'] : null);
-          final projectName = str(project is Map ? project['name'] : null);
-          final assignee = j['assignee'];
-          final assignees = j['assignees'];
-          final firstAssignee = assignee is Map
-              ? assignee
-              : (assignees is List && assignees.isNotEmpty ? assignees.first : null);
-          final assigneeName = str(firstAssignee is Map
-              ? firstAssignee['legalName'] ?? firstAssignee['name']
-              : null);
-          final createdAt = DateTime.tryParse(str(j['createdAt']) ?? '')?.toLocal();
-          out.add(TaskItem(
-            id: id,
-            taskNumber: taskNum ?? id,
-            title: title,
-            statusId: statusId,
-            statusName: statusName,
-            statusColor: statusColor,
-            statusBg: statusBg,
-            projectId: projectId,
-            projectName: projectName,
-            priorityName: priorityName,
-            assigneeName: assigneeName,
-            createdAt: createdAt,
-          ));
+    var total = 0;
+    await Future.wait(
+      projectIds.map((pid) async {
+        var loaded = 0;
+        for (var page = 1; page <= maxPages; page++) {
+          final json = await _authed(
+            (h) => http.get(
+              _uri('/project-api/task', {
+                'projectIds': pid,
+                if (milestoneId != null) 'mileStones': milestoneId,
+                'flat': 'true',
+                'page': '$page',
+                'limit': '100',
+              }),
+              headers: h,
+            ),
+          );
+          final raw = envelopeList(json);
+          if (page == 1) {
+            total += json is Map ? (json['total'] as num?)?.toInt() ?? 0 : 0;
+          }
+          if (raw.isEmpty) break;
+          loaded += raw.length;
+          for (final j in raw) {
+            final id = str(j['_id']);
+            if (id == null) continue;
+            final taskNum = str(j['id'] ?? j['taskId']);
+            final title = str(j['title']);
+            if (title == null) continue;
+            final status = j['status'];
+            final statusId = str(status is Map ? status['_id'] : null) ?? '';
+            final statusName = str(status is Map ? status['name'] : null) ?? '';
+            final statusColor = str(status is Map ? status['colorCode'] : null);
+            final statusBg = str(
+              status is Map ? status['backgroundColor'] : null,
+            );
+            final priority = j['priority'];
+            final priorityName = str(priority is Map ? priority['name'] : null);
+            final project = j['project'];
+            final projectId = str(project is Map ? project['_id'] : null);
+            final projectName = str(project is Map ? project['name'] : null);
+            final assignee = j['assignee'];
+            final assignees = j['assignees'];
+            final firstAssignee = assignee is Map
+                ? assignee
+                : (assignees is List && assignees.isNotEmpty
+                      ? assignees.first
+                      : null);
+            final assigneeName = str(
+              firstAssignee is Map
+                  ? firstAssignee['legalName'] ?? firstAssignee['name']
+                  : null,
+            );
+            final assigneeId = str(
+              firstAssignee is Map
+                  ? firstAssignee['_id'] ?? firstAssignee['id']
+                  : firstAssignee,
+            );
+            final createdAt = DateTime.tryParse(
+              str(j['createdAt']) ?? '',
+            )?.toLocal();
+            final rawMs = j['mileStones'] ?? j['milestones'];
+            Map<String, String?>? milestones;
+            if (rawMs is List) {
+              milestones = {};
+              for (final m in rawMs) {
+                final mid = str(m is Map ? m['_id'] ?? m['id'] : m);
+                if (mid != null) {
+                  milestones[mid] = m is Map ? str(m['name']) : null;
+                }
+              }
+            }
+            out.add(
+              TaskItem(
+                id: id,
+                taskNumber: taskNum ?? id,
+                title: title,
+                statusId: statusId,
+                statusName: statusName,
+                statusColor: statusColor,
+                statusBg: statusBg,
+                projectId: projectId,
+                projectName: projectName,
+                priorityName: priorityName,
+                assigneeId: assigneeId,
+                assigneeName: assigneeName,
+                createdAt: createdAt,
+                milestones: milestones,
+              ),
+            );
+          }
+          final pageTotal = json is Map
+              ? (json['total'] as num?)?.toInt() ?? 0
+              : 0;
+          if (loaded >= pageTotal || raw.length < 100) break;
         }
-        final total = json is Map ? (json['total'] as num?)?.toInt() ?? 0 : 0;
-        if (out.length >= total || raw.length < 100) break;
-      }
-    }));
+      }),
+    );
 
-    out.sort((a, b) => (b.createdAt ?? DateTime(0)).compareTo(a.createdAt ?? DateTime(0)));
-    return out;
+    out.sort(
+      (a, b) =>
+          (b.createdAt ?? DateTime(0)).compareTo(a.createdAt ?? DateTime(0)),
+    );
+    return TaskPage(out, total < out.length ? out.length : total);
   }
 
-  Future<void> updateTaskStatus(String taskId, String statusId) async {
+  Future<void> updateTaskStatus(String taskId, String statusId) =>
+      updateTasksStatus([taskId], statusId);
+
+  Future<void> updateTasksStatus(List<String> taskIds, String statusId) async {
+    if (taskIds.isEmpty) return;
     await _authed(
       (h) => http.patch(
         _uri('/project-api/task/multiple'),
         headers: h,
-        body: jsonEncode({'ids': [taskId], 'status': statusId}),
+        body: jsonEncode({'ids': taskIds, 'status': statusId}),
+      ),
+    );
+  }
+
+  Future<void> updateTasksMilestone(
+    List<String> taskIds,
+    String milestoneId,
+  ) async {
+    if (taskIds.isEmpty) return;
+    await _authed(
+      (h) => http.patch(
+        _uri('/project-api/task/multiple'),
+        headers: h,
+        body: jsonEncode({
+          'ids': taskIds,
+          'mileStones': [milestoneId],
+        }),
       ),
     );
   }

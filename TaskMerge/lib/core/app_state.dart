@@ -360,6 +360,12 @@ class AppState extends ChangeNotifier {
   String projectName(String? id) =>
       projects.where((p) => p.id == id).firstOrNull?.name ?? '…';
 
+  /// Milestone mặc định (đang chọn ở trang chính, hoặc đã lưu).
+  String? get defaultMilestoneId {
+    final id = defaults.milestoneId ?? _savedMilestoneId;
+    return id.isEmpty ? null : id;
+  }
+
   /// Milestone của project (bỏ cái đã đóng/hoàn thành).
   List<Taxonomy> milestonesOf(String? projectId) {
     final all =
