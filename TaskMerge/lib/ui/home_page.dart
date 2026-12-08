@@ -166,7 +166,8 @@ class _HomePageState extends State<HomePage> {
         title: Text('Tạo ${todo.length} task & PR?'),
         content: Text(
           'Tạo ${todo.length} task và ${todo.length} pull request theo mặc định (chưa merge vào dev):\n'
-          '${_defaultsText()}',
+          '${_defaultsText()}'
+          '${todo.any((b) => b.hasOwnPr) ? '\n\nNhánh đã có PR sẵn (${todo.where((b) => b.hasOwnPr).length}) chỉ tạo task và gắn vào PR, lead sẽ review và merge.' : ''}',
         ),
         actions: [
           TextButton(
@@ -561,7 +562,9 @@ class _BranchCard extends StatelessWidget {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       if (merged) const _Chip(text: '✓ Đã merge', strong: true),
-                      if (done && !merged)
+                      if (done && !merged && record!.ownPr)
+                        const _Chip(text: '⏳ Chờ lead review & merge'),
+                      if (done && !merged && !record!.ownPr)
                         FilledButton.icon(
                           onPressed: working ? null : onGithubMerge,
                           icon: working
@@ -603,7 +606,9 @@ class _BranchCard extends StatelessWidget {
                             working
                                 ? 'Đang tạo…'
                                 : taskNumber == null
-                                ? 'Tạo task & PR'
+                                ? (branch.hasOwnPr
+                                      ? 'Tạo task'
+                                      : 'Tạo task & PR')
                                 : 'Tạo PR tiếp',
                           ),
                         ),

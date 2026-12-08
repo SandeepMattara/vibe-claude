@@ -248,8 +248,39 @@ void main() {
         expect(b.mergedPrNumbers, isEmpty);
         expect(b.openPrUrl, 'https://github.com/me/repo/pull/8');
         expect(b.openPrTitle, 'BU-8');
+        // Title là mã task app đặt → không phải PR tự tạo.
+        expect(b.hasOwnPr, isFalse);
+        expect(b.openPrDraft, isFalse);
       },
     );
+
+    test('PR draft tự tạo (pr-ready): giữ title, biết là draft', () async {
+      final api = apiWith((req) {
+        if (req.url.path.contains('/compare/')) {
+          return {'body': compareBody(['c1'])};
+        }
+        if (req.url.queryParameters['state'] == 'closed') {
+          return {'body': []};
+        }
+        return {
+          'body': [
+            {
+              ...prJson(9, state: 'open'),
+              'title': 'fix(chat): sửa lỗi gửi tin',
+              'body': '## Checks\n| check | PASS |',
+              'draft': true,
+              'node_id': 'PR_node9',
+            },
+          ],
+        };
+      });
+      final b = (await api.pendingBranch(repo, branch))!;
+      expect(b.hasOwnPr, isTrue);
+      expect(b.openPrDraft, isTrue);
+      expect(b.openPrNodeId, 'PR_node9');
+      expect(b.openPrBody, contains('Checks'));
+      expect(b.defaultTitle, 'fix(chat): sửa lỗi gửi tin');
+    });
   });
 
   group('pendingBranches lọc theo handle', () {
@@ -496,5 +527,11 @@ void main() {
         ),
       );
     });
+  });
+
+  test('isTaskNumber', () {
+    expect(PendingBranch.isTaskNumber('BLAZ11-166'), isTrue);
+    expect(PendingBranch.isTaskNumber('BU-8'), isTrue);
+    expect(PendingBranch.isTaskNumber('fix(chat): BLAZ11-1'), isFalse);
   });
 }

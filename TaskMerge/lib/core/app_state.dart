@@ -99,6 +99,7 @@ class MergeRecord {
     this.taskTitle,
     this.prUrl,
     this.merged = false,
+    this.ownPr = false,
     this.createdAt,
   });
   String? taskNumber;
@@ -107,6 +108,9 @@ class MergeRecord {
   String? taskTitle;
   String? prUrl;
   bool merged;
+
+  /// PR do mình tự tạo (draft từ /blazeup:pr-ready): lead review và merge trên GitHub.
+  bool ownPr;
 
   /// Thời điểm tạo task (để lọc báo cáo theo ngày).
   DateTime? createdAt;
@@ -119,6 +123,7 @@ class MergeRecord {
     'title': taskTitle,
     'pr': prUrl,
     'merged': merged,
+    if (ownPr) 'ownPr': true,
     if (createdAt != null) 'createdAt': createdAt!.toIso8601String(),
   };
   static MergeRecord fromJson(Map m) => MergeRecord(
@@ -126,6 +131,7 @@ class MergeRecord {
     taskTitle: str(m['title']),
     prUrl: str(m['pr']),
     merged: m['merged'] == true,
+    ownPr: m['ownPr'] == true,
     createdAt: m['createdAt'] != null
         ? DateTime.tryParse(m['createdAt'] as String)
         : null,
@@ -583,19 +589,38 @@ class AppState extends ChangeNotifier {
         await saveRecord(b.key, rec);
       }
       final body = d.isEmpty ? t : '$t\n\n$d';
-      rec.prUrl = fresh.openPrUrl != null
-          ? await gh.updatePullRequest(
-              repo: fresh.repo,
-              prUrl: fresh.openPrUrl!,
-              title: rec.taskNumber!,
-              body: body,
-            )
-          : await gh.createPullRequest(
-              repo: fresh.repo,
-              branch: fresh.branch,
-              title: rec.taskNumber!,
-              body: body,
-            );
+      if (fresh.hasOwnPr) {
+        // PR tự tạo (vd /blazeup:pr-ready): giữ title + nội dung, chỉ chèn mã task.
+        final own = fresh.openPrBody ?? '';
+        final task = rec.taskNumber!;
+        rec.prUrl = own.contains(task)
+            ? fresh.openPrUrl!
+            : await gh.updatePullRequest(
+                repo: fresh.repo,
+                prUrl: fresh.openPrUrl!,
+                title: fresh.openPrTitle!.trim(),
+                body: own.trim().isEmpty
+                    ? 'Task: $task'
+                    : 'Task: $task\n\n$own',
+              );
+      } else {
+        rec.prUrl = fresh.openPrUrl != null
+            ? await gh.updatePullRequest(
+                repo: fresh.repo,
+                prUrl: fresh.openPrUrl!,
+                title: rec.taskNumber!,
+                body: body,
+              )
+            : await gh.createPullRequest(
+                repo: fresh.repo,
+                branch: fresh.branch,
+                title: rec.taskNumber!,
+                body: body,
+              );
+      }
+      // PR tự tạo (draft từ /blazeup:pr-ready): lead review, bấm Ready for
+      // review và merge trên GitHub → app không bỏ draft, không merge.
+      rec.ownPr = fresh.hasOwnPr;
       await saveRecord(b.key, rec);
       mergeSteps[b.key] = MergeStep.done;
       notifyListeners();

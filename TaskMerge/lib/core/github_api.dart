@@ -56,6 +56,9 @@ class PendingBranch {
     this.totalCommits,
     this.openPrUrl,
     this.openPrTitle,
+    this.openPrBody,
+    this.openPrDraft = false,
+    this.openPrNodeId,
     this.files = const [],
     this.mergedPrNumbers = const {},
     this.closedPrNumbers = const {},
@@ -74,6 +77,23 @@ class PendingBranch {
 
   final String? openPrUrl;
   final String? openPrTitle;
+  final String? openPrBody;
+
+  /// PR đang mở ở dạng draft (vd tạo bằng /blazeup:pr-ready) → phải chuyển
+  /// sang "Ready for review" mới merge được.
+  final bool openPrDraft;
+
+  /// node_id GraphQL của PR đang mở (dùng cho markPullRequestReadyForReview).
+  final String? openPrNodeId;
+
+  /// PR đang mở do người dùng tự tạo (title không phải mã task app đặt).
+  bool get hasOwnPr =>
+      openPrUrl != null &&
+      (openPrTitle ?? '').trim().isNotEmpty &&
+      !isTaskNumber(openPrTitle!);
+
+  static bool isTaskNumber(String s) =>
+      RegExp(r'^[A-Za-z][A-Za-z0-9]*-\d+$').hasMatch(s.trim());
 
   /// File code thay đổi so với nhánh gốc: `đường dẫn (+thêm/-xoá)`.
   final List<String> files;
@@ -102,13 +122,18 @@ class PendingBranch {
       return idx >= 0 ? commits.sublist(idx + 1) : commits;
     }
     if (mergedPrAt != null) {
-      return commits.where((c) => c.date != null && c.date!.isAfter(mergedPrAt!)).toList();
+      return commits
+          .where((c) => c.date != null && c.date!.isAfter(mergedPrAt!))
+          .toList();
     }
     return commits;
   }
 
   /// Title mặc định của task: message commit đầu tiên trên nhánh.
-  String get defaultTitle => commits.isEmpty ? branch : commits.first.subject;
+  /// Nếu nhánh đã có PR tự tạo thì lấy title của PR đó.
+  String get defaultTitle => hasOwnPr
+      ? openPrTitle!.trim()
+      : (commits.isEmpty ? branch : commits.first.subject);
 
   /// Mô tả mặc định: chỉ nội dung code (commit + file thay đổi).
   String get defaultDescription {
@@ -242,7 +267,9 @@ class GithubApi {
       if (cmp is! Map) return null;
       if (page == 1) {
         aheadBy = cmp['ahead_by'] is num ? (cmp['ahead_by'] as num).toInt() : 0;
-        totalCommits = cmp['total_commits'] is num ? (cmp['total_commits'] as num).toInt() : aheadBy;
+        totalCommits = cmp['total_commits'] is num
+            ? (cmp['total_commits'] as num).toInt()
+            : aheadBy;
         firstFiles = cmp['files'] is List ? cmp['files'] as List : null;
       }
       final raw = cmp['commits'];
@@ -255,7 +282,9 @@ class GithubApi {
         final ci = CommitInfo(
           str(c['sha']) ?? '',
           str(commit['message']) ?? '',
-          DateTime.tryParse(str(author is Map ? author['date'] : null) ?? '')?.toLocal(),
+          DateTime.tryParse(
+            str(author is Map ? author['date'] : null) ?? '',
+          )?.toLocal(),
         );
         // Tránh duplicate khi trang sau trả lại commit cũ
         if (allCommits.any((x) => x.sha == ci.sha)) break;
@@ -267,7 +296,8 @@ class GithubApi {
     if ((aheadBy ?? 0) <= 0) return null;
 
     // Bỏ qua nhánh mà toàn bộ commit đều là merge commit (sync branch)
-    if (allCommits.isNotEmpty && allCommits.every((c) => c.message.startsWith('Merge '))) {
+    if (allCommits.isNotEmpty &&
+        allCommits.every((c) => c.message.startsWith('Merge '))) {
       return null;
     }
 
@@ -306,9 +336,9 @@ class GithubApi {
         final idx = allCommits.indexWhere((c) => c.sha == lastMergedHeadSha);
         newCommits = idx >= 0 ? allCommits.sublist(idx + 1) : allCommits;
       } else if (mergedPrAt != null) {
-        newCommits = allCommits.where(
-          (c) => c.date != null && c.date!.isAfter(mergedPrAt!),
-        ).toList();
+        newCommits = allCommits
+            .where((c) => c.date != null && c.date!.isAfter(mergedPrAt!))
+            .toList();
       } else {
         newCommits = [];
       }
@@ -322,6 +352,9 @@ class GithubApi {
       totalCommits: totalCommits,
       openPrUrl: open.isEmpty ? null : str(open.first['html_url']),
       openPrTitle: open.isEmpty ? null : str(open.first['title']),
+      openPrBody: open.isEmpty ? null : str(open.first['body']),
+      openPrDraft: open.isNotEmpty && open.first['draft'] == true,
+      openPrNodeId: open.isEmpty ? null : str(open.first['node_id']),
       files: [
         if (firstFiles != null)
           for (final f in firstFiles.whereType<Map>())
@@ -349,12 +382,15 @@ class GithubApi {
     // Bỏ qua nhánh sync production→dev (tên chứa "local-merges", "sync-prod", v.v.)
     bool isSyncBranch(String b) {
       final l = b.toLowerCase();
-      return l.contains('local-merges') || l.contains('sync-prod') ||
-             l.contains('production-local') || l.contains('merge-production');
+      return l.contains('local-merges') ||
+          l.contains('sync-prod') ||
+          l.contains('production-local') ||
+          l.contains('merge-production');
     }
-    final mine = (await _branches(repo))
-        .where((b) => pattern.hasMatch(b) && !isSyncBranch(b))
-        .toList();
+
+    final mine = (await _branches(
+      repo,
+    )).where((b) => pattern.hasMatch(b) && !isSyncBranch(b)).toList();
     final out = <PendingBranch>[];
     await Future.wait(
       mine.map((branch) async {
@@ -451,18 +487,18 @@ class GithubApi {
         final pr = item['pull_request'];
         final mergedAtStr = pr is Map ? str(pr['merged_at']) : null;
         final repoUrl = str(item['repository_url']) ?? '';
-        out.add(MergedPR(
-          title: str(item['title']) ?? '',
-          url: str(item['html_url']) ?? '',
-          number: item['number'] is num
-              ? (item['number'] as num).toInt()
-              : 0,
-          repoName: repoUrl.split('/').last,
-          mergedAt: mergedAtStr != null
-              ? DateTime.tryParse(mergedAtStr)?.toLocal()
-              : null,
-          body: str(item['body']),
-        ));
+        out.add(
+          MergedPR(
+            title: str(item['title']) ?? '',
+            url: str(item['html_url']) ?? '',
+            number: item['number'] is num ? (item['number'] as num).toInt() : 0,
+            repoName: repoUrl.split('/').last,
+            mergedAt: mergedAtStr != null
+                ? DateTime.tryParse(mergedAtStr)?.toLocal()
+                : null,
+            body: str(item['body']),
+          ),
+        );
       }
       final total = j['total_count'];
       if (out.length >= (total is num ? total.toInt() : 0)) break;
@@ -484,7 +520,12 @@ class GithubApi {
     final res = await _send(
       'POST',
       '/repos/${repo.fullName}/pulls',
-      jsonBody: {'title': title, 'head': branch, 'base': repo.base, 'body': body},
+      jsonBody: {
+        'title': title,
+        'head': branch,
+        'base': repo.base,
+        'body': body,
+      },
     );
     if (res.statusCode == 422) {
       // PR đã tồn tại → dùng lại PR đang mở.

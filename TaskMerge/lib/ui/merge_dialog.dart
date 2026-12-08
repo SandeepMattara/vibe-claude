@@ -355,7 +355,7 @@ class _EditMergeDialogState extends State<EditMergeDialog> {
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     : const Icon(Icons.merge_type),
-                label: const Text('Tạo task & PR'),
+                label: Text(b.hasOwnPr ? 'Tạo task' : 'Tạo task & PR'),
               ),
           ],
         );
