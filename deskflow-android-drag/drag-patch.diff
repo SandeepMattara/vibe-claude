@@ -1,0 +1,220 @@
+diff --git a/app/build.gradle.kts b/app/build.gradle.kts
+index dbc6079..b10ce55 100644
+--- a/app/build.gradle.kts
++++ b/app/build.gradle.kts
+@@ -122,7 +122,10 @@ android {
+     sourceCompatibility = JavaVersion.VERSION_17
+     targetCompatibility = JavaVersion.VERSION_17
+   }
+-  kotlinOptions { jvmTarget = "17" }
++  kotlinOptions {
++    jvmTarget = "17"
++    freeCompilerArgs += "-opt-in=kotlin.concurrent.atomics.ExperimentalAtomicApi"
++  }
+   dependenciesInfo {
+     includeInApk = true
+     includeInBundle = true
+diff --git a/app/src/main/java/org/tfv/deskflow/services/GlobalInputService.kt b/app/src/main/java/org/tfv/deskflow/services/GlobalInputService.kt
+index 3eeae39..9af2bea 100644
+--- a/app/src/main/java/org/tfv/deskflow/services/GlobalInputService.kt
++++ b/app/src/main/java/org/tfv/deskflow/services/GlobalInputService.kt
+@@ -60,6 +60,7 @@ import androidx.core.content.ContextCompat
+ import arrow.core.raise.catch
+ import kotlin.concurrent.atomics.AtomicBoolean
+ import kotlin.math.abs
++import kotlin.math.hypot
+ import kotlin.math.max
+ import kotlinx.coroutines.*
+ import kotlinx.coroutines.flow.MutableStateFlow
+@@ -76,6 +77,27 @@ import org.tfv.deskflow.ext.sendServiceConnectionEvent
+ 
+ @OptIn(kotlin.concurrent.atomics.ExperimentalAtomicApi::class)
+ @SuppressLint("ServiceCast", "NewApi")
++/** Barrier/Deskflow protocol id of the primary (left) mouse button. */
++private const val LEFT_BUTTON_ID = 1u
++
++/** Pointer travel (px) below which a press counts as not moved. */
++private const val PRESS_SLOP_PX = 12f
++
++/** Held this long without moving = long press. */
++private const val LONG_PRESS_MS = 450L
++
++/** A still hold before moving shorter than this is not replayed. */
++private const val HOLD_REPLAY_MIN_MS = 150L
++
++/** Minimum duration of the moving part of a replayed drag. */
++private const val MIN_MOVE_MS = 60L
++
++/** Upper bound for any replayed stroke. */
++private const val MAX_STROKE_MS = 5000L
++
++/** Cap on the in-place wiggle path used to reproduce a hold. */
++private const val MAX_WIGGLE_PATH_PX = 40000f
++
+ class GlobalInputService : AccessibilityService() {
+ 
+   private var pickerShownForPackage: String? = null
+@@ -477,6 +499,113 @@ class GlobalInputService : AccessibilityService() {
+     dispatchGesture(gesture, gestureResultCallback, globalInputHandler)
+   }
+ 
++  // ---------------------------------------------------------------------------
++  // Press / drag / release with the left mouse button.
++  //
++  // Live continued strokes (StrokeDescription.continueStroke) get cancelled by
++  // MIUI's gesture injector, so instead the press is recorded and replayed as a
++  // single stroke on release:
++  //  - no movement:            tap, or a long press as long as the button was held
++  //  - movement:               one stroke along the recorded path; if the button
++  //                            was held still before moving (e.g. to pick up an
++  //                            icon), that hold is reproduced at the start by
++  //                            wiggling 1px in place so the long press triggers.
++  // A single stroke moves at constant speed along its path, so the hold part is
++  // padded to a path length proportional to its share of the total duration.
++  // All of this runs on globalInputHandler (main looper), so no locking.
++  // ---------------------------------------------------------------------------
++  private var pressActive = false
++  private var pressDownAt = 0L
++  private val pressTimes = ArrayList<Long>()
++  private val pressXs = ArrayList<Float>()
++  private val pressYs = ArrayList<Float>()
++
++  private fun pressRecord(x: Float, y: Float) {
++    pressTimes.add(android.os.SystemClock.uptimeMillis())
++    pressXs.add(x)
++    pressYs.add(y)
++  }
++
++  private fun touchDown() {
++    pressActive = true
++    pressDownAt = android.os.SystemClock.uptimeMillis()
++    pressTimes.clear()
++    pressXs.clear()
++    pressYs.clear()
++    pressRecord(mousePointerLayout.x.toFloat(), mousePointerLayout.y.toFloat())
++  }
++
++  private fun touchUp() {
++    pressActive = false
++    pressRecord(mousePointerLayout.x.toFloat(), mousePointerLayout.y.toFloat())
++    val now = android.os.SystemClock.uptimeMillis()
++    val heldMs = now - pressDownAt
++    val x0 = pressXs[0]
++    val y0 = pressYs[0]
++
++    val firstMove =
++      (1 until pressXs.size).firstOrNull {
++        hypot(pressXs[it] - x0, pressYs[it] - y0) > PRESS_SLOP_PX
++      }
++
++    if (firstMove == null) {
++      if (heldMs >= LONG_PRESS_MS) {
++        log.info { "Press: long press ${heldMs}ms at [$x0, $y0]" }
++        dispatchStroke(
++          Path().apply { moveTo(x0, y0) },
++          heldMs.coerceAtMost(MAX_STROKE_MS),
++        )
++      } else {
++        log.info { "Press: tap at [$x0, $y0]" }
++        clickGesture(x0, y0)
++      }
++      return
++    }
++
++    // Time the pointer started moving, and the path from there on.
++    val moveStartAt = pressTimes[firstMove - 1]
++    val holdMs = moveStartAt - pressDownAt
++    val moveMs = (now - moveStartAt).coerceAtLeast(MIN_MOVE_MS)
++    var moveLen = 0f
++    for (i in firstMove until pressXs.size) {
++      moveLen += hypot(pressXs[i] - pressXs[i - 1], pressYs[i] - pressYs[i - 1])
++    }
++
++    val path = Path().apply { moveTo(x0, y0) }
++    var totalMs = moveMs
++    if (holdMs >= HOLD_REPLAY_MIN_MS) {
++      // Wiggle in place so the hold takes holdMs at the stroke's constant speed.
++      val holdLen =
++        (moveLen * holdMs / moveMs).coerceAtMost(MAX_WIGGLE_PATH_PX)
++      val wiggles = (holdLen / 2f).toInt()
++      for (i in 0 until wiggles) {
++        path.lineTo(x0 + 1f, y0)
++        path.lineTo(x0, y0)
++      }
++      totalMs += holdMs
++    }
++    path.lineTo(pressXs[firstMove - 1], pressYs[firstMove - 1])
++    for (i in firstMove until pressXs.size) path.lineTo(pressXs[i], pressYs[i])
++
++    totalMs = totalMs.coerceIn(MIN_MOVE_MS, MAX_STROKE_MS)
++    log.info {
++      "Press: drag ${pressXs.size} pts, hold=${holdMs}ms move=${moveMs}ms len=${moveLen.toInt()}px total=${totalMs}ms"
++    }
++    dispatchStroke(path, totalMs)
++  }
++
++  private fun dispatchStroke(path: Path, durationMs: Long) {
++    val ok =
++      dispatchGesture(
++        GestureDescription.Builder()
++          .addStroke(StrokeDescription(path, 0, durationMs))
++          .build(),
++        gestureResultCallback,
++        globalInputHandler,
++      )
++    if (!ok) log.warn { "Press gesture dispatch rejected" }
++  }
++
+   /**
+    * Move the mouse pointer to the specified coordinates. This is used to update
+    * the position of the mouse pointer on the screen.
+@@ -491,6 +620,7 @@ class GlobalInputService : AccessibilityService() {
+     }
+     mousePointerLayout.x = x
+     mousePointerLayout.y = y
++    if (pressActive) pressRecord(x.toFloat(), y.toFloat())
+ 
+     windowManager.updateViewLayout(mousePointerView, mousePointerLayout)
+   }
+@@ -501,6 +631,9 @@ class GlobalInputService : AccessibilityService() {
+    * > Example: Used for mouse movement in the global input service.
+    */
+   private fun onMouseEvent(event: MouseEvent) {
++    if (event.type == MouseEvent.Type.Down || event.type == MouseEvent.Type.Up || event.type == MouseEvent.Type.Wheel) {
++      log.info { "MouseEvent ${event.type} id=${event.id} pressActive=$pressActive" }
++    }
+     when (event.type) {
+       MouseEvent.Type.Move -> {
+         moveMousePointer(event.x, event.y)
+@@ -515,11 +648,12 @@ class GlobalInputService : AccessibilityService() {
+ 
+       MouseEvent.Type.Down -> {
+         log.debug { "Down [$event]" }
++        if (event.id == LEFT_BUTTON_ID) touchDown()
+       }
+ 
+       MouseEvent.Type.Up -> {
+         log.debug { "Up [$event]" }
+-        clickGesture()
++        if (event.id == LEFT_BUTTON_ID && pressActive) touchUp() else clickGesture()
+       }
+ 
+       MouseEvent.Type.Wheel -> {
+@@ -534,10 +668,14 @@ class GlobalInputService : AccessibilityService() {
+   private fun setupMousePointer() {
+     when (canDrawOverlays()) {
+       true -> {
+-        if (!mousePointerVisible) {
+-          windowManager.addView(mousePointerView, mousePointerLayout)
+-          mousePointerVisible = true
++        // When the accessibility service is rebound inside the same process,
++        // the system drops our overlay window but this flag survives, so the
++        // pointer would never come back. Always re-add on (re)connect.
++        if (mousePointerVisible || mousePointerView.isAttachedToWindow) {
++          runCatching { windowManager.removeViewImmediate(mousePointerView) }
+         }
++        windowManager.addView(mousePointerView, mousePointerLayout)
++        mousePointerVisible = true
+       }
+ 
+       false -> {

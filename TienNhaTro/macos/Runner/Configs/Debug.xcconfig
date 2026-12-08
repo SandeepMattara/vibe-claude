@@ -1,0 +1,5 @@
+#include "../../Flutter/Flutter-Debug.xcconfig"
+#include "Warnings.xcconfig"
+
+// Xcode 27 lipo -verify_arch chỉ nhận 1 arch → build arm64 thôi.
+ARCHS = arm64
