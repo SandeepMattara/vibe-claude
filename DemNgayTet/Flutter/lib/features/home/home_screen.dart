@@ -135,6 +135,18 @@ class _CountdownHeroState extends State<_CountdownHero> {
     _tet = LunarCore.nextTet(_now);
   }
 
+  /// Số thứ Hai sau hôm nay và trước mùng 1 Tết.
+  int _mondaysToTet() {
+    var d = DateTime(_now.year, _now.month, _now.day + 1);
+    final tet = DateTime(_tet.year, _tet.month, _tet.day);
+    var n = 0;
+    while (d.isBefore(tet)) {
+      if (d.weekday == DateTime.monday) n++;
+      d = DateTime(d.year, d.month, d.day + 1);
+    }
+    return n;
+  }
+
   @override
   void dispose() {
     _timer.cancel();
@@ -214,6 +226,17 @@ class _CountdownHeroState extends State<_CountdownHero> {
       mainAxisSize: MainAxisSize.min,
       children: [
         _BlocCalendar(days: left.inDays, celebrate: isTetDay),
+        if (!isTetDay) ...[
+          const SizedBox(height: 14),
+          Text.rich(
+            TextSpan(children: [
+              TextSpan(text: '${_mondaysToTet()}', style: const TextStyle(fontWeight: FontWeight.w800)),
+              const TextSpan(text: ' cái thứ Hai nữa là tới Tết'),
+            ]),
+            textAlign: TextAlign.center,
+            style: AppText.sans(size: 17, weight: FontWeight.w700, color: AppColors.onHero),
+          ),
+        ],
         const SizedBox(height: 16),
         Row(
           mainAxisSize: MainAxisSize.min,

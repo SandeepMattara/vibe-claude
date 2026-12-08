@@ -62,6 +62,9 @@ object TetWidgets {
     private const val PREF_FORECAST = "widget.forecast_cache"
     private const val PREF_LARGE_OFFSET = "large.month_offset"
     private const val PREF_LARGE_SELECTED = "large.selected"
+    // Ngày (yyyymmdd) lúc lưu tháng đang xem / ngày đang chọn; khác hôm nay thì quay về hôm nay.
+    private const val PREF_LARGE_DAY = "large.state_day"
+    const val ACTION_MIDNIGHT = "com.hdc.saptet.widget.MIDNIGHT"
     private const val PREF_CAL_TYPE = "widget.cal_type"
     const val ACTION_PREV = "com.hdc.saptet.widget.PREV"
     const val ACTION_NEXT = "com.hdc.saptet.widget.NEXT"
@@ -145,6 +148,28 @@ object TetWidgets {
         var year = y
         if (today >= tet + 3) { year = y + 1; tet = LunarCalc.tetJd(year) }
         return Pair(maxOf(0, tet - today), year)
+    }
+
+    /** Số thứ Hai còn lại sau hôm nay và trước mùng 1 Tết (jd%7 == 0 là thứ Hai). */
+    private fun mondaysToTet(todayJd: Int, days: Int): Int = (todayJd + 1 until todayJd + days).count { it % 7 == 0 }
+
+    private fun boldNumbers(text: String): CharSequence {
+        val sb = android.text.SpannableStringBuilder(text)
+        Regex("\\d+").findAll(text).forEach {
+            sb.setSpan(android.text.style.StyleSpan(android.graphics.Typeface.BOLD), it.range.first, it.range.last + 1, 0)
+        }
+        return sb
+    }
+
+    /** Vẽ lại mọi widget ngay sau 0 giờ (giờ VN) để đổi sang ngày mới. */
+    fun scheduleMidnight(ctx: Context) {
+        val c = Calendar.getInstance(TZ_VN).apply {
+            set(Calendar.HOUR_OF_DAY, 0); set(Calendar.MINUTE, 0); set(Calendar.SECOND, 5); set(Calendar.MILLISECOND, 0)
+            add(Calendar.DAY_OF_MONTH, 1)
+        }
+        val i = Intent(ctx, TetLargeWidget::class.java).setAction(ACTION_MIDNIGHT)
+        val pi = PendingIntent.getBroadcast(ctx, 999, i, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        (ctx.getSystemService(Context.ALARM_SERVICE) as android.app.AlarmManager).set(android.app.AlarmManager.RTC, c.timeInMillis, pi)
     }
 
     private fun countdownText(days: Int, year: Int) =
@@ -532,7 +557,8 @@ object TetWidgets {
         val prefs = ctx.getSharedPreferences("TetWidgetPrefs", Context.MODE_PRIVATE)
         val off = prefs.getInt(PREF_LARGE_OFFSET, 0)
         val curCalT = prefs.getInt(PREF_CAL_TYPE, 0)
-        val e = prefs.edit()
+        val t0 = todayVn()
+        val e = prefs.edit().putInt(PREF_LARGE_DAY, dayKey(t0[2], t0[1], t0[0]))
         when (action) {
             ACTION_PREV -> e.putInt(PREF_LARGE_OFFSET, off - 1).putInt(PREF_LARGE_SELECTED, 0)
             ACTION_NEXT -> e.putInt(PREF_LARGE_OFFSET, off + 1).putInt(PREF_LARGE_SELECTED, 0)
@@ -586,11 +612,14 @@ object TetWidgets {
         v.setInt(R.id.root, "setBackgroundResource", largeBg)
         // Tháng đang xem = tháng hiện tại + offset (bấm ‹ ›); ngày chọn mặc định là hôm nay.
         val wprefs = ctx.getSharedPreferences("TetWidgetPrefs", Context.MODE_PRIVATE)
+        val todayKey = dayKey(y, m, d)
+        if (wprefs.getInt(PREF_LARGE_DAY, 0) != todayKey) {
+            wprefs.edit().putInt(PREF_LARGE_DAY, todayKey).putInt(PREF_LARGE_OFFSET, 0).putInt(PREF_LARGE_SELECTED, 0).commit()
+        }
         val viewOffset = wprefs.getInt(PREF_LARGE_OFFSET, 0)
         val vm0 = (y * 12 + (m - 1)) + viewOffset
         val vy = vm0 / 12
         val vm = vm0 % 12 + 1
-        val todayKey = dayKey(y, m, d)
         val selectedKey = wprefs.getInt(PREF_LARGE_SELECTED, 0).takeIf { it != 0 } ?: if (viewOffset == 0) todayKey else 0
         v.setTextViewText(R.id.title, "Tháng $vm, $vy")
         v.setTextColor(R.id.title, p.ink)
@@ -611,7 +640,8 @@ object TetWidgets {
         v.setTextViewText(R.id.lunar_info,
             "${l.day}/${l.month}${if (l.leap) " nhuận" else ""} · năm ${LunarCalc.yearCanChi(l.year)}")
         v.setTextColor(R.id.lunar_info, p.inkSoft)
-        v.setTextViewText(R.id.countdown, if (days == 0) "Chúc mừng\nnăm mới!" else "Còn $days ngày\ntới Tết")
+        v.setTextViewText(R.id.countdown, if (days == 0) "Chúc mừng\nnăm mới!"
+            else boldNumbers("$days ngày tới Tết\n${mondaysToTet(LunarCalc.jd(d, m, y), days)} thứ Hai nữa tới Tết"))
         v.setTextColor(R.id.countdown, p.onAccent)
         v.setInt(R.id.countdown_wrapper, "setBackgroundResource", countdownRes)
         for (i in 0 until 7) v.setTextColor(ctx.resources.getIdentifier("wh$i", "id", ctx.packageName), if (i == 6) p.accent else p.inkSoft)
@@ -692,6 +722,10 @@ object TetWidgets {
         } else {
             v.setViewVisibility(R.id.sel_events, View.GONE)
         }
+        val notToday = viewOffset != 0 || selectedKey != todayKey
+        v.setViewVisibility(R.id.today_btn, if (notToday) View.VISIBLE else View.GONE)
+        v.setTextColor(R.id.today_btn, p.accent)
+        v.setOnClickPendingIntent(R.id.today_btn, largeAction(ctx, ACTION_TODAY, 4))
         // Ẩn hàng thứ 6 nếu tháng chỉ cần 5 hàng.
         v.setViewVisibility(R.id.row5, if (start + 35 < nextMonth) android.view.View.VISIBLE else android.view.View.GONE)
         v.setOnClickPendingIntent(R.id.root, openApp(ctx))
@@ -733,6 +767,7 @@ object TetWidgets {
 
     /** Cập nhật mọi widget đang đặt (gọi từ app khi đổi theme). */
     fun refreshAll(ctx: Context) {
+        scheduleMidnight(ctx)
         val mgr = AppWidgetManager.getInstance(ctx)
         mgr.getAppWidgetIds(ComponentName(ctx, TetSmallWidget::class.java)).forEach { mgr.updateAppWidget(it, buildSmall(ctx)) }
         mgr.getAppWidgetIds(ComponentName(ctx, TetLargeWidget::class.java)).forEach { mgr.updateAppWidget(it, buildLarge(ctx)) }
@@ -742,6 +777,7 @@ object TetWidgets {
 /** Widget nhỏ: lịch âm hôm nay + số ngày tới Tết + sự kiện + thời tiết. */
 class TetSmallWidget : AppWidgetProvider() {
     override fun onUpdate(ctx: Context, mgr: AppWidgetManager, ids: IntArray) {
+        TetWidgets.scheduleMidnight(ctx)
         ids.forEach { mgr.updateAppWidget(it, TetWidgets.buildSmall(ctx)) }
     }
 
@@ -756,11 +792,14 @@ class TetSmallWidget : AppWidgetProvider() {
 /** Widget lớn: lịch tháng âm dương + số ngày tới Tết. */
 class TetLargeWidget : AppWidgetProvider() {
     override fun onUpdate(ctx: Context, mgr: AppWidgetManager, ids: IntArray) {
+        TetWidgets.scheduleMidnight(ctx)
         ids.forEach { mgr.updateAppWidget(it, TetWidgets.buildLarge(ctx)) }
     }
 
     override fun onReceive(ctx: Context, intent: Intent) {
         when (val a = intent.action) {
+            TetWidgets.ACTION_MIDNIGHT, Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_DATE_CHANGED ->
+                TetWidgets.refreshAll(ctx)
             TetWidgets.ACTION_PREV, TetWidgets.ACTION_NEXT, TetWidgets.ACTION_TODAY, TetWidgets.ACTION_SELECT,
             TetWidgets.ACTION_CAL_PREV, TetWidgets.ACTION_CAL_NEXT ->
                 TetWidgets.onLargeAction(ctx, a, intent.getIntExtra(TetWidgets.EXTRA_DAY, 0))
