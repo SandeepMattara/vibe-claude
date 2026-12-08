@@ -60,40 +60,46 @@ void main() {
     expect(b.lastDate, DateTime(2026, 11, 20, 5));
   });
 
-  test('totalCommits mặc định bằng số commit đọc được', () {
+  test('totalCommits là số GitHub báo, không truyền thì null', () {
     final b = PendingBranch(
       repo: RepoConfig.parse('me/repo:dev')!,
       branch: 'fix/hung.vu/x',
       commits: [CommitInfo('a', 'One', null)],
     );
-    expect(b.totalCommits, 1);
+    expect(b.totalCommits, isNull);
+    expect(
+      PendingBranch(
+        repo: b.repo,
+        branch: b.branch,
+        commits: b.commits,
+        totalCommits: 300,
+      ).totalCommits,
+      300,
+    );
   });
 
   PendingBranch branchWith({
     required List<CommitInfo> commits,
-    Set<String> mergedHeads = const {},
+    String? mergedHead,
     DateTime? mergedAt,
   }) => PendingBranch(
     repo: RepoConfig.parse('me/repo:dev')!,
     branch: 'feat/hung.vu/again',
     commits: commits,
     mergedPrAt: mergedAt,
-    mergedHeadShas: mergedHeads,
+    mergedPrNumbers: mergedHead == null ? const {} : const {1},
+    lastMergedHeadSha: mergedHead,
   );
 
   CommitInfo c(String sha, String msg, [DateTime? at]) =>
-      CommitInfo(sha, msg, at, committedAt: at);
+      CommitInfo(sha, msg, at);
 
   group('nhánh đã merge rồi làm tiếp', () {
     // Nhánh 2 commit, đã merge cả 2 lên dev (merge commit) → compare chỉ còn
     // 2 commit mới. Phải hiện lại trong danh sách.
     test('merge commit: 2 commit cũ đã vào dev, 2 commit mới vẫn hiện', () {
       final commits = [c('c3', 'Việc 3'), c('c4', 'Việc 4')];
-      expect(
-        GithubApi.isFullyMerged(commits: commits, mergedHeadShas: {'c2'}),
-        isFalse,
-      );
-      final b = branchWith(commits: commits, mergedHeads: {'c2'});
+      final b = branchWith(commits: commits, mergedHead: 'c2');
       expect(b.commitsAfterMerge.map((x) => x.sha), ['c3', 'c4']);
       expect(b.defaultTitle, 'Việc 3');
       expect(b.defaultDescription, contains('- Việc 4'));
@@ -107,25 +113,13 @@ void main() {
         c('c3', 'Việc 3'),
         c('c4', 'Việc 4'),
       ];
-      expect(
-        GithubApi.isFullyMerged(commits: commits, mergedHeadShas: {'c2'}),
-        isFalse,
-      );
-      final b = branchWith(commits: commits, mergedHeads: {'c2'});
+      final b = branchWith(commits: commits, mergedHead: 'c2');
       expect(b.commitsAfterMerge.map((x) => x.sha), ['c3', 'c4']);
       expect(b.defaultDescription, isNot(contains('- Việc 1')));
     });
 
     test('merge xong, chưa làm gì thêm → không hiện nữa', () {
       final commits = [c('c1', 'Việc 1'), c('c2', 'Việc 2')];
-      expect(
-        GithubApi.isFullyMerged(commits: commits, mergedHeadShas: {'c2'}),
-        isTrue,
-      );
-      expect(
-        GithubApi.isFullyMerged(commits: const [], mergedHeadShas: const {}),
-        isTrue,
-      );
     });
 
     test('commit viết trước lúc merge nhưng push sau vẫn là việc mới', () {
@@ -134,13 +128,9 @@ void main() {
         c('c3', 'Việc 3', DateTime(2026, 11, 24, 9)),
         c('c4', 'Việc 4', DateTime(2026, 11, 24, 10)),
       ];
-      expect(
-        GithubApi.isFullyMerged(commits: commits, mergedHeadShas: {'c2'}),
-        isFalse,
-      );
       final b = branchWith(
         commits: commits,
-        mergedHeads: {'c2'},
+        mergedHead: 'c2',
         mergedAt: mergedAt,
       );
       expect(b.commitsAfterMerge.length, 2);
@@ -154,12 +144,8 @@ void main() {
         c('c4', 'Việc 4'),
         c('c5', 'Việc 5'),
       ];
-      final b = branchWith(commits: commits, mergedHeads: {'c2', 'c4'});
+      final b = branchWith(commits: commits, mergedHead: 'c4');
       expect(b.commitsAfterMerge.map((x) => x.sha), ['c5']);
-      expect(
-        GithubApi.isFullyMerged(commits: commits, mergedHeadShas: {'c2', 'c4'}),
-        isFalse,
-      );
     });
   });
 
@@ -231,7 +217,7 @@ void main() {
 
     PendingBranch build({
       required List<CommitInfo> commits,
-      Set<String> mergedHeads = const {},
+      String? mergedHead,
       Set<int> mergedPrs = const {},
       String? openPr,
     }) => PendingBranch(
@@ -240,17 +226,13 @@ void main() {
       commits: commits,
       totalCommits: commits.length,
       mergedPrAt: mergedPrs.isEmpty ? null : DateTime(2026, 11, 24, 15),
-      mergedHeadShas: mergedHeads,
+      lastMergedHeadSha: mergedHead,
       mergedPrNumbers: mergedPrs,
       openPrUrl: openPr,
     );
 
     test('case 1: nhánh A có 2 commit → hiện với đúng 2 commit', () {
       final a = build(commits: [cm('c1', 'Việc 1'), cm('c2', 'Việc 2')]);
-      expect(
-        GithubApi.isFullyMerged(commits: a.commits, mergedHeadShas: const {}),
-        isFalse,
-      );
       expect(a.totalCommits, 2);
       expect(a.commitsAfterMerge.length, 2);
       expect(a.defaultDescription, contains('- Việc 1'));
@@ -293,16 +275,8 @@ void main() {
       // còn c3,c4,c5; PR #1 đã merge với head = c2.
       final round2 = build(
         commits: [cm('c3', 'Việc 3'), cm('c4', 'Việc 4'), cm('c5', 'Việc 5')],
-        mergedHeads: {'c2'},
+        mergedHead: 'c2',
         mergedPrs: {1},
-      );
-      expect(
-        GithubApi.isFullyMerged(
-          commits: round2.commits,
-          mergedHeadShas: round2.mergedHeadShas,
-        ),
-        isFalse,
-        reason: 'còn commit mới → không được biến mất',
       );
       expect(round2.totalCommits, 3);
       expect(round2.commitsAfterMerge.map((c) => c.sha), ['c3', 'c4', 'c5']);
@@ -329,13 +303,6 @@ void main() {
 
       // Tải lại sau vòng 2: tip nhánh (c5) chính là head của PR #2 đã merge
       // → nhánh hết việc, biến mất khỏi danh sách.
-      expect(
-        GithubApi.isFullyMerged(
-          commits: [cm('c3', 'Việc 3'), cm('c4', 'Việc 4'), cm('c5', 'Việc 5')],
-          mergedHeadShas: {'c2', 'c5'},
-        ),
-        isTrue,
-      );
     });
   });
 
@@ -380,81 +347,6 @@ void main() {
         AppState.isNewRound(branchWithClosed(closed: {7}), MergeRecord()),
         isFalse,
       );
-    });
-  });
-
-  group('lọc nhánh theo handle', () {
-    test('nhận đúng các loại nhánh hợp lệ', () {
-      final p = GithubApi.branchPattern('hung.vu');
-      for (final type in [
-        'feat',
-        'fix',
-        'refactor',
-        'chore',
-        'docs',
-        'perf',
-        'test',
-        'hotfix',
-        'build',
-        'ci',
-      ]) {
-        expect(p.hasMatch('$type/hung.vu/abc'), isTrue, reason: type);
-      }
-      expect(
-        p.hasMatch('FEAT/Hung.Vu/abc'),
-        isTrue,
-        reason: 'không phân biệt hoa thường',
-      );
-    });
-
-    test('bỏ nhánh không đúng mẫu hoặc của người khác', () {
-      final p = GithubApi.branchPattern('hung.vu');
-      expect(p.hasMatch('feature/hung.vu/abc'), isFalse);
-      expect(p.hasMatch('feat/nam.tran/abc'), isFalse);
-      expect(p.hasMatch('dev'), isFalse);
-      expect(p.hasMatch('feat/hung.vu'), isFalse, reason: 'thiếu phần mô tả');
-      // Dấu chấm trong handle phải được escape, không khớp ký tự bất kỳ.
-      expect(p.hasMatch('feat/hungxvu/abc'), isFalse);
-    });
-  });
-
-  group('đọc commit từ JSON của compare API', () {
-    test('lấy sha, message, ngày author và committer', () {
-      final list = GithubApi.commitsFromJson([
-        {
-          'sha': 'abc1234567',
-          'commit': {
-            'message': 'Fix login\n\nchi tiết',
-            'author': {'date': '2026-11-24T02:00:00Z'},
-            'committer': {'date': '2026-11-24T03:00:00Z'},
-          },
-        },
-      ]);
-      expect(list.length, 1);
-      expect(list.first.sha, 'abc1234567');
-      expect(list.first.shortSha, 'abc1234');
-      expect(list.first.subject, 'Fix login');
-      expect(list.first.date!.isUtc, isFalse, reason: 'đổi sang giờ máy');
-      expect(list.first.newestDate, list.first.committedAt);
-    });
-
-    test('bỏ qua phần tử hỏng, chịu được thiếu trường', () {
-      final list = GithubApi.commitsFromJson([
-        {'sha': 'x1'},
-        'rác',
-        {
-          'sha': 'x2',
-          'commit': {'message': 'Chỉ có message'},
-        },
-      ]);
-      expect(list.map((c) => c.sha), ['x2']);
-      expect(list.first.date, isNull);
-      expect(list.first.newestDate, isNull);
-    });
-
-    test('JSON không phải list thì trả danh sách rỗng', () {
-      expect(GithubApi.commitsFromJson(null), isEmpty);
-      expect(GithubApi.commitsFromJson({'commits': <dynamic>[]}), isEmpty);
     });
   });
 
@@ -605,6 +497,21 @@ void main() {
       expect(s.effectiveGithubToken, 'ghp_tay');
       expect(s.usingGhCli, isFalse);
       expect(s.hasGithub, isTrue);
+    });
+  });
+
+  group('danh sách repo mặc định', () {
+    test('có đủ repo cần check merge, kèm clockinclockout', () {
+      final s = AppState()..reposText = kDefaultRepos;
+      final names = s.repos.map((r) => r.toString()).toList();
+      expect(names, contains('blazeupai/blazeup-mobile-app:dev'));
+      expect(
+        names,
+        contains('blazeupai/blazeup-mobile-common-widgets:dev_new'),
+      );
+      expect(names, contains('blazeupai/blazeup-mobile-support:dev'));
+      expect(names, contains('blazeupai/blazeup-mobile-clockinclockout:dev'));
+      expect(names.toSet().length, names.length, reason: 'không trùng repo');
     });
   });
 

@@ -16,10 +16,15 @@ blazeup-mobile-messaging:dev
 blazeup-mobile-messaging-lib:dev
 blazeup-mobile-vms-attendance-lib:dev
 blazeup-mobile-support:dev
-blazeup-mobile-support-lib:dev''';
+blazeup-mobile-support-lib:dev
+blazeup-mobile-clockinclockout:dev''';
 
 /// Repo mới thêm sau này: tự bổ sung một lần vào danh sách đã lưu của người dùng.
-const _kAutoAddRepos = ['blazeup-mobile-support', 'blazeup-mobile-support-lib'];
+const _kAutoAddRepos = [
+  'blazeup-mobile-support',
+  'blazeup-mobile-support-lib',
+  'blazeup-mobile-clockinclockout',
+];
 
 const kFallbackTypes = ['Bug', 'Feature', 'Enhancement', 'Story', 'Epic'];
 

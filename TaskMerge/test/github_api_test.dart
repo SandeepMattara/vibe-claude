@@ -282,6 +282,111 @@ void main() {
       expect(list.map((b) => b.branch), ['feat/hung.vu/a']);
       expect(compared, ['feat/hung.vu/a']);
     });
+
+    test('nhận đủ 10 loại nhánh, bỏ feature/ và handle gần giống', () async {
+      final types = [
+        'feat',
+        'fix',
+        'refactor',
+        'chore',
+        'docs',
+        'perf',
+        'test',
+        'hotfix',
+        'build',
+        'ci',
+      ];
+      final api = apiWith((req) {
+        if (req.url.path.endsWith('/branches')) {
+          return {
+            'body': [
+              for (final t in types) {'name': '$t/hung.vu/x'},
+              {'name': 'FEAT/Hung.Vu/hoa-thuong'},
+              {'name': 'feature/hung.vu/cu'},
+              // Dấu chấm trong handle phải escape, không khớp ký tự bất kỳ.
+              {'name': 'feat/hungxvu/x'},
+              {'name': 'feat/hung.vu'},
+              {'name': 'dev'},
+            ],
+          };
+        }
+        if (req.url.path.contains('/compare/')) {
+          return {
+            'body': {
+              'ahead_by': 1,
+              'total_commits': 1,
+              'commits': [commitJson('c1', 'Việc 1', '2026-11-24T02:00:00Z')],
+            },
+          };
+        }
+        return {'body': <dynamic>[]};
+      });
+      final list = await api.pendingBranches(repo, 'hung.vu');
+      final names = list.map((b) => b.branch).toSet();
+      for (final t in types) {
+        expect(names, contains('$t/hung.vu/x'), reason: t);
+      }
+      expect(names, contains('FEAT/Hung.Vu/hoa-thuong'));
+      expect(names, isNot(contains('feature/hung.vu/cu')));
+      expect(names, isNot(contains('feat/hungxvu/x')));
+      expect(names, isNot(contains('feat/hung.vu')));
+      expect(names, isNot(contains('dev')));
+    });
+  });
+
+  group('đọc commit từ JSON của compare API', () {
+    test('lấy sha, message, đổi ngày UTC sang giờ máy', () async {
+      final api = apiWith((req) {
+        if (req.url.path.contains('/compare/')) {
+          return {
+            'body': {
+              'ahead_by': 1,
+              'total_commits': 1,
+              'commits': [
+                commitJson(
+                  'abc1234567',
+                  'Fix login\n\nchi tiết',
+                  '2026-11-24T02:00:00Z',
+                ),
+              ],
+            },
+          };
+        }
+        return {'body': <dynamic>[]};
+      });
+      final b = await api.pendingBranch(repo, branch);
+      final c = b!.commits.single;
+      expect(c.sha, 'abc1234567');
+      expect(c.shortSha, 'abc1234');
+      expect(c.subject, 'Fix login');
+      expect(c.date!.isUtc, isFalse, reason: 'đổi sang giờ máy');
+      expect(b.defaultDescription, contains('chi tiết'));
+    });
+
+    test('bỏ phần tử hỏng, chịu được thiếu trường ngày', () async {
+      final api = apiWith((req) {
+        if (req.url.path.contains('/compare/')) {
+          return {
+            'body': {
+              'ahead_by': 2,
+              'total_commits': 2,
+              'commits': [
+                {'sha': 'x1'},
+                {
+                  'sha': 'x2',
+                  'commit': {'message': 'Chỉ có message'},
+                },
+              ],
+            },
+          };
+        }
+        return {'body': <dynamic>[]};
+      });
+      final b = await api.pendingBranch(repo, branch);
+      expect(b!.commits.map((c) => c.sha), ['x2']);
+      expect(b.commits.single.date, isNull);
+      expect(b.lastDate, isNull);
+    });
   });
 
   group('tạo và merge PR', () {
