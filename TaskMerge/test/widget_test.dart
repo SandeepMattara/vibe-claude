@@ -510,7 +510,7 @@ void main() {
         contains('blazeupai/blazeup-mobile-common-widgets:dev_new'),
       );
       expect(names, contains('blazeupai/blazeup-mobile-support:dev'));
-      expect(names, contains('blazeupai/blazeup-mobile-clockinclockout:dev'));
+      expect(names, contains('blazeupai/blazeup-mobile-clockin-clockout-lib:dev'));
       expect(names.toSet().length, names.length, reason: 'không trùng repo');
     });
   });

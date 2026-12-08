@@ -499,7 +499,10 @@ class _BranchCard extends StatelessWidget {
                     children: [
                       _Chip(text: branch.repo.name),
                       _Chip(text: '→ ${branch.repo.base}'),
-                      _Chip(text: '${branch.totalCommits ?? branch.commits.length} commit'),
+                      _Chip(
+                        text:
+                            '${branch.totalCommits ?? branch.commits.length} commit',
+                      ),
                       if (branch.mergedPrAt != null)
                         _Chip(text: 'đã merge trước đó'),
                       if (taskNumber != null)
@@ -786,19 +789,6 @@ class _StatsDialogState extends State<_StatsDialog> {
     return groups;
   }
 
-  String _buildReport(List<MergedPR> prs, String label) {
-    final buf = StringBuffer();
-    buf.writeln('Report - $label');
-    buf.writeln();
-    buf.writeln('✅ Merged to dev (${prs.length}):');
-    for (final pr in prs) {
-      buf.writeln('• ${pr.title}');
-      if (pr.firstBodyLine != null) buf.writeln('  ${pr.firstBodyLine}');
-      buf.writeln('  ${pr.repoName}  ${pr.url}');
-    }
-    return buf.toString().trim();
-  }
-
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
@@ -851,7 +841,7 @@ class _StatsDialogState extends State<_StatsDialog> {
                 itemBuilder: (context, i) {
                   final g = _groups[i];
                   final isExpanded = _expanded.contains(g.key);
-                  final report = _buildReport(g.prs, g.label);
+                  final report = buildWorkReport(g.prs);
                   return Card(
                     margin: const EdgeInsets.symmetric(vertical: 4),
                     child: Column(
@@ -900,8 +890,11 @@ class _StatsDialogState extends State<_StatsDialog> {
                                   TextButton.icon(
                                     onPressed: () => showDialog(
                                       context: context,
-                                      builder: (_) =>
-                                          _ReportDialog(text: report),
+                                      builder: (_) => _ReportDialog(
+                                        text: report,
+                                        state: widget.state,
+                                        prUrls: [for (final p in g.prs) p.url],
+                                      ),
                                     ),
                                     icon: const Icon(
                                       Icons.summarize_outlined,
@@ -935,6 +928,12 @@ class _StatsDialogState extends State<_StatsDialog> {
                                         );
                                       }
                                     },
+                                  ),
+                                  SendReportButton(
+                                    state: widget.state,
+                                    text: report,
+                                    prUrls: [for (final p in g.prs) p.url],
+                                    compact: true,
                                   ),
                                 ],
                               ),
@@ -1010,6 +1009,178 @@ class _PrRow extends StatelessWidget {
 
 // ─── Daily Report (GitHub-based) ─────────────────────────────────────────────
 
+/// Bật để thử gửi báo cáo vào nhóm test (không làm phiền Sir); tắt khi dùng thật.
+const kReportTestMode = false;
+
+const kReportSirName = kReportTestMode
+    ? 'Điền Dương (Dane)'
+    : 'Krishnan Rajeeve';
+const kReportChannel = kReportTestMode ? 'Mobi Vn' : 'blazeupv2-mobile-app';
+
+/// Xác nhận rồi gửi báo cáo vào nhóm messenger, tag Sir.
+Future<void> sendWorkReport(
+  BuildContext context,
+  AppState state,
+  String text, {
+  required List<String> prUrls,
+}) async {
+  final messenger = ScaffoldMessenger.of(context);
+  if (!state.blazeup.isLoggedIn) {
+    messenger.showSnackBar(
+      const SnackBar(content: Text('Chưa đăng nhập BlazeUp')),
+    );
+    return;
+  }
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: const Text('Gởi vào nhóm $kReportChannel?'),
+      content: SizedBox(
+        width: 560,
+        child: SingleChildScrollView(
+          child: SelectableText(
+            text,
+            style: Theme.of(ctx).textTheme.bodyMedium?.copyWith(height: 1.5),
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(ctx, false),
+          child: const Text('Huỷ'),
+        ),
+        FilledButton.icon(
+          onPressed: () => Navigator.pop(ctx, true),
+          icon: const Icon(Icons.send, size: 18),
+          label: const Text('Gởi'),
+        ),
+      ],
+    ),
+  );
+  if (ok != true) return;
+  messenger.showSnackBar(
+    const SnackBar(content: Text('Đang gởi…'), duration: Duration(seconds: 2)),
+  );
+  try {
+    await state.blazeup.sendChannelMessage(
+      channelName: kReportChannel,
+      text: text,
+      mentionName: kReportSirName,
+    );
+    await state.markReportSent(prUrls);
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        const SnackBar(content: Text('Đã gởi báo cáo vào $kReportChannel')),
+      );
+  } catch (e) {
+    messenger.hideCurrentSnackBar();
+    if (!context.mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Gởi thất bại'),
+        content: SizedBox(width: 520, child: SelectableText('$e')),
+        actions: [
+          TextButton(
+            onPressed: () => Clipboard.setData(ClipboardData(text: '$e')),
+            child: const Text('Copy lỗi'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Nút Gởi; sau khi gởi thành công hiện "Đã gởi HH:mm" (vẫn bấm để gởi lại).
+class SendReportButton extends StatelessWidget {
+  const SendReportButton({
+    super.key,
+    required this.state,
+    required this.text,
+    required this.prUrls,
+    this.compact = false,
+  });
+  final AppState state;
+  final String text;
+  final List<String> prUrls;
+  final bool compact;
+
+  static String sentLabel(DateTime at) {
+    String two(int v) => v.toString().padLeft(2, '0');
+    final now = DateTime.now();
+    final sameDay =
+        at.year == now.year && at.month == now.month && at.day == now.day;
+    final time = '${two(at.hour)}:${two(at.minute)}';
+    return sameDay
+        ? 'Đã gởi $time'
+        : 'Đã gởi $time ${two(at.day)}/${two(at.month)}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: state,
+      builder: (context, _) {
+        final at = prUrls.isEmpty ? null : state.reportSentAt(prUrls);
+        void send() => sendWorkReport(context, state, text, prUrls: prUrls);
+        if (at != null) {
+          final green = Colors.green.shade700;
+          return TextButton.icon(
+            onPressed: send,
+            icon: Icon(
+              Icons.check_circle,
+              size: compact ? 16 : 18,
+              color: green,
+            ),
+            label: Text(sentLabel(at), style: TextStyle(color: green)),
+            style: compact
+                ? TextButton.styleFrom(
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    visualDensity: VisualDensity.compact,
+                  )
+                : null,
+          );
+        }
+        if (compact) {
+          return TextButton.icon(
+            onPressed: send,
+            icon: const Icon(Icons.send, size: 16),
+            label: const Text('Gởi'),
+            style: TextButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              visualDensity: VisualDensity.compact,
+            ),
+          );
+        }
+        return FilledButton.icon(
+          onPressed: send,
+          icon: const Icon(Icons.send, size: 18),
+          label: const Text('Gởi'),
+        );
+      },
+    );
+  }
+}
+
+/// Nội dung báo cáo gửi Sir: luôn là "Today", dù là PR của ngày nào.
+String buildWorkReport(List<MergedPR> prs) {
+  final buf = StringBuffer()
+    ..writeln('Hi Sir @$kReportSirName')
+    ..writeln('Today i am working on task');
+  for (final pr in prs) {
+    buf.writeln('• ${pr.title}');
+    if (pr.firstBodyLine != null) buf.writeln('  ${pr.firstBodyLine}');
+    buf.writeln('  ${pr.repoName}  ${pr.url}');
+  }
+  buf.writeln('Thank you so much');
+  return buf.toString().trim();
+}
+
 class _DailyReportDialog extends StatefulWidget {
   const _DailyReportDialog({required this.state});
   final AppState state;
@@ -1020,6 +1191,8 @@ class _DailyReportDialog extends StatefulWidget {
 
 class _DailyReportDialogState extends State<_DailyReportDialog> {
   String? _text;
+  List<String> _prUrls = const [];
+  bool _empty = false;
   bool _loading = true;
   String? _error;
 
@@ -1047,25 +1220,11 @@ class _DailyReportDialogState extends State<_DailyReportDialog> {
       final now = DateTime.now();
       final today = DateTime(now.year, now.month, now.day);
       final prs = await gh.mergedPRsSince(login, today);
-      final dateStr =
-          '${now.day.toString().padLeft(2, '0')}/'
-          '${now.month.toString().padLeft(2, '0')}/${now.year}';
-      final buf = StringBuffer();
-      buf.writeln('Daily Report - $dateStr');
-      buf.writeln();
-      if (prs.isEmpty) {
-        buf.writeln('No PRs merged today.');
-      } else {
-        buf.writeln('✅ Merged to dev (${prs.length}):');
-        for (final pr in prs) {
-          buf.writeln('• ${pr.title}');
-          if (pr.firstBodyLine != null) buf.writeln('  ${pr.firstBodyLine}');
-          buf.writeln('  ${pr.repoName}  ${pr.url}');
-        }
-      }
       if (mounted) {
         setState(() {
-          _text = buf.toString().trim();
+          _text = prs.isEmpty ? null : buildWorkReport(prs);
+          _prUrls = [for (final p in prs) p.url];
+          _empty = prs.isEmpty;
           _loading = false;
         });
       }
@@ -1117,7 +1276,7 @@ class _DailyReportDialogState extends State<_DailyReportDialog> {
               )
             : SingleChildScrollView(
                 child: SelectableText(
-                  _text ?? '',
+                  _empty ? 'No PRs merged today.' : _text ?? '',
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontFamily: 'monospace',
                     height: 1.6,
@@ -1130,8 +1289,8 @@ class _DailyReportDialogState extends State<_DailyReportDialog> {
           onPressed: () => Navigator.pop(context),
           child: const Text('Close'),
         ),
-        if (_text != null)
-          FilledButton.icon(
+        if (_text != null) ...[
+          OutlinedButton.icon(
             onPressed: () async {
               await Clipboard.setData(ClipboardData(text: _text!));
               if (context.mounted) {
@@ -1143,6 +1302,8 @@ class _DailyReportDialogState extends State<_DailyReportDialog> {
             icon: const Icon(Icons.copy, size: 18),
             label: const Text('Copy'),
           ),
+          SendReportButton(state: widget.state, text: _text!, prUrls: _prUrls),
+        ],
       ],
     );
   }
@@ -1151,8 +1312,14 @@ class _DailyReportDialogState extends State<_DailyReportDialog> {
 // ─────────────────────────────────────────────────────────────────────────────
 
 class _ReportDialog extends StatelessWidget {
-  const _ReportDialog({required this.text});
+  const _ReportDialog({
+    required this.text,
+    required this.state,
+    required this.prUrls,
+  });
   final String text;
+  final AppState state;
+  final List<String> prUrls;
 
   @override
   Widget build(BuildContext context) {
@@ -1175,7 +1342,7 @@ class _ReportDialog extends StatelessWidget {
           onPressed: () => Navigator.pop(context),
           child: const Text('Close'),
         ),
-        FilledButton.icon(
+        OutlinedButton.icon(
           onPressed: () async {
             await Clipboard.setData(ClipboardData(text: text));
             if (context.mounted) {
@@ -1187,6 +1354,7 @@ class _ReportDialog extends StatelessWidget {
           icon: const Icon(Icons.copy, size: 18),
           label: const Text('Copy'),
         ),
+        SendReportButton(state: state, text: text, prUrls: prUrls),
       ],
     );
   }

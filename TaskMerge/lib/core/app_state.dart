@@ -17,14 +17,17 @@ blazeup-mobile-messaging-lib:dev
 blazeup-mobile-vms-attendance-lib:dev
 blazeup-mobile-support:dev
 blazeup-mobile-support-lib:dev
-blazeup-mobile-clockinclockout:dev''';
+blazeup-mobile-clockin-clockout-lib:dev''';
 
 /// Repo mới thêm sau này: tự bổ sung một lần vào danh sách đã lưu của người dùng.
 const _kAutoAddRepos = [
   'blazeup-mobile-support',
   'blazeup-mobile-support-lib',
-  'blazeup-mobile-clockinclockout',
+  'blazeup-mobile-clockin-clockout-lib',
 ];
+
+/// Nhóm (project) mặc định khi người dùng chưa lưu nhóm khác.
+const kDefaultProjectName = 'Blazeup - Mobile App';
 
 const kFallbackTypes = ['Bug', 'Feature', 'Enhancement', 'Story', 'Epic'];
 
@@ -132,6 +135,32 @@ class MergeRecord {
 class AppState extends ChangeNotifier {
   static const _settingsKey = 'settings';
   static const _recordsKey = 'merge_records';
+  static const _sentReportsKey = 'sent_reports';
+
+  /// Báo cáo đã gởi thành công: khoá = danh sách URL PR (đã sort) → lúc gởi.
+  final Map<String, DateTime> sentReports = {};
+
+  static String reportKey(Iterable<String> prUrls) =>
+      (prUrls.toList()..sort()).join('|');
+
+  DateTime? reportSentAt(Iterable<String> prUrls) =>
+      sentReports[reportKey(prUrls)];
+
+  Future<void> markReportSent(Iterable<String> prUrls) async {
+    sentReports[reportKey(prUrls)] = DateTime.now();
+    // Chỉ giữ 60 báo cáo gần nhất.
+    if (sentReports.length > 60) {
+      final old = sentReports.entries.toList()
+        ..sort((a, b) => a.value.compareTo(b.value));
+      for (final e in old.take(sentReports.length - 60)) {
+        sentReports.remove(e.key);
+      }
+    }
+    notifyListeners();
+    await Store.writeJson(_sentReportsKey, {
+      for (final e in sentReports.entries) e.key: e.value.toIso8601String(),
+    });
+  }
 
   final blazeup = BlazeupApi();
 
@@ -244,6 +273,15 @@ class AppState extends ChangeNotifier {
     githubLogin = str(s['githubLogin']) ?? '';
     branchHandle = str(s['branchHandle']) ?? '';
     reposText = str(s['repos']) ?? kDefaultRepos;
+    // Bỏ tên repo sai đã lỡ lưu (repo này không tồn tại trên GitHub).
+    reposText = reposText
+        .split('\n')
+        .where(
+          (l) =>
+              !l.trim().startsWith('blazeup-mobile-clockinclockout') &&
+              !l.trim().contains('/blazeup-mobile-clockinclockout'),
+        )
+        .join('\n');
     final added = {...?(s['reposAutoAdded'] as List?)?.whereType<String>()};
     if (s['reposAddedSupport'] == true) added.add('blazeup-mobile-support');
     final autoAddPending = _kAutoAddRepos.any((r) => !added.contains(r));
@@ -258,6 +296,11 @@ class AppState extends ChangeNotifier {
     _savedAssigneeId = str(s['assigneeId']) ?? '';
     _savedAssigneeName = str(s['assigneeName']) ?? '';
     _savedMilestoneId = str(s['milestoneId']) ?? '';
+    final sent = await Store.readJson(_sentReportsKey);
+    sent.forEach((k, v) {
+      final at = v is String ? DateTime.tryParse(v) : null;
+      if (at != null) sentReports[k] = at;
+    });
     final r = await Store.readJson(_recordsKey);
     r.forEach((k, v) {
       if (v is Map) records[k] = MergeRecord.fromJson(v);
@@ -429,6 +472,14 @@ class AppState extends ChangeNotifier {
       String? pid = projects.any((p) => p.id == defaultProjectId)
           ? defaultProjectId
           : null;
+      pid ??= projects
+          .where(
+            (p) =>
+                p.name.trim().toLowerCase() ==
+                kDefaultProjectName.toLowerCase(),
+          )
+          .firstOrNull
+          ?.id;
       pid ??= projects
           .where(
             (p) => RegExp(

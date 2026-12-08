@@ -582,4 +582,141 @@ class BlazeupApi {
     }
     return CreatedTask(objectId, number);
   }
+
+  // ---------------- Messenger (messaging-api) ----------------
+
+  /// URL gửi tin vào hội thoại tên [name]: kênh đã tham gia, không có thì DM nhóm.
+  Future<Uri> _sendUriByName(String name) async {
+    final want = name.trim().toLowerCase();
+    final channelId = await _channelIdByName(want);
+    if (channelId != null) {
+      return _uri('/messaging-api/channels/$channelId/messages');
+    }
+    final json = await _authed(
+      (h) => http.get(_uri('/messaging-api/dms'), headers: h),
+    );
+    final dms = envelopeList(
+      json is Map && json['dms'] is List ? json['dms'] : json,
+    );
+    final seen = <String>[..._seenChannels];
+    for (final d in dms) {
+      final n = str(d['groupName'] ?? d['name'] ?? d['displayName']);
+      if (n != null) seen.add(n);
+      if (n?.trim().toLowerCase() != want) continue;
+      final id = str(d['conversationId'] ?? d['_id'] ?? d['id']);
+      if (id == null) continue;
+      return _uri('/messaging-api/dms', {
+        'action': 'messages',
+        'messageAction': 'send',
+        'conversationId': id,
+      });
+    }
+    throw ApiException(
+      'Không tìm thấy nhóm "$name". App thấy ${seen.length} kênh/nhóm: '
+      '${seen.take(30).join(', ')}',
+    );
+  }
+
+  final List<String> _seenChannels = [];
+
+  Future<String?> _channelIdByName(String want) async {
+    _seenChannels.clear();
+    for (var page = 1; page <= 10; page++) {
+      final json = await _authed(
+        (h) => http.get(
+          _uri('/messaging-api/channels', {
+            'view': 'joined',
+            'page': '$page',
+            'limit': '100',
+          }),
+          headers: h,
+        ),
+      );
+      final list = envelopeList(json);
+      for (final c in list) {
+        final n = str(c['name']);
+        if (n != null) _seenChannels.add(n);
+        if (n?.trim().toLowerCase() == want) {
+          final id = str(c['channelId'] ?? c['_id'] ?? c['id']);
+          if (id != null) return id;
+        }
+      }
+      if (list.length < 100) break;
+    }
+    return null;
+  }
+
+  /// Nhân viên để tag: id là `_id` của lookup (đúng id messenger dùng cho mention).
+  Future<({String id, String name, String? email})> messengerPerson(
+    String name,
+  ) async {
+    final json = await _authed(
+      (h) => http.get(
+        _uri('/messaging-api/lookups/employees', {
+          'isActive': 'true',
+          'status': 'ACTIVE',
+          'limit': '100',
+          'search': name.split(' ').first,
+        }),
+        headers: h,
+      ),
+    );
+    final people = envelopeList(json);
+    final want = name.trim().toLowerCase();
+    // "Điền Dương (Dane)" → còn khớp được "Điền Dương" khi danh bạ không có biệt danh.
+    final core = want.replaceAll(RegExp(r'\s*\(.*\)\s*$'), '');
+    String nameOf(Map<String, dynamic> p) =>
+        (str(p['name']) ?? '').trim().toLowerCase();
+    final hit =
+        people.where((p) => nameOf(p) == want).firstOrNull ??
+        people.where((p) => nameOf(p) == core).firstOrNull ??
+        people.where((p) => nameOf(p).contains(core)).firstOrNull;
+    final id = hit == null ? null : str(hit['_id'] ?? hit['id']);
+    if (hit == null || id == null) {
+      throw ApiException('Không tìm thấy "$name" trong danh bạ messenger');
+    }
+    return (
+      id: id,
+      name: str(hit['name']) ?? name,
+      email: str(hit['workEmail'] ?? hit['email']),
+    );
+  }
+
+  /// Gửi [text] vào kênh; `@[mentionName]` đầu tiên trong text thành tag thật.
+  Future<void> sendChannelMessage({
+    required String channelName,
+    required String text,
+    required String mentionName,
+  }) async {
+    final sendUri = await _sendUriByName(channelName);
+    final person = await messengerPerson(mentionName);
+    final token = '@$mentionName';
+    final at = text.indexOf(token);
+    String esc(String s) => s
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('\n', '<br>');
+    final span =
+        '<span data-type="mention" data-mention-id="${person.id}" '
+        'data-mention-label="${esc(person.name)}">@${esc(person.name)}</span>';
+    final body = at < 0
+        ? '$span<br>${esc(text)}'
+        : '${esc(text.substring(0, at))}$span${esc(text.substring(at + token.length))}';
+    final rand = DateTime.now().millisecondsSinceEpoch.remainder(1 << 30);
+    await _authed(
+      (h) => http.post(
+        sendUri,
+        headers: h,
+        body: jsonEncode({
+          'body': body,
+          'clientMessageId':
+              'm_${DateTime.now().microsecondsSinceEpoch}_${rand.toRadixString(36)}',
+          'mentions': [
+            {'type': 'user', 'userId': person.id, 'userEmail': ?person.email},
+          ],
+        }),
+      ),
+    );
+  }
 }

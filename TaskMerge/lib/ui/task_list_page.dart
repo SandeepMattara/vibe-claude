@@ -4,7 +4,7 @@ import '../core/app_state.dart';
 import '../core/blazeup_api.dart';
 import '../core/http_util.dart';
 
-const _kProjectName = 'Blazeup - Mobile App';
+const _kProjectName = kDefaultProjectName;
 const _kUnassigned = 'Chưa giao';
 
 class TaskListPage extends StatefulWidget {
