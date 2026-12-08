@@ -442,13 +442,49 @@ class GithubApi {
     return prUrl;
   }
 
-  /// Merge PR (merge commit) với commit title/message tự đặt.
+  /// PR còn draft (vd mở bằng /blazeup:pr-ready) thì GitHub từ chối merge →
+  /// chuyển sang "Ready for review" trước. REST không làm được, phải GraphQL.
+  Future<void> markReadyIfDraft({
+    required RepoConfig repo,
+    required int number,
+  }) async {
+    final pr = await _get('/repos/${repo.fullName}/pulls/$number');
+    if (pr is! Map || pr['draft'] != true) return;
+    final nodeId = str(pr['node_id']);
+    if (nodeId == null) {
+      throw ApiException(
+        'PR #$number đang là draft nhưng không đọc được node_id',
+      );
+    }
+    final res = await _send(
+      'POST',
+      '/graphql',
+      jsonBody: {
+        'query':
+            'mutation(\$id: ID!) { markPullRequestReadyForReview(input: {pullRequestId: \$id}) { pullRequest { isDraft } } }',
+        'variables': {'id': nodeId},
+      },
+    );
+    final j = decodeOrThrow(res, service: 'GitHub');
+    final errors = j is Map ? j['errors'] : null;
+    if (errors is List && errors.isNotEmpty) {
+      final first = errors.first;
+      final msg = first is Map ? str(first['message']) : null;
+      throw ApiException(
+        'Không bỏ được draft của PR #$number${msg == null ? '' : ': $msg'}',
+      );
+    }
+  }
+
+  /// Merge PR (merge commit) với commit title/message tự đặt; PR draft được
+  /// chuyển sang Ready for review trước.
   Future<void> mergePullRequest({
     required RepoConfig repo,
     required int number,
     required String title,
     required String message,
   }) async {
+    await markReadyIfDraft(repo: repo, number: number);
     final res = await _send(
       'PUT',
       '/repos/${repo.fullName}/pulls/$number/merge',
@@ -459,8 +495,16 @@ class GithubApi {
       },
     );
     if (res.statusCode == 405) {
+      String? reason;
+      try {
+        final j = jsonDecode(res.body);
+        if (j is Map) reason = str(j['message']);
+      } catch (_) {}
       throw ApiException(
-        'PR chưa merge được (đang có conflict, chưa đủ review hoặc check chưa xong)',
+        (reason ?? '').toLowerCase().contains('draft')
+            ? 'PR vẫn đang ở dạng draft, chưa merge được. Bấm "Ready for review" trên GitHub rồi thử lại.'
+            : 'PR chưa merge được (đang có conflict, chưa đủ review hoặc check chưa xong)'
+                  '${reason == null ? '' : ': $reason'}',
       );
     }
     decodeOrThrow(res, service: 'GitHub merge');

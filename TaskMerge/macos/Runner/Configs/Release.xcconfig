@@ -1,2 +1,5 @@
 #include "../../Flutter/Flutter-Release.xcconfig"
 #include "Warnings.xcconfig"
+
+// Xcode 27 lipo -verify_arch accepts one arch only; Flutter 3.41 passes two for universal builds.
+ARCHS = arm64

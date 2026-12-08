@@ -257,7 +257,9 @@ void main() {
     test('PR draft tự tạo (pr-ready): giữ title, biết là draft', () async {
       final api = apiWith((req) {
         if (req.url.path.contains('/compare/')) {
-          return {'body': compareBody(['c1'])};
+          return {
+            'body': compareBody(['c1']),
+          };
         }
         if (req.url.queryParameters['state'] == 'closed') {
           return {'body': []};
@@ -487,10 +489,14 @@ void main() {
 
     test('merge bị chặn (405) → báo lỗi dễ hiểu', () async {
       final api = apiWith(
-        (req) => {
-          'status': 405,
-          'body': {'message': 'Pull Request is not mergeable'},
-        },
+        (req) => req.method == 'GET'
+            ? {
+                'body': {'number': 9, 'draft': false},
+              }
+            : {
+                'status': 405,
+                'body': {'message': 'Pull Request is not mergeable'},
+              },
       );
       expect(
         () => api.mergePullRequest(
@@ -523,6 +529,124 @@ void main() {
             (e) => e.message,
             'message',
             contains('hết hạn'),
+          ),
+        ),
+      );
+    });
+  });
+
+  group('mergePullRequest với PR draft', () {
+    Map<String, dynamic> handler(
+      http.Request req, {
+      required bool draft,
+      int mergeStatus = 200,
+      Map<String, dynamic>? graphqlBody,
+    }) {
+      if (req.method == 'GET' && req.url.path == '/repos/me/repo/pulls/9') {
+        return {
+          'body': {'number': 9, 'draft': draft, 'node_id': 'PR_node9'},
+        };
+      }
+      if (req.method == 'POST' && req.url.path == '/graphql') {
+        return {
+          'body':
+              graphqlBody ??
+              {
+                'data': {
+                  'markPullRequestReadyForReview': {
+                    'pullRequest': {'isDraft': false},
+                  },
+                },
+              },
+        };
+      }
+      if (req.method == 'PUT' &&
+          req.url.path == '/repos/me/repo/pulls/9/merge') {
+        return {
+          'status': mergeStatus,
+          'body': mergeStatus == 200
+              ? {'merged': true}
+              : {'message': 'Pull Request is still a draft'},
+        };
+      }
+      return {'status': 404, 'body': {}};
+    }
+
+    test('PR draft → bỏ draft (GraphQL, đúng node_id) rồi mới merge', () async {
+      final log = <String>[];
+      String? sentNodeId;
+      final api = apiWith((req) {
+        if (req.url.path == '/graphql') {
+          sentNodeId =
+              (jsonDecode(req.body) as Map)['variables']['id'] as String?;
+        }
+        return handler(req, draft: true);
+      }, log: log);
+      await api.mergePullRequest(
+        repo: repo,
+        number: 9,
+        title: 'BLAZ11-1 x',
+        message: 'm',
+      );
+      expect(log.map((l) => l.split('?').first).toList(), [
+        'GET /repos/me/repo/pulls/9',
+        'POST /graphql',
+        'PUT /repos/me/repo/pulls/9/merge',
+      ]);
+      expect(sentNodeId, 'PR_node9');
+    });
+
+    test('PR không draft → không gọi GraphQL', () async {
+      final log = <String>[];
+      final api = apiWith((req) => handler(req, draft: false), log: log);
+      await api.mergePullRequest(
+        repo: repo,
+        number: 9,
+        title: 't',
+        message: 'm',
+      );
+      expect(log.any((l) => l.contains('/graphql')), isFalse);
+      expect(log.last, startsWith('PUT /repos/me/repo/pulls/9/merge'));
+    });
+
+    test('GraphQL trả lỗi → báo lỗi, không merge', () async {
+      final log = <String>[];
+      final api = apiWith(
+        (req) => handler(
+          req,
+          draft: true,
+          graphqlBody: {
+            'errors': [
+              {'message': 'Resource not accessible by integration'},
+            ],
+          },
+        ),
+        log: log,
+      );
+      await expectLater(
+        api.mergePullRequest(repo: repo, number: 9, title: 't', message: 'm'),
+        throwsA(
+          isA<ApiException>().having(
+            (e) => e.message,
+            'message',
+            contains('Không bỏ được draft'),
+          ),
+        ),
+      );
+      expect(log.any((l) => l.startsWith('PUT')), isFalse);
+    });
+
+    test('405 vì draft → thông báo nói rõ là draft', () async {
+      final api = apiWith(
+        (req) => handler(req, draft: false, mergeStatus: 405),
+      );
+      await expectLater(
+        api.mergePullRequest(repo: repo, number: 9, title: 't', message: 'm'),
+        throwsA(
+          isA<ApiException>().having(
+            (e) => e.message,
+            'message',
+            contains('draft'),
           ),
         ),
       );

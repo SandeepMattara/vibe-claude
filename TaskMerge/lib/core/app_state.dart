@@ -109,7 +109,7 @@ class MergeRecord {
   String? prUrl;
   bool merged;
 
-  /// PR do mình tự tạo (draft từ /blazeup:pr-ready): lead review và merge trên GitHub.
+  /// PR do mình tự tạo (draft từ /blazeup:pr-ready): app chỉ gắn task, giữ title.
   bool ownPr;
 
   /// Thời điểm tạo task (để lọc báo cáo theo ngày).
@@ -618,8 +618,8 @@ class AppState extends ChangeNotifier {
                 body: body,
               );
       }
-      // PR tự tạo (draft từ /blazeup:pr-ready): lead review, bấm Ready for
-      // review và merge trên GitHub → app không bỏ draft, không merge.
+      // PR tự tạo (draft từ /blazeup:pr-ready): giữ nguyên ở bước này; nút
+      // "Merge trên GitHub" tự bỏ draft rồi mới merge (mergePullRequest).
       rec.ownPr = fresh.hasOwnPr;
       await saveRecord(b.key, rec);
       mergeSteps[b.key] = MergeStep.done;
