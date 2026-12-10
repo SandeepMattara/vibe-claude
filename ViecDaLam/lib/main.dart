@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:home_widget/home_widget.dart';
@@ -17,7 +19,7 @@ Future<void> main() async {
   Intl.defaultLocale = 'vi_VN';
   await initializeDateFormatting('vi_VN');
   // Widget chỉ có ở iOS (Android tạm hoãn); lỗi ở đây không được chặn app.
-  if (Platform.isIOS) {
+  if (!kIsWeb && Platform.isIOS) {
     try {
       await HomeWidget.setAppGroupId(kAppGroupId);
     } catch (_) {}

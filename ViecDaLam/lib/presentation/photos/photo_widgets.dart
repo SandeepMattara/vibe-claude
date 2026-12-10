@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -20,6 +21,21 @@ class StoredPhoto extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    if (kIsWeb) {
+      final bytes = ref.watch(photoBytesProvider(relativePath));
+      return bytes.when(
+        data: (b) => b == null
+            ? const MissingPhoto()
+            : Image.memory(
+                b,
+                fit: fit,
+                cacheWidth: cacheWidth,
+                errorBuilder: (_, _, _) => const MissingPhoto(),
+              ),
+        loading: () => const SizedBox.shrink(),
+        error: (_, _) => const MissingPhoto(),
+      );
+    }
     final base = ref.watch(photoBaseDirProvider).valueOrNull;
     if (base == null) return const SizedBox.shrink();
     return Image.file(

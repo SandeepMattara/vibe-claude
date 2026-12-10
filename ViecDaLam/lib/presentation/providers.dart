@@ -1,3 +1,6 @@
+import 'dart:typed_data';
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/today.dart';
@@ -43,7 +46,11 @@ final widgetTapInboxProvider = Provider<WidgetTapInbox>(
   (ref) => WidgetTapInbox(ref.watch(taskRepositoryProvider)),
 );
 
-final photoStoreProvider = Provider<PhotoStore>((ref) => PhotoStore());
+/// iOS lưu ảnh ra file; web không có file nên lưu ảnh trong SQLite.
+final photoStoreProvider = Provider<PhotoStore>(
+  (ref) =>
+      kIsWeb ? DbPhotoStore(ref.watch(databaseProvider)) : FilePhotoStore(),
+);
 
 final Provider<TaskRepository> taskRepositoryProvider =
     Provider<TaskRepository>(
@@ -64,9 +71,15 @@ final taskEntriesProvider = StreamProvider.family<List<EntryItem>, String>(
   (ref, id) => ref.watch(taskRepositoryProvider).watchEntriesForTask(id),
 );
 
-/// Thư mục documents, để vẽ ảnh từ đường dẫn tương đối.
+/// Thư mục documents, để vẽ ảnh từ đường dẫn tương đối (không dùng trên web).
 final photoBaseDirProvider = FutureProvider<String>(
-  (ref) async => (await ref.watch(photoStoreProvider).base()).path,
+  (ref) async =>
+      (await (ref.watch(photoStoreProvider) as FilePhotoStore).base()).path,
+);
+
+/// Bytes ảnh trên web (đọc từ SQLite).
+final photoBytesProvider = FutureProvider.family<Uint8List?, String>(
+  (ref, path) => ref.watch(photoStoreProvider).readBytes(path),
 );
 
 final activeTasksProvider = StreamProvider<List<TaskItem>>(

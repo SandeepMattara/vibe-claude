@@ -1,0 +1,8 @@
+name: viec_drift_worker
+description: Build drift_worker.js cho bản web (tách riêng để dùng sqlite3 mới hơn bản Flutter cho phép).
+publish_to: none
+environment:
+  sdk: ^3.11.0
+dependencies:
+  drift: ^2.36.0
+  sqlite3: ^3.9.3

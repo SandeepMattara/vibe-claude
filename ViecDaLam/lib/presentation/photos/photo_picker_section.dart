@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
@@ -112,6 +113,14 @@ class _PhotoPickerSectionState extends State<PhotoPickerSection> {
               dimension: 96,
               child: v.stored != null
                   ? PhotoThumb(v.stored!, size: 96)
+                  : kIsWeb
+                  // Web: pickedPath là blob URL.
+                  ? Image.network(
+                      v.pickedPath!,
+                      fit: BoxFit.cover,
+                      cacheWidth: 300,
+                      errorBuilder: (_, _, _) => const MissingPhoto(),
+                    )
                   : Image.file(
                       File(v.pickedPath!),
                       fit: BoxFit.cover,

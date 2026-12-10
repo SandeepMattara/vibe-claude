@@ -77,7 +77,17 @@ class Settings extends Table {
 @DriftDatabase(tables: [Tasks, Entries, Settings])
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
-    : super(executor ?? driftDatabase(name: 'viec_cua_toi'));
+    : super(
+        executor ??
+            driftDatabase(
+              name: 'viec_cua_toi',
+              // Web: sqlite3.wasm + drift_worker.js nằm trong thư mục web/.
+              web: DriftWebOptions(
+                sqlite3Wasm: Uri.parse('sqlite3.wasm'),
+                driftWorker: Uri.parse('drift_worker.js'),
+              ),
+            ),
+      );
 
   @override
   int get schemaVersion => 2;

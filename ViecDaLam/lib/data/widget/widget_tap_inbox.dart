@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:developer' as dev;
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
+
 import 'package:home_widget/home_widget.dart';
 
 import '../repositories/task_repository.dart';
@@ -34,7 +36,7 @@ class WidgetTapInbox {
 
   /// Trả về số lần ghi mới được nạp.
   Future<int> drain() async {
-    if (!Platform.isIOS) return 0;
+    if (kIsWeb || !Platform.isIOS) return 0;
     try {
       final taps = await _read();
       if (taps.isEmpty) return 0;

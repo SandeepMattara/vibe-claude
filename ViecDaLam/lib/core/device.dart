@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
+
 import 'package:flutter/services.dart';
 
 /// Gọi phần native iOS (AppDelegate.swift). Nền tảng khác trả giá trị an toàn.
@@ -9,7 +11,7 @@ class Device {
 
   /// Simulator không có camera -> false.
   static Future<bool> hasCamera() async {
-    if (!Platform.isIOS) return true;
+    if (kIsWeb || !Platform.isIOS) return true;
     try {
       return _hasCamera ??=
           await _channel.invokeMethod<bool>('hasCamera') ?? false;
@@ -21,7 +23,7 @@ class Device {
   }
 
   static Future<void> openSettings() async {
-    if (!Platform.isIOS) return;
+    if (kIsWeb || !Platform.isIOS) return;
     try {
       await _channel.invokeMethod<void>('openSettings');
     } on PlatformException {

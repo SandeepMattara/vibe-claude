@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'dart:developer' as dev;
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
+
 import 'package:home_widget/home_widget.dart';
 
 import '../../app_config.dart';
@@ -34,7 +36,7 @@ class HomeWidgetSyncService implements WidgetSyncService {
 
   @override
   Future<void> sync() {
-    if (!Platform.isIOS) return Future.value();
+    if (kIsWeb || !Platform.isIOS) return Future.value();
     final c = _pending ??= Completer<void>();
     _timer?.cancel();
     _timer = Timer(debounce, _flush);
