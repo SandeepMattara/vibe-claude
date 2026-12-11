@@ -179,6 +179,14 @@ class _HomePageState extends State<HomePage> {
     }
   }
 
+  String get _brandTip {
+    final m = (device?.model ?? '').toLowerCase();
+    if (m.contains('poco') || m.contains('xiaomi') || m.contains('redmi')) {
+      return '. Máy Xiaomi/POCO: bật thêm "Gỡ lỗi USB (cài đặt bảo mật)" nếu chuột không điều khiển được';
+    }
+    return '';
+  }
+
   Future<void> _loadApps() async {
     final d = device;
     if (d == null) return;
@@ -210,12 +218,25 @@ class _HomePageState extends State<HomePage> {
     final d = device;
     if (d == null) return;
     final out = await Tools.adbRun(['shell', 'dumpsys', 'activity', 'activities'], serial: d.serial);
-    final re = RegExp(r'^  \* Task\{\S+ #(\d+) type=standard A=\d+:([\w.]+).*?displayId=(\d+)');
+    // Mỗi hãng in khác nhau: display lấy từ dòng "Display #N" (POCO) hoặc "displayId=N" (vivo).
+    final head = RegExp(r'^Display #(\d+)');
+    final re = RegExp(r'^  \* Task\{\S+ #(\d+) (?:type=(\w+) )?[^}]*?A=\d+:([\w.]+)');
+    final did = RegExp(r'displayId=(\d+)');
     final list = <RunningTask>[];
+    var curDisplay = 0;
     for (final line in LineSplitter.split(out)) {
+      final h = head.firstMatch(line);
+      if (h != null) {
+        curDisplay = int.parse(h.group(1)!);
+        continue;
+      }
       final m = re.firstMatch(line);
       if (m != null) {
-        list.add(RunningTask(int.parse(m.group(1)!), m.group(2)!, int.parse(m.group(3)!)));
+        final d = did.firstMatch(line);
+        final type = m.group(2);
+        if (type == 'home' || type == 'recents') continue;
+        list.add(RunningTask(int.parse(m.group(1)!), m.group(3)!,
+            d != null ? int.parse(d.group(1)!) : curDisplay));
       }
     }
     if (mounted) setState(() => tasks = list);
@@ -273,8 +294,10 @@ class _HomePageState extends State<HomePage> {
   Future<void> _move(RunningTask t, int toDisplay) async {
     final d = device;
     if (d == null) return;
-    await Tools.adbRun(['shell', 'am', 'display', 'move-stack', '${t.taskId}', '$toDisplay'],
+    final out = await Tools.adbRun(
+        ['shell', 'am', 'display', 'move-stack', '${t.taskId}', '$toDisplay'],
         serial: d.serial);
+    if (mounted && out.trim().isNotEmpty) setState(() => status = 'Lệnh chuyển app báo: ${out.trim()}');
     await _loadTasks();
   }
 
@@ -282,8 +305,10 @@ class _HomePageState extends State<HomePage> {
     final d = device;
     final disp = displayId;
     if (d == null || disp == null) return;
-    await Tools.adbRun(['shell', 'am', 'start', '--display', '$disp', '-n', a.component],
+    final out = await Tools.adbRun(
+        ['shell', 'am', 'start', '--display', '$disp', '-n', a.component],
         serial: d.serial);
+    if (mounted && out.contains('Error')) setState(() => status = 'Không mở được app: ${out.trim()}');
     await Future.delayed(const Duration(milliseconds: 800));
     await _loadTasks();
   }
@@ -368,7 +393,7 @@ class _HomePageState extends State<HomePage> {
                   Text(
                     device == null
                         ? 'Cắm cáp USB, mở khóa máy và bật Gỡ lỗi USB'
-                        : (status.isEmpty ? 'Đã kết nối' : status),
+                        : (status.isEmpty ? 'Đã kết nối$_brandTip' : status),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
