@@ -1,0 +1,16 @@
+Folder này là source app macOS "Pull All Repos" (SwiftUI, build bằng build.sh), dùng để fetch/pull toàn bộ git repo trong 1 folder. Hãy setup để nó chạy được trên máy này:
+
+1. Kiểm tra môi trường: macOS >= 13, có swiftc (nếu thiếu thì hướng dẫn tôi chạy `xcode-select --install`).
+
+2. Folder chứa repo: trong PullAllRepos.swift, biến `root` đang trỏ tới ~/Desktop/Terralogic. Hãy tìm trên máy này folder nào chứa nhiều git repo của org GitHub `blazeupai` (remote dạng https://github.com/blazeupai/...). Tìm ở ~/Desktop, ~/Documents, ~/Projects, ~/ và các folder con 2 cấp. Nếu tìm thấy thì sửa `root` cho đúng, nếu có nhiều chỗ thì hỏi tôi chọn. Nếu không có thì hỏi tôi đường dẫn.
+
+3. Danh sách `excluded`: giữ nguyên, bỏ thêm repo nào fetch báo "Repository not found". Không xoá folder repo nào.
+
+4. Tài khoản GitHub: chạy thử `GIT_TERMINAL_PROMPT=0 git fetch` ở 1 repo trong root.
+   - Nếu lỗi xác thực: kiểm tra `git config --get-all credential.helper`, nếu chưa có thì set `osxkeychain`. Kiểm tra ~/.gitconfig có rule url.insteadOf nào làm đổi URL không, báo tôi biết, đừng tự xoá.
+   - Sau đó hướng dẫn tôi tạo Personal Access Token (classic, quyền `repo`, nhớ Configure SSO → Authorize cho org blazeupai nếu có), rồi bảo tôi tự chạy `git fetch` trong Terminal để dán token. Không yêu cầu tôi đưa token cho bạn, không ghi token vào file nào.
+   - Chạy lại để xác nhận fetch được.
+
+5. Chạy ./build.sh, mở app, báo tôi số repo và trạng thái từng repo.
+
+Không sửa remote, branch hay config của bất kỳ repo nào.
