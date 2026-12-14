@@ -4,6 +4,8 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
+import 'autoclick.dart';
+
 void main() => runApp(const ManHinhPhuApp());
 
 class ManHinhPhuApp extends StatelessWidget {
@@ -47,7 +49,8 @@ class AppEntry {
 String prettyName(String pkg) {
   final parts = pkg.split('.');
   var last = parts.last;
-  if ((last == 'root' || last == 'app' || last == 'android') && parts.length > 1) {
+  if ((last == 'root' || last == 'app' || last == 'android') &&
+      parts.length > 1) {
     last = parts[parts.length - 2];
   }
   if (last.isEmpty) return pkg;
@@ -89,10 +92,16 @@ class Tools {
 
   static Future<String> adbRun(List<String> args, {String? serial}) async {
     if (adb == null) return '';
-    final full = [if (serial != null) ...['-s', serial], ...args];
+    final full = [
+      if (serial != null) ...['-s', serial],
+      ...args,
+    ];
     try {
-      final r = await Process.run(adb!, full, environment: env)
-          .timeout(const Duration(seconds: 10));
+      final r = await Process.run(
+        adb!,
+        full,
+        environment: env,
+      ).timeout(const Duration(seconds: 10));
       return '${r.stdout}${r.stderr}';
     } catch (_) {
       return '';
@@ -151,13 +160,18 @@ class _HomePageState extends State<HomePage> {
       final out = await Tools.adbRun(['devices', '-l']);
       Device? found;
       for (final line in LineSplitter.split(out)) {
-        if (line.startsWith('List of') || line.startsWith('*') || line.trim().isEmpty) continue;
+        if (line.startsWith('List of') ||
+            line.startsWith('*') ||
+            line.trim().isEmpty)
+          continue;
         final parts = line.split(RegExp(r'\s+'));
         if (parts.length >= 2 && parts[1] == 'device') {
           final m = RegExp(r'model:(\S+)').firstMatch(line);
-          final brand = (await Tools.adbRun(['shell', 'getprop', 'ro.product.brand'],
-                  serial: parts[0]))
-              .trim();
+          final brand = (await Tools.adbRun([
+            'shell',
+            'getprop',
+            'ro.product.brand',
+          ], serial: parts[0])).trim();
           found = Device(parts[0], '$brand ${m?.group(1) ?? parts[0]}'.trim());
           break;
         }
@@ -199,7 +213,7 @@ class _HomePageState extends State<HomePage> {
       '-a',
       'android.intent.action.MAIN',
       '-c',
-      'android.intent.category.LAUNCHER'
+      'android.intent.category.LAUNCHER',
     ], serial: d.serial);
     final list = <AppEntry>[];
     final seen = <String>{};
@@ -210,17 +224,28 @@ class _HomePageState extends State<HomePage> {
         list.add(AppEntry(m.group(1)!, t));
       }
     }
-    list.sort((a, b) => prettyName(a.package).toLowerCase().compareTo(prettyName(b.package).toLowerCase()));
+    list.sort(
+      (a, b) => prettyName(
+        a.package,
+      ).toLowerCase().compareTo(prettyName(b.package).toLowerCase()),
+    );
     if (mounted) setState(() => apps = list);
   }
 
   Future<void> _loadTasks() async {
     final d = device;
     if (d == null) return;
-    final out = await Tools.adbRun(['shell', 'dumpsys', 'activity', 'activities'], serial: d.serial);
+    final out = await Tools.adbRun([
+      'shell',
+      'dumpsys',
+      'activity',
+      'activities',
+    ], serial: d.serial);
     // Mỗi hãng in khác nhau: display lấy từ dòng "Display #N" (POCO) hoặc "displayId=N" (vivo).
     final head = RegExp(r'^Display #(\d+)');
-    final re = RegExp(r'^  \* Task\{\S+ #(\d+) (?:type=(\w+) )?[^}]*?A=\d+:([\w.]+)');
+    final re = RegExp(
+      r'^  \* Task\{\S+ #(\d+) (?:type=(\w+) )?[^}]*?A=\d+:([\w.]+)',
+    );
     final did = RegExp(r'displayId=(\d+)');
     final list = <RunningTask>[];
     var curDisplay = 0;
@@ -235,8 +260,13 @@ class _HomePageState extends State<HomePage> {
         final d = did.firstMatch(line);
         final type = m.group(2);
         if (type == 'home' || type == 'recents') continue;
-        list.add(RunningTask(int.parse(m.group(1)!), m.group(3)!,
-            d != null ? int.parse(d.group(1)!) : curDisplay));
+        list.add(
+          RunningTask(
+            int.parse(m.group(1)!),
+            m.group(3)!,
+            d != null ? int.parse(d.group(1)!) : curDisplay,
+          ),
+        );
       }
     }
     if (mounted) setState(() => tasks = list);
@@ -250,11 +280,11 @@ class _HomePageState extends State<HomePage> {
       status = 'Đang bật màn hình thứ hai…';
     });
     try {
-      final proc = await Process.start(
-        Tools.scrcpy!,
-        ['-s', d.serial, '--new-display=${resolutions[resKey]}'],
-        environment: Tools.env,
-      );
+      final proc = await Process.start(Tools.scrcpy!, [
+        '-s',
+        d.serial,
+        '--new-display=${resolutions[resKey]}',
+      ], environment: Tools.env);
       scrcpyProc = proc;
       void onLine(String line) {
         final m = RegExp(r'New display:.*\(id=(\d+)\)').firstMatch(line);
@@ -268,8 +298,14 @@ class _HomePageState extends State<HomePage> {
         if (line.contains('ERROR') && mounted) setState(() => status = line);
       }
 
-      proc.stdout.transform(utf8.decoder).transform(const LineSplitter()).listen(onLine);
-      proc.stderr.transform(utf8.decoder).transform(const LineSplitter()).listen(onLine);
+      proc.stdout
+          .transform(utf8.decoder)
+          .transform(const LineSplitter())
+          .listen(onLine);
+      proc.stderr
+          .transform(utf8.decoder)
+          .transform(const LineSplitter())
+          .listen(onLine);
       proc.exitCode.then((_) {
         if (!mounted) return;
         setState(() {
@@ -294,10 +330,16 @@ class _HomePageState extends State<HomePage> {
   Future<void> _move(RunningTask t, int toDisplay) async {
     final d = device;
     if (d == null) return;
-    final out = await Tools.adbRun(
-        ['shell', 'am', 'display', 'move-stack', '${t.taskId}', '$toDisplay'],
-        serial: d.serial);
-    if (mounted && out.trim().isNotEmpty) setState(() => status = 'Lệnh chuyển app báo: ${out.trim()}');
+    final out = await Tools.adbRun([
+      'shell',
+      'am',
+      'display',
+      'move-stack',
+      '${t.taskId}',
+      '$toDisplay',
+    ], serial: d.serial);
+    if (mounted && out.trim().isNotEmpty)
+      setState(() => status = 'Lệnh chuyển app báo: ${out.trim()}');
     await _loadTasks();
   }
 
@@ -305,10 +347,17 @@ class _HomePageState extends State<HomePage> {
     final d = device;
     final disp = displayId;
     if (d == null || disp == null) return;
-    final out = await Tools.adbRun(
-        ['shell', 'am', 'start', '--display', '$disp', '-n', a.component],
-        serial: d.serial);
-    if (mounted && out.contains('Error')) setState(() => status = 'Không mở được app: ${out.trim()}');
+    final out = await Tools.adbRun([
+      'shell',
+      'am',
+      'start',
+      '--display',
+      '$disp',
+      '-n',
+      a.component,
+    ], serial: d.serial);
+    if (mounted && out.contains('Error'))
+      setState(() => status = 'Không mở được app: ${out.trim()}');
     await Future.delayed(const Duration(milliseconds: 800));
     await _loadTasks();
   }
@@ -317,57 +366,101 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final missing = Tools.adb == null || Tools.scrcpy == null;
-    final onPhone =
-        tasks.where((t) => t.displayId == 0 && !t.package.startsWith('com.bbk.launcher')).toList();
+    final onPhone = tasks
+        .where(
+          (t) => t.displayId == 0 && !t.package.startsWith('com.bbk.launcher'),
+        )
+        .toList();
     final onPc = tasks
-        .where((t) => displayId != null && t.displayId == displayId && !t.package.startsWith('com.bbk.launcher'))
+        .where(
+          (t) =>
+              displayId != null &&
+              t.displayId == displayId &&
+              !t.package.startsWith('com.bbk.launcher'),
+        )
         .toList();
     final filtered = apps
-        .where((a) => search.isEmpty || prettyName(a.package).toLowerCase().contains(search.toLowerCase()) || a.package.contains(search.toLowerCase()))
+        .where(
+          (a) =>
+              search.isEmpty ||
+              prettyName(
+                a.package,
+              ).toLowerCase().contains(search.toLowerCase()) ||
+              a.package.contains(search.toLowerCase()),
+        )
         .toList();
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Màn Hình Phụ'),
-        backgroundColor: cs.surfaceContainer,
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+        appBar: AppBar(
+          title: const Text('Màn Hình Phụ'),
+          backgroundColor: cs.surfaceContainer,
+          bottom: const TabBar(
+            tabs: [
+              Tab(icon: Icon(Icons.monitor), text: 'Màn hình phụ'),
+              Tab(icon: Icon(Icons.touch_app), text: 'Auto click'),
+            ],
+          ),
+        ),
+        body: TabBarView(
+          physics: const NeverScrollableScrollPhysics(),
           children: [
-            if (missing)
-              Card(
-                color: cs.errorContainer,
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Text(
-                    'Thiếu công cụ: ${Tools.adb == null ? 'adb ' : ''}${Tools.scrcpy == null ? 'scrcpy (brew install scrcpy)' : ''}',
-                  ),
-                ),
-              ),
-            _header(cs),
-            const SizedBox(height: 12),
-            Expanded(
-              child: Row(
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (missing)
+                    Card(
+                      color: cs.errorContainer,
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Text(
+                          'Thiếu công cụ: ${Tools.adb == null ? 'adb ' : ''}${Tools.scrcpy == null ? 'scrcpy (brew install scrcpy)' : ''}',
+                        ),
+                      ),
+                    ),
+                  _header(cs),
+                  const SizedBox(height: 12),
                   Expanded(
-                    child: _panel('Ứng dụng trên điện thoại', onPhone, 'Sang máy tính',
-                        Icons.arrow_forward, displayId == null ? null : (t) => _move(t, displayId!),
-                        empty: 'Không có app nào đang mở'),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          child: _panel(
+                            'Ứng dụng trên điện thoại',
+                            onPhone,
+                            'Sang máy tính',
+                            Icons.arrow_forward,
+                            displayId == null
+                                ? null
+                                : (t) => _move(t, displayId!),
+                            empty: 'Không có app nào đang mở',
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: _panel(
+                            'Ứng dụng trên máy tính',
+                            onPc,
+                            'Về điện thoại',
+                            Icons.arrow_back,
+                            (t) => _move(t, 0),
+                            empty: displayId == null
+                                ? 'Chưa bật màn hình thứ hai'
+                                : 'Chưa có app nào',
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(child: _appList(filtered)),
+                      ],
+                    ),
                   ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: _panel('Ứng dụng trên máy tính', onPc, 'Về điện thoại',
-                        Icons.arrow_back, (t) => _move(t, 0),
-                        empty: displayId == null ? 'Chưa bật màn hình thứ hai' : 'Chưa có app nào'),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(child: _appList(filtered)),
                 ],
               ),
             ),
+            AutoClickPage(serial: device?.serial),
           ],
         ),
       ),
@@ -381,15 +474,20 @@ class _HomePageState extends State<HomePage> {
         padding: const EdgeInsets.all(14),
         child: Row(
           children: [
-            Icon(device == null ? Icons.usb_off : Icons.smartphone,
-                color: device == null ? cs.error : cs.primary, size: 32),
+            Icon(
+              device == null ? Icons.usb_off : Icons.smartphone,
+              color: device == null ? cs.error : cs.primary,
+              size: 32,
+            ),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(device == null ? 'Chưa thấy điện thoại' : device!.model,
-                      style: Theme.of(context).textTheme.titleMedium),
+                  Text(
+                    device == null ? 'Chưa thấy điện thoại' : device!.model,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
                   Text(
                     device == null
                         ? 'Cắm cáp USB, mở khóa máy và bật Gỡ lỗi USB'
@@ -403,7 +501,10 @@ class _HomePageState extends State<HomePage> {
               DropdownButton<String>(
                 value: resKey,
                 underline: const SizedBox(),
-                items: [for (final k in resolutions.keys) DropdownMenuItem(value: k, child: Text(k))],
+                items: [
+                  for (final k in resolutions.keys)
+                    DropdownMenuItem(value: k, child: Text(k)),
+                ],
                 onChanged: (v) => setState(() => resKey = v!),
               ),
             const SizedBox(width: 12),
@@ -415,9 +516,15 @@ class _HomePageState extends State<HomePage> {
               )
             else
               FilledButton.icon(
-                onPressed: (device == null || starting || Tools.scrcpy == null) ? null : _startDisplay,
+                onPressed: (device == null || starting || Tools.scrcpy == null)
+                    ? null
+                    : _startDisplay,
                 icon: starting
-                    ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                    ? const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
                     : const Icon(Icons.monitor),
                 label: const Text('Bật màn hình phụ'),
               ),
@@ -427,9 +534,14 @@ class _HomePageState extends State<HomePage> {
     );
   }
 
-  Widget _panel(String title, List<RunningTask> list, String actionLabel, IconData icon,
-      void Function(RunningTask)? onTap,
-      {required String empty}) {
+  Widget _panel(
+    String title,
+    List<RunningTask> list,
+    String actionLabel,
+    IconData icon,
+    void Function(RunningTask)? onTap, {
+    required String empty,
+  }) {
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(12),
@@ -440,7 +552,12 @@ class _HomePageState extends State<HomePage> {
             const Divider(),
             Expanded(
               child: list.isEmpty
-                  ? Center(child: Text(empty, style: Theme.of(context).textTheme.bodySmall))
+                  ? Center(
+                      child: Text(
+                        empty,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                    )
                   : ListView(
                       children: [
                         for (final t in list)
@@ -448,7 +565,10 @@ class _HomePageState extends State<HomePage> {
                             dense: true,
                             contentPadding: EdgeInsets.zero,
                             title: Text(prettyName(t.package)),
-                            subtitle: Text(t.package, style: const TextStyle(fontSize: 11)),
+                            subtitle: Text(
+                              t.package,
+                              style: const TextStyle(fontSize: 11),
+                            ),
                             trailing: TextButton.icon(
                               onPressed: onTap == null ? null : () => onTap(t),
                               icon: Icon(icon, size: 16),
@@ -471,7 +591,10 @@ class _HomePageState extends State<HomePage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Mở app trên máy tính', style: Theme.of(context).textTheme.titleSmall),
+            Text(
+              'Mở app trên máy tính',
+              style: Theme.of(context).textTheme.titleSmall,
+            ),
             const SizedBox(height: 6),
             TextField(
               decoration: const InputDecoration(
@@ -491,7 +614,10 @@ class _HomePageState extends State<HomePage> {
                       dense: true,
                       contentPadding: EdgeInsets.zero,
                       title: Text(prettyName(a.package)),
-                      subtitle: Text(a.package, style: const TextStyle(fontSize: 11)),
+                      subtitle: Text(
+                        a.package,
+                        style: const TextStyle(fontSize: 11),
+                      ),
                       enabled: displayId != null,
                       onTap: displayId == null ? null : () => _launchOnPc(a),
                     ),
