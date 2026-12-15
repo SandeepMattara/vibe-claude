@@ -315,6 +315,8 @@ class _ReviewListState extends State<ReviewList>
               children: [
                 _Pill(pr.repo.name),
                 _Pill('#${pr.number}'),
+                if (pr.baseBranch == kProductionBranch)
+                  _Pill('1:1 → production', color: Colors.deepOrange),
                 if (pr.draft) _Pill('Draft', color: t.colorScheme.outline),
                 if (!mine) _Pill('👤 ${pr.author}', strong: true),
                 for (final a in pr.approvers)

@@ -80,6 +80,31 @@ class _SettingsPageState extends State<SettingsPage> {
     }
   }
 
+  Future<void> _confirmLogout() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Đăng xuất?'),
+        content: const Text(
+          'Mật khẩu đã lưu sẽ bị xoá. Lần sau phải nhập lại để đăng nhập.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Huỷ'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Đăng xuất'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    Navigator.of(context).pop(); // về màn gốc, màn đăng nhập hiện ra
+    await widget.state.logout();
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
@@ -195,6 +220,12 @@ class _SettingsPageState extends State<SettingsPage> {
               padding: EdgeInsets.symmetric(vertical: 12),
               child: Text('Lưu'),
             ),
+          ),
+          const SizedBox(height: 32),
+          OutlinedButton.icon(
+            onPressed: _busy ? null : _confirmLogout,
+            icon: const Icon(Icons.logout),
+            label: const Text('Đăng xuất'),
           ),
         ],
       ),

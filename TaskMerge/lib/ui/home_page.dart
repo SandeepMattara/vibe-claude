@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../core/app_state.dart';
 import '../core/github_api.dart';
 import 'merge_dialog.dart';
+import 'sync_page.dart';
 import 'settings_page.dart';
 import 'task_list_page.dart';
 
@@ -47,21 +48,13 @@ class _HomePageState extends State<HomePage> {
 
   Future<void> _showStats() async {
     if (mounted) {
-      await showDialog(
-        context: context,
-        builder: (_) => _StatsDialog(state: s),
+      await Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => _StatsDialog(state: s)),
       );
     }
   }
 
-  Future<void> _showReport() async {
-    if (mounted) {
-      await showDialog(
-        context: context,
-        builder: (_) => _DailyReportDialog(state: s),
-      );
-    }
-  }
 
   Future<void> _openSettings() async {
     await Navigator.push(
@@ -193,28 +186,6 @@ class _HomePageState extends State<HomePage> {
     ].join('  ·  ');
   }
 
-  Future<void> _confirmLogout() async {
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Đăng xuất?'),
-        content: const Text(
-          'Mật khẩu đã lưu sẽ bị xoá. Lần sau phải nhập lại để đăng nhập.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Huỷ'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Đăng xuất'),
-          ),
-        ],
-      ),
-    );
-    if (ok == true) await s.logout();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -231,22 +202,24 @@ class _HomePageState extends State<HomePage> {
             s.defaults.projectId != null && s.defaults.assignee != null;
         return Scaffold(
           appBar: AppBar(
-            title: const Text('Task Merge'),
+            // Không tên app / nút đăng xuất cho rộng chỗ; đăng xuất ở Cài đặt.
             actions: [
+              if (s.hasGithub)
+                TextButton(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => SyncPage(state: s)),
+                  ),
+                  child: const Text('1:1'),
+                ),
               IconButton(
                 tooltip: 'Danh sách task BlazeUp',
                 onPressed: _openTaskList,
                 icon: const Icon(Icons.checklist_outlined),
               ),
               IconButton(
-                tooltip: 'Thống kê 7 ngày',
+                tooltip: 'Report (30 ngày)',
                 onPressed: _showStats,
                 icon: const Icon(Icons.bar_chart_outlined),
-              ),
-              IconButton(
-                tooltip: 'Báo cáo cuối ngày',
-                onPressed: _showReport,
-                icon: const Icon(Icons.summarize_outlined),
               ),
               IconButton(
                 tooltip: 'Tải lại',
@@ -257,11 +230,6 @@ class _HomePageState extends State<HomePage> {
                 tooltip: 'Cài đặt',
                 onPressed: _openSettings,
                 icon: const Icon(Icons.settings_outlined),
-              ),
-              IconButton(
-                tooltip: 'Đăng xuất',
-                onPressed: _confirmLogout,
-                icon: const Icon(Icons.logout),
               ),
             ],
           ),
@@ -750,7 +718,8 @@ class _StatsDialogState extends State<_StatsDialog> {
           'GitHub login not found. Please check your token in Settings.',
         );
       }
-      final since = DateTime.now().subtract(const Duration(days: 6));
+      // 30 ngày, tính cả hôm nay.
+      final since = DateTime.now().subtract(const Duration(days: 29));
       final sinceDay = DateTime(since.year, since.month, since.day);
       final prs = await gh.mergedPRsSince(login, sinceDay);
       final groups = _groupByDay(prs);
@@ -758,7 +727,6 @@ class _StatsDialogState extends State<_StatsDialog> {
         setState(() {
           _groups = groups;
           _loading = false;
-          if (groups.isNotEmpty) _expanded.add(groups.first.key);
         });
       }
     } catch (e) {
@@ -785,7 +753,7 @@ class _StatsDialogState extends State<_StatsDialog> {
     final dated = byDay.entries.where((e) => e.key != 'unknown').toList()
       ..sort((a, b) => b.key.compareTo(a.key));
     final groups = <_GhDayGroup>[];
-    for (final entry in dated.take(7)) {
+    for (final entry in dated) {
       final parts = entry.key.split('-');
       final date = DateTime(
         int.parse(parts[0]),
@@ -803,25 +771,86 @@ class _StatsDialogState extends State<_StatsDialog> {
     return groups;
   }
 
+  Widget _batchRow(
+    BuildContext context, {
+    required String label,
+    required bool showLabel,
+    required String report,
+    required List<String> prUrls,
+    required String dayLabel,
+  }) {
+    final t = Theme.of(context);
+    return Row(
+      children: [
+        if (showLabel)
+          Flexible(
+            child: Padding(
+              padding: const EdgeInsets.only(left: 4, right: 4),
+              child: Text(
+                label,
+                style: t.textTheme.bodySmall?.copyWith(
+                  color: t.colorScheme.primary,
+                ),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ),
+        TextButton.icon(
+          onPressed: () => showDialog(
+            context: context,
+            builder: (_) => _ReportDialog(
+              text: report,
+              state: widget.state,
+              prUrls: prUrls,
+            ),
+          ),
+          icon: const Icon(Icons.summarize_outlined, size: 16),
+          label: const Text('Báo cáo'),
+          style: TextButton.styleFrom(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            visualDensity: VisualDensity.compact,
+          ),
+        ),
+        IconButton(
+          tooltip: 'Copy báo cáo',
+          visualDensity: VisualDensity.compact,
+          icon: const Icon(Icons.copy, size: 18),
+          onPressed: () async {
+            await Clipboard.setData(ClipboardData(text: report));
+            if (context.mounted) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text('Copied report for $dayLabel')),
+              );
+            }
+          },
+        ),
+        SendReportButton(
+          state: widget.state,
+          text: report,
+          prUrls: prUrls,
+          compact: true,
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context);
-    return AlertDialog(
-      title: Row(
-        children: [
-          const Expanded(child: Text('Stats — Last 7 days')),
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Report'),
+        actions: [
           if (!_loading)
             IconButton(
               tooltip: 'Refresh',
-              icon: const Icon(Icons.refresh, size: 20),
+              icon: const Icon(Icons.refresh),
               onPressed: _load,
-              visualDensity: VisualDensity.compact,
             ),
         ],
       ),
-      content: SizedBox(
-        width: 640,
-        height: 500,
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8),
         child: _loading
             ? const Center(child: CircularProgressIndicator())
             : _error != null
@@ -846,7 +875,7 @@ class _StatsDialogState extends State<_StatsDialog> {
             : _groups.isEmpty
             ? const Center(
                 child: Text(
-                  'No PRs merged in the last 7 days.',
+                  'No PRs merged in the last 30 days.',
                   textAlign: TextAlign.center,
                 ),
               )
@@ -855,7 +884,7 @@ class _StatsDialogState extends State<_StatsDialog> {
                 itemBuilder: (context, i) {
                   final g = _groups[i];
                   final isExpanded = _expanded.contains(g.key);
-                  final report = buildWorkReport(g.prs);
+                  final batches = reportBatches(g.prs);
                   return Card(
                     margin: const EdgeInsets.symmetric(vertical: 4),
                     child: Column(
@@ -898,59 +927,16 @@ class _StatsDialogState extends State<_StatsDialog> {
                                   ],
                                 ),
                               ),
-                              // Dòng 2: buttons
-                              Row(
-                                children: [
-                                  TextButton.icon(
-                                    onPressed: () => showDialog(
-                                      context: context,
-                                      builder: (_) => _ReportDialog(
-                                        text: report,
-                                        state: widget.state,
-                                        prUrls: [for (final p in g.prs) p.url],
-                                      ),
-                                    ),
-                                    icon: const Icon(
-                                      Icons.summarize_outlined,
-                                      size: 16,
-                                    ),
-                                    label: const Text('Báo cáo'),
-                                    style: TextButton.styleFrom(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 8,
-                                      ),
-                                      visualDensity: VisualDensity.compact,
-                                    ),
-                                  ),
-                                  IconButton(
-                                    tooltip: 'Copy báo cáo',
-                                    visualDensity: VisualDensity.compact,
-                                    icon: const Icon(Icons.copy, size: 18),
-                                    onPressed: () async {
-                                      await Clipboard.setData(
-                                        ClipboardData(text: report),
-                                      );
-                                      if (context.mounted) {
-                                        ScaffoldMessenger.of(
-                                          context,
-                                        ).showSnackBar(
-                                          SnackBar(
-                                            content: Text(
-                                              'Copied report for ${g.label}',
-                                            ),
-                                          ),
-                                        );
-                                      }
-                                    },
-                                  ),
-                                  SendReportButton(
-                                    state: widget.state,
-                                    text: report,
-                                    prUrls: [for (final p in g.prs) p.url],
-                                    compact: true,
-                                  ),
-                                ],
-                              ),
+                              // Dòng 2: buttons — một hàng cho mỗi đợt báo cáo
+                              for (var b = 0; b < batches.length; b++)
+                                _batchRow(
+                                  context,
+                                  label: reportBatchLabel(batches, b),
+                                  showLabel: batches.length > 1,
+                                  report: buildWorkReport(batches[b]),
+                                  prUrls: [for (final p in batches[b]) p.url],
+                                  dayLabel: g.label,
+                                ),
                             ],
                           ),
                         ),
@@ -967,12 +953,6 @@ class _StatsDialogState extends State<_StatsDialog> {
                 },
               ),
       ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: const Text('Close'),
-        ),
-      ],
     );
   }
 }
@@ -1195,132 +1175,41 @@ String buildWorkReport(List<MergedPR> prs) {
   return buf.toString().trim();
 }
 
-class _DailyReportDialog extends StatefulWidget {
-  const _DailyReportDialog({required this.state});
-  final AppState state;
-
-  @override
-  State<_DailyReportDialog> createState() => _DailyReportDialogState();
+/// Chia PR của một ngày thành các đợt báo cáo (người dùng 2026-12-15):
+/// còn ≤ 15 item thì báo hết một lần, còn > 15 thì báo 10 item.
+/// VD 13 → 13; 16 → 10 + 6; 21 → 10 + 11; 26 → 10 + 10 + 6.
+/// Xếp theo giờ merge, cũ trước: đợt sau là các PR merge sau.
+List<List<MergedPR>> reportBatches(List<MergedPR> prs) {
+  final sorted = [...prs]
+    ..sort(
+      (a, b) => (a.mergedAt ?? DateTime(0)).compareTo(b.mergedAt ?? DateTime(0)),
+    );
+  final out = <List<MergedPR>>[];
+  var i = 0;
+  while (i < sorted.length) {
+    final left = sorted.length - i;
+    final take = left <= kReportBatchMax ? left : kReportBatchSize;
+    out.add(sorted.sublist(i, i + take));
+    i += take;
+  }
+  return out;
 }
 
-class _DailyReportDialogState extends State<_DailyReportDialog> {
-  String? _text;
-  List<String> _prUrls = const [];
-  bool _empty = false;
-  bool _loading = true;
-  String? _error;
+/// Một đợt báo tối đa 10 item...
+const kReportBatchSize = 10;
 
-  @override
-  void initState() {
-    super.initState();
-    _load();
-  }
+/// ...trừ khi còn ≤ 15 item thì báo hết.
+const kReportBatchMax = 15;
 
-  Future<void> _load() async {
-    setState(() {
-      _loading = true;
-      _error = null;
-    });
-    try {
-      final gh = GithubApi(widget.state.effectiveGithubToken);
-      var login = widget.state.githubLogin.trim();
-      if (login.isEmpty) {
-        login = await gh.login();
-        widget.state.githubLogin = login;
-      }
-      if (login.isEmpty) {
-        throw Exception('GitHub login not found.');
-      }
-      final now = DateTime.now();
-      final today = DateTime(now.year, now.month, now.day);
-      final prs = await gh.mergedPRsSince(login, today);
-      if (mounted) {
-        setState(() {
-          _text = prs.isEmpty ? null : buildWorkReport(prs);
-          _prUrls = [for (final p in prs) p.url];
-          _empty = prs.isEmpty;
-          _loading = false;
-        });
-      }
-    } catch (e) {
-      if (mounted) {
-        setState(() {
-          _error = e.toString();
-          _loading = false;
-        });
-      }
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final t = Theme.of(context);
-    return AlertDialog(
-      title: Row(
-        children: [
-          const Expanded(child: Text('Daily Report')),
-          if (!_loading)
-            IconButton(
-              tooltip: 'Refresh',
-              icon: const Icon(Icons.refresh, size: 20),
-              onPressed: _load,
-              visualDensity: VisualDensity.compact,
-            ),
-        ],
-      ),
-      content: SizedBox(
-        width: 580,
-        child: _loading
-            ? const SizedBox(
-                height: 120,
-                child: Center(child: CircularProgressIndicator()),
-              )
-            : _error != null
-            ? Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(_error!, style: TextStyle(color: t.colorScheme.error)),
-                  const SizedBox(height: 12),
-                  FilledButton.icon(
-                    onPressed: _load,
-                    icon: const Icon(Icons.refresh),
-                    label: const Text('Retry'),
-                  ),
-                ],
-              )
-            : SingleChildScrollView(
-                child: SelectableText(
-                  _empty ? 'No PRs merged today.' : _text ?? '',
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    fontFamily: 'monospace',
-                    height: 1.6,
-                  ),
-                ),
-              ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.pop(context),
-          child: const Text('Close'),
-        ),
-        if (_text != null) ...[
-          OutlinedButton.icon(
-            onPressed: () async {
-              await Clipboard.setData(ClipboardData(text: _text!));
-              if (context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Copied to clipboard!')),
-                );
-              }
-            },
-            icon: const Icon(Icons.copy, size: 18),
-            label: const Text('Copy'),
-          ),
-          SendReportButton(state: widget.state, text: _text!, prUrls: _prUrls),
-        ],
-      ],
-    );
-  }
+/// "Đợt 1/3 · 10 item · còn 16 item báo sau" (một đợt thì chỉ số item).
+String reportBatchLabel(List<List<MergedPR>> batches, int i) {
+  final n = batches[i].length;
+  if (batches.length == 1) return '$n item';
+  final left = [
+    for (var j = i + 1; j < batches.length; j++) batches[j].length,
+  ].fold<int>(0, (a, b) => a + b);
+  return 'Đợt ${i + 1}/${batches.length} · $n item'
+      '${left == 0 ? ' · đợt cuối' : ' · còn $left item báo sau'}';
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

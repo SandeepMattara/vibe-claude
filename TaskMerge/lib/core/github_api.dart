@@ -38,6 +38,39 @@ class RepoConfig {
   String toString() => '$fullName:$base';
 }
 
+/// Nhánh production mà nút "1:1" đồng bộ tới.
+const kProductionBranch = 'production';
+
+/// Trạng thái "1:1" của một repo: dev (dev_new) so với production.
+class SyncStatus {
+  SyncStatus({
+    required this.repo,
+    required this.aheadBy,
+    this.changedFiles = 0,
+    this.prNumber,
+    this.prUrl,
+    this.prDraft = false,
+    this.approvers = const {},
+    this.changesRequested = false,
+  });
+  final RepoConfig repo;
+
+  /// Số commit dev đi trước production (0 = đã 1:1).
+  final int aheadBy;
+
+  /// Số file khác nhau giữa hai nhánh (0 = cùng nội dung).
+  final int changedFiles;
+  final int? prNumber;
+  final String? prUrl;
+  final bool prDraft;
+  final Set<String> approvers;
+  final bool changesRequested;
+
+  bool get inSync => aheadBy == 0 || changedFiles == 0 && prNumber == null;
+  bool get hasPr => prNumber != null;
+  bool get approved => hasPr && approvers.isNotEmpty && !changesRequested;
+}
+
 class CommitInfo {
   CommitInfo(this.sha, this.message, this.date);
   final String sha;
@@ -61,8 +94,12 @@ class ReviewPr {
     this.reviewDecision,
     this.updatedAt,
     this.approvers = const {},
+    this.baseBranch = '',
   });
   final RepoConfig repo;
+
+  /// Nhánh PR merge vào (dev / dev_new, hoặc production với PR "1:1").
+  final String baseBranch;
   final int number;
   final String title;
   final String url;
@@ -547,7 +584,7 @@ class GithubApi {
     decodeOrThrow(res, service: 'GitHub merge');
   }
 
-  /// PR đã merge của `login` trong 7 ngày gần nhất (GitHub Search API).
+  /// PR đã merge của `login` từ [since] (GitHub Search API, tối đa 500).
   Future<List<MergedPR>> mergedPRsSince(String login, DateTime since) async {
     final dateStr =
         '${since.year}-${since.month.toString().padLeft(2, '0')}-${since.day.toString().padLeft(2, '0')}';
@@ -597,10 +634,14 @@ class GithubApi {
   Future<List<ReviewPr>> openPrs(List<RepoConfig> repos) async {
     if (repos.isEmpty) return [];
     String q(String v) => jsonEncode(v);
+    // Mỗi repo hỏi 2 nhánh gốc: dev/dev_new và production (PR "1:1").
+    final targets = [
+      for (final r in repos) ...[(r, r.base), (r, kProductionBranch)],
+    ];
     final parts = [
-      for (var i = 0; i < repos.length; i++)
-        'r$i: repository(owner: ${q(repos[i].owner)}, name: ${q(repos[i].name)}) {'
-            ' pullRequests(states: OPEN, baseRefName: ${q(repos[i].base)}, first: 50,'
+      for (var i = 0; i < targets.length; i++)
+        'r$i: repository(owner: ${q(targets[i].$1.owner)}, name: ${q(targets[i].$1.name)}) {'
+            ' pullRequests(states: OPEN, baseRefName: ${q(targets[i].$2)}, first: 50,'
             ' orderBy: {field: UPDATED_AT, direction: DESC}) { nodes {'
             ' number title url isDraft updatedAt headRefName reviewDecision author { login }'
             ' reviews(last: 100) { nodes { state author { login } } } } } }',
@@ -619,7 +660,7 @@ class GithubApi {
       );
     }
     final out = <ReviewPr>[];
-    for (var i = 0; i < repos.length; i++) {
+    for (var i = 0; i < targets.length; i++) {
       final r = data['r$i'];
       final prs = r is Map ? r['pullRequests'] : null;
       final nodes = prs is Map ? prs['nodes'] : null;
@@ -643,7 +684,8 @@ class GithubApi {
         final a = p['author'];
         out.add(
           ReviewPr(
-            repo: repos[i],
+            repo: targets[i].$1,
+            baseBranch: targets[i].$2,
             number: (p['number'] as num).toInt(),
             title: str(p['title']) ?? '',
             url: str(p['url']) ?? '',
@@ -704,6 +746,85 @@ class GithubApi {
       );
     }
     decodeOrThrow(res, service: 'GitHub approve');
+  }
+
+  /// "1:1": dev (dev_new) của [repo] so với production — số commit dev đi
+  /// trước và PR dev → production đang mở (nếu có) kèm người đã approve.
+  Future<SyncStatus> syncStatus(RepoConfig repo) async {
+    final cmp = await _get(
+      '/repos/${repo.fullName}/compare/$kProductionBranch...${repo.base}',
+    );
+    final ahead = cmp is Map && cmp['ahead_by'] is num
+        ? (cmp['ahead_by'] as num).toInt()
+        : 0;
+    final files = cmp is Map && cmp['files'] is List
+        ? (cmp['files'] as List).length
+        : 0;
+    final open = await _get('/repos/${repo.fullName}/pulls', {
+      'state': 'open',
+      'base': kProductionBranch,
+      'head': '${repo.owner}:${repo.base}',
+      'per_page': '5',
+    });
+    final pr = open is List && open.isNotEmpty && open.first is Map
+        ? open.first as Map
+        : null;
+    if (pr == null) {
+      return SyncStatus(repo: repo, aheadBy: ahead, changedFiles: files);
+    }
+    final number = (pr['number'] as num).toInt();
+    final reviews = await _get(
+      '/repos/${repo.fullName}/pulls/$number/reviews',
+      {'per_page': '100'},
+    );
+    final latest = <String, String>{};
+    if (reviews is List) {
+      for (final r in reviews.whereType<Map>()) {
+        final u = r['user'];
+        final login = u is Map ? str(u['login']) : null;
+        final state = str(r['state']);
+        if (login == null || state == null || state == 'COMMENTED') continue;
+        latest[login.toLowerCase()] = state;
+      }
+    }
+    return SyncStatus(
+      repo: repo,
+      aheadBy: ahead,
+      changedFiles: files,
+      prNumber: number,
+      prUrl: str(pr['html_url']),
+      prDraft: pr['draft'] == true,
+      approvers: {
+        for (final e in latest.entries)
+          if (e.value == 'APPROVED') e.key,
+      },
+      changesRequested: latest.values.contains('CHANGES_REQUESTED'),
+    );
+  }
+
+  /// Mở PR "1:1" dev (dev_new) → production; trả số PR. Đã có PR mở thì
+  /// dùng lại PR đó.
+  Future<int> createSyncPr(RepoConfig repo, {required int aheadBy}) async {
+    final res = await _send(
+      'POST',
+      '/repos/${repo.fullName}/pulls',
+      jsonBody: {
+        'title': '1:1 ${repo.base} → $kProductionBranch',
+        'head': repo.base,
+        'base': kProductionBranch,
+        'body':
+            'Đồng bộ 1:1: đưa toàn bộ code của `${repo.base}` lên `$kProductionBranch` '
+            '($aheadBy commit). Tạo từ Task Merge, cần member review rồi merge.',
+      },
+    );
+    if (res.statusCode == 422) {
+      final st = await syncStatus(repo);
+      if (st.prNumber != null) return st.prNumber!;
+    }
+    final j = decodeOrThrow(res, service: 'GitHub');
+    final n = j is Map ? j['number'] : null;
+    if (n is! num) throw ApiException('Đã tạo PR nhưng không đọc được số PR');
+    return n.toInt();
   }
 
   /// Tạo PR, trả về URL để mở trên trình duyệt.
