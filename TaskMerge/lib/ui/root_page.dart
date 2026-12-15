@@ -8,7 +8,7 @@ import 'home_page.dart';
 import 'review_list.dart';
 
 /// Màn gốc: thanh tài khoản [Tôi] [member…] [+], mỗi tài khoản có tab PR / Approve.
-/// Trang member mở bằng PIN của member; rời trang hoặc để yên 30 phút thì khoá.
+/// Trang member: bấm vào là mở (không PIN, không khoá).
 class RootPage extends StatefulWidget {
   const RootPage({super.key, required this.state});
   final AppState state;
@@ -18,48 +18,19 @@ class RootPage extends StatefulWidget {
 }
 
 class _RootPageState extends State<RootPage> {
-  static const _idleLock = Duration(minutes: 30);
 
   AppState get s => widget.state;
 
   /// Trang đang xem (null = trang của tôi).
   String? _member;
 
-  /// Member đã nhập PIN trong ca: login → token đã giải mã (chỉ trong RAM).
-  /// Chuyển qua lại không hỏi PIN; khoá khi bấm 🔒, đóng app hoặc để yên 30 phút.
+  /// Token của member đã mở trong phiên này (login → token).
   final Map<String, String> _unlocked = {};
   int _ownerTab = 0;
   int _memberTab = 0;
-  DateTime _lastActive = DateTime.now();
-  Timer? _idle;
-
-  @override
-  void initState() {
-    super.initState();
-    _idle = Timer.periodic(const Duration(seconds: 30), (_) {
-      if (_unlocked.isNotEmpty &&
-          DateTime.now().difference(_lastActive) > _idleLock) {
-        _lockAll();
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Đã khoá trang member (30 phút không dùng)'),
-            ),
-          );
-        }
-      }
-    });
-  }
-
-  @override
-  void dispose() {
-    _idle?.cancel();
-    super.dispose();
-  }
-
   void _showOwner() => setState(() => _member = null);
 
-  void _lockMember(String login) {
+  void _closeMember(String login) {
     if (!mounted) return;
     setState(() {
       _unlocked.remove(login);
@@ -67,19 +38,11 @@ class _RootPageState extends State<RootPage> {
     });
   }
 
-  void _lockAll() {
-    if (!mounted) return;
-    setState(() {
-      _unlocked.clear();
-      _member = null;
-    });
-  }
 
   void _openMember(String login, String token) => setState(() {
     _unlocked[login] = token;
     _member = login;
     _memberTab = 0;
-    _lastActive = DateTime.now();
   });
 
   Future<void> _unlock(MemberProfile m) async {
@@ -136,7 +99,7 @@ class _RootPageState extends State<RootPage> {
       ),
     );
     if (ok != true) return;
-    _lockMember(login);
+    _closeMember(login);
     await s.removeMember(login);
   }
 
@@ -147,14 +110,11 @@ class _RootPageState extends State<RootPage> {
       builder: (context, _) => Scaffold(
         body: SafeArea(
           bottom: false,
-          child: Listener(
-            onPointerDown: (_) => _lastActive = DateTime.now(),
-            child: Column(
-              children: [
-                _accountBar(),
-                Expanded(child: _member == null ? _ownerPage() : _memberPage()),
-              ],
-            ),
+          child: Column(
+            children: [
+              _accountBar(),
+              Expanded(child: _member == null ? _ownerPage() : _memberPage()),
+            ],
           ),
         ),
       ),
@@ -187,10 +147,9 @@ class _RootPageState extends State<RootPage> {
                     for (final m in s.members) ...[
                       const SizedBox(width: 6),
                       ChoiceChip(
+                        // Ổ khoá chỉ còn với member cũ chưa bỏ PIN.
                         avatar: Icon(
-                          _unlocked.containsKey(m.login)
-                              ? Icons.lock_open
-                              : Icons.lock,
+                          m.locked ? Icons.lock : Icons.person_outline,
                           size: 16,
                         ),
                         label: Text(m.login),
@@ -208,11 +167,6 @@ class _RootPageState extends State<RootPage> {
               icon: const Icon(Icons.add),
             ),
             if (_member != null) ...[
-              IconButton(
-                tooltip: 'Khoá trang member',
-                onPressed: () => _lockMember(_member!),
-                icon: const Icon(Icons.lock_outline),
-              ),
               IconButton(
                 tooltip: 'Xoá tài khoản này khỏi app',
                 onPressed: () => _removeMember(_member!),
