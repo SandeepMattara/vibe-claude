@@ -58,6 +58,7 @@ class ReviewPr {
     required this.author,
     required this.branch,
     this.draft = false,
+    this.reviewDecision,
     this.updatedAt,
     this.approvers = const {},
   });
@@ -68,6 +69,10 @@ class ReviewPr {
   final String author;
   final String branch;
   final bool draft;
+
+  /// Kết luận duyệt của GitHub theo rule repo: APPROVED, REVIEW_REQUIRED,
+  /// CHANGES_REQUESTED (null khi repo không bắt buộc review).
+  final String? reviewDecision;
   final DateTime? updatedAt;
 
   /// Login (chữ thường) đang approve PR.
@@ -529,10 +534,13 @@ class GithubApi {
         final j = jsonDecode(res.body);
         if (j is Map) reason = str(j['message']);
       } catch (_) {}
+      final r = (reason ?? '').toLowerCase();
       throw ApiException(
-        (reason ?? '').toLowerCase().contains('draft')
+        r.contains('draft')
             ? 'PR vẫn đang ở dạng draft, chưa merge được. Bấm "Ready for review" trên GitHub rồi thử lại.'
-            : 'PR chưa merge được (đang có conflict, chưa đủ review hoặc check chưa xong)'
+            : r.contains('approv') || r.contains('review')
+            ? 'Đang chờ member approve PR. Member approve xong thì bấm Tải lại rồi Merge.'
+            : 'PR chưa merge được (đang có conflict hoặc check chưa xong)'
                   '${reason == null ? '' : ': $reason'}',
       );
     }
@@ -594,7 +602,7 @@ class GithubApi {
         'r$i: repository(owner: ${q(repos[i].owner)}, name: ${q(repos[i].name)}) {'
             ' pullRequests(states: OPEN, baseRefName: ${q(repos[i].base)}, first: 50,'
             ' orderBy: {field: UPDATED_AT, direction: DESC}) { nodes {'
-            ' number title url isDraft updatedAt headRefName author { login }'
+            ' number title url isDraft updatedAt headRefName reviewDecision author { login }'
             ' reviews(last: 100) { nodes { state author { login } } } } } }',
     ];
     final res = await _send(
@@ -642,6 +650,7 @@ class GithubApi {
             author: a is Map ? str(a['login']) ?? '' : '',
             branch: str(p['headRefName']) ?? '',
             draft: p['isDraft'] == true,
+            reviewDecision: str(p['reviewDecision']),
             updatedAt: DateTime.tryParse(str(p['updatedAt']) ?? '')?.toLocal(),
             approvers: {
               for (final e in latest.entries)

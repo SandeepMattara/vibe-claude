@@ -5,34 +5,53 @@ import 'package:cryptography/cryptography.dart';
 
 import 'http_util.dart';
 
-/// Member dùng chung máy: token GitHub lưu dạng mã hoá bằng PIN của member,
-/// nên chỉ member biết PIN mới mở được (người khác dùng máy không approve thay).
+/// Member dùng chung máy. Token GitHub nằm trong kho bảo mật của máy
+/// (danh sách member lưu qua [Store] = Keychain / Keystore), không cần PIN
+/// (người dùng bỏ PIN 2026-12-15). Member thêm khi còn PIN thì token vẫn
+/// mã hoá bằng PIN cũ ([locked]) cho tới lần mở đầu tiên, khi đó chuyển sang
+/// lưu thẳng.
 class MemberProfile {
   MemberProfile({
     required this.login,
-    required this.salt,
-    required this.nonce,
-    required this.cipher,
-    required this.mac,
+    this.token,
+    this.salt,
+    this.nonce,
+    this.cipher,
+    this.mac,
   });
 
   final String login;
-  final List<int> salt;
-  final List<int> nonce;
-  final List<int> cipher;
-  final List<int> mac;
+
+  /// Token khi đã bỏ PIN; null với member cũ còn khoá bằng PIN.
+  final String? token;
+
+  final List<int>? salt;
+  final List<int>? nonce;
+  final List<int>? cipher;
+  final List<int>? mac;
+
+  /// Còn khoá bằng PIN cũ (chưa chuyển).
+  bool get locked => token == null;
 
   Map<String, dynamic> toJson() => {
     'login': login,
-    'salt': base64Encode(salt),
-    'nonce': base64Encode(nonce),
-    'cipher': base64Encode(cipher),
-    'mac': base64Encode(mac),
+    if (token != null) 'token': token,
+    if (token == null) ...{
+      'salt': base64Encode(salt!),
+      'nonce': base64Encode(nonce!),
+      'cipher': base64Encode(cipher!),
+      'mac': base64Encode(mac!),
+    },
   };
 
   static MemberProfile? fromJson(Object? m) {
     if (m is! Map) return null;
     final login = str(m['login']);
+    if (login == null) return null;
+    final token = str(m['token']);
+    if (token != null && token.isNotEmpty) {
+      return MemberProfile(login: login, token: token);
+    }
     List<int>? b(String k) {
       final v = str(m[k]);
       return v == null ? null : base64Decode(v);
@@ -40,7 +59,7 @@ class MemberProfile {
 
     final salt = b('salt'), nonce = b('nonce'), cipher = b('cipher');
     final mac = b('mac');
-    if (login == null || salt == null || nonce == null) return null;
+    if (salt == null || nonce == null) return null;
     if (cipher == null || mac == null) return null;
     return MemberProfile(
       login: login,
@@ -55,17 +74,16 @@ class MemberProfile {
 class PinVault {
   PinVault._();
 
-  static const pinLength = 6;
+  /// PIN cũ của member thêm trước khi bỏ PIN: tối đa 6 số.
+  static const maxPinLength = 6;
   static final _aes = AesGcm.with256bits();
   static Pbkdf2 _kdf(int iterations) =>
       Pbkdf2(macAlgorithm: Hmac.sha256(), iterations: iterations, bits: 256);
 
-  /// Số vòng PBKDF2: đủ chậm để dò hết 1 triệu PIN mất nhiều ngày.
+  /// Số vòng PBKDF2 (làm chậm việc dò PIN 6 số của member cũ).
   static int iterations = 100000;
 
-  static bool validPin(String pin) =>
-      RegExp('^\\d{$pinLength}\$').hasMatch(pin);
-
+  /// Chỉ còn dùng cho test (dựng member cũ); member mới không có PIN.
   static Future<MemberProfile> seal({
     required String login,
     required String token,
@@ -86,14 +104,15 @@ class PinVault {
     );
   }
 
-  /// Trả token, hoặc null nếu PIN sai.
+  /// Token của member cũ còn khoá bằng PIN; null nếu PIN sai.
   static Future<String?> open(MemberProfile p, String pin) async {
+    if (!p.locked) return p.token;
     final key = await _kdf(
       iterations,
-    ).deriveKeyFromPassword(password: pin, nonce: p.salt);
+    ).deriveKeyFromPassword(password: pin, nonce: p.salt!);
     try {
       final clear = await _aes.decrypt(
-        SecretBox(p.cipher, nonce: p.nonce, mac: Mac(p.mac)),
+        SecretBox(p.cipher!, nonce: p.nonce!, mac: Mac(p.mac!)),
         secretKey: key,
       );
       return utf8.decode(clear);

@@ -226,24 +226,33 @@ class AppState extends ChangeNotifier {
   /// Member đã thêm bằng nút "+": token mã hoá bằng PIN của từng người.
   final List<MemberProfile> members = [];
 
-  /// Thêm (hoặc thay) member: kiểm token với GitHub rồi lưu dạng mã hoá.
-  Future<MemberProfile> addMember(String token, String pin) async {
+  /// Thêm (hoặc thay) member: kiểm token với GitHub rồi lưu (kho bảo mật
+  /// của máy, không PIN).
+  Future<MemberProfile> addMember(String token) async {
     token = token.trim();
-    if (!PinVault.validPin(pin)) {
-      throw ApiException('PIN phải gồm ${PinVault.pinLength} chữ số');
-    }
     final login = await GithubApi(token).login();
     if (login.isEmpty) throw ApiException('Token không đọc được tài khoản');
     if (login.toLowerCase() == githubLogin.toLowerCase()) {
       throw ApiException('Đây là tài khoản của bạn, không thêm làm member');
     }
-    final p = await PinVault.seal(login: login, token: token, pin: pin);
+    final p = MemberProfile(login: login, token: token);
     members
       ..removeWhere((m) => m.login.toLowerCase() == login.toLowerCase())
       ..add(p);
     await _saveMembers();
     notifyListeners();
     return p;
+  }
+
+  /// Member cũ vừa mở bằng PIN cũ: lưu token thẳng, lần sau không hỏi PIN.
+  Future<void> dropMemberPin(String login, String token) async {
+    final i = members.indexWhere(
+      (m) => m.login.toLowerCase() == login.toLowerCase(),
+    );
+    if (i < 0) return;
+    members[i] = MemberProfile(login: members[i].login, token: token);
+    await _saveMembers();
+    notifyListeners();
   }
 
   Future<void> removeMember(String login) async {
@@ -418,6 +427,19 @@ class AppState extends ChangeNotifier {
   }
 
   /// Quét mọi repo, lấy nhánh của mình đang chờ merge.
+  /// Trạng thái duyệt của các PR đang mở, theo URL PR (1 lượt GraphQL).
+  Map<String, ReviewPr> prStatus = {};
+
+  /// Đọc lại trạng thái duyệt PR; lỗi thì giữ bản cũ.
+  Future<void> refreshPrStatus() async {
+    if (!hasGithub) return;
+    try {
+      final prs = await GithubApi(effectiveGithubToken).openPrs(repos);
+      prStatus = {for (final p in prs) p.url: p};
+      notifyListeners();
+    } catch (_) {}
+  }
+
   Future<void> refresh() async {
     if (!hasGithub || loading) return;
     loading = true;
@@ -460,6 +482,7 @@ class AppState extends ChangeNotifier {
         rec.taskTitle = null;
       }
     }
+    await refreshPrStatus();
     loading = false;
     notifyListeners();
   }
@@ -673,12 +696,16 @@ class AppState extends ChangeNotifier {
                 body: body,
               );
       }
-      // PR tự tạo (draft từ /blazeup:pr-ready): giữ nguyên ở bước này; nút
-      // "Merge trên GitHub" tự bỏ draft rồi mới merge (mergePullRequest).
+      // PR draft (vd từ /blazeup:pr-ready) → chuyển Ready for review luôn để
+      // member thấy trong tab Approve và duyệt.
+      if (fresh.openPrDraft && rec.prNumber != null) {
+        await gh.markReadyIfDraft(repo: fresh.repo, number: rec.prNumber!);
+      }
       rec.ownPr = fresh.hasOwnPr;
       await saveRecord(b.key, rec);
       mergeSteps[b.key] = MergeStep.done;
       notifyListeners();
+      await refreshPrStatus(); // PR mới → hiện "Đang chờ member approve"
       return true;
     } catch (e) {
       mergeSteps[b.key] = MergeStep.failed;

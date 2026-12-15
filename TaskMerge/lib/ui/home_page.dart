@@ -154,7 +154,7 @@ class _HomePageState extends State<HomePage> {
         content: Text(
           'Tạo ${todo.length} task và ${todo.length} pull request theo mặc định (chưa merge vào dev):\n'
           '${_defaultsText()}'
-          '${todo.any((b) => b.hasOwnPr) ? '\n\nNhánh đã có PR sẵn (${todo.where((b) => b.hasOwnPr).length}) chỉ tạo task và gắn vào PR; merge bằng nút "Merge trên GitHub" (PR draft tự chuyển sang Ready).' : ''}',
+          '${todo.any((b) => b.hasOwnPr) ? '\n\nNhánh đã có PR sẵn (${todo.where((b) => b.hasOwnPr).length}) tạo task, gắn vào PR có sẵn và chuyển PR draft sang Ready for review để member duyệt.' : ''}',
         ),
         actions: [
           TextButton(
@@ -307,6 +307,9 @@ class _HomePageState extends State<HomePage> {
                               record: s.records[b.key],
                               step: s.mergeSteps[b.key],
                               error: s.mergeErrors[b.key],
+                              pr:
+                                  s.prStatus[s.records[b.key]?.prUrl ??
+                                      b.openPrUrl],
                               canMerge: defaultsReady && !_bulkRunning,
                               selected: _selected.contains(b.key),
                               onSelect: (v) => setState(
@@ -432,6 +435,7 @@ class _BranchCard extends StatelessWidget {
     required this.record,
     required this.step,
     required this.error,
+    this.pr,
     required this.canMerge,
     required this.selected,
     required this.onSelect,
@@ -444,12 +448,31 @@ class _BranchCard extends StatelessWidget {
   final MergeRecord? record;
   final MergeStep? step;
   final String? error;
+
+  /// Trạng thái duyệt của PR trên GitHub (null = chưa đọc được).
+  final ReviewPr? pr;
   final bool canMerge;
   final bool selected;
   final ValueChanged<bool> onSelect;
   final VoidCallback onMerge;
   final VoidCallback onEdit;
   final VoidCallback onGithubMerge;
+
+  /// (nhãn trạng thái duyệt, được phép merge chưa).
+  (String?, bool) _reviewState() {
+    final p = pr;
+    if (p == null) return (null, true); // chưa đọc được → vẫn cho thử merge
+    if (p.draft) return ('📝 PR đang draft', true);
+    switch (p.reviewDecision) {
+      case 'CHANGES_REQUESTED':
+        return ('✋ Member yêu cầu sửa', false);
+      case 'REVIEW_REQUIRED':
+        return ('⏳ Đang chờ member approve', false);
+    }
+    return p.approvers.isEmpty
+        ? (null, true)
+        : ('✓ Đã approve: ${p.approvers.join(', ')}', true);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -464,6 +487,7 @@ class _BranchCard extends StatelessWidget {
     final done = !newRound && record?.prUrl != null;
     final merged = !newRound && (record?.merged ?? false);
     final working = step == MergeStep.working;
+    final review = _reviewState();
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 6),
       child: Padding(
@@ -549,9 +573,13 @@ class _BranchCard extends StatelessWidget {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       if (merged) const _Chip(text: '✓ Đã merge', strong: true),
+                      if (done && !merged && review.$1 != null)
+                        _Chip(text: review.$1!, strong: review.$2),
                       if (done && !merged)
                         FilledButton.icon(
-                          onPressed: working ? null : onGithubMerge,
+                          onPressed: working || !review.$2
+                              ? null
+                              : onGithubMerge,
                           icon: working
                               ? const SizedBox(
                                   width: 16,
@@ -561,9 +589,7 @@ class _BranchCard extends StatelessWidget {
                                   ),
                                 )
                               : const Icon(Icons.call_merge, size: 18),
-                          label: Text(
-                            working ? 'Đang merge…' : 'Merge trên GitHub',
-                          ),
+                          label: Text(working ? 'Đang merge…' : 'Merge'),
                         ),
                       if (prUrl != null)
                         (done ? OutlinedButton.icon : FilledButton.tonalIcon)(
@@ -591,9 +617,7 @@ class _BranchCard extends StatelessWidget {
                             working
                                 ? 'Đang tạo…'
                                 : taskNumber == null
-                                ? (branch.hasOwnPr
-                                      ? 'Tạo task'
-                                      : 'Tạo task & PR')
+                                ? 'Tạo task & PR'
                                 : 'Tạo PR tiếp',
                           ),
                         ),

@@ -21,9 +21,20 @@ void main() {
     expect(await PinVault.open(back, '000111'), 'tok');
   });
 
-  test('PIN phải đủ 6 số', () {
-    expect(PinVault.validPin('123456'), isTrue);
-    expect(PinVault.validPin('12345'), isFalse);
-    expect(PinVault.validPin('12345a'), isFalse);
+  test('member mới: không PIN, token lưu thẳng, đọc lại vẫn mở', () async {
+    final p = MemberProfile(login: 'kain', token: 'ghp_new');
+    expect(p.locked, isFalse);
+    final back = MemberProfile.fromJson(p.toJson())!;
+    expect(back.locked, isFalse);
+    expect(await PinVault.open(back, ''), 'ghp_new');
+    expect(p.toJson().containsKey('cipher'), isFalse);
+  });
+
+  test('member cũ còn PIN: mở bằng PIN cũ; sai thì không', () async {
+    final old = await PinVault.seal(login: 'dane', token: 'tok6', pin: '123456');
+    final back = MemberProfile.fromJson(old.toJson())!;
+    expect(back.locked, isTrue);
+    expect(await PinVault.open(back, '123456'), 'tok6');
+    expect(await PinVault.open(back, '1'), isNull);
   });
 }

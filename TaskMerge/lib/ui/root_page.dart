@@ -22,9 +22,12 @@ class _RootPageState extends State<RootPage> {
 
   AppState get s => widget.state;
 
-  /// Member đang mở (null = trang của tôi) và token đã giải mã (chỉ trong RAM).
+  /// Trang đang xem (null = trang của tôi).
   String? _member;
-  String? _memberToken;
+
+  /// Member đã nhập PIN trong ca: login → token đã giải mã (chỉ trong RAM).
+  /// Chuyển qua lại không hỏi PIN; khoá khi bấm 🔒, đóng app hoặc để yên 30 phút.
+  final Map<String, String> _unlocked = {};
   int _ownerTab = 0;
   int _memberTab = 0;
   DateTime _lastActive = DateTime.now();
@@ -34,9 +37,9 @@ class _RootPageState extends State<RootPage> {
   void initState() {
     super.initState();
     _idle = Timer.periodic(const Duration(seconds: 30), (_) {
-      if (_member != null &&
+      if (_unlocked.isNotEmpty &&
           DateTime.now().difference(_lastActive) > _idleLock) {
-        _lock();
+        _lockAll();
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
@@ -54,33 +57,57 @@ class _RootPageState extends State<RootPage> {
     super.dispose();
   }
 
-  void _lock() {
+  void _showOwner() => setState(() => _member = null);
+
+  void _lockMember(String login) {
     if (!mounted) return;
     setState(() {
+      _unlocked.remove(login);
+      if (_member == login) _member = null;
+    });
+  }
+
+  void _lockAll() {
+    if (!mounted) return;
+    setState(() {
+      _unlocked.clear();
       _member = null;
-      _memberToken = null;
     });
   }
 
   void _openMember(String login, String token) => setState(() {
+    _unlocked[login] = token;
     _member = login;
-    _memberToken = token;
     _memberTab = 0;
     _lastActive = DateTime.now();
   });
 
   Future<void> _unlock(MemberProfile m) async {
     if (_member == m.login) return;
-    _lock();
-    final token = await showDialog<String>(
+    if (_unlocked.containsKey(m.login)) {
+      setState(() => _member = m.login); // đã nhập PIN trong ca → chuyển liền
+      return;
+    }
+    if (!m.locked) {
+      _openMember(m.login, m.token!); // không PIN: bấm là mở
+      return;
+    }
+    // Member cũ còn khoá bằng PIN: nhập PIN cũ một lần cuối rồi bỏ PIN.
+    final r = await showDialog<(String, String)>(
       context: context,
       builder: (_) => _PinDialog(profile: m),
     );
-    if (token != null) _openMember(m.login, token);
+    if (r == null) return;
+    final (token, _) = r;
+    await s.dropMemberPin(m.login, token);
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Đã bỏ PIN của ${m.login}, lần sau mở luôn')),
+    );
+    _openMember(m.login, token);
   }
 
   Future<void> _addMember() async {
-    _lock();
     final r = await showDialog<(String, String)>(
       context: context,
       builder: (_) => _AddMemberDialog(state: s),
@@ -109,7 +136,7 @@ class _RootPageState extends State<RootPage> {
       ),
     );
     if (ok != true) return;
-    _lock();
+    _lockMember(login);
     await s.removeMember(login);
   }
 
@@ -155,13 +182,15 @@ class _RootPageState extends State<RootPage> {
                             : 'Tôi · ${s.githubLogin}',
                       ),
                       selected: _member == null,
-                      onSelected: (_) => _lock(),
+                      onSelected: (_) => _showOwner(),
                     ),
                     for (final m in s.members) ...[
                       const SizedBox(width: 6),
                       ChoiceChip(
                         avatar: Icon(
-                          _member == m.login ? Icons.lock_open : Icons.lock,
+                          _unlocked.containsKey(m.login)
+                              ? Icons.lock_open
+                              : Icons.lock,
                           size: 16,
                         ),
                         label: Text(m.login),
@@ -181,7 +210,7 @@ class _RootPageState extends State<RootPage> {
             if (_member != null) ...[
               IconButton(
                 tooltip: 'Khoá trang member',
-                onPressed: _lock,
+                onPressed: () => _lockMember(_member!),
                 icon: const Icon(Icons.lock_outline),
               ),
               IconButton(
@@ -244,7 +273,7 @@ class _RootPageState extends State<RootPage> {
   }
 
   Widget _memberPage() {
-    final login = _member!, token = _memberToken!;
+    final login = _member!, token = _unlocked[login]!;
     return _tabs(
       index: _memberTab,
       onTap: (i) => setState(() => _memberTab = i),
@@ -288,13 +317,25 @@ class _PinDialogState extends State<_PinDialog> {
     super.dispose();
   }
 
+  /// Mở luôn khi PIN vừa gõ đúng (PIN 1 số: gõ là vào), không báo sai
+  /// giữa chừng vì member cũ có PIN 6 số.
+  Future<void> _tryAsTyped(String text) async {
+    final pin = text.trim();
+    if (_busy || pin.isEmpty) return;
+    final token = await PinVault.open(widget.profile, pin);
+    if (!mounted || _busy || token == null || _pin.text.trim() != pin) return;
+    _busy = true; // không pop lần nữa nếu đang bấm Mở cùng lúc
+    Navigator.pop(context, (token, pin));
+  }
+
   Future<void> _submit() async {
     if (_busy) return;
     setState(() {
       _busy = true;
       _error = null;
     });
-    final token = await PinVault.open(widget.profile, _pin.text.trim());
+    final pin = _pin.text.trim();
+    final token = await PinVault.open(widget.profile, pin);
     if (!mounted) return;
     if (token == null) {
       setState(() {
@@ -304,7 +345,7 @@ class _PinDialogState extends State<_PinDialog> {
       });
       return;
     }
-    Navigator.pop(context, token);
+    Navigator.pop(context, (token, pin));
   }
 
   @override
@@ -318,11 +359,12 @@ class _PinDialogState extends State<_PinDialog> {
           autofocus: true,
           obscureText: true,
           keyboardType: TextInputType.number,
-          maxLength: PinVault.pinLength,
+          maxLength: PinVault.maxPinLength,
           enabled: !_busy,
+          onChanged: _tryAsTyped,
           onSubmitted: (_) => _submit(),
           decoration: InputDecoration(
-            labelText: 'PIN ${PinVault.pinLength} số',
+            labelText: 'PIN cũ (lần cuối)',
             errorText: _error,
             border: const OutlineInputBorder(),
           ),
@@ -360,31 +402,19 @@ class _AddMemberDialog extends StatefulWidget {
 
 class _AddMemberDialogState extends State<_AddMemberDialog> {
   final _token = TextEditingController();
-  final _pin = TextEditingController();
-  final _pin2 = TextEditingController();
   String? _error;
   bool _busy = false;
 
   @override
   void dispose() {
     _token.dispose();
-    _pin.dispose();
-    _pin2.dispose();
     super.dispose();
   }
 
   Future<void> _submit() async {
-    final token = _token.text.trim(), pin = _pin.text.trim();
-    String? err;
+    final token = _token.text.trim();
     if (token.isEmpty) {
-      err = 'Dán token GitHub của member';
-    } else if (!PinVault.validPin(pin)) {
-      err = 'PIN phải gồm ${PinVault.pinLength} chữ số';
-    } else if (pin != _pin2.text.trim()) {
-      err = 'Hai lần nhập PIN không khớp';
-    }
-    if (err != null) {
-      setState(() => _error = err);
+      setState(() => _error = 'Dán token GitHub của member');
       return;
     }
     setState(() {
@@ -392,7 +422,7 @@ class _AddMemberDialogState extends State<_AddMemberDialog> {
       _error = null;
     });
     try {
-      final p = await widget.state.addMember(token, pin);
+      final p = await widget.state.addMember(token);
       if (mounted) Navigator.pop(context, (p.login, token));
     } catch (e) {
       if (mounted) {
@@ -417,8 +447,8 @@ class _AddMemberDialogState extends State<_AddMemberDialog> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Text(
-                'Member tự nhập token GitHub của mình và tự đặt PIN. '
-                'Token được mã hoá bằng PIN, chỉ người biết PIN mới mở được.',
+                'Member tự nhập token GitHub của mình. Token lưu trong kho '
+                'bảo mật của máy; ai dùng máy này cũng mở được trang member.',
                 style: t.textTheme.bodySmall,
               ),
               const SizedBox(height: 12),
@@ -426,32 +456,9 @@ class _AddMemberDialogState extends State<_AddMemberDialog> {
                 controller: _token,
                 obscureText: true,
                 enabled: !_busy,
-                decoration: const InputDecoration(
-                  labelText: 'GitHub token (ghp_… / github_pat_…)',
-                  border: OutlineInputBorder(),
-                ),
-              ),
-              const SizedBox(height: 10),
-              TextField(
-                controller: _pin,
-                obscureText: true,
-                enabled: !_busy,
-                keyboardType: TextInputType.number,
-                maxLength: PinVault.pinLength,
-                decoration: InputDecoration(
-                  labelText: 'Đặt PIN ${PinVault.pinLength} số',
-                  border: const OutlineInputBorder(),
-                ),
-              ),
-              TextField(
-                controller: _pin2,
-                obscureText: true,
-                enabled: !_busy,
-                keyboardType: TextInputType.number,
-                maxLength: PinVault.pinLength,
                 onSubmitted: (_) => _submit(),
                 decoration: const InputDecoration(
-                  labelText: 'Nhập lại PIN',
+                  labelText: 'GitHub token (ghp_… / github_pat_…)',
                   border: OutlineInputBorder(),
                 ),
               ),

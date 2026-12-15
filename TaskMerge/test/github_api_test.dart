@@ -681,6 +681,7 @@ void main() {
                     'url': 'https://github.com/me/repo/pull/1',
                     'isDraft': false,
                     'headRefName': 'feat/hung/a',
+                    'reviewDecision': 'APPROVED',
                     'author': {'login': 'hung'},
                     'reviews': {
                       'nodes': [
@@ -717,5 +718,7 @@ void main() {
     expect(p1.approvedBy('bob'), isFalse);
     expect(p2.draft, isTrue);
     expect(p2.branch, 'feat/dane/b');
+    expect(p1.reviewDecision, 'APPROVED');
+    expect(p2.reviewDecision, isNull);
   });
 }
