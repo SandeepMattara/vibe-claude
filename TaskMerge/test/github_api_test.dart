@@ -659,46 +659,56 @@ void main() {
     expect(PendingBranch.isTaskNumber('fix(chat): BLAZ11-1'), isFalse);
   });
 
-  test('openPrs: draft, tác giả, approve mới nhất của từng người', () async {
+  test('openPrs: 1 lượt GraphQL, draft, approve mới nhất của từng người', () async {
     final repo = RepoConfig.parse('me/repo:dev')!;
     Map<String, dynamic> review(String who, String state) => {
-      'user': {'login': who},
+      'author': {'login': who},
       'state': state,
     };
+    final log = <String>[];
     final api = apiWith((req) {
-      if (req.url.path.endsWith('/pulls/1/reviews')) {
-        return {
-          'body': [
-            review('Lead', 'APPROVED'),
-            review('bob', 'APPROVED'),
-            review('bob', 'CHANGES_REQUESTED'), // bob đổi ý → không tính
-            review('carol', 'COMMENTED'),
-          ],
-        };
-      }
-      if (req.url.path.endsWith('/reviews')) return {'body': []};
+      expect(req.url.path, '/graphql');
+      expect(jsonDecode(req.body)['query'], contains('baseRefName: "dev"'));
       return {
-        'body': [
-          {
-            'number': 1,
-            'title': 'feat: a',
-            'html_url': 'https://github.com/me/repo/pull/1',
-            'user': {'login': 'hung'},
-            'head': {'ref': 'feat/hung/a'},
-            'draft': false,
+        'body': {
+          'data': {
+            'r0': {
+              'pullRequests': {
+                'nodes': [
+                  {
+                    'number': 1,
+                    'title': 'feat: a',
+                    'url': 'https://github.com/me/repo/pull/1',
+                    'isDraft': false,
+                    'headRefName': 'feat/hung/a',
+                    'author': {'login': 'hung'},
+                    'reviews': {
+                      'nodes': [
+                        review('Lead', 'APPROVED'),
+                        review('bob', 'APPROVED'),
+                        review('bob', 'CHANGES_REQUESTED'), // bob đổi ý
+                        review('carol', 'COMMENTED'),
+                      ],
+                    },
+                  },
+                  {
+                    'number': 2,
+                    'title': 'wip',
+                    'url': 'https://github.com/me/repo/pull/2',
+                    'isDraft': true,
+                    'headRefName': 'feat/dane/b',
+                    'author': {'login': 'dane'},
+                    'reviews': {'nodes': []},
+                  },
+                ],
+              },
+            },
           },
-          {
-            'number': 2,
-            'title': 'wip',
-            'html_url': 'https://github.com/me/repo/pull/2',
-            'user': {'login': 'dane'},
-            'head': {'ref': 'feat/dane/b'},
-            'draft': true,
-          },
-        ],
+        },
       };
-    });
+    }, log: log);
     final prs = await api.openPrs([repo]);
+    expect(log, hasLength(1));
     final p1 = prs.firstWhere((p) => p.number == 1);
     final p2 = prs.firstWhere((p) => p.number == 2);
     expect(p1.isBy('Hung'), isTrue);

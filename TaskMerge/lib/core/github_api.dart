@@ -584,61 +584,92 @@ class GithubApi {
   }
 
   /// Mọi PR đang mở vào nhánh gốc của [repos], kèm ai đang approve.
+  /// Một lượt GraphQL cho tất cả repo (REST phải gọi riêng reviews từng PR,
+  /// rất nhanh hết hạn mức 5.000 lượt/giờ).
   Future<List<ReviewPr>> openPrs(List<RepoConfig> repos) async {
-    final lists = await Future.wait(
-      repos.map((repo) async {
-        final j = await _get('/repos/${repo.fullName}/pulls', {
-          'state': 'open',
-          'base': repo.base,
-          'per_page': '50',
-        });
-        final prs = j is List ? j.whereType<Map>() : const <Map>[];
-        return Future.wait(
-          prs.map((p) async {
-            final number = (p['number'] as num).toInt();
-            final reviews = await _get(
-              '/repos/${repo.fullName}/pulls/$number/reviews',
-              {'per_page': '100'},
-            );
-            // Review mới nhất (không tính comment) của mỗi người quyết định.
-            final latest = <String, String>{};
-            if (reviews is List) {
-              for (final r in reviews.whereType<Map>()) {
-                final u = r['user'];
-                final login = u is Map ? str(u['login']) : null;
-                final state = str(r['state']);
-                if (login == null || state == null || state == 'COMMENTED') {
-                  continue;
-                }
-                latest[login.toLowerCase()] = state;
-              }
-            }
-            final u = p['user'];
-            final head = p['head'];
-            return ReviewPr(
-              repo: repo,
-              number: number,
-              title: str(p['title']) ?? '',
-              url: str(p['html_url']) ?? '',
-              author: u is Map ? str(u['login']) ?? '' : '',
-              branch: head is Map ? str(head['ref']) ?? '' : '',
-              draft: p['draft'] == true,
-              updatedAt: DateTime.tryParse(
-                str(p['updated_at']) ?? '',
-              )?.toLocal(),
-              approvers: {
-                for (final e in latest.entries)
-                  if (e.value == 'APPROVED') e.key,
-              },
-            );
-          }),
-        );
-      }),
+    if (repos.isEmpty) return [];
+    String q(String v) => jsonEncode(v);
+    final parts = [
+      for (var i = 0; i < repos.length; i++)
+        'r$i: repository(owner: ${q(repos[i].owner)}, name: ${q(repos[i].name)}) {'
+            ' pullRequests(states: OPEN, baseRefName: ${q(repos[i].base)}, first: 50,'
+            ' orderBy: {field: UPDATED_AT, direction: DESC}) { nodes {'
+            ' number title url isDraft updatedAt headRefName author { login }'
+            ' reviews(last: 100) { nodes { state author { login } } } } } }',
+    ];
+    final res = await _send(
+      'POST',
+      '/graphql',
+      jsonBody: {'query': '{ ${parts.join(' ')} }'},
     );
-    return lists.expand((e) => e).toList()..sort(
+    final j = decodeOrThrow(res, service: 'GitHub');
+    final data = j is Map ? j['data'] : null;
+    if (data is! Map) {
+      final errors = j is Map ? j['errors'] : null;
+      throw ApiException(
+        'GitHub GraphQL lỗi: ${errors is List && errors.isNotEmpty ? errors.first : j}',
+      );
+    }
+    final out = <ReviewPr>[];
+    for (var i = 0; i < repos.length; i++) {
+      final r = data['r$i'];
+      final prs = r is Map ? r['pullRequests'] : null;
+      final nodes = prs is Map ? prs['nodes'] : null;
+      if (nodes is! List) continue; // repo không truy cập được → bỏ qua
+      for (final p in nodes.whereType<Map>()) {
+        // Review mới nhất (không tính comment) của mỗi người quyết định.
+        final latest = <String, String>{};
+        final rv = p['reviews'];
+        final rvNodes = rv is Map ? rv['nodes'] : null;
+        if (rvNodes is List) {
+          for (final n in rvNodes.whereType<Map>()) {
+            final a = n['author'];
+            final login = a is Map ? str(a['login']) : null;
+            final state = str(n['state']);
+            if (login == null || state == null || state == 'COMMENTED') {
+              continue;
+            }
+            latest[login.toLowerCase()] = state;
+          }
+        }
+        final a = p['author'];
+        out.add(
+          ReviewPr(
+            repo: repos[i],
+            number: (p['number'] as num).toInt(),
+            title: str(p['title']) ?? '',
+            url: str(p['url']) ?? '',
+            author: a is Map ? str(a['login']) ?? '' : '',
+            branch: str(p['headRefName']) ?? '',
+            draft: p['isDraft'] == true,
+            updatedAt: DateTime.tryParse(str(p['updatedAt']) ?? '')?.toLocal(),
+            approvers: {
+              for (final e in latest.entries)
+                if (e.value == 'APPROVED') e.key,
+            },
+          ),
+        );
+      }
+    }
+    return out..sort(
       (a, b) =>
           (b.updatedAt ?? DateTime(0)).compareTo(a.updatedAt ?? DateTime(0)),
     );
+  }
+
+  /// Giờ hạn mức REST được mở lại (gọi /rate_limit không bị tính lượt).
+  Future<DateTime?> rateLimitReset() async {
+    try {
+      final j = await _get('/rate_limit');
+      final res = j is Map ? j['resources'] : null;
+      final core = res is Map ? res['core'] : null;
+      final reset = core is Map ? core['reset'] : null;
+      return reset is num
+          ? DateTime.fromMillisecondsSinceEpoch(reset.toInt() * 1000)
+          : null;
+    } catch (_) {
+      return null;
+    }
   }
 
   /// Approve PR bằng tài khoản GitHub đang đăng nhập.

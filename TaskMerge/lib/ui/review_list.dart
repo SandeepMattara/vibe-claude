@@ -37,6 +37,9 @@ class _ReviewListState extends State<ReviewList>
   bool _loading = false;
   final Set<String> _approving = {};
 
+  /// Đang chạy "Approve tất cả".
+  bool _approvingAll = false;
+
   @override
   bool get wantKeepAlive => true;
 
@@ -126,6 +129,82 @@ class _ReviewListState extends State<ReviewList>
     }
   }
 
+  /// PR còn chờ [ReviewList.login] duyệt (chưa approve, không đang chạy).
+  List<ReviewPr> get _pending => (_prs ?? const <ReviewPr>[])
+      .where(
+        (p) =>
+            !p.approvedBy(widget.login) &&
+            !_approving.contains('${p.repo.fullName}#${p.number}'),
+      )
+      .toList();
+
+  /// Approve mọi PR đang chờ trong một lần bấm (một lần xác nhận).
+  /// Chạy lần lượt từng PR; PR lỗi được bỏ qua và báo lại ở cuối.
+  Future<void> _approveAll() async {
+    final list = _pending;
+    if (list.isEmpty || _approvingAll) return;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('Approve tất cả ${list.length} PR?'),
+        content: SizedBox(
+          width: 420,
+          child: SingleChildScrollView(
+            child: Text(
+              '${list.map((p) => '• ${p.repo.name} #${p.number} · ${p.title} (${p.author})').join('\n')}'
+              '\n\nApprove bằng tài khoản ${widget.login}. '
+              'Nhớ xem code trước khi duyệt.',
+            ),
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Huỷ'),
+          ),
+          FilledButton.icon(
+            onPressed: () => Navigator.pop(ctx, true),
+            icon: const Icon(Icons.done_all),
+            label: Text('Approve ${list.length} PR'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    setState(() {
+      _approvingAll = true;
+      _approving.addAll(list.map((p) => '${p.repo.fullName}#${p.number}'));
+    });
+    final failed = <String>[];
+    for (final pr in list) {
+      final key = '${pr.repo.fullName}#${pr.number}';
+      try {
+        await _gh.approvePullRequest(pr.repo, pr.number);
+        if (!mounted) return;
+        setState(
+          () => pr.approvers = {...pr.approvers, widget.login.toLowerCase()},
+        );
+      } catch (e) {
+        failed.add('${pr.repo.name} #${pr.number}: $e');
+      } finally {
+        if (mounted) setState(() => _approving.remove(key));
+      }
+    }
+    if (!mounted) return;
+    setState(() => _approvingAll = false);
+    final done = list.length - failed.length;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        duration: Duration(seconds: failed.isEmpty ? 4 : 10),
+        content: Text(
+          failed.isEmpty
+              ? 'Đã approve $done PR'
+              : 'Đã approve $done/${list.length} PR. Lỗi:\n${failed.join('\n')}',
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     super.build(context);
@@ -174,9 +253,30 @@ class _ReviewListState extends State<ReviewList>
                   style: t.textTheme.titleSmall,
                 ),
               ),
+              if (widget.mode == ReviewMode.approve && prs != null)
+                Padding(
+                  padding: const EdgeInsets.only(right: 4),
+                  child: FilledButton.icon(
+                    onPressed: _approvingAll || _pending.isEmpty
+                        ? null
+                        : _approveAll,
+                    icon: _approvingAll
+                        ? const SizedBox(
+                            width: 16,
+                            height: 16,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.done_all, size: 18),
+                    label: Text(
+                      _pending.isEmpty && !_approvingAll
+                          ? 'Đã duyệt hết'
+                          : 'Approve tất cả',
+                    ),
+                  ),
+                ),
               IconButton(
                 tooltip: 'Tải lại',
-                onPressed: _loading ? null : _load,
+                onPressed: _loading || _approvingAll ? null : _load,
                 icon: _loading
                     ? const SizedBox(
                         width: 18,

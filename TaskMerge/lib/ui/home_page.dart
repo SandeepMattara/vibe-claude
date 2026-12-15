@@ -22,19 +22,12 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final Set<String> _selected = {};
   bool _bulkRunning = false;
-  AppLifecycleListener? _lifecycle;
 
   AppState get s => widget.state;
 
   @override
   void initState() {
     super.initState();
-    // Quay lại cửa sổ app sau khi push commit → tải lại luôn, khỏi bấm tay.
-    _lifecycle = AppLifecycleListener(
-      onResume: () {
-        if (s.hasGithub && !s.loading) s.refresh();
-      },
-    );
     WidgetsBinding.instance.addPostFrameCallback((_) {
       s.loadDefaults();
       if (s.hasGithub) {
@@ -43,12 +36,6 @@ class _HomePageState extends State<HomePage> {
         _openSettings();
       }
     });
-  }
-
-  @override
-  void dispose() {
-    _lifecycle?.dispose();
-    super.dispose();
   }
 
   Future<void> _openTaskList() async {

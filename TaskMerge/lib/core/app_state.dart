@@ -435,6 +435,16 @@ class AppState extends ChangeNotifier {
         }
       }),
     );
+    // Hết hạn mức: 10 repo báo cùng 1 lỗi → gom thành 1 dòng kèm giờ mở lại.
+    if (errors.isNotEmpty &&
+        errors.every((e) => e.toLowerCase().contains('rate limit'))) {
+      final reset = await gh.rateLimitReset();
+      String two(int v) => v.toString().padLeft(2, '0');
+      errors = [
+        'GitHub tạm khoá vì gọi API quá nhiều (5.000 lượt/giờ, dùng chung với '
+            'gh trên máy). ${reset == null ? 'Thử lại sau ít phút.' : 'Mở lại lúc ${two(reset.hour)}:${two(reset.minute)}.'}',
+      ];
+    }
     found.sort(
       (a, b) =>
           (b.lastDate ?? DateTime(0)).compareTo(a.lastDate ?? DateTime(0)),
