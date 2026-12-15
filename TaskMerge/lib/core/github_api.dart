@@ -48,6 +48,35 @@ class CommitInfo {
   String get shortSha => sha.length > 7 ? sha.substring(0, 7) : sha;
 }
 
+/// PR đang mở (của mình hoặc của member) cho tab PR / Approve.
+class ReviewPr {
+  ReviewPr({
+    required this.repo,
+    required this.number,
+    required this.title,
+    required this.url,
+    required this.author,
+    required this.branch,
+    this.draft = false,
+    this.updatedAt,
+    this.approvers = const {},
+  });
+  final RepoConfig repo;
+  final int number;
+  final String title;
+  final String url;
+  final String author;
+  final String branch;
+  final bool draft;
+  final DateTime? updatedAt;
+
+  /// Login (chữ thường) đang approve PR.
+  Set<String> approvers;
+
+  bool isBy(String login) => author.toLowerCase() == login.toLowerCase();
+  bool approvedBy(String login) => approvers.contains(login.toLowerCase());
+}
+
 class PendingBranch {
   PendingBranch({
     required this.repo,
@@ -552,6 +581,89 @@ class GithubApi {
           (b.mergedAt ?? DateTime(0)).compareTo(a.mergedAt ?? DateTime(0)),
     );
     return out;
+  }
+
+  /// Mọi PR đang mở vào nhánh gốc của [repos], kèm ai đang approve.
+  Future<List<ReviewPr>> openPrs(List<RepoConfig> repos) async {
+    final lists = await Future.wait(
+      repos.map((repo) async {
+        final j = await _get('/repos/${repo.fullName}/pulls', {
+          'state': 'open',
+          'base': repo.base,
+          'per_page': '50',
+        });
+        final prs = j is List ? j.whereType<Map>() : const <Map>[];
+        return Future.wait(
+          prs.map((p) async {
+            final number = (p['number'] as num).toInt();
+            final reviews = await _get(
+              '/repos/${repo.fullName}/pulls/$number/reviews',
+              {'per_page': '100'},
+            );
+            // Review mới nhất (không tính comment) của mỗi người quyết định.
+            final latest = <String, String>{};
+            if (reviews is List) {
+              for (final r in reviews.whereType<Map>()) {
+                final u = r['user'];
+                final login = u is Map ? str(u['login']) : null;
+                final state = str(r['state']);
+                if (login == null || state == null || state == 'COMMENTED') {
+                  continue;
+                }
+                latest[login.toLowerCase()] = state;
+              }
+            }
+            final u = p['user'];
+            final head = p['head'];
+            return ReviewPr(
+              repo: repo,
+              number: number,
+              title: str(p['title']) ?? '',
+              url: str(p['html_url']) ?? '',
+              author: u is Map ? str(u['login']) ?? '' : '',
+              branch: head is Map ? str(head['ref']) ?? '' : '',
+              draft: p['draft'] == true,
+              updatedAt: DateTime.tryParse(
+                str(p['updated_at']) ?? '',
+              )?.toLocal(),
+              approvers: {
+                for (final e in latest.entries)
+                  if (e.value == 'APPROVED') e.key,
+              },
+            );
+          }),
+        );
+      }),
+    );
+    return lists.expand((e) => e).toList()..sort(
+      (a, b) =>
+          (b.updatedAt ?? DateTime(0)).compareTo(a.updatedAt ?? DateTime(0)),
+    );
+  }
+
+  /// Approve PR bằng tài khoản GitHub đang đăng nhập.
+  Future<void> approvePullRequest(RepoConfig repo, int number) async {
+    final res = await _send(
+      'POST',
+      '/repos/${repo.fullName}/pulls/$number/reviews',
+      jsonBody: {'event': 'APPROVE'},
+    );
+    if (res.statusCode == 422) {
+      String? reason;
+      try {
+        final j = jsonDecode(res.body);
+        if (j is Map) {
+          final errs = j['errors'];
+          reason = errs is List && errs.isNotEmpty
+              ? errs.first.toString()
+              : str(j['message']);
+        }
+      } catch (_) {}
+      throw ApiException(
+        'GitHub không cho approve PR #$number: ${reason ?? res.body}',
+      );
+    }
+    decodeOrThrow(res, service: 'GitHub approve');
   }
 
   /// Tạo PR, trả về URL để mở trên trình duyệt.

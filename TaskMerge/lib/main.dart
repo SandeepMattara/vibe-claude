@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'core/app_state.dart';
-import 'ui/home_page.dart';
+import 'ui/root_page.dart';
 import 'ui/login_page.dart';
 
 void main() {
@@ -35,7 +35,7 @@ class TaskMergeApp extends StatelessWidget {
             );
           }
           return state.blazeup.isLoggedIn
-              ? HomePage(state: state)
+              ? RootPage(state: state)
               : LoginPage(state: state);
         },
       ),

@@ -658,4 +658,54 @@ void main() {
     expect(PendingBranch.isTaskNumber('BU-8'), isTrue);
     expect(PendingBranch.isTaskNumber('fix(chat): BLAZ11-1'), isFalse);
   });
+
+  test('openPrs: draft, tác giả, approve mới nhất của từng người', () async {
+    final repo = RepoConfig.parse('me/repo:dev')!;
+    Map<String, dynamic> review(String who, String state) => {
+      'user': {'login': who},
+      'state': state,
+    };
+    final api = apiWith((req) {
+      if (req.url.path.endsWith('/pulls/1/reviews')) {
+        return {
+          'body': [
+            review('Lead', 'APPROVED'),
+            review('bob', 'APPROVED'),
+            review('bob', 'CHANGES_REQUESTED'), // bob đổi ý → không tính
+            review('carol', 'COMMENTED'),
+          ],
+        };
+      }
+      if (req.url.path.endsWith('/reviews')) return {'body': []};
+      return {
+        'body': [
+          {
+            'number': 1,
+            'title': 'feat: a',
+            'html_url': 'https://github.com/me/repo/pull/1',
+            'user': {'login': 'hung'},
+            'head': {'ref': 'feat/hung/a'},
+            'draft': false,
+          },
+          {
+            'number': 2,
+            'title': 'wip',
+            'html_url': 'https://github.com/me/repo/pull/2',
+            'user': {'login': 'dane'},
+            'head': {'ref': 'feat/dane/b'},
+            'draft': true,
+          },
+        ],
+      };
+    });
+    final prs = await api.openPrs([repo]);
+    final p1 = prs.firstWhere((p) => p.number == 1);
+    final p2 = prs.firstWhere((p) => p.number == 2);
+    expect(p1.isBy('Hung'), isTrue);
+    expect(p1.approvers, {'lead'});
+    expect(p1.approvedBy('LEAD'), isTrue);
+    expect(p1.approvedBy('bob'), isFalse);
+    expect(p2.draft, isTrue);
+    expect(p2.branch, 'feat/dane/b');
+  });
 }

@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'blazeup_api.dart';
 import 'github_api.dart';
 import 'http_util.dart';
+import 'members.dart';
 import 'store.dart';
 
 const kDefaultRepos = '''
@@ -218,6 +219,43 @@ class AppState extends ChangeNotifier {
 
   bool get hasGithub => effectiveGithubToken.isNotEmpty;
 
+  // ---------------- Member dùng chung máy ----------------
+
+  static const _membersKey = 'members';
+
+  /// Member đã thêm bằng nút "+": token mã hoá bằng PIN của từng người.
+  final List<MemberProfile> members = [];
+
+  /// Thêm (hoặc thay) member: kiểm token với GitHub rồi lưu dạng mã hoá.
+  Future<MemberProfile> addMember(String token, String pin) async {
+    token = token.trim();
+    if (!PinVault.validPin(pin)) {
+      throw ApiException('PIN phải gồm ${PinVault.pinLength} chữ số');
+    }
+    final login = await GithubApi(token).login();
+    if (login.isEmpty) throw ApiException('Token không đọc được tài khoản');
+    if (login.toLowerCase() == githubLogin.toLowerCase()) {
+      throw ApiException('Đây là tài khoản của bạn, không thêm làm member');
+    }
+    final p = await PinVault.seal(login: login, token: token, pin: pin);
+    members
+      ..removeWhere((m) => m.login.toLowerCase() == login.toLowerCase())
+      ..add(p);
+    await _saveMembers();
+    notifyListeners();
+    return p;
+  }
+
+  Future<void> removeMember(String login) async {
+    members.removeWhere((m) => m.login == login);
+    await _saveMembers();
+    notifyListeners();
+  }
+
+  Future<void> _saveMembers() => Store.writeJson(_membersKey, {
+    'list': [for (final m in members) m.toJson()],
+  });
+
   /// Trên Mac/Windows/Linux: đọc token của GitHub CLI nếu có, không cần dán.
   Future<void> loadGhCliToken() async {
     if (!(Platform.isMacOS || Platform.isWindows || Platform.isLinux)) return;
@@ -307,6 +345,13 @@ class AppState extends ChangeNotifier {
       final at = v is String ? DateTime.tryParse(v) : null;
       if (at != null) sentReports[k] = at;
     });
+    final mem = await Store.readJson(_membersKey);
+    final list = mem['list'];
+    if (list is List) {
+      members.addAll(
+        list.map(MemberProfile.fromJson).whereType<MemberProfile>(),
+      );
+    }
     final r = await Store.readJson(_recordsKey);
     r.forEach((k, v) {
       if (v is Map) records[k] = MergeRecord.fromJson(v);
