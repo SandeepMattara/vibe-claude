@@ -87,7 +87,12 @@ class _Shot {
 
 class AutoClickPage extends StatefulWidget {
   final String? serial;
-  const AutoClickPage({super.key, required this.serial});
+  final List<(int, String)> displays; // (display id, nhãn)
+  const AutoClickPage({
+    super.key,
+    required this.serial,
+    this.displays = const [],
+  });
 
   @override
   State<AutoClickPage> createState() => _AutoClickPageState();
@@ -147,11 +152,23 @@ class _AutoClickPageState extends State<AutoClickPage> {
   Future<void> _detectDisplays() async {
     final s = widget.serial;
     if (s == null) return;
+    // Màn hình phụ đang chọn (nếu chưa chọn hoặc đã tắt thì lấy cái đầu tiên)
+    if (widget.displays.isEmpty) {
+      displayId = null;
+      sfId = null;
+      return;
+    }
+    if (!widget.displays.any((d) => d.$1 == displayId)) {
+      displayId = widget.displays.first.$1;
+    }
     final d = await Tools.adbRun(['shell', 'dumpsys', 'display'], serial: s);
-    final dm = RegExp(
-      r'DisplayInfo\{"scrcpy", displayId (\d+)',
-    ).allMatches(d).toList();
-    displayId = dm.isEmpty ? null : int.parse(dm.last.group(1)!);
+    // uniqueId nối display Android với display của SurfaceFlinger (dùng để chụp)
+    String? uid;
+    for (final m in RegExp(
+      r'DisplayInfo\{"scrcpy", displayId (\d+).*?uniqueId "([^"]+)"',
+    ).allMatches(d)) {
+      if (int.parse(m.group(1)!) == displayId) uid = m.group(2);
+    }
     final sf = await Tools.adbRun([
       'shell',
       'dumpsys',
@@ -160,7 +177,7 @@ class _AutoClickPageState extends State<AutoClickPage> {
     ], serial: s);
     String? id;
     for (final line in LineSplitter.split(sf)) {
-      if (line.contains('"scrcpy"')) {
+      if (uid != null && line.contains('uniqueId="$uid"')) {
         final m = RegExp(r'Display (\d+)').firstMatch(line);
         if (m != null) id = m.group(1);
       }
@@ -466,6 +483,26 @@ class _AutoClickPageState extends State<AutoClickPage> {
                   label: const Text('Chụp màn hình phụ'),
                 ),
                 const SizedBox(width: 12),
+                if (widget.displays.length > 1) ...[
+                  DropdownButton<int>(
+                    value: widget.displays.any((d) => d.$1 == displayId)
+                        ? displayId
+                        : widget.displays.first.$1,
+                    underline: const SizedBox(),
+                    items: [
+                      for (final d in widget.displays)
+                        DropdownMenuItem(value: d.$1, child: Text(d.$2)),
+                    ],
+                    onChanged: running
+                        ? null
+                        : (v) => setState(() {
+                            displayId = v;
+                            sfId = null;
+                            shot = null;
+                          }),
+                  ),
+                  const SizedBox(width: 12),
+                ],
                 SegmentedButton<StepType>(
                   segments: const [
                     ButtonSegment(
