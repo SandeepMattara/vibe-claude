@@ -22,17 +22,33 @@ class _SyncPageState extends State<SyncPage> {
   final Set<String> _busy = {};
   bool _loading = false;
 
+  /// Version đang có ở dev (pubspec.yaml) và ô nhập của các app chính.
+  final Map<String, String> _versions = {};
+  final Map<String, TextEditingController> _versionFields = {};
+  final Set<String> _versionBusy = {};
+
   AppState get s => widget.state;
   GithubApi get _gh => GithubApi(s.effectiveGithubToken);
+
   /// Repo của trang 1:1: các repo đã cấu hình, trừ VMS (không đồng bộ
   /// production theo cách này).
-  List<RepoConfig> get _repos =>
-      [for (final r in s.repos) if (!kSyncSkipRepos.contains(r.name)) r];
+  List<RepoConfig> get _repos => [
+    for (final r in s.repos)
+      if (!kSyncSkipRepos.contains(r.name)) r,
+  ];
 
   @override
   void initState() {
     super.initState();
     _load();
+  }
+
+  @override
+  void dispose() {
+    for (final c in _versionFields.values) {
+      c.dispose();
+    }
+    super.dispose();
   }
 
   Future<void> _load() async {
@@ -42,6 +58,7 @@ class _SyncPageState extends State<SyncPage> {
   }
 
   Future<void> _loadOne(RepoConfig r) async {
+    if (kVersionRepos.contains(r.name)) _loadVersion(r);
     try {
       final st = await _gh.syncStatus(r);
       if (!mounted) return;
@@ -54,6 +71,49 @@ class _SyncPageState extends State<SyncPage> {
     } catch (e) {
       if (mounted) setState(() => _errors[r.fullName] = '$e');
     }
+  }
+
+  Future<void> _loadVersion(RepoConfig r) async {
+    try {
+      final v = await _gh.pubspecVersion(r);
+      if (!mounted || v == null) return;
+      setState(() {
+        _versions[r.fullName] = v;
+        _versionFields.putIfAbsent(r.fullName, TextEditingController.new).text =
+            v;
+      });
+    } catch (_) {
+      // Không đọc được thì ô version không hiện; dòng 1:1 vẫn dùng được.
+    }
+  }
+
+  /// Đổi version: PR vào dev. Merge PR đó xong thì repo cần 1:1 lại.
+  Future<void> _saveVersion(RepoConfig r) async {
+    final v = _versionFields[r.fullName]!.text.trim();
+    if (v.isEmpty || v == _versions[r.fullName]) return;
+    setState(() => _versionBusy.add(r.fullName));
+    String? url, error;
+    try {
+      url = await _gh.bumpVersion(r, version: v, handle: s.effectiveHandle);
+    } catch (e) {
+      error = '$e';
+    }
+    if (!mounted) return;
+    setState(() => _versionBusy.remove(r.fullName));
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        duration: Duration(seconds: error == null ? 8 : 10),
+        content: Text(
+          error == null
+              ? '${r.name}: đã tạo PR "chore: bump version to $v" vào ${r.base}. '
+                    'Merge xong thì bấm Tạo PR để 1:1 lên production.'
+              : '${r.name}: không đổi được version. $error',
+        ),
+        action: url == null
+            ? null
+            : SnackBarAction(label: 'Mở PR', onPressed: () => openUrl(url!)),
+      ),
+    );
   }
 
   /// Repo được chọn và còn việc tạo PR (dev hơn production, chưa có PR).
@@ -202,9 +262,7 @@ class _SyncPageState extends State<SyncPage> {
           Expanded(
             child: RefreshIndicator(
               onRefresh: _load,
-              child: ListView(
-                children: [for (final r in _repos) _row(r)],
-              ),
+              child: ListView(children: [for (final r in _repos) _row(r)]),
             ),
           ),
           SafeArea(
@@ -275,7 +333,7 @@ class _SyncPageState extends State<SyncPage> {
       color = st.changesRequested ? t.colorScheme.error : null;
     }
 
-    return ListTile(
+    final tile = ListTile(
       leading: Checkbox(
         value: _checked.contains(r.fullName),
         onChanged: done || busy
@@ -311,6 +369,52 @@ class _SyncPageState extends State<SyncPage> {
             ),
         ],
       ),
+    );
+    final field = _versionFields[r.fullName];
+    if (field == null) return tile;
+    final vBusy = _versionBusy.contains(r.fullName);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        tile,
+        Padding(
+          padding: const EdgeInsets.fromLTRB(72, 0, 16, 8),
+          child: Row(
+            children: [
+              Text('version:', style: t.textTheme.bodyMedium),
+              const SizedBox(width: 8),
+              Expanded(
+                child: TextField(
+                  controller: field,
+                  enabled: !vBusy,
+                  decoration: const InputDecoration(
+                    isDense: true,
+                    border: OutlineInputBorder(),
+                  ),
+                  onChanged: (_) => setState(() {}),
+                  onSubmitted: (_) => _saveVersion(r),
+                ),
+              ),
+              const SizedBox(width: 8),
+              if (vBusy)
+                const SizedBox(
+                  width: 18,
+                  height: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              else
+                FilledButton.tonal(
+                  onPressed:
+                      field.text.trim().isEmpty ||
+                          field.text.trim() == _versions[r.fullName]
+                      ? null
+                      : () => _saveVersion(r),
+                  child: const Text('Lưu'),
+                ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

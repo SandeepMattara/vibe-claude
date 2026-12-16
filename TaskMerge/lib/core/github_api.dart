@@ -827,6 +827,82 @@ class GithubApi {
     return n.toInt();
   }
 
+  /// `pubspec.yaml` của [repo] trên nhánh [ref]: nội dung và sha của file.
+  Future<({String text, String sha})> _pubspec(
+    RepoConfig repo,
+    String ref,
+  ) async {
+    final j = await _get('/repos/${repo.fullName}/contents/pubspec.yaml', {
+      'ref': ref,
+    });
+    final b64 = j is Map ? str(j['content']) : null;
+    final sha = j is Map ? str(j['sha']) : null;
+    if (b64 == null || sha == null) {
+      throw ApiException('Không đọc được pubspec.yaml của ${repo.name}');
+    }
+    final text = utf8.decode(base64.decode(b64.replaceAll(RegExp(r'\s'), '')));
+    return (text: text, sha: sha);
+  }
+
+  /// Dòng `version:` trong pubspec.yaml của nhánh gốc (dev).
+  Future<String?> pubspecVersion(RepoConfig repo) async =>
+      readPubspecVersion((await _pubspec(repo, repo.base)).text);
+
+  /// Đổi version: nhánh `chore/<handle>/bump-version-…` từ dev, một commit
+  /// sửa dòng `version:`, rồi PR vào dev. Trả về link PR.
+  Future<String> bumpVersion(
+    RepoConfig repo, {
+    required String version,
+    required String handle,
+  }) async {
+    final file = await _pubspec(repo, repo.base);
+    final updated = replacePubspecVersion(file.text, version);
+    final title = 'chore: bump version to $version';
+    final branch = versionBranch(handle, version);
+
+    final ref = await _get(
+      '/repos/${repo.fullName}/git/ref/heads/${repo.base}',
+    );
+    final baseSha = ref is Map && ref['object'] is Map
+        ? str((ref['object'] as Map)['sha'])
+        : null;
+    if (baseSha == null) {
+      throw ApiException('Không đọc được nhánh ${repo.base}');
+    }
+    final created = await _send(
+      'POST',
+      '/repos/${repo.fullName}/git/refs',
+      jsonBody: {'ref': 'refs/heads/$branch', 'sha': baseSha},
+    );
+    if (created.statusCode == 422) {
+      throw ApiException(
+        'Nhánh $branch đã có. Xoá nhánh đó hoặc nhập version khác.',
+      );
+    }
+    decodeOrThrow(created, service: 'GitHub');
+
+    final put = await _send(
+      'PUT',
+      '/repos/${repo.fullName}/contents/pubspec.yaml',
+      jsonBody: {
+        'message': title,
+        'content': base64.encode(utf8.encode(updated)),
+        'sha': file.sha,
+        'branch': branch,
+      },
+    );
+    decodeOrThrow(put, service: 'GitHub');
+
+    return createPullRequest(
+      repo: repo,
+      branch: branch,
+      title: title,
+      body:
+          'Đổi `version:` trong pubspec.yaml thành `$version`. '
+          'Tạo từ Task Merge; merge vào ${repo.base} xong thì 1:1 lên $kProductionBranch.',
+    );
+  }
+
   /// Tạo PR, trả về URL để mở trên trình duyệt.
   Future<String> createPullRequest({
     required RepoConfig repo,
@@ -856,3 +932,29 @@ class GithubApi {
     return url;
   }
 }
+
+/// Repo app chính có dòng version trên trang 1:1.
+const kVersionRepos = {
+  'blazeup-mobile-app',
+  'blazeup-mobile-expense',
+  'blazeup-mobile-messaging',
+  'blazeup-mobile-support',
+};
+
+final _versionLine = RegExp(r'^version:[ \t]*(\S+)[ \t]*$', multiLine: true);
+
+/// Giá trị dòng `version:` đầu tiên của pubspec.yaml.
+String? readPubspecVersion(String yaml) =>
+    _versionLine.firstMatch(yaml)?.group(1);
+
+/// [yaml] với dòng `version:` đổi thành [version]; các dòng khác giữ nguyên.
+String replacePubspecVersion(String yaml, String version) {
+  if (_versionLine.firstMatch(yaml) == null) {
+    throw ApiException('pubspec.yaml không có dòng version:');
+  }
+  return yaml.replaceFirst(_versionLine, 'version: $version');
+}
+
+/// Nhánh đổi version, vd `chore/hung.vu/bump-version-26.12.21-79`.
+String versionBranch(String handle, String version) =>
+    'chore/$handle/bump-version-${version.replaceAll(RegExp(r'[^0-9A-Za-z.]+'), '-')}';
