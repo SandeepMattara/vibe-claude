@@ -1,35 +1,33 @@
 -- Xoá Screenshot Harness
--- Mỗi nguồn: {thư mục gốc, kiểu quét}
---   "flat"   = ảnh nằm trực tiếp trong thư mục
---   "claude" = thư mục dự án Claude Code trong /private/tmp/claude-501, ảnh dán nằm ở <phiên>/images/
+-- Quét mọi file hình ảnh (mọi cấp thư mục con) trong các thư mục dưới đây, Clear = chuyển vào Thùng rác.
+-- Hai thư mục /private/tmp/claude-501/... là thư mục dự án của Claude Code (ảnh dán, ảnh tạm trong scratchpad).
 set claudeTmp to "/private/tmp/claude-501/"
 set sources to {¬
-	{"/Users/hungdaica/Desktop/Terralogic/blazeup-harness/work/mobile-shots", "flat"}, ¬
-	{claudeTmp & "-Users-hungdaica-Desktop-Terralogic-blazeup-harness", "claude"}, ¬
-	{claudeTmp & "-Users-hungdaica-Desktop-Vibe-Claude", "claude"}}
+	"/Users/hungdaica/Desktop/Terralogic/blazeup-harness/work/mobile-shots", ¬
+	claudeTmp & "-Users-hungdaica-Desktop-Terralogic-blazeup-harness", ¬
+	claudeTmp & "-Users-hungdaica-Desktop-Vibe-Claude"}
 
-on listCmd(base, scanMode)
-	set ext to "\\( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \\)"
-	if scanMode is "flat" then
-		return "find " & quoted form of base & " -maxdepth 1 -type f " & ext & " 2>/dev/null; true"
-	else
-		return "find " & quoted form of base & " -mindepth 3 -maxdepth 3 -type f -path '*/images/*' " & ext & " 2>/dev/null; true"
-	end if
+on listCmd(base)
+	set exts to {"png", "jpg", "jpeg", "gif", "webp", "heic", "heif", "bmp", "tif", "tiff", "svg", "ico", "icns"}
+	set expr to ""
+	repeat with e in exts
+		if expr is not "" then set expr to expr & " -o "
+		set expr to expr & "-iname '*." & e & "'"
+	end repeat
+	return "find " & quoted form of base & " -type f \\( " & expr & " \\) 2>/dev/null; true"
 end listCmd
 
 set allFiles to {}
 set summary to ""
-repeat with s in sources
-	set base to item 1 of s
-	set scanMode to item 2 of s
-	set outText to do shell script listCmd(base, scanMode)
+repeat with base in sources
+	set outText to do shell script listCmd(contents of base)
 	if outText is "" then
 		set found to {}
 	else
 		set found to paragraphs of outText
 	end if
 	set allFiles to allFiles & found
-	set summary to summary & base & return & "      " & (count of found) & " ảnh" & return & return
+	set summary to summary & (contents of base) & return & "      " & (count of found) & " ảnh" & return & return
 end repeat
 set n to count of allFiles
 
@@ -38,8 +36,8 @@ set r to display dialog ("Thư mục ảnh chụp màn hình:" & return & return
 set b to button returned of r
 
 if b is "Mở thư mục" then
-	repeat with s in sources
-		do shell script "[ -d " & quoted form of (item 1 of s) & " ] && open " & quoted form of (item 1 of s) & "; true"
+	repeat with base in sources
+		do shell script "[ -d " & quoted form of (contents of base) & " ] && open " & quoted form of (contents of base) & "; true"
 	end repeat
 else if b is "Clear" then
 	if n is 0 then
