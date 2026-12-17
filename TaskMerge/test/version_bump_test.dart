@@ -133,4 +133,70 @@ void main() {
     );
     expect(writes, 0);
   });
+
+  test('finds my open version PR, ignores others', () async {
+    final gh = GithubApi(
+      't',
+      client: MockClient((r) async {
+        expect(r.url.queryParameters['state'], 'open');
+        expect(r.url.queryParameters['base'], 'dev');
+        return _json([
+          {
+            'number': 5,
+            'title': 'chore: bump version to 1.0.0+1',
+            'html_url': 'u5',
+            'head': {'ref': 'chore/kain/bump-version-1.0.0-1'},
+          },
+          {
+            'number': 7,
+            'title': 'fix: something',
+            'html_url': 'u7',
+            'head': {'ref': 'fix/hung.vu/x'},
+          },
+          {
+            'number': 9,
+            'title': 'chore: bump version to 26.12.21+79',
+            'html_url': 'u9',
+            'head': {'ref': 'chore/hung.vu/bump-version-26.12.21-79'},
+          },
+        ]);
+      }),
+    );
+    final pr = await gh.openVersionPr(repo, 'hung.vu');
+    expect(pr?.number, 9);
+    expect(pr?.version, '26.12.21+79');
+    expect(pr?.url, 'u9');
+    expect(pr?.branch, 'chore/hung.vu/bump-version-26.12.21-79');
+
+    final none = GithubApi('t', client: MockClient((_) async => _json([])));
+    expect(await none.openVersionPr(repo, 'hung.vu'), isNull);
+  });
+
+  test('drop closes the PR and deletes its branch', () async {
+    final calls = <String>[];
+    final gh = GithubApi(
+      't',
+      client: MockClient((r) async {
+        calls.add('${r.method} ${r.url.path}');
+        if (r.method == 'PATCH') {
+          expect(jsonDecode(r.body), {'state': 'closed'});
+          return _json({'state': 'closed'});
+        }
+        return http.Response('', 204);
+      }),
+    );
+    await gh.dropVersionPr(
+      repo,
+      const VersionPr(
+        version: '26.12.21+79',
+        url: 'u',
+        number: 9,
+        branch: 'chore/hung.vu/bump-version-26.12.21-79',
+      ),
+    );
+    expect(calls, [
+      'PATCH /repos/blazeupai/blazeup-mobile-app/pulls/9',
+      'DELETE /repos/blazeupai/blazeup-mobile-app/git/refs/heads/chore/hung.vu/bump-version-26.12.21-79',
+    ]);
+  });
 }

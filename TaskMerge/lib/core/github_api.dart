@@ -903,6 +903,54 @@ class GithubApi {
     );
   }
 
+  /// PR đổi version còn mở của [handle] (mới nhất), hoặc null.
+  Future<VersionPr?> openVersionPr(RepoConfig repo, String handle) async {
+    final j = await _get('/repos/${repo.fullName}/pulls', {
+      'state': 'open',
+      'base': repo.base,
+      'per_page': '100',
+    });
+    if (j is! List) return null;
+    final prefix = 'chore/$handle/bump-version-';
+    for (final pr in j) {
+      if (pr is! Map) continue;
+      final head = pr['head'] is Map ? str((pr['head'] as Map)['ref']) : null;
+      final title = str(pr['title']) ?? '';
+      final url = str(pr['html_url']);
+      final n = pr['number'];
+      if (head == null ||
+          !head.startsWith(prefix) ||
+          url == null ||
+          n is! num) {
+        continue;
+      }
+      const t = 'chore: bump version to ';
+      final v = title.startsWith(t) ? title.substring(t.length).trim() : head;
+      return VersionPr(version: v, url: url, number: n.toInt(), branch: head);
+    }
+    return null;
+  }
+
+  /// Bỏ PR đổi version: đóng PR và xoá nhánh của nó.
+  Future<void> dropVersionPr(RepoConfig repo, VersionPr pr) async {
+    final closed = await _send(
+      'PATCH',
+      '/repos/${repo.fullName}/pulls/${pr.number}',
+      jsonBody: {'state': 'closed'},
+    );
+    decodeOrThrow(closed, service: 'GitHub');
+    final del = await _send(
+      'DELETE',
+      '/repos/${repo.fullName}/git/refs/heads/${pr.branch}',
+    );
+    // Nhánh đã bị xoá từ trước (404/422) thì coi như xong.
+    if (del.statusCode != 204 &&
+        del.statusCode != 404 &&
+        del.statusCode != 422) {
+      decodeOrThrow(del, service: 'GitHub');
+    }
+  }
+
   /// Tạo PR, trả về URL để mở trên trình duyệt.
   Future<String> createPullRequest({
     required RepoConfig repo,
@@ -931,6 +979,20 @@ class GithubApi {
     if (url == null) throw ApiException('Đã tạo PR nhưng không đọc được link');
     return url;
   }
+}
+
+/// PR đổi version đang mở vào nhánh gốc.
+class VersionPr {
+  const VersionPr({
+    required this.version,
+    required this.url,
+    required this.number,
+    required this.branch,
+  });
+  final String version;
+  final String url;
+  final int number;
+  final String branch;
 }
 
 /// Repo app chính có dòng version trên trang 1:1.

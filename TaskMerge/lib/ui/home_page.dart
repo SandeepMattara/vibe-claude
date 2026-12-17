@@ -172,18 +172,11 @@ class _HomePageState extends State<HomePage> {
 
   String _defaultsText() {
     final d = s.defaults;
-    final o = s.cachedOptions(d.projectId);
-    final priority =
-        o?.priorities.where((p) => p.id == d.priorityId).firstOrNull?.name ??
-        '—';
-    // Luôn hiện đủ các cột, kể cả Milestone khi chưa chọn (—).
+    // Chỉ 2 dòng để kiểm nhanh; các giá trị khác xem/sửa trong popup Sửa.
     return [
-      'Nhóm: ${s.projectName(d.projectId)}',
-      'Milestone: ${s.milestoneName(d.projectId, d.milestoneId) ?? '—'}',
-      'Priority: $priority',
-      'Type: ${d.type}',
-      'Assignee: ${d.assignee?.name ?? '—'}',
-    ].join('  ·  ');
+      s.projectName(d.projectId),
+      s.milestoneName(d.projectId, d.milestoneId) ?? '—',
+    ].join('\n');
   }
 
 
@@ -373,9 +366,6 @@ class _DefaultsBar extends StatelessWidget {
       ),
       child: Row(
         children: [
-          Icon(Icons.tune, size: 18, color: t.colorScheme.onSurfaceVariant),
-          const SizedBox(width: 8),
-          Text('Mặc định  ', style: t.textTheme.labelMedium),
           Expanded(
             child: Text(
               text,
@@ -386,11 +376,7 @@ class _DefaultsBar extends StatelessWidget {
               ),
             ),
           ),
-          TextButton.icon(
-            onPressed: onEdit,
-            icon: const Icon(Icons.edit_outlined, size: 18),
-            label: Text(editLabel),
-          ),
+          TextButton(onPressed: onEdit, child: Text(editLabel)),
         ],
       ),
     );
@@ -448,9 +434,6 @@ class _BranchCard extends StatelessWidget {
     // Vòng trước đã merge xong mà nhánh lại có commit mới → coi như vòng mới:
     // bỏ qua record cũ để nút "Tạo task & PR" hiện lại.
     final newRound = record != null && AppState.isNewRound(branch, record!);
-    final prUrl = newRound
-        ? branch.openPrUrl
-        : (record?.prUrl ?? branch.openPrUrl);
     final taskNumber = newRound ? null : record?.taskNumber;
     final done = !newRound && record?.prUrl != null;
     final merged = !newRound && (record?.merged ?? false);
@@ -558,16 +541,6 @@ class _BranchCard extends StatelessWidget {
                                 )
                               : const Icon(Icons.call_merge, size: 18),
                           label: Text(working ? 'Đang merge…' : 'Merge'),
-                        ),
-                      if (prUrl != null)
-                        (done ? OutlinedButton.icon : FilledButton.tonalIcon)(
-                          onPressed: () => openUrl(prUrl),
-                          icon: const Icon(Icons.open_in_new, size: 18),
-                          label: Text(
-                            done
-                                ? 'Mở PR ${taskNumber ?? ''}'
-                                : prUrl.split('/').skip(3).join('/'),
-                          ),
                         ),
                       if (!done) ...[
                         FilledButton.icon(

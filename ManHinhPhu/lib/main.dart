@@ -136,6 +136,7 @@ class _HomePageState extends State<HomePage> {
   final _counter = <String, int>{}; // đếm số thứ tự màn hình phụ theo máy
   final _names = <String, String>{};
   int starting = 0;
+  final _screenOff = <String>{}; // máy đang tắt màn hình vật lý
   String status = '';
   List<RunningTask> tasks = [];
   List<AppEntry> apps = [];
@@ -387,6 +388,17 @@ class _HomePageState extends State<HomePage> {
         setState(() {
           displays.removeWhere((x) => x.pid == proc.pid);
           if (!registered) starting--;
+          if (_screenOff.contains(d.serial) &&
+              !displays.any((x) => x.serial == d.serial)) {
+            _screenOff.remove(d.serial);
+            Tools.adbRun([
+              'shell',
+              'cmd',
+              'display',
+              'power-reset',
+              '0',
+            ], serial: d.serial);
+          }
           if (!status.startsWith('ERROR')) status = '$label đã tắt';
         });
       });
@@ -396,6 +408,27 @@ class _HomePageState extends State<HomePage> {
         status = 'Không chạy được scrcpy: $e';
       });
     }
+  }
+
+  /// Tắt/bật màn hình vật lý của điện thoại; màn hình phụ vẫn chạy bình thường.
+  Future<void> _toggleScreen() async {
+    final d = device;
+    if (d == null) return;
+    final off = _screenOff.contains(d.serial);
+    await Tools.adbRun([
+      'shell',
+      'cmd',
+      'display',
+      off ? 'power-reset' : 'power-off',
+      '0',
+    ], serial: d.serial);
+    if (!mounted) return;
+    setState(() {
+      off ? _screenOff.remove(d.serial) : _screenOff.add(d.serial);
+      status = off
+          ? 'Đã bật lại màn hình điện thoại'
+          : 'Đã tắt màn hình điện thoại (game trên màn hình phụ vẫn chạy)';
+    });
   }
 
   void _stopDisplay(VDisplay v) => v.proc.kill();
@@ -633,6 +666,21 @@ class _HomePageState extends State<HomePage> {
                       : const Icon(Icons.add_to_queue),
                   label: Text(
                     mine.isEmpty ? 'Bật màn hình phụ' : 'Thêm màn hình phụ',
+                  ),
+                ),
+                const SizedBox(width: 8),
+                OutlinedButton.icon(
+                  onPressed: device == null ? null : _toggleScreen,
+                  icon: Icon(
+                    _screenOff.contains(selSerial)
+                        ? Icons.light_mode
+                        : Icons.mobile_off,
+                    size: 18,
+                  ),
+                  label: Text(
+                    _screenOff.contains(selSerial)
+                        ? 'Bật màn hình điện thoại'
+                        : 'Tắt màn hình điện thoại',
                   ),
                 ),
                 if (mine.length > 1) ...[

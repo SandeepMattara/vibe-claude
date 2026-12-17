@@ -27,6 +27,9 @@ class _SyncPageState extends State<SyncPage> {
   final Map<String, TextEditingController> _versionFields = {};
   final Set<String> _versionBusy = {};
 
+  /// PR đổi version còn mở (đã Lưu, chưa merge) của từng app chính.
+  final Map<String, VersionPr> _versionPrs = {};
+
   AppState get s => widget.state;
   GithubApi get _gh => GithubApi(s.effectiveGithubToken);
 
@@ -84,7 +87,78 @@ class _SyncPageState extends State<SyncPage> {
       });
     } catch (_) {
       // Không đọc được thì ô version không hiện; dòng 1:1 vẫn dùng được.
+      return;
     }
+    await _loadVersionPr(r);
+  }
+
+  Future<void> _loadVersionPr(RepoConfig r) async {
+    VersionPr? pr;
+    try {
+      pr = await _gh.openVersionPr(r, s.effectiveHandle);
+    } catch (_) {
+      return; // Lỗi mạng: giữ nguyên trạng thái đang hiện.
+    }
+    if (!mounted) return;
+    setState(() {
+      if (pr == null) {
+        _versionPrs.remove(r.fullName);
+      } else {
+        _versionPrs[r.fullName] = pr;
+        _versionFields[r.fullName]?.text = pr.version;
+      }
+    });
+  }
+
+  /// Bỏ version mới: đóng PR, xoá nhánh, ô version về lại version ở dev.
+  Future<void> _dropVersion(RepoConfig r) async {
+    final pr = _versionPrs[r.fullName];
+    if (pr == null) return;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('Xoá version ${pr.version}?'),
+        content: Text(
+          'Đóng PR #${pr.number} và xoá nhánh ${pr.branch}. '
+          'Sau đó có thể nhập version khác.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Huỷ'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('Xoá'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    setState(() => _versionBusy.add(r.fullName));
+    String? error;
+    try {
+      await _gh.dropVersionPr(r, pr);
+    } catch (e) {
+      error = '$e';
+    }
+    if (!mounted) return;
+    setState(() {
+      _versionBusy.remove(r.fullName);
+      if (error == null) {
+        _versionPrs.remove(r.fullName);
+        _versionFields[r.fullName]?.text = _versions[r.fullName] ?? '';
+      }
+    });
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          error == null
+              ? '${r.name}: đã xoá PR version ${pr.version}.'
+              : '${r.name}: không xoá được. $error',
+        ),
+      ),
+    );
   }
 
   /// Đổi version: PR vào dev. Merge PR đó xong thì repo cần 1:1 lại.
@@ -92,14 +166,16 @@ class _SyncPageState extends State<SyncPage> {
     final v = _versionFields[r.fullName]!.text.trim();
     if (v.isEmpty || v == _versions[r.fullName]) return;
     setState(() => _versionBusy.add(r.fullName));
-    String? url, error;
+    String? error;
     try {
-      url = await _gh.bumpVersion(r, version: v, handle: s.effectiveHandle);
+      await _gh.bumpVersion(r, version: v, handle: s.effectiveHandle);
     } catch (e) {
       error = '$e';
     }
     if (!mounted) return;
     setState(() => _versionBusy.remove(r.fullName));
+    if (error == null) await _loadVersionPr(r);
+    if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         duration: Duration(seconds: error == null ? 8 : 10),
@@ -109,9 +185,6 @@ class _SyncPageState extends State<SyncPage> {
                     'Merge xong thì bấm Tạo PR để 1:1 lên production.'
               : '${r.name}: không đổi được version. $error',
         ),
-        action: url == null
-            ? null
-            : SnackBarAction(label: 'Mở PR', onPressed: () => openUrl(url!)),
       ),
     );
   }
@@ -373,6 +446,7 @@ class _SyncPageState extends State<SyncPage> {
     final field = _versionFields[r.fullName];
     if (field == null) return tile;
     final vBusy = _versionBusy.contains(r.fullName);
+    final vPr = _versionPrs[r.fullName];
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -386,7 +460,8 @@ class _SyncPageState extends State<SyncPage> {
               Expanded(
                 child: TextField(
                   controller: field,
-                  enabled: !vBusy,
+                  // Đã có PR version mới: xoá PR đó rồi mới nhập version khác.
+                  enabled: !vBusy && vPr == null,
                   decoration: const InputDecoration(
                     isDense: true,
                     border: OutlineInputBorder(),
@@ -405,7 +480,8 @@ class _SyncPageState extends State<SyncPage> {
               else
                 FilledButton.tonal(
                   onPressed:
-                      field.text.trim().isEmpty ||
+                      vPr != null ||
+                          field.text.trim().isEmpty ||
                           field.text.trim() == _versions[r.fullName]
                       ? null
                       : () => _saveVersion(r),
@@ -414,6 +490,29 @@ class _SyncPageState extends State<SyncPage> {
             ],
           ),
         ),
+        if (vPr != null)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(72, 0, 16, 8),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Đã mở PR #${vPr.number} cho version ${vPr.version}',
+                    style: t.textTheme.bodySmall?.copyWith(
+                      color: Colors.green.shade700,
+                    ),
+                  ),
+                ),
+                TextButton(
+                  onPressed: vBusy ? null : () => _dropVersion(r),
+                  style: TextButton.styleFrom(
+                    foregroundColor: t.colorScheme.error,
+                  ),
+                  child: const Text('Xoá'),
+                ),
+              ],
+            ),
+          ),
       ],
     );
   }
