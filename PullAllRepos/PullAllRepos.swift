@@ -6,6 +6,9 @@ import SwiftUI
 let root = NSHomeDirectory() + "/Desktop/Terralogic"
 // Repo không còn trên GitHub, bỏ khỏi danh sách.
 let excluded: Set<String> = ["blazeup-mobile-expense-lib-old"]
+// Nút 1:1: repo nhóm mobile và các nhánh chính được giữ lại.
+let mobilePrefix = "blazeup-mobile-"
+let mainBranches = ["dev", "dev_new", "production"]
 
 @discardableResult
 func git(_ dir: String, _ args: [String]) -> (Int32, String) {
@@ -27,6 +30,7 @@ func git(_ dir: String, _ args: [String]) -> (Int32, String) {
 
 enum RepoState: Equatable {
     case idle, working, upToDate, behind(Int), pulled(Int), dirty(Int), noUpstream, error(String)
+    case synced(String), warn(String)
 
     var label: String {
         switch self {
@@ -37,23 +41,23 @@ enum RepoState: Equatable {
         case .pulled(let n): return "Đã pull \(n)"
         case .dirty(let n): return "Có thay đổi local (chờ \(n))"
         case .noUpstream: return "Không có upstream"
-        case .error(let m): return m
+        case .error(let m), .synced(let m), .warn(let m): return m
         }
     }
     var icon: String {
         switch self {
-        case .upToDate, .pulled: return "checkmark.circle.fill"
+        case .upToDate, .pulled, .synced: return "checkmark.circle.fill"
         case .behind: return "arrow.down.circle.fill"
-        case .dirty, .noUpstream: return "exclamationmark.triangle.fill"
+        case .dirty, .noUpstream, .warn: return "exclamationmark.triangle.fill"
         case .error: return "xmark.octagon.fill"
         default: return "circle"
         }
     }
     var color: Color {
         switch self {
-        case .upToDate, .pulled: return .green
+        case .upToDate, .pulled, .synced: return .green
         case .behind: return .blue
-        case .dirty, .noUpstream: return .orange
+        case .dirty, .noUpstream, .warn: return .orange
         case .error: return .red
         default: return .secondary
         }
@@ -78,7 +82,10 @@ final class Model: ObservableObject {
         let fm = FileManager.default
         let dirs = (try? fm.contentsOfDirectory(atPath: root)) ?? []
         repos = dirs.sorted().filter { !excluded.contains($0) }.map { root + "/" + $0 }
-            .filter { fm.fileExists(atPath: $0 + "/.git") }
+            .filter { // .git là file = worktree phụ của repo khác, không tính là repo
+                var isDir: ObjCBool = false
+                return fm.fileExists(atPath: $0 + "/.git", isDirectory: &isDir) && isDir.boolValue
+            }
             .map { Repo(id: $0, branch: git($0, ["branch", "--show-current"]).1) }
     }
 
@@ -86,10 +93,11 @@ final class Model: ObservableObject {
         repos.reduce(0) { if case .behind(let n) = $1.state { return $0 + n }; return $0 }
     }
 
-    private func run(_ work: @escaping @Sendable (String) -> RepoState) {
+    private func run(only: (Repo) -> Bool = { _ in true },
+                     _ work: @escaping @Sendable (String) -> RepoState) {
         busy = true
-        for i in repos.indices { repos[i].state = .working }
-        let paths = repos.map(\.id)
+        for i in repos.indices where only(repos[i]) { repos[i].state = .working }
+        let paths = repos.filter(only).map(\.id)
         Task {
             await withTaskGroup(of: (String, RepoState).self) { group in
                 for path in paths {
@@ -136,10 +144,75 @@ final class Model: ObservableObject {
             return .pulled(n)
         }
     }
+
+    // Nhánh b đã merge vào nhánh chính m: merge thêm không đổi gì (merge thường, squash),
+    // hoặc mọi commit đã có trong m theo patch (rebase, cherry-pick).
+    nonisolated static func merged(_ d: String, _ b: String, into m: String) -> Bool {
+        let (rc, tree) = git(d, ["merge-tree", "--write-tree", m, b])
+        if rc == 0, tree == git(d, ["rev-parse", m + "^{tree}"]).1 { return true }
+        let (rc2, cherry) = git(d, ["cherry", m, b])
+        return rc2 == 0 && !cherry.split(separator: "\n").contains { $0.hasPrefix("+") }
+    }
+
+    // 1:1 cho repo mobile: pull dev/dev_new/production, chuyển về production,
+    // xoá worktree phụ và nhánh local khác (chỉ local; nhánh chưa merge và chưa push thì giữ).
+    func syncMobile() {
+        run(only: { $0.name.hasPrefix(mobilePrefix) }) { d in
+            let (rc, out) = git(d, ["fetch", "--all", "--prune", "-q"])
+            if rc != 0 {
+                return .error(out.contains("not found") ? "Repo không tồn tại" : "Fetch lỗi")
+            }
+            if !git(d, ["status", "--porcelain", "--untracked-files=no"]).1.isEmpty {
+                return .warn("Có thay đổi local, bỏ qua")
+            }
+            let hasLocal = { (b: String) in git(d, ["rev-parse", "-q", "--verify", "refs/heads/" + b]).0 == 0 }
+            let mains = mainBranches.filter {
+                git(d, ["rev-parse", "-q", "--verify", "refs/remotes/origin/" + $0]).0 == 0
+            }
+            guard mains.contains("production") else { return .error("Không có origin/production") }
+            let sw = hasLocal("production") ? ["switch", "-q", "production"]
+                : ["switch", "-q", "-c", "production", "--track", "origin/production"]
+            if git(d, sw).0 != 0 { return .error("Không chuyển được production") }
+
+            var notes: [String] = []
+            // Worktree phụ: không force, worktree còn thay đổi thì giữ.
+            let wts = git(d, ["worktree", "list", "--porcelain"]).1
+                .split(separator: "\n").filter { $0.hasPrefix("worktree ") }.map { String($0.dropFirst(9)) }
+            var wtRemoved = 0
+            for wt in wts.dropFirst() {
+                if git(d, ["worktree", "remove", wt]).0 == 0 { wtRemoved += 1 }
+                else { notes.append("giữ worktree \((wt as NSString).lastPathComponent)") }
+            }
+            git(d, ["worktree", "prune"])
+
+            // Pull nhánh chính, chỉ fast-forward.
+            for b in mains {
+                let ok = b == "production"
+                    ? git(d, ["merge", "--ff-only", "-q", "origin/production"]).0 == 0
+                    : git(d, ["fetch", "-q", "origin", "\(b):\(b)"]).0 == 0
+                if ok { git(d, ["branch", "-q", "-u", "origin/" + b, b]) }
+                else { notes.append("\(b) lệch, pull tay") }
+            }
+
+            // Nhánh local khác: xoá nếu đã merge vào nhánh chính hoặc mọi commit đã có trên remote.
+            var deleted = 0
+            for b in git(d, ["for-each-ref", "--format=%(refname:short)", "refs/heads"]).1.split(separator: "\n").map(String.init)
+            where !mainBranches.contains(b) {
+                let pushed = git(d, ["rev-list", "--count", b, "--not", "--remotes"]).1 == "0"
+                if !pushed && !mains.contains(where: { Model.merged(d, b, into: "origin/" + $0) }) {
+                    notes.append("giữ \(b) (chưa merge)")
+                } else if git(d, ["branch", "-q", "-D", b]).0 == 0 { deleted += 1 }
+                else { notes.append("không xoá được \(b)") }
+            }
+            let summary = "1:1 xong, xoá \(deleted) nhánh, \(wtRemoved) worktree"
+            return notes.isEmpty ? .synced(summary) : .warn(summary + " · " + notes.joined(separator: ", "))
+        }
+    }
 }
 
 struct ContentView: View {
     @StateObject var m = Model()
+    @State var confirm11 = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -153,6 +226,13 @@ struct ContentView: View {
                 if m.busy { ProgressView().controlSize(.small) }
                 Button("Fetch") { m.fetch() }.disabled(m.busy)
                 Button("Pull") { m.pull() }.disabled(m.busy).buttonStyle(.borderedProminent)
+                Button("1:1") { confirm11 = true }.disabled(m.busy)
+                    .help("Repo mobile: pull dev/dev_new/production, về production, xoá worktree và nhánh phụ local")
+                    .confirmationDialog("1:1 cho các repo mobile?", isPresented: $confirm11) {
+                        Button("Chạy 1:1", role: .destructive) { m.syncMobile() }
+                    } message: {
+                        Text("Pull dev, dev_new, production; chuyển về production; xoá worktree phụ và nhánh phụ ở local. Nhánh có commit chưa push và worktree còn thay đổi sẽ được giữ.")
+                    }
             }
             .padding()
             Divider()
