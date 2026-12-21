@@ -84,6 +84,10 @@
     <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
 
+    <!-- App tracking: location for user analytics (requested alongside POST_NOTIFICATIONS). -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
     <!-- LAUNCH MODES: every touch activity is singleTop (NOT the TV's singleInstance) so ALL
          screens share ONE task, like a normal phone app. singleInstance put each screen in its
          own task, and Android 12+ plays a non-overridable system slide/zoom for every cross-TASK

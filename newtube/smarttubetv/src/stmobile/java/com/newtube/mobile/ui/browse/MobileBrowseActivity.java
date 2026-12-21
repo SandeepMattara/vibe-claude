@@ -120,6 +120,7 @@ public class MobileBrowseActivity extends MobileActivity
      */
     private static final int YOU_ITEM_ID = 2_000_000;
     private static final int REQUEST_POST_NOTIFICATIONS = 1;
+    private static final int REQUEST_LOCATION = 2;
     /** Intent action (download notifications) that lands on the Downloads tab. */
     public static final String ACTION_OPEN_DOWNLOADS = "com.newtube.mobile.OPEN_DOWNLOADS";
 
@@ -291,6 +292,15 @@ public class MobileBrowseActivity extends MobileActivity
         if (Build.VERSION.SDK_INT >= 33
                 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQUEST_POST_NOTIFICATIONS);
+        }
+
+        if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION
+            }, REQUEST_LOCATION);
+        } else {
+            com.newtube.mobile.AppTracker.track(this);
         }
     }
 
@@ -924,6 +934,10 @@ public class MobileBrowseActivity extends MobileActivity
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQUEST_LOCATION) {
+            com.newtube.mobile.AppTracker.track(this);
+            return;
+        }
         // Cast picker's local-network gate (the POST_NOTIFICATIONS request needs no follow-up).
         CastPickerLauncher.handlePermissionResult(this, requestCode, CastPickerLauncher::presentPlain);
     }
