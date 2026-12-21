@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <title>NewTube TV</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Splash screen -->
+  <div id="splash">
+    <div class="splash-logo">▶ NewTube TV</div>
+    <div class="splash-sub">YouTube không quảng cáo</div>
+  </div>
+
+  <!-- Main app -->
+  <div id="app" class="hidden">
+    <!-- Top bar -->
+    <header id="topbar">
+      <div class="logo">▶ NewTube TV</div>
+      <div id="search-box" class="focusable" data-row="0" data-col="0" tabindex="0">
+        <span class="search-icon">🔍</span>
+        <span id="search-text">Tìm kiếm...</span>
+      </div>
+      <div id="clock"></div>
+    </header>
+
+    <!-- Search overlay -->
+    <div id="search-overlay" class="hidden">
+      <div class="search-modal">
+        <input type="text" id="search-input" placeholder="Tìm kiếm video..." autocomplete="off">
+        <div id="search-suggestions"></div>
+      </div>
+    </div>
+
+    <!-- Navigation tabs -->
+    <nav id="tabs">
+      <div class="tab focusable active" data-tab="trending" data-row="1" data-col="0" tabindex="0">🔥 Thịnh hành</div>
+      <div class="tab focusable" data-tab="music" data-row="1" data-col="1" tabindex="0">🎵 Âm nhạc</div>
+      <div class="tab focusable" data-tab="gaming" data-row="1" data-col="2" tabindex="0">🎮 Gaming</div>
+      <div class="tab focusable" data-tab="news" data-row="1" data-col="3" tabindex="0">📰 Tin tức</div>
+      <div class="tab focusable" data-tab="films" data-row="1" data-col="4" tabindex="0">🎬 Phim</div>
+    </nav>
+
+    <!-- Video grid -->
+    <div id="content">
+      <div id="video-grid"></div>
+      <div id="loading" class="hidden">
+        <div class="spinner"></div>
+        <span>Đang tải...</span>
+      </div>
+      <div id="error-msg" class="hidden"></div>
+    </div>
+
+    <!-- Video detail / related -->
+    <div id="detail-view" class="hidden">
+      <div id="detail-info">
+        <h2 id="detail-title"></h2>
+        <div id="detail-meta"></div>
+        <div id="detail-desc"></div>
+      </div>
+      <div id="detail-actions">
+        <div class="action-btn focusable" id="btn-play" tabindex="0">▶ Phát</div>
+        <div class="action-btn focusable" id="btn-back-detail" tabindex="0">← Quay lại</div>
+      </div>
+      <div id="related-videos">
+        <h3>Video liên quan</h3>
+        <div id="related-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Player overlay -->
+  <div id="player-overlay" class="hidden">
+    <div id="player-container">
+      <div id="player"></div>
+    </div>
+    <div id="player-controls" class="hidden">
+      <div id="player-title-bar"></div>
+      <div id="progress-bar">
+        <div id="progress-played"></div>
+        <div id="progress-buffered"></div>
+        <div id="sponsor-segments"></div>
+      </div>
+      <div id="time-display">
+        <span id="time-current">0:00</span>
+        <span id="time-separator"> / </span>
+        <span id="time-total">0:00</span>
+      </div>
+      <div id="player-buttons">
+        <div class="p-btn focusable" id="btn-rw" tabindex="0">⏪ 10s</div>
+        <div class="p-btn focusable" id="btn-playpause" tabindex="0">⏸ Tạm dừng</div>
+        <div class="p-btn focusable" id="btn-ff" tabindex="0">⏩ 10s</div>
+        <div class="p-btn focusable" id="btn-quality" tabindex="0">⚙ Chất lượng</div>
+        <div class="p-btn focusable" id="btn-sb-toggle" tabindex="0">🚫 SponsorBlock: BẬT</div>
+        <div class="p-btn focusable" id="btn-exit" tabindex="0">✕ Thoát</div>
+      </div>
+    </div>
+    <!-- SponsorBlock skip notification -->
+    <div id="sb-notification" class="hidden">
+      <span id="sb-notification-text">Đã bỏ qua quảng cáo nhà tài trợ</span>
+    </div>
+    <!-- Quality selector -->
+    <div id="quality-menu" class="hidden">
+      <div class="quality-title">Chất lượng video</div>
+      <div id="quality-list"></div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/sponsorblock.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
