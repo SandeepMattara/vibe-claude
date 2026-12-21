@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Screen mirroring -->
+    <string name="screen_mirror_title">Chiếu lên TV</string>
+    <string name="screen_mirror_button">Chiếu lên TV</string>
+    <string name="screen_mirror_manual_instructions">Vuốt xuống Trung tâm điều khiển, bấm Trình chiếu màn hình, rồi chọn TV.</string>
+    <string name="screen_mirror_bt_denied">Cần quyền Bluetooth để tìm TV gần đây.</string>
+
+    <!-- Photo slideshow -->
+    <string name="slideshow_view_photos">Xem ảnh</string>
+    <string name="slideshow_stop">Dừng trình chiếu</string>
+    <string name="slideshow_pick_title">Chọn ảnh</string>
+    <string name="slideshow_by_month">Theo tháng</string>
+    <string name="slideshow_individual">Chọn từng ảnh</string>
+    <string name="slideshow_interval_label">Thời gian đổi ảnh</string>
+    <string name="slideshow_interval_3s">3 giây</string>
+    <string name="slideshow_interval_5s">5 giây</string>
+    <string name="slideshow_interval_10s">10 giây</string>
+    <string name="slideshow_crossfade">Hiệu ứng mờ dần</string>
+    <string name="slideshow_no_photos">Không tìm thấy ảnh trong khoảng đã chọn.</string>
+    <string name="slideshow_partial_access">Chỉ truy cập được một số ảnh. Vào Cài đặt để cấp quyền toàn bộ.</string>
+    <string name="slideshow_permission_needed">Cần quyền truy cập ảnh cho trình chiếu.</string>
+    <string name="slideshow_saved_set">Bộ ảnh đã lưu</string>
+    <string name="slideshow_use_saved">Dùng bộ ảnh đã lưu (%d ảnh)</string>
+    <string name="slideshow_save_selection">Lưu bộ ảnh này</string>
+
+    <!-- Battery optimization -->
+    <string name="battery_optimization_title">Phát nền</string>
+    <string name="battery_optimization_message">Thiết bị có thể tắt âm thanh nền để tiết kiệm pin. Bấm bên dưới để tắt tối ưu pin cho NewTube.</string>
+    <string name="battery_optimization_button">Mở cài đặt pin</string>
+    <string name="battery_optimization_done">Đã tắt tối ưu pin cho NewTube.</string>
+</resources>
