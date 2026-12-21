@@ -26,7 +26,7 @@
 
     <!-- Battery optimization -->
     <string name="battery_optimization_title">Phát nền</string>
-    <string name="battery_optimization_message">Thiết bị có thể tắt âm thanh nền để tiết kiệm pin. Bấm bên dưới để tắt tối ưu pin cho NewTube.</string>
+    <string name="battery_optimization_message">Thiết bị có thể tắt âm thanh nền để tiết kiệm pin. Bấm bên dưới để tắt tối ưu pin cho hungdaicaTube.</string>
     <string name="battery_optimization_button">Mở cài đặt pin</string>
-    <string name="battery_optimization_done">Đã tắt tối ưu pin cho NewTube.</string>
+    <string name="battery_optimization_done">Đã tắt tối ưu pin cho hungdaicaTube.</string>
 </resources>
