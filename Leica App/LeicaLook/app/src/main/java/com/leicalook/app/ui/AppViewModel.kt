@@ -23,6 +23,7 @@ import com.leicalook.app.codec.AnyCodec
 import com.leicalook.app.codec.ShareCodec
 import com.leicalook.app.data.FilterStore
 import com.leicalook.app.data.Prefs
+import com.leicalook.app.engine.Deblur
 import com.leicalook.app.engine.FilterEngine
 import com.leicalook.app.engine.ImageIO
 import com.leicalook.app.model.FilterItem
@@ -69,7 +70,13 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
     var original by mutableStateOf<ImageBitmap?>(null); private set
     var loading by mutableStateOf(false); private set
     private var previewPx: IntArray? = null
+    private var previewPxRaw: IntArray? = null          // bản gốc chưa deblur
     private var pw = 0; private var ph = 0
+
+    // ---- làm nét (deblur)
+    var deblurOn by mutableStateOf(false); private set
+    var deblurStrength by mutableStateOf(50); private set
+    var deblurring by mutableStateOf(false); private set
 
     // ---- lựa chọn filter
     var selectedId by mutableStateOf<String?>(null); private set
@@ -145,7 +152,8 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
             if (ok == null) { message = "Không đọc được ảnh này"; return@launch }
             val (bmp, px, name) = ok
             photoUri = uri; photoName = name
-            previewPx = px; basePx = px; pw = bmp.width; ph = bmp.height
+            previewPx = px; previewPxRaw = px.copyOf(); basePx = px; pw = bmp.width; ph = bmp.height
+            deblurOn = false; deblurStrength = 50; deblurring = false
             objEdits.clear(); objCtl.photoChanged()
             original = bmp.asImageBitmap(); preview = original
             val s = 200f / max(pw, ph)
@@ -227,6 +235,37 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         group = item.group
         message = "Đã lưu filter “${item.name}”"
         requestRender()
+    }
+
+    // ------------------------------------------------------------ làm nét (deblur)
+
+    fun toggleDeblur() {
+        deblurOn = !deblurOn
+        if (deblurOn) applyDeblur() else {
+            val raw = previewPxRaw ?: return
+            previewPx = raw.copyOf()
+            requestRender()
+        }
+    }
+
+    fun updateDeblurStrength(s: Int) {
+        deblurStrength = s.coerceIn(0, 100)
+        if (deblurOn) applyDeblur()
+    }
+
+    private fun applyDeblur() {
+        val raw = previewPxRaw ?: return
+        val w = pw; val h = ph; val str = deblurStrength
+        deblurring = true
+        viewModelScope.launch(Dispatchers.Default) {
+            val out = raw.copyOf()
+            Deblur.apply(out, w, h, str)
+            withContext(Dispatchers.Main) {
+                previewPx = out
+                deblurring = false
+                requestRender()
+            }
+        }
     }
 
     // ------------------------------------------------------------ công cụ đối tượng
@@ -459,9 +498,10 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
                 val orig = withContext(Dispatchers.Default) { ImageIO.decodeSmall(ctx, uri, 4096) }
                 if (orig == null) { message = "Không đọc được ảnh"; viewerBusy = false; return@launch }
                 viewerOriginal = orig.asImageBitmap()
-                if (params == null && objEdits.isEmpty) { viewerBusy = false; return@launch }
+                if (params == null && objEdits.isEmpty && !deblurOn) { viewerBusy = false; return@launch }
                 val res = withContext(Dispatchers.Default) {
                     val b = orig.copy(Bitmap.Config.ARGB_8888, true)
+                    if (deblurOn) Deblur.applyBitmap(b, deblurStrength)
                     objEdits.applyTo(b)
                     if (params != null) FilterEngine(params).applyInPlace(b, k) { viewerProgress = it }
                     b
@@ -488,15 +528,17 @@ class AppViewModel(app: Application) : AndroidViewModel(app) {
         if (saveProgress != null) return            // đang lưu: bỏ qua bấm trùng
         val uri = photoUri ?: return
         val params = effectiveParams
-        if (params == null && objEdits.isEmpty) { message = "Hãy chọn một filter hoặc chỉnh một đối tượng trước"; return }
+        if (params == null && objEdits.isEmpty && !deblurOn) { message = "Hãy chọn một filter hoặc chỉnh một đối tượng trước"; return }
         val label = selected?.name ?: "Edit"
         val k = intensity
+        val doDeblur = deblurOn; val dStr = deblurStrength
         saveProgress = 0f                           // đặt NGAY (đồng bộ) để chặn bấm lần 2
         viewModelScope.launch {
             try {
                 val saved = withContext(Dispatchers.Default) {
                     val bmp = ImageIO.decodeFull(ctx, uri)
                     try {
+                        if (doDeblur) Deblur.applyBitmap(bmp, dStr)
                         objEdits.applyTo(bmp)
                         if (params != null) FilterEngine(params).applyInPlace(bmp, k) { saveProgress = it * 0.9f }
                         saveProgress = 0.92f

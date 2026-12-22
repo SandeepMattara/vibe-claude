@@ -126,6 +126,21 @@ fun StudioScreen(vm: AppViewModel, pickPhoto: () -> Unit, pickFile: () -> Unit, 
                     TunePanel(vm, params, onDone = { tuning = false }, onSaveNew = { saveDialog = true })
                 } else {
                     Column(Modifier.background(MaterialTheme.colorScheme.surface).padding(top = 6.dp, bottom = 4.dp)) {
+                        // làm nét (deblur)
+                        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            OutlinedButton(
+                                onClick = vm::toggleDeblur,
+                                colors = if (vm.deblurOn) ButtonDefaults.outlinedButtonColors(containerColor = LeicaRed.copy(alpha = 0.15f)) else ButtonDefaults.outlinedButtonColors(),
+                            ) { Text(if (vm.deblurring) "Đang xử lý…" else if (vm.deblurOn) "Làm nét ✓" else "Làm nét", maxLines = 1, softWrap = false) }
+                            if (vm.deblurOn) {
+                                Slider(
+                                    value = vm.deblurStrength.toFloat(), onValueChange = { vm.updateDeblurStrength(it.roundToInt()) },
+                                    valueRange = 0f..100f, modifier = Modifier.weight(1f),
+                                    colors = SliderDefaults.colors(thumbColor = LeicaRed, activeTrackColor = LeicaRed),
+                                )
+                                Text("${vm.deblurStrength}", style = MaterialTheme.typography.bodySmall, modifier = Modifier.width(30.dp))
+                            }
+                        }
                         // cường độ
                         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text("Cường độ", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -146,7 +161,7 @@ fun StudioScreen(vm: AppViewModel, pickPhoto: () -> Unit, pickFile: () -> Unit, 
                             OutlinedButton(onClick = { vm.selectedId?.let(vm::toggleFav) }, enabled = vm.selectedId != null) {
                                 Icon(Icons.Filled.Star, null, tint = if (fav) Gold else MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(18.dp))
                             }
-                            Button(onClick = vm::saveCurrent, enabled = (params != null || !vm.objEdits.isEmpty) && vm.saveProgress == null, modifier = Modifier.weight(1.2f), contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)) { Text("Lưu ảnh", maxLines = 1, softWrap = false) }
+                            Button(onClick = vm::saveCurrent, enabled = (params != null || !vm.objEdits.isEmpty || vm.deblurOn) && vm.saveProgress == null, modifier = Modifier.weight(1.2f), contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp)) { Text("Lưu ảnh", maxLines = 1, softWrap = false) }
                         }
                         // nhóm
                         val groups = vm.store.groupsWithItems().let { listOf(it.first(), Groups.SUGGEST) + it.drop(1) }

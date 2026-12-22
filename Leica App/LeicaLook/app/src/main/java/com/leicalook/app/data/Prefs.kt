@@ -9,7 +9,7 @@ class Prefs(ctx: Context) {
     private val sp = ctx.getSharedPreferences("settings", Context.MODE_PRIVATE)
 
     var format: OutFormat
-        get() = runCatching { OutFormat.valueOf(sp.getString("format", null) ?: "") }.getOrDefault(OutFormat.JPEG98)
+        get() = runCatching { OutFormat.valueOf(sp.getString("format", null) ?: "") }.getOrDefault(OutFormat.JPEG100)
         set(v) { sp.edit().putString("format", v.name).apply() }
 
     var exif: ExifMode
