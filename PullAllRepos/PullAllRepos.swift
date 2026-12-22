@@ -4,8 +4,7 @@ import SwiftUI
 // Pull chỉ fast-forward; repo có thay đổi chưa commit thì bỏ qua.
 
 let root = NSHomeDirectory() + "/Desktop/Terralogic"
-// Repo không còn trên GitHub, bỏ khỏi danh sách.
-let excluded: Set<String> = ["blazeup-mobile-expense-lib-old"]
+let excluded: Set<String> = []
 // Nút 1:1: repo nhóm mobile và các nhánh chính được giữ lại.
 let mobilePrefix = "blazeup-mobile-"
 let mainBranches = ["dev", "dev_new", "production"]
@@ -79,14 +78,78 @@ final class Model: ObservableObject {
     init() { scan() }
 
     func scan() {
-        let fm = FileManager.default
-        let dirs = (try? fm.contentsOfDirectory(atPath: root)) ?? []
-        repos = dirs.sorted().filter { !excluded.contains($0) }.map { root + "/" + $0 }
-            .filter { // .git là file = worktree phụ của repo khác, không tính là repo
-                var isDir: ObjCBool = false
-                return fm.fileExists(atPath: $0 + "/.git", isDirectory: &isDir) && isDir.boolValue
+        // Dùng find để tìm tất cả .git directory đến depth 3, nhanh hơn FileManager
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: "/usr/bin/find")
+        p.arguments = [root, "-maxdepth", "3", "-name", ".git", "-type", "d"]
+        let pipe = Pipe()
+        p.standardOutput = pipe
+        p.standardError = FileHandle.nullDevice
+        do { try p.run() } catch { repos = []; return }
+        let data = pipe.fileHandleForReading.readDataToEndOfFile()
+        p.waitUntilExit()
+        let lines = String(decoding: data, as: UTF8.self)
+            .split(separator: "\n").map { String($0.dropLast(5)) } // bỏ "/.git"
+            .filter { $0 != root } // bỏ root repo
+            .sorted()
+
+        var seenRemotes: Set<String> = []
+        repos = lines.filter { path in
+            let name = (path as NSString).lastPathComponent
+            if excluded.contains(name) { return false }
+            let remote = git(path, ["remote", "get-url", "origin"]).1
+                .replacingOccurrences(of: ".git", with: "")
+            if remote.isEmpty { return true }
+            return seenRemotes.insert(remote).inserted
+        }
+        .map { Repo(id: $0, branch: git($0, ["branch", "--show-current"]).1) }
+        .sorted { Model.sortKey($0.id) < Model.sortKey($1.id) }
+    }
+
+    // Đơn lẻ (0) → cặp BE/FE (1) → mobile (2), trong mỗi nhóm sort theo cặp liên quan
+    nonisolated static func sortKey(_ path: String) -> String {
+        let name = (path as NSString).lastPathComponent
+        let rel = String(path.dropFirst(root.count + 1))
+
+        // Mobile repos → nhóm 2, sort theo cặp liên quan
+        if name.hasPrefix("blazeup-mobile-") {
+            let base = name.replacingOccurrences(of: "blazeup-mobile-", with: "")
+            // app luôn đầu tiên
+            if base == "app" { return "2-00-app" }
+            if base == "blazey-lib" { return "2-01-blazey-lib" }
+            if base == "common-widgets" { return "2-02-common-widgets" }
+            // Các cặp module-lib: expense, messaging, support, clockin, vms
+            let pairs: [(String, String)] = [
+                ("expense", "2-03"), ("messaging", "2-04"), ("support", "2-05"),
+                ("clockin-clockout-lib", "2-06"), ("vms-attendance-lib", "2-07")
+            ]
+            for (key, order) in pairs {
+                if base.hasPrefix(key) {
+                    let suffix = base.hasSuffix("-lib") ? "b" : "a"
+                    return "\(order)\(suffix)-\(base)"
+                }
             }
-            .map { Repo(id: $0, branch: git($0, ["branch", "--show-current"]).1) }
+            return "2-99-\(base)"
+        }
+
+        // Cặp BE/FE → nhóm 1
+        let beFePrefixes = ["BE_", "FE_", "TICKET_MODULE", "HOME_MODULE", "[Expense]"]
+        let isBeFe = beFePrefixes.contains { rel.hasPrefix($0) }
+            || name.contains("microservice-expense") || name.contains("subapp-expense")
+            || name.contains("microservice-pulse") || name.contains("subapp-ticket")
+            || name.contains("microservice-ticket") || name.contains("subapp-time")
+            || name.contains("microservice-time")
+        if isBeFe {
+            // Group by module: time, home, ticket, expense
+            if rel.contains("TIME") || name.contains("-time") { return "1-00-time-\(name)" }
+            if rel.contains("HOME") || name.contains("-pulse") { return "1-01-home-\(name)" }
+            if rel.contains("TICKET") || name.contains("-ticket") { return "1-02-ticket-\(name)" }
+            if rel.contains("Expense") || name.contains("expense") { return "1-03-expense-\(name)" }
+            return "1-99-\(name)"
+        }
+
+        // Đơn lẻ → nhóm 0
+        return "0-\(name)"
     }
 
     var behindTotal: Int {
