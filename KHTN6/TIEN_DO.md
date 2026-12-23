@@ -1,6 +1,6 @@
 # KHTN 6 — Tiến độ và hướng dẫn làm tiếp
 
-Cập nhật: 2026-12-23 · Phiên bản app: **2026.12.23.5**
+Cập nhật: 2026-12-23 · Phiên bản app: **2026.12.23.6**
 
 File này để mở phiên làm việc mới (với Claude hoặc người khác) mà không phải giải thích lại. Đọc hết rồi làm tiếp từ mục **"Chưa làm"**.
 
@@ -25,6 +25,7 @@ Web app dạy **Khoa học tự nhiên lớp 6** (sách Kết nối tri thức).
 - Chấm: đưa về chữ thường rồi so khớp. Trắc nghiệm + điền chỗ trống chấm tự động; tự luận giáo viên chấm tay.
 - In ấn = xuất PDF qua hộp thoại in của trình duyệt.
 - Giao diện: dark theme, chữ to, phủ đầy màn hình; slide sơ đồ **tách riêng** slide chữ.
+- Điện thoại: dùng **cùng 1 bản web**, CSS tự thu nhỏ chữ/khoảng đệm khi màn hình ≤ 600px (không làm bản mobile riêng).
 - Mỗi lần push phải **tăng nhãn phiên bản** ở trang đăng nhập (`index.html`, `<div class="app-version">`), dạng `YYYY.MM.DD.N` (N = số build trong ngày, bắt đầu từ 1).
 
 ### Tài khoản demo
@@ -131,6 +132,12 @@ API (đều là POST JSON, `Content-Type: text/plain`): `publish`*, `listActive`
 - Ôn tập 10 câu: bấm là hiện đúng (xanh) / sai (đỏ) + giải thích, nút Làm lại.
 - Kiểm tra thử theo từng bài (10 câu random từ bank, 15 phút, chống gian lận, chấm ngay, có nút "Reset bài làm (demo)").
 
+### Responsive điện thoại (xong, 2026.12.23.6)
+- Khối `@media screen and (max-width: 600px)` ở **cuối `style.css`**: thu nhỏ chữ, khoảng đệm, nút cho mọi màn hình (đăng nhập, chọn môn, slide, mọi kiểu sơ đồ, tóm tắt, ôn tập, kiểm tra, tạo đề, chấm bài). Desktop và bản in PDF không đổi.
+- Trên điện thoại ẩn dãy chấm slide (`.slide-dots`), chỉ còn số trang ở góc trên; bảng rộng (`.dg-table`, `.gr-table`) cuộn ngang.
+- Lưu ý: `rem` tính theo thẻ `html` (16px), **không** theo `body` (18px) → muốn đổi cỡ chữ trên mobile phải ghi đè từng selector trong khối này. `.slide ul li` mạnh hơn `.dg-branch li` nên đã ghi đè bằng `.slide .dg-branch li`.
+- Đã kiểm tra bằng ảnh chụp khổ 390px (cỡ iPhone 12–15) và trên điện thoại thật. Thêm màn hình/thành phần mới thì nhớ bổ sung cỡ chữ mobile vào khối này.
+
 ### Giai đoạn 2 — Tạo đề (xong)
 - Màn hình chọn môn (giáo viên): 2 nút **📝 Tạo đề** | **📚 Đề đã tạo**, và **✅ Chấm bài**.
 - Form tạo đề chia nhóm thu gọn/mở rộng, mỗi mục 1 hàng: môn, lớp, thời gian, từ bài–đến bài (theo môn), số câu từng loại, **số lựa chọn riêng cho trắc nghiệm 1 đáp án và nhiều đáp án** (4/3/2, mặc định 4), số câu khó tối thiểu, số đề (≤20).
@@ -179,6 +186,9 @@ API (đều là POST JSON, `Content-Type: text/plain`): `publish`*, `listActive`
 ## 6. Cách làm việc / test
 
 - Sửa xong mở `KHTN6/index.html` để xem; push lên `main` để deploy; **nhớ tăng nhãn phiên bản**.
+- Xem giao diện điện thoại trên máy tính: DevTools → bật chế độ thiết bị (Ctrl+Shift+M) → chọn iPhone. Chrome headless không cho cửa sổ hẹp hơn 512px, muốn chụp khổ 390px phải nhúng app vào `<iframe style="width:390px">`.
+- Repo đã đổi tên tài khoản từ `SandeepMattara` thành `hungdaica02`; remote ở máy là `git@github-sandeep:hungdaica02/vibe-claude.git`.
+- Nếu deploy GitHub Pages báo lỗi `No artifacts named "github-pages"` là lỗi tạm thời của GitHub → chạy lại workflow hoặc push commit kế tiếp.
 - Test trình duyệt tự động đã dùng `puppeteer-core` với Chrome cài sẵn (`/Applications/Google Chrome.app`), gọi thẳng các hàm global (`quickLoginTeacher()`, `goTo(...)`, `buildExams()`, `publishSet()`, `confirmSubmitExam()`, `saveOneGrading()`…). Script test nằm ngoài repo, viết lại khi cần.
 - Xoá dữ liệu demo: DevTools → Application → Local Storage → xoá các khoá `mock_drive`, `fullset_*`, `key_*`, `exam_done_*`, `pending_submission`.
 - Người dùng giao tiếp bằng tiếng Việt, muốn trả lời ngắn gọn, giao diện chữ to rõ, hay gửi ảnh chụp màn hình để báo lỗi layout.
