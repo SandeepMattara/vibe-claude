@@ -118,7 +118,7 @@ Repo không thuộc org `blazeupai`.
 
 | # | Thư mục | Remote |
 |---|---|---|
-| 1 | vibe-claude | git@github-sandeep:SandeepMattara/vibe-claude (GitHub báo đã chuyển sang `git@github.com:hungdaica02/vibe-claude.git`) |
+| 1 | vibe-claude | git@github-sandeep:hungdaica02/vibe-claude |
 
 - `vibe-claude` nằm ở `~/Desktop/vibe-claude`, **ngoài** `Terralogic`. Windows thấy repo này nhờ bookmark SourceTree, macOS thấy nhờ `extraRepos`. Nếu máy khác để repo này ở chỗ khác thì tổng sẽ là 49; muốn có thì thêm bookmark (Windows) hoặc sửa `extraRepos` (macOS).
 
