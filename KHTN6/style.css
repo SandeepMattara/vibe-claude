@@ -253,6 +253,7 @@ body {
   flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px;
 }
 .review-score { font-size: 1rem; color: var(--green); font-weight: 700; }
+.review-hint { font-size: 0.9rem; color: var(--text2); }
 .exam-progress { font-size: 0.95rem; color: var(--text2); font-weight: 600; }
 .btn-submit { flex-shrink: 0; }
 

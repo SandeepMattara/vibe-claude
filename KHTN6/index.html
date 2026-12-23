@@ -96,10 +96,16 @@
   <header class="topbar">
     <button class="btn-icon" onclick="goTo('screen-home')">←</button>
     <h2>Tóm tắt bài 47</h2>
-    <span></span>
+    <span class="slide-counter" id="sum-counter">1/2</span>
   </header>
 
   <div class="summary-content" id="summary-content"></div>
+
+  <div class="slide-nav">
+    <button class="btn-secondary" id="btn-sum-prev" onclick="prevSummary()">← Trước</button>
+    <span></span>
+    <button class="btn-secondary" id="btn-sum-next" onclick="nextSummary()">Tiếp →</button>
+  </div>
 </div>
 
 <!-- ============ SCREEN: REVIEW ============ -->
@@ -112,7 +118,8 @@
 
   <div class="review-content" id="review-content"></div>
   <div class="review-footer">
-    <button class="btn-primary" id="btn-check-review" onclick="checkReview()">Kiểm tra đáp án</button>
+    <span class="review-hint">Bấm vào đáp án để kiểm tra</span>
+    <button class="btn-secondary" onclick="resetReview()">Làm lại</button>
   </div>
 </div>
 

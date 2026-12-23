@@ -1,5 +1,6 @@
 let currentUser = null;
 let currentSlide = 0;
+let summaryPage = 0;
 let reviewChecked = false;
 
 let examActive = false;
@@ -35,8 +36,8 @@ function goTo(screenId) {
   document.getElementById(screenId).classList.add('active');
 
   if (screenId === 'screen-lesson') renderSlides();
-  if (screenId === 'screen-summary') renderSummary();
-  if (screenId === 'screen-review' && !reviewChecked) renderReview();
+  if (screenId === 'screen-summary') { summaryPage = 0; renderSummary(); }
+  if (screenId === 'screen-review') renderReview();
 }
 
 // ======== LOGIN ========
@@ -126,7 +127,7 @@ function renderSlides() {
   }
 
   container.innerHTML = html;
-  document.getElementById('slide-title').textContent = LESSON.slides[currentSlide].title || 'Bài giảng';
+  document.getElementById('slide-title').textContent = slide.title || 'Bài giảng';
   document.getElementById('slide-counter').textContent = `${currentSlide + 1}/${LESSON.slides.length}`;
   document.getElementById('btn-prev').disabled = currentSlide === 0;
   document.getElementById('btn-next').disabled = currentSlide === LESSON.slides.length - 1;
@@ -141,81 +142,100 @@ function prevSlide() { if (currentSlide > 0) { currentSlide--; renderSlides(); }
 function nextSlide() { if (currentSlide < LESSON.slides.length - 1) { currentSlide++; renderSlides(); } }
 function goToSlide(i) { currentSlide = i; renderSlides(); }
 
-// ======== SUMMARY ========
+// ======== SUMMARY (paginated) ========
 function renderSummary() {
+  const page = LESSON.summary_pages[summaryPage];
   const el = document.getElementById('summary-content');
-  const icons = ['👁️', '7️⃣', '🔗', '🔄', '📌'];
-  let html = LESSON.summary.map((s, i) =>
+
+  let html = `<h3 style="font-size:1.2rem;color:#7dd3fc;margin-bottom:16px">${page.title}</h3>`;
+  html += page.items.map(item =>
     `<div class="summary-item">
-      <div class="summary-num">${icons[i] || (i + 1)}</div>
-      <div class="summary-text">${s}</div>
+      <div class="summary-num">${item.icon}</div>
+      <div class="summary-text">${item.text}</div>
     </div>`
   ).join('');
 
-  html += `<div class="summary-diagram">${DIAGRAMS.summary_mindmap}</div>`;
+  if (page.diagram && DIAGRAMS[page.diagram]) {
+    html += `<div class="summary-diagram">${DIAGRAMS[page.diagram]}</div>`;
+  }
+
   el.innerHTML = html;
+
+  document.getElementById('btn-sum-prev').disabled = summaryPage === 0;
+  document.getElementById('btn-sum-next').disabled = summaryPage === LESSON.summary_pages.length - 1;
+  document.getElementById('sum-counter').textContent = `${summaryPage + 1}/${LESSON.summary_pages.length}`;
 }
 
-// ======== REVIEW ========
+function prevSummary() { if (summaryPage > 0) { summaryPage--; renderSummary(); } }
+function nextSummary() { if (summaryPage < LESSON.summary_pages.length - 1) { summaryPage++; renderSummary(); } }
+
+// ======== REVIEW (instant feedback) ========
+const reviewAnswered = {};
+
 function renderReview() {
   const el = document.getElementById('review-content');
   el.innerHTML = LESSON.review.map((q, qi) => {
     const letters = ['A', 'B', 'C', 'D'];
+    const answered = reviewAnswered[qi] !== undefined;
+    const sel = reviewAnswered[qi];
+
     return `<div class="question-card" id="review-q-${qi}">
       <div class="question-num">Câu ${qi + 1} / ${LESSON.review.length}</div>
       <div class="question-text">${q.text}</div>
       <div class="options">
-        ${q.options.map((opt, oi) =>
-          `<button class="option-btn" onclick="selectReview(${qi},${oi})" data-q="${qi}" data-o="${oi}">
+        ${q.options.map((opt, oi) => {
+          let cls = '';
+          let disabled = '';
+          if (answered) {
+            disabled = 'style="pointer-events:none"';
+            if (oi === q.answer) cls = 'correct';
+            else if (oi === sel) cls = 'wrong';
+          }
+          return `<button class="option-btn ${cls}" onclick="selectReview(${qi},${oi})" data-q="${qi}" data-o="${oi}" ${disabled}>
             <div class="option-letter">${letters[oi]}</div>
             <span>${opt}</span>
-          </button>`
-        ).join('')}
+          </button>`;
+        }).join('')}
       </div>
-      <div class="explain-box" id="review-explain-${qi}">${q.explain}</div>
+      <div class="explain-box ${answered ? 'show' : ''}" id="review-explain-${qi}">${q.explain}</div>
     </div>`;
   }).join('');
-  document.getElementById('review-score').textContent = '';
-  document.getElementById('btn-check-review').textContent = 'Kiểm tra đáp án';
-  reviewChecked = false;
+
+  updateReviewScore();
 }
 
-const reviewSelections = {};
 function selectReview(qi, oi) {
-  if (reviewChecked) return;
-  reviewSelections[qi] = oi;
+  if (reviewAnswered[qi] !== undefined) return;
+  reviewAnswered[qi] = oi;
+
+  const q = LESSON.review[qi];
   document.querySelectorAll(`[data-q="${qi}"]`).forEach(btn => {
-    btn.classList.toggle('selected', parseInt(btn.dataset.o) === oi);
+    const o = parseInt(btn.dataset.o);
+    if (o === q.answer) btn.classList.add('correct');
+    else if (o === oi) btn.classList.add('wrong');
+    btn.style.pointerEvents = 'none';
   });
+  document.getElementById(`review-explain-${qi}`).classList.add('show');
+  updateReviewScore();
 }
 
-function checkReview() {
-  if (reviewChecked) {
-    Object.keys(reviewSelections).forEach(k => delete reviewSelections[k]);
-    renderReview();
-    return;
-  }
-  reviewChecked = true;
+function updateReviewScore() {
+  const total = LESSON.review.length;
+  const answered = Object.keys(reviewAnswered).length;
   let correct = 0;
+  for (const qi in reviewAnswered) {
+    if (reviewAnswered[qi] === LESSON.review[qi].answer) correct++;
+  }
+  if (answered > 0) {
+    document.getElementById('review-score').textContent = `${correct}/${answered}`;
+  } else {
+    document.getElementById('review-score').textContent = '';
+  }
+}
 
-  LESSON.review.forEach((q, qi) => {
-    const sel = reviewSelections[qi];
-    document.querySelectorAll(`[data-q="${qi}"]`).forEach(btn => {
-      const oi = parseInt(btn.dataset.o);
-      btn.classList.remove('selected');
-      if (oi === q.answer) {
-        btn.classList.add('correct');
-      } else if (oi === sel) {
-        btn.classList.add('wrong');
-      }
-      btn.style.pointerEvents = 'none';
-    });
-    if (sel === q.answer) correct++;
-    document.getElementById(`review-explain-${qi}`).classList.add('show');
-  });
-
-  document.getElementById('review-score').textContent = `${correct}/${LESSON.review.length}`;
-  document.getElementById('btn-check-review').textContent = 'Làm lại';
+function resetReview() {
+  Object.keys(reviewAnswered).forEach(k => delete reviewAnswered[k]);
+  renderReview();
 }
 
 // ======== EXAM ========
@@ -559,5 +579,9 @@ document.addEventListener('keydown', e => {
   if (document.querySelector('#screen-lesson.active')) {
     if (e.key === 'ArrowLeft') prevSlide();
     if (e.key === 'ArrowRight') nextSlide();
+  }
+  if (document.querySelector('#screen-summary.active')) {
+    if (e.key === 'ArrowLeft') prevSummary();
+    if (e.key === 'ArrowRight') nextSummary();
   }
 });
