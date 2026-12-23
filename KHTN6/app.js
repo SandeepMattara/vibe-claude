@@ -70,7 +70,7 @@ function loginTeacher(e) {
   e.preventDefault();
   const code = document.getElementById('inp-teacher-code').value.trim();
   if (code !== TEACHER_CODE) {
-    alert('Mã giáo viên không đúng!');
+    showModal('Mã giáo viên không đúng!', null);
     return false;
   }
   currentUser = { role: 'teacher', name: 'Giáo viên' };
@@ -114,13 +114,19 @@ function renderSlides() {
       <p>${slide.subtitle}</p>
     </div>`;
   } else {
+    const diagramHtml = slide.diagram && DIAGRAMS[slide.diagram]
+      ? `<div class="slide-diagram">${DIAGRAMS[slide.diagram]}</div>` : '';
+
     html = `<div class="slide">
       <h3>${slide.title}</h3>
+      ${slide.intro ? `<p style="margin-bottom:16px;color:var(--text2);font-size:1.05rem">${slide.intro}</p>` : ''}
       <ul>${slide.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+      ${diagramHtml}
     </div>`;
   }
 
   container.innerHTML = html;
+  document.getElementById('slide-title').textContent = LESSON.slides[currentSlide].title || 'Bài giảng';
   document.getElementById('slide-counter').textContent = `${currentSlide + 1}/${LESSON.slides.length}`;
   document.getElementById('btn-prev').disabled = currentSlide === 0;
   document.getElementById('btn-next').disabled = currentSlide === LESSON.slides.length - 1;
@@ -138,12 +144,16 @@ function goToSlide(i) { currentSlide = i; renderSlides(); }
 // ======== SUMMARY ========
 function renderSummary() {
   const el = document.getElementById('summary-content');
-  el.innerHTML = LESSON.summary.map((s, i) =>
+  const icons = ['👁️', '7️⃣', '🔗', '🔄', '📌'];
+  let html = LESSON.summary.map((s, i) =>
     `<div class="summary-item">
-      <div class="summary-num">${i + 1}</div>
+      <div class="summary-num">${icons[i] || (i + 1)}</div>
       <div class="summary-text">${s}</div>
     </div>`
   ).join('');
+
+  html += `<div class="summary-diagram">${DIAGRAMS.summary_mindmap}</div>`;
+  el.innerHTML = html;
 }
 
 // ======== REVIEW ========
@@ -152,7 +162,7 @@ function renderReview() {
   el.innerHTML = LESSON.review.map((q, qi) => {
     const letters = ['A', 'B', 'C', 'D'];
     return `<div class="question-card" id="review-q-${qi}">
-      <div class="question-num">Câu ${qi + 1}</div>
+      <div class="question-num">Câu ${qi + 1} / ${LESSON.review.length}</div>
       <div class="question-text">${q.text}</div>
       <div class="options">
         ${q.options.map((opt, oi) =>
@@ -181,6 +191,7 @@ function selectReview(qi, oi) {
 
 function checkReview() {
   if (reviewChecked) {
+    Object.keys(reviewSelections).forEach(k => delete reviewSelections[k]);
     renderReview();
     return;
   }
@@ -192,8 +203,11 @@ function checkReview() {
     document.querySelectorAll(`[data-q="${qi}"]`).forEach(btn => {
       const oi = parseInt(btn.dataset.o);
       btn.classList.remove('selected');
-      if (oi === q.answer) btn.classList.add('correct');
-      else if (oi === sel) btn.classList.add('wrong');
+      if (oi === q.answer) {
+        btn.classList.add('correct');
+      } else if (oi === sel) {
+        btn.classList.add('wrong');
+      }
       btn.style.pointerEvents = 'none';
     });
     if (sel === q.answer) correct++;
@@ -394,7 +408,7 @@ function gradeExam() {
       if (userAns === q.answer) score = q.points;
     } else if (q.type === 'multi') {
       if (Array.isArray(userAns) && Array.isArray(q.answer)) {
-        const correct = q.answer.sort().join(',');
+        const correct = [...q.answer].sort().join(',');
         const user = [...userAns].sort().join(',');
         if (correct === user) score = q.points;
       }
@@ -475,17 +489,17 @@ function renderResult(result, timeout) {
       }).join('');
     } else if (q.type === 'fill') {
       const correct = qScore > 0;
-      ansHtml = `<div style="padding:8px 14px;border-radius:8px;background:${correct ? 'var(--green-bg)' : 'var(--red-bg)'};border:1px solid ${correct ? 'var(--green)' : 'var(--red)'}">
+      ansHtml = `<div style="padding:12px 16px;border-radius:10px;background:${correct ? 'var(--green-bg)' : 'var(--red-bg)'};border:2px solid ${correct ? 'var(--green)' : 'var(--red)'};font-size:1.05rem">
         Đáp án của bạn: <b>${userAns || '(chưa trả lời)'}</b>
         ${!correct ? `<br>Đáp án đúng: <b>${q.answer[0]}</b>` : ''}
       </div>`;
     } else if (q.type === 'essay') {
-      ansHtml = `<div style="padding:8px 14px;border-radius:8px;background:var(--bg);border:1px solid var(--border)">
-        <div style="color:var(--text2);font-size:0.8rem;margin-bottom:4px">Bài làm:</div>
+      ansHtml = `<div style="padding:12px 16px;border-radius:10px;background:var(--bg);border:2px solid var(--border);font-size:1.05rem">
+        <div style="color:var(--text2);font-size:0.9rem;margin-bottom:6px">Bài làm:</div>
         ${userAns || '<i style="color:var(--text2)">(chưa trả lời)</i>'}
       </div>
-      <div style="margin-top:8px;padding:8px 14px;border-radius:8px;background:#0c1a2e;border-left:3px solid var(--primary);font-size:0.85rem">
-        <div style="color:var(--primary);font-weight:600;margin-bottom:4px">Đáp án mẫu:</div>
+      <div style="margin-top:10px;padding:12px 16px;border-radius:10px;background:#0c1a2e;border-left:4px solid var(--primary);font-size:1rem">
+        <div style="color:var(--primary);font-weight:700;margin-bottom:6px">Đáp án mẫu:</div>
         ${q.answer}
       </div>`;
     }
@@ -494,9 +508,9 @@ function renderResult(result, timeout) {
     const scoreText = isEssay ? 'Chấm tay' : `${qScore}/${q.points}`;
 
     detailHtml += `<div class="question-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
         <div class="question-num">Câu ${qi + 1}</div>
-        <span style="color:${scoreColor};font-weight:600;font-size:0.85rem">${scoreText}</span>
+        <span style="color:${scoreColor};font-weight:700;font-size:1rem">${scoreText}</span>
       </div>
       <div class="question-text">${q.text}</div>
       <div class="options" style="pointer-events:none">${ansHtml}</div>
@@ -509,7 +523,7 @@ function renderResult(result, timeout) {
       <div class="result-label">điểm / 10${hasEssay ? ' (chưa tính tự luận)' : ''}</div>
       <div class="result-meta">${metaHtml}</div>
     </div>
-    <div style="margin-top:16px">${detailHtml}</div>
+    <div style="margin-top:20px">${detailHtml}</div>
   `;
 }
 
@@ -542,6 +556,8 @@ function closeModal() {
 
 // ======== INIT ========
 document.addEventListener('keydown', e => {
-  if (e.key === 'ArrowLeft') prevSlide();
-  if (e.key === 'ArrowRight') nextSlide();
+  if (document.querySelector('#screen-lesson.active')) {
+    if (e.key === 'ArrowLeft') prevSlide();
+    if (e.key === 'ArrowRight') nextSlide();
+  }
 });
