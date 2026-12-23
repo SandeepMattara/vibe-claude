@@ -10,16 +10,24 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
 let builtSet = null;
 
 function initBuilder() {
-  const sorted = [...LESSONS].sort((a, b) => a.num - b.num);
-  const opts = sorted.map(l => `<option value="${l.num}">Bài ${l.num} — ${l.title} (${SUBJECT_SHORT[l.subject]})</option>`).join('');
-  const from = document.getElementById('bd-from');
-  const to = document.getElementById('bd-to');
-  if (!from.options.length) {
-    from.innerHTML = opts;
-    to.innerHTML = opts;
-    to.value = sorted[Math.min(4, sorted.length - 1)].num;
-    document.querySelectorAll('.builder-form input, .builder-form select').forEach(el => el.addEventListener('input', updateBuilderTotal));
+  const subj = document.getElementById('bd-subject');
+  if (!subj.options.length) {
+    subj.innerHTML = SUBJECTS.map(s => `<option value="${s.id}">${s.icon} ${s.name}</option>`).join('');
+    subj.addEventListener('change', fillLessonRange);
+    document.querySelectorAll('#screen-builder .builder-form input, #screen-builder .builder-form select').forEach(el => el.addEventListener('input', updateBuilderTotal));
+    fillLessonRange();
   }
+  updateBuilderTotal();
+}
+
+function fillLessonRange() {
+  const subject = document.getElementById('bd-subject').value;
+  const sorted = LESSONS.filter(l => l.subject === subject).sort((a, b) => a.num - b.num);
+  const opts = sorted.map(l => `<option value="${l.num}">Bài ${l.num} — ${l.title}</option>`).join('');
+  document.getElementById('bd-from').innerHTML = opts;
+  document.getElementById('bd-to').innerHTML = opts;
+  document.getElementById('bd-to').value = sorted[Math.min(4, sorted.length - 1)].num;
+  document.getElementById('builder-result').innerHTML = '';
   updateBuilderTotal();
 }
 
@@ -28,12 +36,13 @@ function readBuilderConfig() {
   let a = num('bd-from'), b = num('bd-to');
   if (a > b) [a, b] = [b, a];
   return {
-    cls: document.getElementById('bd-class').value.trim().toLowerCase() || '6a1',
+    subject: document.getElementById('bd-subject').value,
+    cls: document.getElementById('bd-class').value.trim().toLowerCase().replace(/[^a-z0-9]/g, '') || '6a1',
     duration: num('bd-duration') || 45,
     from: a, to: b,
     counts: { single: num('bd-single'), multi: num('bd-multi'), fill: num('bd-fill'), essay: num('bd-essay') },
     hard: num('bd-hard'),
-    nOptions: num('bd-options') || 4,
+    nOptions: { single: num('bd-opt-single') || 4, multi: num('bd-opt-multi') || 4 },
     nExams: Math.min(20, Math.max(1, num('bd-count')))
   };
 }
@@ -41,7 +50,7 @@ function readBuilderConfig() {
 function updateBuilderTotal() {
   const c = readBuilderConfig();
   const total = TYPE_ORDER.reduce((s, t) => s + c.counts[t], 0);
-  const lessons = LESSONS.filter(l => l.num >= c.from && l.num <= c.to).length;
+  const lessons = LESSONS.filter(l => l.subject === c.subject && l.num >= c.from && l.num <= c.to).length;
   document.getElementById('bd-total').textContent = `Tổng: ${total} câu / đề · ${lessons} bài trong khoảng · ${c.nExams} đề`;
 }
 
@@ -72,7 +81,7 @@ function trimOptions(q, n) {
 
 function buildExams() {
   const c = readBuilderConfig();
-  const lessons = LESSONS.filter(l => l.num >= c.from && l.num <= c.to).sort((a, b) => a.num - b.num);
+  const lessons = LESSONS.filter(l => l.subject === c.subject && l.num >= c.from && l.num <= c.to).sort((a, b) => a.num - b.num);
   const total = TYPE_ORDER.reduce((s, t) => s + c.counts[t], 0);
   const errors = [];
   if (!lessons.length) errors.push('Không có bài nào trong khoảng đã chọn.');
@@ -120,7 +129,7 @@ function buildExams() {
       used.add(best.id);
       usage[best.id] = (usage[best.id] || 0) + 1;
       if (best.level === 3) hardLeft--;
-      picked.push(trimOptions(best, c.nOptions));
+      picked.push(trimOptions(best, c.nOptions[best.type]));
     }
     const ordered = TYPE_ORDER.flatMap(t => shuffle(picked.filter(q => q.type === t)));
     exams.push({ examId: 'd' + (e + 1), questions: ordered });
@@ -129,9 +138,12 @@ function buildExams() {
   const pad = n => 'b' + String(n).padStart(2, '0');
   const d = new Date();
   const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+  const subjName = SUBJECTS.find(x => x.id === c.subject).name;
   builtSet = {
-    examSetId: `${c.cls}_khtn_${pad(c.from)}-${pad(c.to)}_${ymd}`,
-    cls: c.cls, from: c.from, to: c.to, durationMin: c.duration, hard: c.hard, exams
+    examSetId: `${c.cls}_${c.subject}_${pad(c.from)}-${pad(c.to)}_${ymd}`,
+    cls: c.cls, subject: c.subject, from: c.from, to: c.to, durationMin: c.duration, hard: c.hard,
+    title: `Kiểm tra ${subjName} — Bài ${c.from} đến Bài ${c.to}`,
+    exams
   };
   renderBuilderResult();
 }
@@ -152,6 +164,7 @@ function renderBuilderResult() {
       <b>Trải đều theo bài:</b> ${Object.keys(perLesson).sort((a, b) => a - b).map(n => `B${n}: ${perLesson[n]}`).join(' · ')}
     </div>
     <div class="builder-actions">
+      <button class="btn-primary" style="background:var(--green)" onclick="publishSet()">📤 Phát đề cho lớp ${s.cls.toUpperCase()}</button>
       <button class="btn-primary" onclick="printExams(false)">🖨️ In đề (PDF)</button>
       <button class="btn-primary" onclick="printExams(true)">🖨️ In đề + đáp án (PDF)</button>
       <button class="btn-secondary" onclick="downloadPackage()">⬇️ Tải gói đề (package.json)</button>
@@ -190,7 +203,7 @@ function printExams(withKey) {
       }).join('');
     }).join('');
     return `<div class="pr-exam">
-      <div class="pr-head"><div>Lớp: ${s.cls.toUpperCase()}<br>Môn: KHTN 6</div><div style="text-align:right">Thời gian: ${s.durationMin} phút<br>Mã đề: ${e.examId.toUpperCase()}</div></div>
+      <div class="pr-head"><div>Lớp: ${s.cls.toUpperCase()}<br>Môn: KHTN 6 — ${SUBJECTS.find(x => x.id === s.subject).name}</div><div style="text-align:right">Thời gian: ${s.durationMin} phút<br>Mã đề: ${e.examId.toUpperCase()}</div></div>
       <div class="pr-title">ĐỀ KIỂM TRA — BÀI ${s.from} ĐẾN BÀI ${s.to}${withKey ? ' (KÈM ĐÁP ÁN)' : ''}</div>
       ${withKey ? '' : '<div class="pr-student">Họ và tên: ........................................................ Lớp: ............ Điểm: ............</div>'}
       ${sections}
@@ -209,11 +222,10 @@ function downloadJSON(obj, name) {
   URL.revokeObjectURL(a.href);
 }
 
-function downloadPackage() {
-  const s = builtSet;
-  downloadJSON({
-    examSetId: s.examSetId,
-    durationMin: s.durationMin,
+function packageOf(s) {
+  return {
+    examSetId: s.examSetId, cls: s.cls, subject: s.subject, from: s.from, to: s.to,
+    title: s.title, durationMin: s.durationMin,
     exams: s.exams.map(e => ({
       examId: e.examId,
       questions: e.questions.map(q => {
@@ -222,11 +234,33 @@ function downloadPackage() {
         return out;
       })
     }))
-  }, `${s.examSetId}_package.json`);
+  };
+}
+
+function downloadPackage() {
+  downloadJSON(packageOf(builtSet), `${builtSet.examSetId}_package.json`);
+}
+
+function saveSetLocally(s) {
+  localStorage.setItem('fullset_' + s.examSetId, JSON.stringify(s));
+}
+
+async function publishSet() {
+  const s = builtSet;
+  showModal(`Phát bộ đề "${s.title}" cho lớp ${s.cls.toUpperCase()}?\n\nHọc sinh lớp này sẽ thấy bài kiểm tra ngay. Nếu lớp đang có đề cùng môn thì đề mới sẽ thay thế. Đáp án chỉ lưu trên máy này.`, async () => {
+    try {
+      saveSetLocally(s);
+      await api('publish', { package: packageOf(s) });
+      showModal(`Đã phát đề cho lớp ${s.cls.toUpperCase()}.\nMã bộ đề: ${s.examSetId}\n\nNên bấm "Tải đáp án (key.json)" để giữ một bản dự phòng.`, null);
+    } catch (err) {
+      showModal(apiErrorText(err), null);
+    }
+  });
 }
 
 function downloadKey() {
   const s = builtSet;
+  saveSetLocally(s);
   const keys = {};
   s.exams.forEach(e => e.questions.forEach(q => { keys[q.id] = q.answer; }));
   downloadJSON({ examSetId: s.examSetId, keys }, `${s.examSetId}_key.json`);

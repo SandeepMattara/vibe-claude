@@ -12,6 +12,8 @@ let examTimerId = null;
 let focusLossCount = 0;
 let examLocked = false;
 let examSubmitted = false;
+let examDurationMin = EXAM_DURATION_MIN;
+let officialExam = null;
 
 // ======== ANTI-CHEAT ========
 document.addEventListener('copy', e => { if (examActive) e.preventDefault(); });
@@ -43,6 +45,8 @@ function goTo(screenId) {
   if (screenId === 'screen-summary') { summaryPage = 0; renderSummary(); }
   if (screenId === 'screen-review') renderReview();
   if (screenId === 'screen-builder') initBuilder();
+  if (screenId === 'screen-official') renderOfficialList();
+  if (screenId === 'screen-grading') initGrading();
 }
 
 // ======== LOGIN ========
@@ -79,7 +83,7 @@ function loginTeacher(e) {
     showModal('Mã giáo viên không đúng!', null);
     return false;
   }
-  currentUser = { role: 'teacher', name: 'Giáo viên' };
+  currentUser = { role: 'teacher', name: 'Giáo viên', code };
   document.getElementById('user-badge').textContent = 'GV';
   updateExamButton();
   goTo('screen-subjects');
@@ -94,7 +98,7 @@ function quickLoginStudent() {
 }
 
 function quickLoginTeacher() {
-  currentUser = { role: 'teacher', name: 'Giáo viên' };
+  currentUser = { role: 'teacher', name: 'Giáo viên', code: TEACHER_CODE };
   document.getElementById('user-badge').textContent = 'GV';
   updateExamButton();
   goTo('screen-subjects');
@@ -136,6 +140,9 @@ function examKey() {
 
 function renderSubjects() {
   document.getElementById('btn-builder').classList.toggle('hidden', currentUser?.role !== 'teacher');
+  document.getElementById('btn-grading').classList.toggle('hidden', currentUser?.role !== 'teacher');
+  document.getElementById('btn-official').classList.toggle('hidden', currentUser?.role !== 'student');
+  document.getElementById('demo-note').classList.toggle('hidden', !isDemoMode());
   document.getElementById('subject-grid').innerHTML = SUBJECTS.map(s => {
     const n = LESSONS.filter(l => l.subject === s.id).length;
     return `<button class="subject-card" style="border-color:${s.color}" onclick="openSubject('${s.id}')">
@@ -380,8 +387,10 @@ function startExam() {
   );
 }
 
-function beginExam() {
-  examQuestions = pickExamQuestions(EXAM_QUESTION_COUNT);
+function beginExam(questions, durationMin, official) {
+  officialExam = official || null;
+  examDurationMin = durationMin || EXAM_DURATION_MIN;
+  examQuestions = questions || pickExamQuestions(EXAM_QUESTION_COUNT);
   examAnswers = {};
   examStartTime = new Date();
   focusLossCount = 0;
@@ -478,7 +487,7 @@ function updateExamProgress() {
 
 // ======== TIMER ========
 function startTimer() {
-  const endTime = new Date(examStartTime.getTime() + EXAM_DURATION_MIN * 60 * 1000);
+  const endTime = new Date(examStartTime.getTime() + examDurationMin * 60 * 1000);
 
   examTimerId = setInterval(() => {
     const now = new Date();
@@ -522,6 +531,16 @@ function lockAndSubmitExam() {
   examLocked = true;
   examActive = false;
   clearInterval(examTimerId);
+  if (officialExam) {
+    examSubmitted = true;
+    document.getElementById('btn-locked-next').onclick = () => goTo('screen-submitted');
+    document.getElementById('btn-locked-next').textContent = 'Xem trạng thái nộp bài';
+    goTo('screen-locked');
+    submitOfficial();
+    return;
+  }
+  document.getElementById('btn-locked-next').onclick = () => goTo('screen-result');
+  document.getElementById('btn-locked-next').textContent = 'Xem kết quả';
   const result = gradeExam();
   saveResult(result);
   goTo('screen-locked');
@@ -532,6 +551,11 @@ function submitExam(timeout) {
   examSubmitted = true;
   examActive = false;
   clearInterval(examTimerId);
+  if (officialExam) {
+    goTo('screen-submitted');
+    submitOfficial();
+    return;
+  }
   const result = gradeExam();
   saveResult(result);
   renderResult(result, timeout);
@@ -677,6 +701,117 @@ function formatDuration(start, end) {
   const sec = Math.floor((ms % 60000) / 1000);
   return `${min} phút ${sec} giây`;
 }
+
+// ======== OFFICIAL EXAM (from published package) ========
+function studentFileName(subject) {
+  return `${currentUser.class}_${subject}_${currentUser.phone}.json`;
+}
+
+async function renderOfficialList() {
+  const el = document.getElementById('official-list');
+  if (localStorage.getItem('pending_submission')) {
+    el.innerHTML = `<div class="official-card"><div class="info"><div class="t">Có bài làm chưa gửi được</div>
+      <div class="s">Bài đã làm xong nhưng lúc nộp bị mất mạng.</div></div>
+      <button class="btn-primary" onclick="goTo('screen-submitted'); sendPending();">Gửi lại bài</button></div>`;
+    return;
+  }
+  el.innerHTML = '<div class="muted-box">Đang tải danh sách bài kiểm tra...</div>';
+  try {
+    const { list } = await api('listActive', { cls: currentUser.class });
+    if (!list.length) {
+      el.innerHTML = `<div class="muted-box">Lớp ${currentUser.class.toUpperCase()} chưa có bài kiểm tra nào được phát.</div>`;
+      return;
+    }
+    const rows = await Promise.all(list.map(async m => {
+      const { submitted } = await api('status', { examSetId: m.examSetId, fileName: studentFileName(m.subject) });
+      return { m, submitted };
+    }));
+    el.innerHTML = rows.map(({ m, submitted }) => `<div class="official-card">
+      <div class="info"><div class="t">${m.title}</div>
+        <div class="s">${m.durationMin} phút · mã đề ${m.examSetId}</div></div>
+      ${submitted
+        ? '<span class="gr-badge gr-ok">Đã nộp</span>'
+        : `<button class="btn-primary" onclick="startOfficialExam('${m.examSetId}')">Làm bài</button>`}
+    </div>`).join('');
+  } catch (err) {
+    el.innerHTML = `<div class="muted-box">${apiErrorText(err)}</div>`;
+  }
+}
+
+async function startOfficialExam(examSetId) {
+  let pkg;
+  try {
+    pkg = (await api('getPackage', { examSetId })).package;
+  } catch (err) {
+    showModal(apiErrorText(err), null);
+    return;
+  }
+  showModal(
+    `${pkg.title}\nThời gian: ${pkg.durationMin} phút.\n\n⚠️ Lưu ý:\n• Không được chuyển tab hoặc thoát app\n• Vi phạm lần 1: cảnh báo\n• Vi phạm lần 2: bài tự nộp và bị khoá\n• Mỗi mã chỉ làm và nộp 1 lần\n\nBắt đầu?`,
+    () => {
+      const exam = pkg.exams[Math.floor(Math.random() * pkg.exams.length)];
+      beginExam(exam.questions, pkg.durationMin, { examSetId: pkg.examSetId, examId: exam.examId, subject: pkg.subject });
+    }
+  );
+}
+
+function buildSubmission() {
+  const answers = {};
+  examQuestions.forEach((q, qi) => {
+    const a = examAnswers[qi];
+    if (a === undefined || a === '' || (Array.isArray(a) && !a.length)) return;
+    answers[q.id] = Array.isArray(a) ? [...a].sort((x, y) => x - y) : a;
+  });
+  return {
+    examSetId: officialExam.examSetId,
+    fileName: studentFileName(officialExam.subject),
+    submission: {
+      student: { name: currentUser.name, class: currentUser.class, subject: officialExam.subject, phone: currentUser.phone },
+      examId: officialExam.examId,
+      startedAt: examStartTime.toISOString(),
+      submittedAt: new Date().toISOString(),
+      focusLosses: focusLossCount,
+      locked: examLocked,
+      answers
+    }
+  };
+}
+
+async function submitOfficial() {
+  const payload = buildSubmission();
+  localStorage.setItem('pending_submission', JSON.stringify(payload));
+  await sendPending();
+}
+
+async function sendPending() {
+  const raw = localStorage.getItem('pending_submission');
+  if (!raw) return;
+  const payload = JSON.parse(raw);
+  const title = document.getElementById('submitted-title');
+  const msg = document.getElementById('submitted-msg');
+  const icon = document.getElementById('submitted-icon');
+  const retry = document.getElementById('btn-retry-submit');
+  icon.textContent = '⏳'; title.textContent = 'Đang gửi bài...'; title.style.color = 'var(--text)';
+  msg.textContent = 'Vui lòng không đóng ứng dụng.'; retry.classList.add('hidden');
+  try {
+    const res = await api('submit', payload);
+    localStorage.removeItem('pending_submission');
+    icon.textContent = '✅'; title.textContent = 'Đã nộp bài thành công'; title.style.color = 'var(--green)';
+    msg.textContent = `Máy chủ đã nhận bài lúc ${new Date(res.receivedAt).toLocaleString('vi-VN')}. Giáo viên sẽ chấm và thông báo điểm.`;
+  } catch (err) {
+    if (err.message === 'duplicate') {
+      localStorage.removeItem('pending_submission');
+      icon.textContent = '⚠️'; title.textContent = 'Bài không được nhận'; title.style.color = 'var(--yellow)';
+      msg.textContent = apiErrorText(err);
+      return;
+    }
+    icon.textContent = '📶'; title.textContent = 'Chưa gửi được bài'; title.style.color = 'var(--red)';
+    msg.textContent = `${apiErrorText(err)}\nBài làm đã được lưu trên máy. Kiểm tra mạng rồi bấm "Gửi lại bài".`;
+    retry.classList.remove('hidden');
+  }
+}
+
+function retrySubmit() { sendPending(); }
 
 // ======== MODAL ========
 function showModal(msg, onOk) {

@@ -40,7 +40,7 @@
       <button class="btn-quick" onclick="quickLoginStudent()">🎒 Vào nhanh — Học sinh demo</button>
       <button class="btn-quick" onclick="quickLoginTeacher()">👨‍🏫 Vào nhanh — Giáo viên demo</button>
     </div>
-    <div class="app-version">Phiên bản 2026.12.23.1</div>
+    <div class="app-version">Phiên bản 2026.12.23.2</div>
   </div>
 </div>
 
@@ -56,6 +56,9 @@
   <div class="home-content">
     <div class="subject-grid" id="subject-grid"></div>
     <button class="teacher-tool hidden" id="btn-builder" onclick="goTo('screen-builder')">📝 Tạo đề kiểm tra</button>
+    <button class="teacher-tool hidden" id="btn-grading" onclick="goTo('screen-grading')">✅ Chấm bài</button>
+    <button class="teacher-tool hidden" id="btn-official" onclick="goTo('screen-official')">✍️ Bài kiểm tra của lớp</button>
+    <div class="demo-note hidden" id="demo-note">Chế độ demo: chưa kết nối Google Drive, đề và bài nộp lưu tạm trong trình duyệt này.</div>
   </div>
 </div>
 
@@ -68,16 +71,18 @@
   </header>
   <div class="home-content">
     <div class="builder-form">
+      <label>Môn<select id="bd-subject"></select></label>
       <label>Lớp<input id="bd-class" value="6a1"></label>
       <label>Thời gian (phút)<input id="bd-duration" type="number" min="5" value="45"></label>
       <label>Từ bài<select id="bd-from"></select></label>
       <label>Đến bài<select id="bd-to"></select></label>
-      <label>Trắc nghiệm 1 đáp án<input id="bd-single" type="number" min="0" value="10"></label>
-      <label>Trắc nghiệm nhiều đáp án<input id="bd-multi" type="number" min="0" value="3"></label>
+      <label>Số câu trắc nghiệm 1 đáp án<input id="bd-single" type="number" min="0" value="10"></label>
+      <label>Số lựa chọn mỗi câu (1 đáp án)<select id="bd-opt-single"><option>4</option><option>3</option><option>2</option></select></label>
+      <label>Số câu trắc nghiệm nhiều đáp án<input id="bd-multi" type="number" min="0" value="3"></label>
+      <label>Số lựa chọn mỗi câu (nhiều đáp án)<select id="bd-opt-multi"><option>4</option><option>3</option><option>2</option></select></label>
       <label>Điền chỗ trống<input id="bd-fill" type="number" min="0" value="4"></label>
       <label>Tự luận<input id="bd-essay" type="number" min="0" value="2"></label>
       <label>Số câu khó (tối thiểu)<input id="bd-hard" type="number" min="0" value="3"></label>
-      <label>Số lựa chọn mỗi câu trắc nghiệm<select id="bd-options"><option>4</option><option>3</option><option>2</option></select></label>
       <label>Số đề cần tạo<input id="bd-count" type="number" min="1" max="20" value="4"></label>
       <div class="builder-total" id="bd-total"></div>
     </div>
@@ -222,7 +227,61 @@
     <div class="locked-icon">🔒</div>
     <h2>Bài kiểm tra đã bị khoá</h2>
     <p>Bạn đã chuyển tab 2 lần. Bài làm đã được tự động nộp.</p>
-    <button class="btn-primary" onclick="goTo('screen-result')">Xem kết quả</button>
+    <button class="btn-primary" id="btn-locked-next" onclick="goTo('screen-result')">Xem kết quả</button>
+  </div>
+</div>
+
+<!-- ============ SCREEN: OFFICIAL EXAMS (STUDENT) ============ -->
+<div id="screen-official" class="screen">
+  <header class="topbar">
+    <button class="btn-icon" onclick="goTo('screen-subjects')">←</button>
+    <h2>Bài kiểm tra của lớp</h2>
+    <span></span>
+  </header>
+  <div class="home-content"><div id="official-list"></div></div>
+</div>
+
+<!-- ============ SCREEN: SUBMITTED ============ -->
+<div id="screen-submitted" class="screen">
+  <div class="locked-container">
+    <div class="locked-icon" id="submitted-icon">📨</div>
+    <h2 id="submitted-title" style="color:var(--green)">Đã nộp bài</h2>
+    <p id="submitted-msg"></p>
+    <div class="submitted-actions">
+      <button class="btn-primary hidden" id="btn-retry-submit" onclick="retrySubmit()">Gửi lại bài</button>
+      <button class="btn-secondary" onclick="goTo('screen-subjects')">Về trang chính</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SCREEN: GRADING (TEACHER) ============ -->
+<div id="screen-grading" class="screen">
+  <header class="topbar">
+    <button class="btn-icon" onclick="goTo('screen-subjects')">←</button>
+    <h2>Chấm bài</h2>
+    <span></span>
+  </header>
+  <div class="home-content">
+    <div class="builder-form">
+      <label>Bộ đề<select id="gr-set" onchange="loadSubmissions()"></select></label>
+      <label>Hoặc mở file bài làm từ máy<input type="file" id="gr-files" accept=".json" multiple onchange="loadLocalSubmissions(this.files)"></label>
+      <label>Nhập đáp án (key.json) nếu máy này không tạo đề<input type="file" id="gr-key" accept=".json" onchange="importKey(this.files[0])"></label>
+    </div>
+    <div id="grading-result"></div>
+  </div>
+</div>
+
+<!-- ============ SCREEN: GRADE DETAIL ============ -->
+<div id="screen-grade-detail" class="screen">
+  <header class="topbar">
+    <button class="btn-icon" onclick="goTo('screen-grading')">←</button>
+    <h2 id="gd-title">Bài làm</h2>
+    <span class="review-score" id="gd-score"></span>
+  </header>
+  <div class="exam-content" id="gd-content"></div>
+  <div class="exam-footer">
+    <button class="btn-secondary" onclick="printGraded([gradingCurrent])">🖨️ In bài đã chấm</button>
+    <button class="btn-primary" onclick="saveOneGrading()">💾 Lưu điểm</button>
   </div>
 </div>
 
@@ -238,6 +297,7 @@
 </div>
 
 <script src="data.js"></script>
+<script src="api.js"></script>
 <script src="lessons/b01.js"></script>
 <script src="lessons/b02.js"></script>
 <script src="lessons/b03.js"></script>
@@ -295,6 +355,7 @@
 <script src="lessons/b55.js"></script>
 <script src="app.js"></script>
 <script src="builder.js"></script>
+<script src="grading.js"></script>
 <div id="print-area"></div>
 </body>
 </html>
