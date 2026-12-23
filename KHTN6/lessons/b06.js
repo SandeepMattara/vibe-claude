@@ -12,16 +12,77 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Mở đầu: So sánh khối lượng",
+   "bullets": [
+    "🥛 <b>Tình huống</b> — rót sữa và nước vào hai cốc giống nhau",
+    "❓ <b>Câu hỏi</b> — làm thế nào so sánh chính xác khối lượng hai cốc?",
+    "✋ <b>Ước lượng bằng tay</b> — chỉ cảm nhận, không chính xác",
+    "⚖️ <b>Dùng cân</b> — cho kết quả chính xác, có số đo cụ thể",
+    "🎯 <b>Kết luận</b> — cần dụng cụ đo và cách đo đúng khối lượng"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Đơn vị khối lượng",
    "intro": "Khối lượng là số đo lượng chất của một vật:",
    "bullets": [
-    "⚖️ <b>Đơn vị chuẩn</b> — kilôgam (kg)",
-    "🚛 <b>Tấn (t)</b> — 1 tấn = 1000 kg",
+    "🇻🇳 <b>Đơn vị hợp pháp</b> — trong hệ đo lường hợp pháp của Việt Nam là kilôgam (kg)",
+    "🚛 <b>Tấn (t)</b> — 1 tấn = 10 tạ = 1000 kg",
     "📦 <b>Tạ</b> — 1 tạ = 100 kg; <b>yến</b> — 1 yến = 10 kg",
     "🍬 <b>Gam (g)</b> — 1 kg = 1000 g",
+    "🥩 <b>Lạng (hectogam)</b> — 1 lạng = 100 g",
     "💊 <b>Miligam (mg)</b> — 1 g = 1000 mg",
     "🏷️ <b>Khối lượng tịnh</b> — khối lượng chất chứa trong bao bì"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Các đơn vị khối lượng",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Đơn vị",
+     "Kí hiệu",
+     "Quy đổi"
+    ],
+    "rows": [
+     [
+      "Tấn",
+      "t",
+      "1 t = 1000 kg"
+     ],
+     [
+      "Tạ",
+      "—",
+      "1 tạ = 100 kg"
+     ],
+     [
+      "Yến",
+      "—",
+      "1 yến = 10 kg"
+     ],
+     [
+      "Kilôgam",
+      "kg",
+      "Đơn vị chuẩn"
+     ],
+     [
+      "Lạng (hectogam)",
+      "hg",
+      "1 lạng = 100 g"
+     ],
+     [
+      "Gam",
+      "g",
+      "1 g = 1/1000 kg"
+     ],
+     [
+      "Miligam",
+      "mg",
+      "1 mg = 1/1000 g"
+     ]
+    ]
+   }
   },
   {
    "type": "diagram",
@@ -57,7 +118,8 @@ registerLesson({
    "title": "II. Dụng cụ đo khối lượng",
    "bullets": [
     "⚖️ <b>Cân Roberval</b> — có đòn cân, hai đĩa cân, kim, hộp quả cân",
-    "🕰️ <b>Cân đồng hồ</b> — có đĩa cân, mặt số và kim chỉ",
+    "🕰️ <b>Cân đồng hồ</b> — có đĩa cân, mặt số, kim chỉ và núm chỉnh 0",
+    "🪝 <b>Cân đòn</b> — đòn cân, quả cân trượt, móc treo vật",
     "📟 <b>Cân điện tử</b> — hiển thị số, nhanh và chính xác",
     "🧍 <b>Cân y tế</b> — đo khối lượng cơ thể người",
     "🏗️ <b>Cân tạ, cân xe tải</b> — đo vật có khối lượng lớn"
@@ -81,6 +143,11 @@ registerLesson({
       "sub": "Mặt số, kim"
      },
      {
+      "icon": "🪝",
+      "label": "Cân đòn",
+      "sub": "Quả cân trượt"
+     },
+     {
       "icon": "📟",
       "label": "Điện tử",
       "sub": "Hiện số"
@@ -97,6 +164,141 @@ registerLesson({
      }
     ]
    }
+  },
+  {
+   "type": "content",
+   "title": "II. Dụng cụ đo khối lượng (tiếp)",
+   "bullets": [
+    "👀 <b>Ước lượng trước</b> — giúp chọn cân có GHĐ và ĐCNN phù hợp",
+    "🍊 <b>Ví dụ</b> — cân quả cam: dùng cân đồng hồ hoặc cân điện tử",
+    "📏 <b>GHĐ của cân</b> — khối lượng lớn nhất ghi trên cân",
+    "🔎 <b>ĐCNN của cân</b> — khối lượng giữa hai vạch chia liên tiếp",
+    "🎯 <b>Chọn cân đúng</b> — GHĐ lớn hơn khối lượng vật, ĐCNN đủ nhỏ"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Loại cân – Công dụng (Luyện tập câu 1)",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Loại cân",
+     "Công dụng (theo giáo án)"
+    ],
+    "rows": [
+     [
+      "⚖️ Cân Roberval",
+      "Vài trăm gam đến vài chục kg"
+     ],
+     [
+      "🕰️ Cân đồng hồ",
+      "Vài chục gam đến vài kg"
+     ],
+     [
+      "📟 Cân điện tử",
+      "Vài mg đến vài trăm g, chính xác cao"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "III. Cách đo khối lượng – 1. Dùng cân đồng hồ",
+   "bullets": [
+    "🔍 <b>Tìm hiểu cân</b> — các bộ phận, GHĐ, ĐCNN của cân",
+    "0️⃣ <b>Chỉnh kim về số 0</b> — vặn núm điều chỉnh khi đĩa cân trống",
+    "📦 <b>Đặt vật</b> — đặt gọn ở giữa đĩa cân",
+    "👁️ <b>Đọc số</b> — nhìn thẳng vào mặt cân, đọc đúng số kim chỉ",
+    "📝 <b>Ghi kết quả</b> — theo vạch chia gần nhất, kèm đơn vị",
+    "⚠️ <b>Thao tác sai</b> — ảnh hưởng độ chính xác, có thể làm hỏng cân"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Các bước: Cân bằng cân đồng hồ",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "👀",
+      "title": "Ước lượng",
+      "text": "Khối lượng vật cần cân"
+     },
+     {
+      "icon": "0️⃣",
+      "title": "Chỉnh 0",
+      "text": "Vặn núm cho kim về 0"
+     },
+     {
+      "icon": "📦",
+      "title": "Đặt vật",
+      "text": "Đặt gọn giữa đĩa cân"
+     },
+     {
+      "icon": "👁️",
+      "title": "Đọc số",
+      "text": "Mắt nhìn thẳng mặt cân"
+     },
+     {
+      "icon": "📝",
+      "title": "Ghi kết quả",
+      "text": "Theo vạch gần nhất, kèm đơn vị"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "III. Cách đo khối lượng – 2. Dùng cân điện tử",
+   "bullets": [
+    "🔌 <b>Bật cân</b> — chờ màn hình hiện số 0",
+    "📐 <b>Đặt cân</b> — trên bề mặt bằng phẳng",
+    "📦 <b>Đặt vật</b> — gọn gàng, ở giữa mặt cân",
+    "🔢 <b>Đọc số</b> — khi số hiển thị đứng yên",
+    "🔋 <b>Lỗi \"Lo\"</b> — pin yếu, cần thay pin",
+    "🚫 <b>Lỗi \"Err\"</b> — quá tải, vật vượt GHĐ của cân"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Thao tác sai → Cách khắc phục",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "from": "❌ Cân đặt nghiêng",
+      "to": "Đặt trên mặt phẳng"
+     },
+     {
+      "from": "❌ Vật để lộn xộn",
+      "to": "Để vật gọn gàng"
+     },
+     {
+      "from": "❌ Vật lệch mép cân",
+      "to": "Để vật ở giữa"
+     },
+     {
+      "from": "🔋 Màn hình báo Lo",
+      "to": "Thay pin"
+     },
+     {
+      "from": "🚫 Màn hình báo Err",
+      "to": "Bớt vật, chọn cân lớn"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "III. Cách đo khối lượng – 3. Cân Roberval",
+   "bullets": [
+    "⚖️ <b>Cách cân</b> — vật một đĩa, quả cân đĩa kia đến khi đòn cân thăng bằng",
+    "➕ <b>Khối lượng vật</b> — bằng tổng khối lượng các quả cân",
+    "🔎 <b>ĐCNN</b> — khối lượng quả cân nhỏ nhất trong hộp",
+    "📏 <b>GHĐ</b> — tổng khối lượng các quả cân trong hộp",
+    "🔢 <b>Kết quả đo</b> — luôn là bội số của ĐCNN",
+    "📌 <b>Ví dụ</b> — cân quyển vở được 63 g → quả cân nhỏ nhất là 1 g"
+   ]
   },
   {
    "type": "content",
@@ -146,7 +348,70 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "IV. Luyện tập – Vận dụng",
+   "title": "Luyện tập",
+   "bullets": [
+    "🔗 <b>Câu 1 – Ghép cân</b> — 1-B, 2-A, 3-C (theo giáo án)",
+    "📓 <b>Câu 2</b> — cân Roberval đo vở được 63 g → quả cân nhỏ nhất 1 g",
+    "💡 <b>Giải thích</b> — 63 g không chia hết cho 2 g, 5 g; ĐCNN là 1 g",
+    "🔢 <b>ĐCNN 10 g</b> — kết quả đúng phải là bội của 10 g, vd 3000 g",
+    "❌ <b>298 g, 302 g, 305 g</b> — không phải bội của 10 g → sai"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Vận dụng: Đúng hay sai?",
+   "bullets": [
+    "✅ <b>a)</b> Đơn vị của khối lượng là gam — đúng",
+    "✅ <b>b)</b> Cân dùng để đo khối lượng của vật — đúng",
+    "❌ <b>c)</b> Cân luôn có hai đĩa — sai (cân đồng hồ, điện tử…)",
+    "✅ <b>d)</b> 1 tạ = 100 kg — đúng",
+    "❌ <b>e)</b> 1 tấn = 100 tạ — sai (1 tấn = 10 tạ)",
+    "❌ <b>f)</b> 1 tạ bông nhẹ hơn 1 tạ sắt — sai, bằng nhau",
+    "🎯 <b>Kết luận</b> — có 3 phát biểu đúng → đáp án B"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Kiểm tra phát biểu",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Phát biểu",
+     "Đúng/Sai",
+     "Vì sao"
+    ],
+    "rows": [
+     [
+      "Cân luôn có hai đĩa",
+      "Sai",
+      "Cân đồng hồ có 1 đĩa"
+     ],
+     [
+      "1 tấn = 100 tạ",
+      "Sai",
+      "1 tấn = 10 tạ"
+     ],
+     [
+      "1 tạ bông < 1 tạ sắt",
+      "Sai",
+      "Đều là 100 kg"
+     ],
+     [
+      "1 tạ = 100 kg",
+      "Đúng",
+      "—"
+     ],
+     [
+      "ĐCNN Roberval",
+      "Quả cân nhỏ nhất",
+      "Đáp án C"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Vận dụng thực tế",
    "bullets": [
     "🥛 <b>Hộp sữa ghi 380 g</b> → khối lượng tịnh của sữa trong hộp",
     "🍚 <b>Bao gạo 50 kg</b> → dùng cân đồng hồ hoặc cân bàn",
@@ -217,23 +482,52 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 6",
-    "items": [
+    "branches": [
      {
       "icon": "⚖️",
       "label": "Đơn vị",
-      "sub": "Kilôgam (kg)"
+      "children": [
+       "kg – hợp pháp",
+       "tấn, tạ, yến, lạng",
+       "g, mg"
+      ]
      },
      {
       "icon": "🧰",
       "label": "Dụng cụ",
-      "sub": "Các loại cân"
+      "children": [
+       "Roberval, đồng hồ",
+       "Cân đòn, điện tử",
+       "Cân y tế, cân tạ"
+      ]
      },
      {
-      "icon": "👁️",
-      "label": "Cách đo",
-      "sub": "5 bước"
+      "icon": "🕰️",
+      "label": "Cân đồng hồ",
+      "children": [
+       "Chỉnh kim về 0",
+       "Nhìn thẳng mặt cân",
+       "Ghi theo vạch gần nhất"
+      ]
+     },
+     {
+      "icon": "📟",
+      "label": "Cân điện tử",
+      "children": [
+       "Mặt phẳng, vật giữa cân",
+       "Lo: pin yếu",
+       "Err: quá tải"
+      ]
+     },
+     {
+      "icon": "🔢",
+      "label": "Kết quả",
+      "children": [
+       "Bội số của ĐCNN",
+       "Roberval: ĐCNN = quả cân nhỏ nhất"
+      ]
      }
     ]
    }
@@ -340,15 +634,15 @@ registerLesson({
    "explain": "Nhìn vuông góc mặt số tránh sai số."
   },
   {
-   "text": "Cân Roberval đo được khối lượng khi:",
+   "text": "Với cân Roberval và hộp quả cân, ĐCNN của cân là:",
    "options": [
-    "Kim lệch hẳn sang một bên",
-    "Đòn cân thăng bằng",
-    "Hai đĩa trống",
-    "Vật đặt ngoài đĩa"
+    "Khối lượng lớn nhất ghi trên cân",
+    "Khối lượng quả cân nhỏ nhất",
+    "Tổng khối lượng các quả cân",
+    "Khối lượng quả cân lớn nhất"
    ],
    "answer": 1,
-   "explain": "Khi cân thăng bằng, khối lượng vật bằng tổng khối lượng quả cân."
+   "explain": "ĐCNN của cân Roberval là khối lượng quả cân nhỏ nhất trong hộp."
   }
  ],
  "bank": [
@@ -535,12 +829,12 @@ registerLesson({
    "type": "single",
    "level": 2,
    "points": 1,
-   "text": "Nếu không hiệu chỉnh cân về số 0 trước khi đo thì:",
+   "text": "Một cân có ĐCNN là 10 g. Kết quả đo nào sau đây đúng?",
    "options": [
-    "Kết quả luôn chính xác",
-    "Cân bị hỏng ngay",
-    "Không đọc được số",
-    "Kết quả đo bị sai"
+    "298 g",
+    "302 g",
+    "305 g",
+    "3000 g"
    ],
    "answer": 3
   },

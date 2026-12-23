@@ -14,22 +14,95 @@ registerLesson({
    "type": "content",
    "title": "I. Lực ma sát là gì?",
    "bullets": [
-    "✋ <b>Lực ma sát</b> — lực xuất hiện ở bề mặt tiếp xúc giữa hai vật",
+    "✋ <b>Lực ma sát</b> — lực cản trở chuyển động của một vật, tạo ra bởi những vật tiếp xúc với nó",
     "🤝 Lực ma sát là <b>lực tiếp xúc</b>",
     "↩️ Lực ma sát có chiều <b>ngược với chiều chuyển động</b> (hoặc xu hướng chuyển động)",
-    "📐 Phương của lực ma sát <b>dọc theo bề mặt tiếp xúc</b>"
+    "📐 Phương của lực ma sát <b>dọc theo bề mặt tiếp xúc</b>",
+    "❓ <b>CH1:</b> Lực ma sát là lực tiếp xúc hay không tiếp xúc? → <b>Lực tiếp xúc</b>",
+    "❓ <b>CH2 (hình 44.2):</b> lực ma sát có phương <b>nằm ngang</b>, chiều <b>từ phải sang trái</b> (ngược chiều chuyển động)"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Đặc điểm lực ma sát",
+   "diagram": {
+    "kind": "tree",
+    "center": "LỰC MA SÁT",
+    "items": [
+     {
+      "icon": "🤝",
+      "label": "Loại lực",
+      "sub": "Lực tiếp xúc"
+     },
+     {
+      "icon": "📍",
+      "label": "Điểm đặt",
+      "sub": "Ở mặt tiếp xúc"
+     },
+     {
+      "icon": "📐",
+      "label": "Phương",
+      "sub": "Dọc mặt tiếp xúc"
+     },
+     {
+      "icon": "↩️",
+      "label": "Chiều",
+      "sub": "Ngược chiều chuyển động"
+     },
+     {
+      "icon": "🚧",
+      "label": "Tác dụng",
+      "sub": "Cản trở chuyển động"
+     }
+    ]
+   }
   },
   {
    "type": "content",
    "title": "II. Lực ma sát nghỉ và lực ma sát trượt",
    "bullets": [
-    "🧱 <b>Ma sát nghỉ</b> — giữ cho vật đứng yên khi bị tác dụng lực",
-    "📦 Ví dụ: đẩy tủ nặng mà tủ chưa chuyển động",
+    "🔢 Hai loại thường gặp: <b>ma sát nghỉ</b> và <b>ma sát trượt</b>",
+    "🧱 <b>Ma sát nghỉ</b> — giữ cho vật đứng yên ngay cả khi nó bị kéo hoặc đẩy",
+    "📦 Ví dụ: <b>thùng gỗ nặng nằm im trên tấm gỗ đặt nghiêng</b>; đẩy tủ nặng mà tủ chưa chạy",
     "🛷 <b>Ma sát trượt</b> — xuất hiện khi vật trượt trên bề mặt vật khác",
-    "🛞 Ví dụ: phanh gấp, bánh xe trượt trên mặt đường",
+    "🛹 Ví dụ: <b>tấm ván trượt trên nền đất</b>; phanh gấp, bánh xe trượt trên đường",
+    "⚙️ <b>Ổ bi:</b> chuyển ma sát trượt thành <b>ma sát lăn</b> để giảm ma sát",
     "🔢 Độ lớn lực ma sát trượt có thể đo bằng <b>lực kế</b>"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: So sánh ma sát nghỉ và ma sát trượt",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Tiêu chí",
+     "Ma sát nghỉ",
+     "Ma sát trượt"
+    ],
+    "rows": [
+     [
+      "Khi nào xuất hiện",
+      "Vật bị kéo/đẩy nhưng đứng yên",
+      "Vật trượt trên mặt vật khác"
+     ],
+     [
+      "Tác dụng",
+      "Giữ vật đứng yên",
+      "Cản trở sự trượt"
+     ],
+     [
+      "Ví dụ 1",
+      "Thùng gỗ trên mặt nghiêng",
+      "Tấm ván trượt trên đất"
+     ],
+     [
+      "Ví dụ 2",
+      "Đẩy tủ chưa chạy",
+      "Bánh xe phanh gấp"
+     ]
+    ]
+   }
   },
   {
    "type": "diagram",
@@ -62,7 +135,53 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "III. Tác dụng của lực ma sát",
+   "title": "III. Tác dụng của lực ma sát đối với chuyển động",
+   "bullets": [
+    "🪵 Ma sát của mặt bàn lên miếng gỗ làm miếng gỗ <b>thay đổi chuyển động</b>",
+    "🚲 <b>a) Phanh xe đạp:</b> ma sát ở má phanh <b>cản trở</b> chuyển động",
+    "🧍 <b>b) Đẩy vật chưa nhúc nhích:</b> ma sát nghỉ cân bằng lực đẩy, <b>cản trở</b> chuyển động",
+    "💪 <b>c) Đẩy thắng ma sát:</b> vật trượt — ma sát trượt",
+    "🚙 <b>d) Xe sa lầy:</b> ma sát quá nhỏ, bánh quay tại chỗ → chèn <b>gỗ, lốp cũ</b> để tăng ma sát",
+    "🦶 <b>e) Chân bước đi:</b> ma sát cùng phương, ngược chiều lực của chân, giúp ta <b>không ngã</b> và tiến lên"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Ma sát cản trở hay thúc đẩy? (Hình 44.6)",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Tình huống",
+     "Loại ma sát",
+     "Tác dụng"
+    ],
+    "rows": [
+     [
+      "🚲 Phanh xe đạp",
+      "Ma sát trượt",
+      "Cản trở"
+     ],
+     [
+      "🧍 Đẩy vật chưa nhúc nhích",
+      "Ma sát nghỉ",
+      "Cản trở"
+     ],
+     [
+      "🚙 Bánh xe sa lầy",
+      "Ma sát quá nhỏ",
+      "Cần tăng để xe chạy"
+     ],
+     [
+      "🦶 Chân bước đi",
+      "Ma sát nghỉ",
+      "Thúc đẩy (giúp đi)"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "III. Ma sát có lợi và có hại",
    "bullets": [
     "✅ <b>Có lợi</b> — giúp ta đi lại, cầm nắm đồ vật, viết bảng",
     "✅ <b>Có lợi</b> — giúp xe phanh được, ốc vít giữ chặt",
@@ -116,12 +235,36 @@ registerLesson({
    "type": "content",
    "title": "IV. Ma sát trong an toàn giao thông",
    "bullets": [
-    "🛞 <b>Khía rãnh lốp xe</b> tăng ma sát, giúp xe bám đường",
-    "⚠️ Lốp mòn hết khía rãnh → dễ trượt, <b>không an toàn</b>",
-    "🖤 Phanh gấp để lại <b>vệt đen</b> do lốp cọ xát mạnh với mặt đường",
-    "🌧️ Đường trơn, ướt → ma sát giảm → cần <b>giảm tốc độ</b>",
+    "❓ <b>CH1:</b> Lốp xe có <b>khía rãnh</b> để chống trượt trên mặt đường ướt, trơn",
+    "⚠️ Lốp mòn hết khía rãnh → dễ trơn trượt, ngã xe — <b>không an toàn</b>",
+    "❓ <b>CH2:</b> Phanh gấp → ma sát trượt giữa lốp và đường <b>rất lớn</b>, lốp bị mòn để lại <b>vệt đen dài</b>",
+    "❓ <b>CH3 – biển báo cao tốc:</b> tốc độ tối thiểu <b>70 km/h</b>, tối đa <b>120 km/h</b>; trời mưa tối đa <b>100 km/h</b>",
+    "🌧️ Đường trơn, ướt → ma sát giảm → cần <b>giảm tốc độ</b>, giữ khoảng cách",
     "🚸 Tuân thủ <b>biển giới hạn tốc độ</b> để kịp dừng xe an toàn"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Biểu đồ: Biển báo tốc độ trên đường cao tốc",
+   "diagram": {
+    "kind": "chart",
+    "title": "Giới hạn tốc độ (theo biển báo trong bài)",
+    "unit": "km/h",
+    "bars": [
+     {
+      "label": "Tối thiểu",
+      "value": 70
+     },
+     {
+      "label": "Tối đa trời mưa",
+      "value": 100
+     },
+     {
+      "label": "Tối đa",
+      "value": 120
+     }
+    ]
+   }
   },
   {
    "type": "diagram",
@@ -157,6 +300,60 @@ registerLesson({
     "🧗 Vận động viên xoa <b>bột magie</b> vào tay để tăng ma sát khi cầm nắm",
     "🏃 Đi trên sàn nhà vừa lau ướt dễ ngã vì <b>ma sát nhỏ</b>"
    ]
+  },
+  {
+   "type": "content",
+   "title": "Vận dụng: Nếu không có lực ma sát?",
+   "bullets": [
+    "🎲 <b>Trò chơi:</b> chia lớp 4 tổ, mỗi tổ 3 phút tưởng tượng hiện tượng xảy ra nếu <b>mất ma sát</b>",
+    "⏱️ Mỗi tổ có <b>10 giây</b> trình bày, mỗi hiện tượng đúng được <b>1 điểm</b>, chơi khoảng 5 vòng",
+    "🚶 Gợi ý: con người <b>không đi lại được</b>, trượt ngã liên tục",
+    "✏️ Gợi ý: <b>không cầm được bút</b>, không viết được bảng",
+    "🚗 Gợi ý: xe <b>không phanh được</b>, ốc vít, đinh <b>tuột ra</b>",
+    "🪢 Gợi ý: dây giày, nút buộc <b>tự tuột</b>"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ tư duy: Thế giới không có ma sát",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "MẤT MA SÁT",
+    "branches": [
+     {
+      "icon": "🚶",
+      "label": "Con người",
+      "children": [
+       "Không đi được",
+       "Không cầm nắm được"
+      ]
+     },
+     {
+      "icon": "🚗",
+      "label": "Giao thông",
+      "children": [
+       "Không phanh được",
+       "Xe không bám đường"
+      ]
+     },
+     {
+      "icon": "🔩",
+      "label": "Đồ vật",
+      "children": [
+       "Ốc, đinh tuột ra",
+       "Nút buộc tuột"
+      ]
+     },
+     {
+      "icon": "⚙️",
+      "label": "Máy móc",
+      "children": [
+       "Ít bị mòn",
+       "Dây curoa, xích bị trượt"
+      ]
+     }
+    ]
+   }
   }
  ],
  "summary_pages": [
@@ -220,28 +417,44 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 44",
-    "items": [
+    "branches": [
      {
       "icon": "✋",
-      "label": "I. Lực ma sát",
-      "sub": "Lực tiếp xúc"
+      "label": "I. Ma sát là gì",
+      "children": [
+       "Cản trở chuyển động",
+       "Lực tiếp xúc",
+       "Ngược chiều chuyển động"
+      ]
      },
      {
       "icon": "🧱",
-      "label": "II. Nghỉ và trượt",
-      "sub": "Hai loại"
+      "label": "II. Hai loại",
+      "children": [
+       "Ma sát nghỉ",
+       "Ma sát trượt",
+       "Ổ bi → ma sát lăn"
+      ]
      },
      {
       "icon": "⚖️",
       "label": "III. Tác dụng",
-      "sub": "Có lợi, có hại"
+      "children": [
+       "Cản trở hoặc thúc đẩy",
+       "Có lợi: đi, phanh",
+       "Có hại: mòn, tốn sức"
+      ]
      },
      {
       "icon": "🚸",
       "label": "IV. Giao thông",
-      "sub": "Bám đường, phanh"
+      "children": [
+       "Khía rãnh lốp",
+       "Vệt đen khi phanh",
+       "Biển tốc độ"
+      ]
      }
     ]
    }

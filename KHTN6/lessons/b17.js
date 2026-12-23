@@ -12,57 +12,169 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "I. Nguyên tắc tách chất",
+   "title": "Khởi động: “Đãi cát tìm vàng”",
    "bullets": [
-    "🌍 <b>Thực tế</b> thường gặp hỗn hợp; chất tinh khiết hoàn toàn rất hiếm",
-    "🎯 <b>Cần tách chất</b> để thu chất tinh khiết hơn hoặc loại bỏ chất không mong muốn",
-    "🔑 <b>Nguyên tắc:</b> dựa vào sự khác nhau về tính chất vật lí (tính tan, khối lượng riêng, nhiệt độ sôi…)",
-    "🏠 <b>Ví dụ:</b> đánh phèn làm trong nước, đun riêu cua, lọc bụi, hút ẩm không khí"
+    "🪙 <b>Thành ngữ</b> “Đãi cát tìm vàng” — người xưa tách vàng khỏi cát thế nào?",
+    "⚖️ <b>Gợi ý:</b> vàng nặng hơn cát nhiều; khi đãi trong nước, cát nhẹ trôi đi, vàng ở lại",
+    "🥤 <b>Kể tên hỗn hợp</b> quanh em và các chất có trong đó",
+    "🔍 <b>Các chất</b> trong hỗn hợp có tính chất khác nhau",
+    "❓ <b>Vấn đề:</b> dựa vào đâu để tách chất? Dùng cách nào?"
    ]
   },
   {
    "type": "content",
-   "title": "II. Một số cách tách chất",
-   "intro": "1. Lắng, gạn và lọc:",
+   "title": "I. Nguyên tắc tách chất",
    "bullets": [
-    "⏳ <b>Lắng</b> — để yên cho chất rắn không tan nặng lắng xuống đáy",
-    "🫗 <b>Gạn</b> — nhẹ nhàng rót phần chất lỏng phía trên sang cốc khác",
-    "🧻 <b>Lọc</b> — dùng giấy lọc, phễu giữ lại chất rắn, chất lỏng chảy qua",
-    "🏖️ <b>Dùng để tách:</b> chất rắn không tan ra khỏi chất lỏng (cát lẫn nước)"
+    "🌍 <b>Thực tế</b> thường gặp hỗn hợp; chất tinh khiết hoàn toàn rất hiếm",
+    "🎯 <b>Cần tách chất</b> để thu chất tinh khiết hơn hoặc loại bỏ chất không mong muốn",
+    "🔑 <b>Nguyên tắc:</b> dựa vào sự khác nhau về tính chất vật lí của các chất",
+    "📋 <b>Tính chất hay dùng:</b> tính tan, khối lượng (nặng – nhẹ), khả năng bay hơi, kích thước hạt",
+    "🏠 <b>Ví dụ:</b> đánh phèn làm trong nước, đun riêu cua, lọc bụi, hút ẩm không khí",
+    "🌫️ <b>Tự nhiên:</b> bụi lắng khỏi không khí, phù sa lắng khỏi nước sông"
    ]
   },
   {
    "type": "diagram",
-   "title": "Sơ đồ: Tách cát khỏi nước",
+   "title": "Sơ đồ: Tính chất → cách tách",
    "diagram": {
     "kind": "flow",
     "rows": [
      {
-      "label": "Lắng",
-      "from": "⏳ Để yên hỗn hợp",
-      "to": "Cát lắng xuống đáy"
+      "label": "Nặng hơn, không tan",
+      "from": "🪨 Rắn lẫn lỏng",
+      "to": "Lắng, gạn, lọc"
      },
      {
-      "label": "Gạn",
-      "from": "🫗 Rót nhẹ nước trên",
-      "to": "Phần lớn nước tách ra"
+      "label": "Chất rắn tan",
+      "from": "🧂 Dung dịch muối",
+      "to": "Cô cạn"
      },
      {
-      "label": "Lọc",
-      "from": "🧻 Đổ qua giấy lọc",
-      "to": "Nước trong chảy xuống"
+      "label": "Lỏng không tan nhau",
+      "from": "🫒 Dầu và nước",
+      "to": "Chiết"
+     },
+     {
+      "label": "Nặng – nhẹ",
+      "from": "🪙 Vàng lẫn cát",
+      "to": "Đãi trong nước"
      }
     ]
    }
   },
   {
    "type": "content",
-   "title": "2. Cô cạn",
+   "title": "II.1. Lắng, gạn và lọc",
    "bullets": [
-    "🔥 <b>Cô cạn</b> — đun nóng (hoặc phơi) để dung môi bay hơi, thu chất rắn tan",
-    "🧂 <b>Ví dụ:</b> làm muối từ nước biển (phơi nắng cho nước bay hơi)",
-    "⚡ <b>Cô cạn nhanh:</b> tăng nhiệt độ, thổi khí trên mặt thoáng, tăng diện tích mặt thoáng",
-    "🏝️ <b>Tách muối lẫn cát:</b> hoà vào nước → lọc bỏ cát → cô cạn nước lọc thu muối"
+    "❓ <b>Vì sao</b> bụi tách khỏi không khí, phù sa tách khỏi nước sông? — vì hạt có khối lượng lớn hơn, lắng xuống",
+    "⏳ <b>Lắng</b> — để yên cho chất rắn không tan, nặng lắng xuống đáy",
+    "🫗 <b>Gạn</b> — nhẹ nhàng rót phần chất lỏng phía trên sang cốc khác",
+    "🧻 <b>Lọc</b> — dùng phễu và giấy lọc giữ lại chất rắn, chất lỏng chảy qua",
+    "🏖️ <b>Dùng để tách</b> chất rắn không tan ra khỏi chất lỏng (đất, cát lẫn nước)",
+    "🧴 <b>Đánh phèn</b> giúp bùn đất lắng nhanh, nước trong hơn"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Thí nghiệm: Lọc nước lẫn đất",
+   "bullets": [
+    "🧰 <b>Dụng cụ:</b> 2 cốc thuỷ tinh, thìa, phễu, giấy lọc, đất sét, nước",
+    "🥄 <b>Bước 1:</b> khuấy đất vào nước, để lắng một lúc",
+    "🫗 <b>Bước 2:</b> gạn phần nước trên sang cốc khác (nước gạn)",
+    "🧻 <b>Bước 3:</b> gấp giấy lọc đặt vào phễu, rót nước từ từ qua phễu (nước lọc)",
+    "👀 <b>Kết quả:</b> nước lọc trong hơn nước gạn",
+    "⚠️ <b>Sự cố:</b> giấy lọc rách → làm lại với giấy mới; rót quá nhanh → nước trào qua mép giấy, rót chậm, không quá mép"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Các bước lọc nước lẫn đất",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🥄",
+      "title": "Khuấy",
+      "text": "Đất sét trộn với nước"
+     },
+     {
+      "icon": "⏳",
+      "title": "Lắng",
+      "text": "Để yên, đất lắng đáy"
+     },
+     {
+      "icon": "🫗",
+      "title": "Gạn",
+      "text": "Rót nhẹ nước phía trên"
+     },
+     {
+      "icon": "🧻",
+      "title": "Lọc",
+      "text": "Rót từ từ qua giấy lọc"
+     },
+     {
+      "icon": "💧",
+      "title": "So sánh",
+      "text": "Nước lọc trong hơn nước gạn"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "II.2. Cô cạn",
+   "bullets": [
+    "🔥 <b>Cô cạn</b> — đun nóng (hoặc phơi) để dung môi bay hơi, thu chất rắn hoà tan",
+    "🧂 <b>Làm muối từ nước biển</b> — phơi nắng cho nước bay hơi → phương pháp cô cạn",
+    "🍬 <b>Tách đường</b> khỏi nước đường cũng dùng cô cạn",
+    "⚡ <b>Cô cạn nhanh:</b> tăng nhiệt độ (đun sôi), thổi khí trên mặt thoáng, tăng diện tích mặt thoáng",
+    "🌾 <b>Phơi thóc</b> mới gặt: làm nước bay hơi khỏi hạt thóc",
+    "⚠️ <b>An toàn:</b> bát sứ nóng, dùng kẹp, không chạm tay"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Quy trình làm muối từ nước biển",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🌊",
+      "title": "Dẫn nước biển",
+      "text": "Vào ruộng muối"
+     },
+     {
+      "icon": "☀️",
+      "title": "Phơi nắng",
+      "text": "Nước bay hơi dần"
+     },
+     {
+      "icon": "💨",
+      "title": "Gió, mặt thoáng rộng",
+      "text": "Bay hơi nhanh hơn"
+     },
+     {
+      "icon": "🧂",
+      "title": "Kết tinh",
+      "text": "Muối đọng lại"
+     },
+     {
+      "icon": "🧺",
+      "title": "Thu muối",
+      "text": "Cào muối, gom về"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Tách muối có lẫn cát",
+   "bullets": [
+    "🏝️ <b>Hỗn hợp:</b> muối ăn lẫn cát",
+    "💧 <b>Bước 1 – dựa vào tính tan:</b> hoà vào nước, muối tan, cát không tan",
+    "🧻 <b>Lọc:</b> cát giữ lại trên giấy lọc, thu nước muối",
+    "🔥 <b>Bước 2 – dựa vào khả năng bay hơi:</b> cô cạn nước muối, nước bay hơi, thu muối",
+    "📌 <b>Kết hợp</b> nhiều phương pháp để tách hỗn hợp phức tạp"
    ]
   },
   {
@@ -96,53 +208,156 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "3. Chiết",
+   "title": "II.3. Chiết",
    "bullets": [
-    "🧪 <b>Chiết</b> — tách các chất lỏng không tan vào nhau (dầu ăn và nước)",
-    "🫒 <b>Dầu nhẹ hơn</b> nổi lên trên, <b>nước nặng hơn</b> chìm xuống dưới",
-    "🔻 <b>Dụng cụ:</b> phễu chiết có khoá",
-    "🐢 <b>Mở khoá từ từ</b> để hai lớp chất lỏng không bị xáo trộn",
-    "✅ <b>Kết quả:</b> chất lỏng thu được coi như tách riêng"
+    "🧪 <b>Chiết</b> — tách hai chất lỏng không tan vào nhau, tách thành hai lớp riêng",
+    "🔻 <b>Dụng cụ:</b> phễu chiết (bình chiết) có khoá, giá thí nghiệm, cốc hứng",
+    "🛢️ <b>Dầu mỏ lẫn nước biển:</b> dầu ít tan, nhẹ hơn nước → chiết, nước biển xuống bình hứng, dầu ở lại phễu",
+    "⛽ <b>Xăng lẫn nước</b> cũng tách bằng chiết",
+    "🍲 <b>Đun riêu cua</b>, hớt lớp riêu nổi phía trên cũng tách theo lớp",
+    "💡 <b>Nhớ lại:</b> có chất tan tốt trong nước, có chất tan tốt trong xăng, dầu"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Thí nghiệm: Tách dầu ăn khỏi nước",
+   "bullets": [
+    "🧰 <b>Dụng cụ:</b> phễu chiết (hoặc chai nhựa 500 ml), cốc, giá, dầu ăn, nước",
+    "🫗 <b>Đổ hỗn hợp</b> vào phễu chiết, để yên cho phân lớp",
+    "⚖️ <b>Câu 1:</b> nước chìm dưới dầu ăn → nước nặng hơn",
+    "🐢 <b>Câu 2:</b> mở khoá từ từ để hai lớp không bị xáo trộn khi chảy",
+    "✅ <b>Câu 3:</b> chất lỏng thu được không còn lẫn nhau, coi như nguyên chất",
+    "📱 <b>Vlog:</b> quay video ngắn báo cáo các bước và kết quả"
    ]
   },
   {
    "type": "diagram",
    "title": "Sơ đồ: Các bước chiết dầu và nước",
    "diagram": {
-    "kind": "flow",
-    "rows": [
+    "kind": "steps",
+    "steps": [
      {
-      "label": "Bước 1",
-      "from": "🫗 Đổ hỗn hợp vào phễu chiết",
-      "to": "Để yên"
+      "icon": "🫗",
+      "title": "Đổ hỗn hợp",
+      "text": "Vào phễu chiết, khoá đóng"
      },
      {
-      "label": "Bước 2",
-      "from": "⏳ Chờ phân lớp",
-      "to": "Dầu trên, nước dưới"
+      "icon": "⏳",
+      "title": "Chờ phân lớp",
+      "text": "Dầu trên, nước dưới"
      },
      {
-      "label": "Bước 3",
-      "from": "🔻 Mở khoá từ từ",
-      "to": "Nước chảy xuống cốc"
+      "icon": "🔻",
+      "title": "Mở khoá từ từ",
+      "text": "Nước chảy xuống cốc"
      },
      {
-      "label": "Bước 4",
-      "from": "🔒 Khoá lại khi hết nước",
-      "to": "Dầu còn trong phễu"
+      "icon": "🔒",
+      "title": "Khoá lại",
+      "text": "Khi lớp nước vừa hết"
+     },
+     {
+      "icon": "🫒",
+      "title": "Thu dầu",
+      "text": "Dầu còn trong phễu"
      }
     ]
    }
   },
   {
+   "type": "diagram",
+   "title": "Sơ đồ: So sánh các cách tách chất",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Phương pháp",
+     "Dùng cho",
+     "Dựa vào"
+    ],
+    "rows": [
+     [
+      "Lắng, gạn",
+      "Rắn không tan + lỏng",
+      "Khối lượng (nặng)"
+     ],
+     [
+      "Lọc",
+      "Rắn không tan + lỏng",
+      "Kích thước hạt"
+     ],
+     [
+      "Cô cạn",
+      "Rắn tan trong lỏng",
+      "Khả năng bay hơi"
+     ],
+     [
+      "Chiết",
+      "Lỏng không tan nhau",
+      "Tách lớp, nặng – nhẹ"
+     ]
+    ]
+   }
+  },
+  {
    "type": "content",
-   "title": "Vận dụng / Luyện tập",
+   "title": "Luyện tập",
    "bullets": [
-    "🧂 <b>Làm muối từ nước biển</b> → cô cạn (phơi nắng)",
+    "⛽ <b>a. Tách xăng lẫn nước</b> → chiết",
+    "🏞️ <b>b. Phù sa bồi đắp cồn đất</b> → lắng",
+    "🌾 <b>c. Phơi thóc</b> → cô cạn (làm bay hơi nước)",
+    "🍶 <b>d. Nấu rượu</b> → dựa vào bay hơi (chưng cất)",
+    "🏭 <b>e. Gỉ sắt trên giàn mưa</b> nhà máy nước → lắng, lọc",
+    "🍲 <b>g. Hớt riêu cua</b> → gạn/tách lớp",
+    "🧂 <b>Câu 2:</b> 5 ml nước hoà tối đa 2 thìa muối → cô cạn thu <b>2 thìa</b> (C)"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Bảng phương pháp tách chất",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Quá trình",
+     "Phương pháp"
+    ],
+    "rows": [
+     [
+      "a. Xăng lẫn nước",
+      "Chiết"
+     ],
+     [
+      "b. Phù sa bồi cồn",
+      "Lắng"
+     ],
+     [
+      "c. Phơi thóc",
+      "Cô cạn"
+     ],
+     [
+      "d. Nấu rượu",
+      "Bay hơi (cô cạn)"
+     ],
+     [
+      "e. Gỉ sắt giàn mưa",
+      "Lắng, lọc"
+     ],
+     [
+      "g. Hớt riêu cua",
+      "Lắng, gạn"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Vận dụng",
+   "bullets": [
+    "😷 <b>Khẩu trang</b> lọc bụi mịn → phương pháp lọc",
+    "🐠 <b>Làm sạch bể cá:</b> để lắng, gạn nước trong, lọc qua bông/cát sỏi",
+    "🧂 <b>Làm muối từ nước biển</b> → cô cạn",
     "☕ <b>Pha trà bằng túi lọc</b> → lọc",
-    "🍲 <b>Nấu riêu cua:</b> phần riêu nổi lên, vớt ra → tách chất",
     "🏭 <b>Lọc nước giếng</b> bằng cát, sỏi, than → lọc",
-    "🫒 <b>Tách dầu ăn lẫn nước</b> → chiết"
+    "🏠 <b>Về nhà:</b> thực hành tách chất bằng dụng cụ có sẵn"
    ]
   }
  ],
@@ -198,28 +413,40 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 17",
-    "items": [
+    "branches": [
      {
       "icon": "🔑",
       "label": "Nguyên tắc",
-      "sub": "Khác tính chất vật lí"
+      "children": [
+       "Dựa vào tính chất vật lí",
+       "Tính tan, nặng–nhẹ, bay hơi"
+      ]
      },
      {
       "icon": "🧻",
       "label": "Lắng, gạn, lọc",
-      "sub": "Rắn không tan"
+      "children": [
+       "Rắn không tan + lỏng",
+       "Nước lẫn đất, phù sa"
+      ]
      },
      {
       "icon": "🔥",
       "label": "Cô cạn",
-      "sub": "Thu chất tan"
+      "children": [
+       "Rắn tan trong lỏng",
+       "Làm muối từ nước biển"
+      ]
      },
      {
-      "icon": "🧪",
+      "icon": "🔻",
       "label": "Chiết",
-      "sub": "Lỏng không tan"
+      "children": [
+       "Lỏng không tan nhau",
+       "Phễu chiết, mở khoá từ từ"
+      ]
      }
     ]
    }

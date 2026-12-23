@@ -12,21 +12,70 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Khởi động",
+   "bullets": [
+    "🏹 <b>Từ xưa</b> — loài người săn bắn, hái lượm để tồn tại",
+    "🍚 <b>Ngày nay</b> — đa dạng sinh học vẫn cho ta bữa ăn, quần áo, đồ dùng",
+    "❓ <b>Câu hỏi</b> — nếu không có các loài sinh vật khác, con người có tồn tại được không?",
+    "🔎 <b>Bài học</b> — đa dạng sinh học là gì, vai trò, vì sao suy giảm, bảo vệ thế nào?"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Đa dạng sinh học là gì?",
    "bullets": [
     "🌈 <b>Đa dạng sinh học</b> — sự phong phú của nhiều dạng, loài và các biến dị di truyền của mọi sinh vật trong tự nhiên",
     "🐓 <b>Ví dụ ở gà</b> — gà tre, gà chọi, gà lôi, gà rừng…",
     "🌾 <b>Ví dụ ở lúa</b> — lúa nếp, lúa tẻ, lúa mạch…",
-    "🏞️ <b>Đa dạng môi trường sống</b> — rừng, biển, sông hồ, đồng cỏ, sa mạc…",
+    "🧬 <b>Đa dạng gen</b> — biến dị di truyền khác nhau trong cùng một loài",
+    "🦋 <b>Đa dạng loài</b> — số lượng loài phong phú (thực vật, động vật…)",
+    "🏞️ <b>Đa dạng hệ sinh thái</b> — rừng, biển, sông hồ, đồng cỏ, sa mạc…",
     "🇻🇳 <b>Việt Nam</b> — là một trong những nước có đa dạng sinh học cao trên thế giới"
    ]
   },
   {
+   "type": "diagram",
+   "title": "Mindmap: Các mức đa dạng sinh học",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "ĐA DẠNG SINH HỌC",
+    "branches": [
+     {
+      "icon": "🧬",
+      "label": "Đa dạng gen",
+      "children": [
+       "Biến dị di truyền",
+       "Gà tre, gà chọi, gà rừng",
+       "Lúa nếp, lúa tẻ"
+      ]
+     },
+     {
+      "icon": "🦋",
+      "label": "Đa dạng loài",
+      "children": [
+       "Nhiều loài thực vật",
+       "Nhiều loài động vật"
+      ]
+     },
+     {
+      "icon": "🏞️",
+      "label": "Đa dạng hệ sinh thái",
+      "children": [
+       "Rừng",
+       "Biển, sông hồ",
+       "Đồng cỏ, sa mạc"
+      ]
+     }
+    ]
+   }
+  },
+  {
    "type": "content",
-   "title": "II. Đa dạng sinh học ở các môi trường",
+   "title": "Đa dạng sinh học ở các môi trường",
    "bullets": [
     "🌳 <b>Rừng mưa nhiệt đới</b> — đa dạng sinh học cao nhất, nhiều tầng cây, nhiều loài",
     "🌊 <b>Biển, đại dương</b> — rạn san hô, cá, tôm, rong biển phong phú",
+    "🌾 <b>Cánh đồng</b> — ít loài hơn khu rừng (chủ yếu cây trồng)",
     "🏜️ <b>Hoang mạc</b> — khô hạn, ít loài: xương rồng, lạc đà, bò cạp",
     "🧊 <b>Vùng cực</b> — lạnh giá, ít loài: gấu trắng, chim cánh cụt",
     "🔄 <b>Sinh vật thích nghi</b> với điều kiện môi trường nơi chúng sống"
@@ -47,6 +96,10 @@ registerLesson({
       "to": "Cao, phong phú"
      },
      {
+      "from": "🌾 Cánh đồng",
+      "to": "Thấp hơn rừng"
+     },
+     {
       "from": "🏜️ Hoang mạc",
       "to": "Thấp, ít loài"
      },
@@ -59,15 +112,105 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "III. Vai trò của đa dạng sinh học",
+   "title": "II.1. Vai trò đối với tự nhiên",
    "bullets": [
-    "🌍 <b>Với tự nhiên</b> — duy trì, ổn định sự sống trên Trái Đất; giữ cân bằng hệ sinh thái",
-    "🦉 <b>Ví dụ</b> — cú mèo giảm → chuột tăng, ăn hết thức ăn của thỏ, dê, phá hoại thực vật",
-    "🍚 <b>Với con người</b> — cung cấp ổn định nguồn nước, lương thực, thực phẩm; đảm bảo phát triển bền vững",
-    "🏡 <b>Môi trường sống</b> thuận lợi; đồ dùng từ sinh vật (bàn ghế, quần áo)",
+    "🌍 <b>Duy trì, ổn định sự sống</b> trên Trái Đất",
+    "⚖️ <b>Cân bằng hệ sinh thái</b> — các loài liên hệ qua chuỗi thức ăn",
+    "🦉 <b>Cú mèo giảm/biến mất</b> → chuột tăng, ăn hết thức ăn của thỏ, dê, phá hoại thực vật → thỏ, dê giảm → chó rừng, sư tử, mèo rừng cũng giảm",
+    "🌿 <b>Thực vật giảm/biến mất</b> → chuột, thỏ, dê thiếu thức ăn, giảm số lượng → động vật ăn thịt cũng giảm",
+    "💡 <b>Kết luận</b> — mất một loài có thể ảnh hưởng dây chuyền tới nhiều loài khác"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Khi cú mèo biến mất",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🦉",
+      "title": "Cú mèo giảm",
+      "text": "Mất kẻ săn chuột"
+     },
+     {
+      "icon": "🐀",
+      "title": "Chuột tăng",
+      "text": "Tranh thức ăn, phá thực vật"
+     },
+     {
+      "icon": "🐇",
+      "title": "Thỏ, dê giảm",
+      "text": "Thiếu thức ăn"
+     },
+     {
+      "icon": "🐺",
+      "title": "Thú ăn thịt giảm",
+      "text": "Chó rừng, sư tử, mèo rừng"
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Khi thực vật biến mất",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "from": "🌿 Thực vật giảm",
+      "to": "Thiếu thức ăn"
+     },
+     {
+      "from": "🐇 Chuột, thỏ, dê",
+      "to": "Giảm số lượng"
+     },
+     {
+      "from": "🐺 Động vật ăn thịt",
+      "to": "Giảm theo"
+     },
+     {
+      "label": "Kết luận",
+      "from": "⚖️ Hệ sinh thái",
+      "to": "Mất cân bằng"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "II.2. Vai trò đối với con người",
+   "bullets": [
+    "🍚 <b>Phát triển bền vững</b> — cung cấp ổn định nguồn nước, lương thực, thực phẩm",
+    "🏡 <b>Môi trường sống</b> thuận lợi cho con người",
+    "🪑 <b>Đồ dùng</b> — bàn, ghế, lược, đàn piano, quần áo… từ sinh vật",
+    "🍳 <b>Thực phẩm</b> — thịt, trứng (động vật); cơm, hoa quả (thực vật)",
     "🏕️ <b>Cảnh quan</b> phục vụ tham quan, giải trí, nghỉ dưỡng",
     "🌪️ <b>Thích ứng</b> với biến đổi khí hậu, giảm thiên tai"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Sản phẩm từ sinh vật (CH2)",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Nguồn gốc",
+     "Thực phẩm",
+     "Đồ dùng"
+    ],
+    "rows": [
+     [
+      "🐄 Động vật",
+      "Thịt, trứng, sữa",
+      "Lược (sừng), áo len, đồ da"
+     ],
+     [
+      "🌳 Thực vật",
+      "Cơm, hoa quả, rau",
+      "Bàn, ghế, đàn piano (gỗ)"
+     ]
+    ]
+   }
   },
   {
    "type": "diagram",
@@ -92,6 +235,11 @@ registerLesson({
       "sub": "Thuận lợi cho người"
      },
      {
+      "icon": "🪑",
+      "label": "Đồ dùng",
+      "sub": "Gỗ, da, len"
+     },
+     {
       "icon": "🏕️",
       "label": "Du lịch",
       "sub": "Tham quan, nghỉ dưỡng"
@@ -106,12 +254,87 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "IV. Suy giảm và bảo vệ đa dạng sinh học",
+   "title": "III.1. Nguyên nhân suy giảm đa dạng sinh học",
    "bullets": [
     "🌋 <b>Nguyên nhân tự nhiên</b> — cháy rừng, núi lửa",
-    "🪓 <b>Do con người (chủ yếu)</b> — phá rừng, đốt rừng; phun thuốc trừ sâu, diệt cỏ; săn bắt động vật hoang dã; khai thác quá mức",
-    "📉 <b>Hậu quả</b> — động vật mất nơi ở, nguồn thức ăn; con người mất nguồn lương thực, thực phẩm, gỗ",
-    "🏞️ <b>Biện pháp</b> — bảo vệ rừng, trồng rừng, xây dựng vườn quốc gia và khu bảo tồn, bảo vệ động vật hoang dã",
+    "🪓 <b>Phá rừng, đốt rừng</b>",
+    "🧴 <b>Phun thuốc trừ sâu, diệt cỏ</b>",
+    "🔫 <b>Săn bắt động vật hoang dã</b>; khai thác quá mức sinh vật",
+    "👤 <b>Nguyên nhân chính là con người</b> — tác động nhiều và liên tiếp vào môi trường và đa dạng sinh học"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Mindmap: Nguyên nhân suy giảm",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "SUY GIẢM ĐDSH",
+    "branches": [
+     {
+      "icon": "🌋",
+      "label": "Tự nhiên",
+      "children": [
+       "Cháy rừng",
+       "Núi lửa"
+      ]
+     },
+     {
+      "icon": "👤",
+      "label": "Con người (chính)",
+      "children": [
+       "Phá, đốt rừng",
+       "Thuốc trừ sâu, diệt cỏ",
+       "Săn bắt động vật hoang dã",
+       "Khai thác quá mức"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "III.2. Hậu quả suy giảm đa dạng sinh học",
+   "bullets": [
+    "🏚️ <b>Động vật hoang dã</b> mất nơi ở và nguồn thức ăn → không tồn tại được",
+    "🍚 <b>Con người</b> mất nguồn lương thực, thực phẩm, gỗ phục vụ sản xuất",
+    "🧬 <b>Giảm đa dạng nguồn gen</b>",
+    "🌊 <b>Tăng nguy cơ</b> sạt lở, lũ lụt",
+    "⚖️ <b>Mất cân bằng</b> hệ sinh thái"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Phá rừng → Hậu quả",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "from": "🪓 Phá rừng",
+      "to": "Động vật mất nơi ở"
+     },
+     {
+      "from": "🪓 Phá rừng",
+      "to": "Mất lương thực, gỗ"
+     },
+     {
+      "from": "🪓 Phá rừng",
+      "to": "Giảm nguồn gen"
+     },
+     {
+      "from": "🪓 Phá rừng",
+      "to": "Sạt lở, lũ lụt"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "IV. Bảo vệ đa dạng sinh học",
+   "bullets": [
+    "🌲 <b>Bảo vệ rừng, trồng rừng</b>",
+    "🏞️ <b>Xây dựng vườn quốc gia, khu bảo tồn</b> — Cúc Phương, Cát Tiên, Phong Nha – Kẻ Bàng",
+    "🐯 <b>Bảo vệ động vật hoang dã</b> — không săn bắt, không dùng sản phẩm từ động vật hoang dã",
+    "🧴 <b>Hạn chế</b> thuốc trừ sâu, diệt cỏ",
     "📜 <b>Pháp luật</b> — tìm hiểu, tuyên truyền Luật Bảo vệ môi trường, Luật Đa dạng sinh học"
    ]
   },
@@ -146,8 +369,9 @@ registerLesson({
    "bullets": [
     "🌿 <b>Nếu thực vật biến mất</b> — chuột, thỏ, dê thiếu thức ăn, giảm số lượng → động vật ăn thịt cũng giảm",
     "🐯 <b>Poster số</b> — kêu gọi cộng đồng không sử dụng sản phẩm từ động vật hoang dã",
-    "🏞️ <b>Vườn quốc gia ở Việt Nam</b> — Cúc Phương, Cát Tiên, Phong Nha – Kẻ Bàng",
-    "♻️ <b>Hành động thiết thực</b> — trồng cây, không săn bắt, tuyên truyền bảo vệ đa dạng sinh học"
+    "🔍 <b>Tìm hiểu địa phương</b> — nguyên nhân suy giảm đa dạng sinh học nơi em sống",
+    "♻️ <b>Hành động thiết thực</b> — trồng cây, không săn bắt, tuyên truyền bảo vệ đa dạng sinh học",
+    "🌱 <b>Phát triển bền vững</b> — khai thác hợp lí, đi đôi với bảo vệ"
    ]
   }
  ],
@@ -207,28 +431,44 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 38",
-    "items": [
+    "branches": [
      {
       "icon": "🌈",
       "label": "Khái niệm",
-      "sub": "Nhiều dạng, nhiều loài"
-     },
-     {
-      "icon": "🏞️",
-      "label": "Các môi trường",
-      "sub": "Rừng, biển, hoang mạc"
+      "children": [
+       "Đa dạng gen",
+       "Đa dạng loài",
+       "Đa dạng hệ sinh thái"
+      ]
      },
      {
       "icon": "⚖️",
       "label": "Vai trò",
-      "sub": "Tự nhiên, con người"
+      "children": [
+       "Cân bằng tự nhiên",
+       "Lương thực, đồ dùng",
+       "Du lịch, giảm thiên tai"
+      ]
      },
      {
-      "icon": "🛡️",
-      "label": "Suy giảm – Bảo vệ",
-      "sub": "Nguyên nhân, biện pháp"
+      "icon": "📉",
+      "label": "Suy giảm",
+      "children": [
+       "Chủ yếu do con người",
+       "Mất nơi ở, nguồn gen",
+       "Sạt lở, lũ lụt"
+      ]
+     },
+     {
+      "icon": "🏞️",
+      "label": "Bảo vệ",
+      "children": [
+       "Trồng, bảo vệ rừng",
+       "Vườn quốc gia",
+       "Luật Đa dạng sinh học"
+      ]
      }
     ]
    }

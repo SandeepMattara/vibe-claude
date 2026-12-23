@@ -12,6 +12,16 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Khởi động: Kính lúp có đủ không?",
+   "bullets": [
+    "🍃 <b>Kính lúp</b> — quan sát được gân lá, côn trùng",
+    "❓ <b>Câu hỏi</b> — kính lúp có quan sát được tế bào lá cây không?",
+    "🚫 <b>Không</b> — tế bào quá nhỏ, kính lúp chỉ phóng to 3–20 lần",
+    "🔬 <b>Cần</b> — dụng cụ phóng to nhiều hơn: <b>kính hiển vi quang học</b>"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Tìm hiểu về kính hiển vi quang học",
    "intro": "Kính hiển vi quang học giúp quan sát vật rất nhỏ, không nhìn thấy bằng mắt thường:",
    "bullets": [
@@ -20,6 +30,19 @@ registerLesson({
     "💡 <b>Hệ thống chiếu sáng</b> — nguồn sáng (đèn/gương), màn chắn sáng",
     "⚙️ <b>Hệ thống điều chỉnh</b> — ốc to (núm chỉnh thô), ốc nhỏ (núm chỉnh tinh)",
     "🗂️ <b>Hệ thống giá đỡ</b> — bàn kính, kẹp giữ mẫu, chân kính, thân kính"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Các bộ phận chính của kính hiển vi (Hình 4.1)",
+   "bullets": [
+    "👁️ <b>Thị kính</b> — kính để mắt vào quan sát; có ghi 5x (gấp 5 lần), 10x...",
+    "🔄 <b>Đĩa quay</b> — gắn các vật kính, xoay để đổi vật kính",
+    "🔎 <b>Vật kính</b> — kính sát với vật cần quan sát; có ghi 10x, 40x...",
+    "⚙️ <b>Ốc điều chỉnh</b> — gồm ốc to (chỉnh thô) và ốc nhỏ (chỉnh tinh)",
+    "🧫 <b>Bàn kính</b> — nơi đặt tiêu bản để quan sát, có kẹp giữ",
+    "🦴 <b>Thân kính, chân kính</b> — giá đỡ, giữ kính đứng vững",
+    "💡 <b>Đèn/gương</b> — cung cấp ánh sáng chiếu qua mẫu vật"
    ]
   },
   {
@@ -53,52 +76,123 @@ registerLesson({
    }
   },
   {
+   "type": "diagram",
+   "title": "Bảng: Bộ phận – Chức năng",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Bộ phận",
+     "Chức năng"
+    ],
+    "rows": [
+     [
+      "👁️ Thị kính (5x, 10x)",
+      "Mắt nhìn vào để quan sát"
+     ],
+     [
+      "🔎 Vật kính (10x, 40x)",
+      "Sát vật, phóng to ảnh"
+     ],
+     [
+      "🔄 Đĩa quay",
+      "Gắn, đổi vật kính"
+     ],
+     [
+      "⚙️ Ốc to / ốc nhỏ",
+      "Chỉnh thô / chỉnh rõ nét"
+     ],
+     [
+      "🧫 Bàn kính + kẹp",
+      "Đặt, giữ tiêu bản"
+     ],
+     [
+      "💡 Đèn / gương",
+      "Chiếu sáng mẫu"
+     ],
+     [
+      "🦴 Thân, chân kính",
+      "Đỡ, giữ vững kính"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Kính lúp hay kính hiển vi?",
+   "bullets": [
+    "🔢 <b>Độ phóng đại</b> của kính hiển vi = số ghi trên thị kính × số ghi trên vật kính (vd 10x × 40x = 400 lần)",
+    "🍃 <b>Vật nhìn được bằng kính lúp</b>: gân lá, côn trùng nhỏ, sợi vải (mẫu a, b, c trong SGK)",
+    "🦠 <b>Vật cần kính hiển vi</b>: tế bào, vi khuẩn, trùng roi (mẫu d trong SGK)",
+    "💡 <b>Quy tắc</b> — vật càng nhỏ càng cần dụng cụ phóng đại lớn hơn"
+   ]
+  },
+  {
    "type": "content",
    "title": "II. Sử dụng kính hiển vi quang học",
    "bullets": [
-    "1️⃣ <b>Chọn vật kính</b> — phù hợp với mục đích quan sát",
+    "1️⃣ <b>Chọn vật kính</b> — phù hợp với mẫu cần quan sát",
     "2️⃣ <b>Điều chỉnh ánh sáng</b> — cho đủ sáng để quan sát mẫu",
-    "3️⃣ <b>Đặt tiêu bản</b> — lên bàn kính, dùng kẹp giữ cố định",
-    "4️⃣ <b>Hạ vật kính</b> — mắt nhìn từ một bên, vặn ốc to hạ vật kính gần sát tiêu bản",
-    "5️⃣ <b>Quan sát</b> — mắt nhìn vào thị kính, vặn ốc to ngược lại đến khi thấy vật",
-    "6️⃣ <b>Chỉnh rõ nét</b> — vặn ốc nhỏ để nhìn rõ vật nhất"
+    "3️⃣ <b>Đặt tiêu bản</b> lên bàn kính, kẹp giữ; mắt nhìn từ bên ngoài, vặn ốc to hạ vật kính gần sát tiêu bản",
+    "4️⃣ <b>Tìm vật</b> — mắt nhìn vào thị kính, vặn ốc to theo chiều ngược lại đến khi nhìn thấy vật",
+    "5️⃣ <b>Chỉnh rõ nét</b> — vặn ốc nhỏ để nhìn rõ vật nhất",
+    "⚠️ <b>Lưu ý</b> — khi hạ vật kính phải nhìn từ bên ngoài để vật kính không chạm, làm vỡ tiêu bản"
    ]
   },
   {
    "type": "diagram",
-   "title": "Sơ đồ: Các bước sử dụng kính hiển vi",
+   "title": "Sơ đồ: 5 bước sử dụng kính hiển vi",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🔎",
+      "title": "Chọn vật kính",
+      "text": "Phù hợp với mẫu quan sát"
+     },
+     {
+      "icon": "💡",
+      "title": "Chỉnh ánh sáng",
+      "text": "Đủ sáng để quan sát"
+     },
+     {
+      "icon": "🧫",
+      "title": "Đặt tiêu bản",
+      "text": "Kẹp giữ, ốc to hạ vật kính sát mẫu"
+     },
+     {
+      "icon": "👁️",
+      "title": "Tìm vật",
+      "text": "Nhìn thị kính, vặn ốc to ngược lại"
+     },
+     {
+      "icon": "🎯",
+      "title": "Rõ nét",
+      "text": "Vặn ốc nhỏ đến khi rõ nhất"
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Lỗi thường gặp → Cách khắc phục",
    "diagram": {
     "kind": "flow",
     "rows": [
      {
-      "label": "Bước 1",
-      "from": "🔎 Chọn vật kính",
-      "to": "Phù hợp mẫu"
+      "from": "🌑 Ảnh tối",
+      "to": "Chỉnh lại đèn/gương"
      },
      {
-      "label": "Bước 2",
-      "from": "💡 Chỉnh ánh sáng",
-      "to": "Đủ sáng"
+      "from": "🌫️ Ảnh mờ",
+      "to": "Vặn ốc nhỏ, lau kính"
      },
      {
-      "label": "Bước 3",
-      "from": "🧫 Đặt tiêu bản",
-      "to": "Kẹp cố định"
+      "from": "❓ Không thấy vật",
+      "to": "Chỉnh lại vị trí tiêu bản"
      },
      {
-      "label": "Bước 4",
-      "from": "⚙️ Vặn ốc to",
-      "to": "Hạ vật kính sát mẫu"
-     },
-     {
-      "label": "Bước 5",
-      "from": "👁️ Nhìn thị kính",
-      "to": "Vặn ốc to tìm vật"
-     },
-     {
-      "label": "Bước 6",
-      "from": "🎯 Vặn ốc nhỏ",
-      "to": "Nhìn rõ nét"
+      "from": "💥 Vỡ tiêu bản",
+      "to": "Hạ vật kính phải nhìn ngoài"
      }
     ]
    }
@@ -107,12 +201,48 @@ registerLesson({
    "type": "content",
    "title": "III. Bảo quản kính hiển vi quang học",
    "bullets": [
-    "🤲 <b>Cầm kính</b> — bằng hai tay: một tay cầm thân, một tay đỡ chân đế",
+    "🤲 <b>Di chuyển kính</b> — một tay cầm thân kính, tay kia đỡ chân đế",
     "📍 <b>Đặt kính</b> — trên bề mặt phẳng, chắc chắn",
+    "✋ <b>Không để tay ướt hay bẩn</b> lên kính hiển vi",
     "🚫 <b>Không chạm tay</b> vào thấu kính (thị kính, vật kính)",
-    "🧽 <b>Lau kính</b> — bằng giấy chuyên dụng; lau sạch dầu sau khi dùng vật kính dầu",
+    "🧽 <b>Lau thị kính và vật kính</b> bằng giấy chuyên dụng trước và sau khi dùng",
     "📦 <b>Sau khi dùng</b> — tháo tiêu bản, vệ sinh, cất nơi khô ráo"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Bảo quản kính hiển vi",
+   "diagram": {
+    "kind": "tree",
+    "center": "BẢO QUẢN",
+    "items": [
+     {
+      "icon": "🤲",
+      "label": "Hai tay",
+      "sub": "Cầm thân, đỡ chân"
+     },
+     {
+      "icon": "📍",
+      "label": "Mặt phẳng",
+      "sub": "Đặt chắc chắn"
+     },
+     {
+      "icon": "✋",
+      "label": "Tay khô sạch",
+      "sub": "Không ướt, bẩn"
+     },
+     {
+      "icon": "🧽",
+      "label": "Giấy chuyên dụng",
+      "sub": "Lau trước, sau"
+     },
+     {
+      "icon": "📦",
+      "label": "Cất giữ",
+      "sub": "Nơi khô ráo"
+     }
+    ]
+   }
   },
   {
    "type": "diagram",
@@ -145,7 +275,9 @@ registerLesson({
     "🧅 <b>Tế bào vảy hành</b> → cần dùng kính hiển vi để quan sát",
     "🦠 <b>Vi khuẩn, trùng roi</b> → chỉ thấy được qua kính hiển vi",
     "🐜 <b>Con kiến</b> → chỉ cần kính lúp là đủ",
-    "⚠️ <b>Lỗi thường gặp</b> → nhìn thị kính khi hạ vật kính dễ làm vỡ tiêu bản"
+    "⚠️ <b>Lỗi thường gặp</b> → nhìn thị kính khi hạ vật kính dễ làm vỡ tiêu bản",
+    "📋 <b>Luyện tập</b> → chỉ ra bộ phận chính và chức năng; trình bày 5 bước sử dụng",
+    "🌿 <b>Vận dụng</b> → dùng kính hiển vi quan sát tế bào lá thài lài tía, mô tả hình dạng tế bào"
    ]
   }
  ],
@@ -210,23 +342,43 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 4",
-    "items": [
+    "branches": [
      {
-      "icon": "🔎",
-      "label": "Cấu tạo",
-      "sub": "4 hệ thống"
+      "icon": "🔬",
+      "label": "Kính hiển vi",
+      "children": [
+       "Phóng đại 40–3000 lần",
+       "Quan sát tế bào, vi khuẩn"
+      ]
      },
      {
-      "icon": "⚙️",
-      "label": "Sử dụng",
-      "sub": "Ốc to → ốc nhỏ"
+      "icon": "🧩",
+      "label": "Bộ phận",
+      "children": [
+       "Thị kính, vật kính",
+       "Ốc to, ốc nhỏ",
+       "Bàn kính, đèn"
+      ]
+     },
+     {
+      "icon": "👣",
+      "label": "5 bước dùng",
+      "children": [
+       "Chọn vật kính, chỉnh sáng",
+       "Đặt tiêu bản, hạ vật kính",
+       "Ốc to tìm, ốc nhỏ rõ nét"
+      ]
      },
      {
       "icon": "🧽",
       "label": "Bảo quản",
-      "sub": "Cầm 2 tay, lau sạch"
+      "children": [
+       "Hai tay khi di chuyển",
+       "Tay khô sạch",
+       "Lau giấy chuyên dụng"
+      ]
      }
     ]
    }
@@ -504,8 +656,8 @@ registerLesson({
    "level": 3,
    "points": 3,
    "text": "Trình bày các bước sử dụng kính hiển vi quang học để quan sát một tiêu bản.",
-   "answer": "B1: Chọn vật kính phù hợp. B2: Điều chỉnh ánh sáng. B3: Đặt tiêu bản lên bàn kính, kẹp giữ. B4: Mắt nhìn từ một bên, vặn ốc to hạ vật kính gần sát tiêu bản. B5: Mắt nhìn vào thị kính, vặn ốc to theo chiều ngược lại đến khi thấy vật. B6: Vặn ốc nhỏ để nhìn rõ vật.",
-   "rubric": "Đủ và đúng thứ tự 5–6 bước: 3đ. Đúng 3–4 bước: 2đ. Đúng 1–2 bước: 1đ."
+   "answer": "B1: Chọn vật kính phù hợp. B2: Điều chỉnh ánh sáng. B3: Đặt tiêu bản lên bàn kính, kẹp giữ; mắt nhìn từ bên ngoài, vặn ốc to hạ vật kính gần sát tiêu bản. B4: Mắt nhìn vào thị kính, vặn ốc to theo chiều ngược lại đến khi thấy vật. B5: Vặn ốc nhỏ để nhìn rõ vật.",
+   "rubric": "Đủ và đúng thứ tự 5 bước: 3đ. Đúng 3–4 bước: 2đ. Đúng 1–2 bước: 1đ."
   },
   {
    "id": "b04-q013",

@@ -12,14 +12,151 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "I. Khối lượng và trọng lượng",
+   "title": "I. Lực hút của Trái Đất",
+   "bullets": [
+    "✋ Thả một vật đang cầm trên tay → vật <b>rơi xuống</b> vì chịu <b>lực hút của Trái Đất</b>",
+    "✏️ <b>Ví dụ:</b> cầm viên phấn trên cao rồi thả tay → viên phấn rơi xuống đất",
+    "🚣 <b>Ví dụ:</b> thuyền bị nước tràn vào bị lực hút Trái Đất kéo <b>chìm xuống</b>",
+    "⬇️ Lực hút của Trái Đất có phương <b>thẳng đứng</b>, chiều <b>hướng về phía Trái Đất</b>",
+    "🏹 Biểu diễn: mũi tên gốc tại vật, thẳng đứng, hướng xuống dưới"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Lực hút của Trái Đất",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "from": "✏️ Thả viên phấn",
+      "to": "Rơi xuống đất"
+     },
+     {
+      "from": "🚣 Thuyền đầy nước",
+      "to": "Chìm xuống"
+     },
+     {
+      "from": "🍎 Quả táo chín",
+      "to": "Rơi xuống đất"
+     },
+     {
+      "label": "Nguyên nhân",
+      "from": "🌍 Lực hút Trái Đất",
+      "to": "Thẳng đứng, hướng xuống"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "II. Trọng lượng",
+   "bullets": [
+    "🌍 <b>Trọng lượng</b> — độ lớn lực hút của Trái Đất tác dụng lên vật",
+    "🔤 Kí hiệu: <b>P</b>",
+    "📏 Đơn vị: đơn vị của lực — <b>niutơn (N)</b>",
+    "⚖️ Đo trọng lượng bằng <b>lực kế</b>",
+    "🤔 <b>Hoạt động:</b> dự đoán trọng lượng một vật quanh em rồi dùng lực kế kiểm tra"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "II. Đo trọng lượng bằng lực kế",
+   "bullets": [
+    "⚖️ Dùng <b>lực kế</b> để đo trọng lượng của vật",
+    "🪝 Treo vật vào móc lực kế, giữ lực kế <b>thẳng đứng</b>",
+    "👀 Khi vật đứng yên, số chỉ lực kế là <b>trọng lượng</b> của vật",
+    "📦 Trên vỏ hộp sữa ghi <b>khối lượng tịnh</b> (g), không phải trọng lượng"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Các bước đo trọng lượng",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🤔",
+      "title": "Dự đoán",
+      "text": "Ước lượng trọng lượng vật"
+     },
+     {
+      "icon": "🎯",
+      "title": "Hiệu chỉnh",
+      "text": "Kim lực kế về vạch 0"
+     },
+     {
+      "icon": "🪝",
+      "title": "Treo vật",
+      "text": "Lực kế giữ thẳng đứng"
+     },
+     {
+      "icon": "👀",
+      "title": "Đọc số",
+      "text": "Vật đứng yên, đọc số N"
+     },
+     {
+      "icon": "📝",
+      "title": "So sánh",
+      "text": "Đối chiếu với dự đoán"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "III. Trọng lượng và khối lượng",
    "bullets": [
     "⚖️ <b>Khối lượng</b> — số đo lượng chất của vật, đơn vị <b>kg</b>",
     "🌍 <b>Trọng lượng</b> — độ lớn lực hút của Trái Đất tác dụng lên vật",
+    "🔗 Hai đại lượng <b>khác nhau</b> nhưng liên quan mật thiết: khối lượng càng lớn → trọng lượng càng lớn",
     "🔤 Trọng lượng kí hiệu <b>P</b>, đơn vị <b>niutơn (N)</b>",
     "🔢 Vật khối lượng <b>100 g</b> có trọng lượng khoảng <b>1 N</b>",
-    "🍎 Lực hút của Trái Đất có phương <b>thẳng đứng</b>, chiều <b>hướng về Trái Đất</b>"
+    "🧮 Công thức gần đúng: <b>P = 10 × m</b> (m tính bằng kg, P tính bằng N)"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: So sánh khối lượng và trọng lượng",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Tiêu chí",
+     "Khối lượng",
+     "Trọng lượng"
+    ],
+    "rows": [
+     [
+      "Là gì",
+      "Số đo lượng chất",
+      "Độ lớn lực hút Trái Đất"
+     ],
+     [
+      "Kí hiệu",
+      "m",
+      "P"
+     ],
+     [
+      "Đơn vị",
+      "kg, g",
+      "N"
+     ],
+     [
+      "Dụng cụ đo",
+      "Cân",
+      "Lực kế"
+     ],
+     [
+      "Phương, chiều",
+      "Không có",
+      "Thẳng đứng, hướng xuống"
+     ],
+     [
+      "Liên hệ",
+      "1 kg",
+      "Khoảng 10 N"
+     ]
+    ]
+   }
   },
   {
    "type": "diagram",
@@ -52,9 +189,47 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "II. Lực hấp dẫn",
+   "title": "III. Quan niệm sai lầm thường gặp",
    "bullets": [
-    "🧲 <b>Lực hấp dẫn</b> — lực hút giữa các vật có khối lượng",
+    "⚠️ Đời sống hay <b>dùng lẫn lộn</b> khối lượng và trọng lượng",
+    "🗣️ Ví dụ: \"Tôi <b>nặng 50 kg</b>\", \"xe có <b>trọng tải 5 tấn</b>\" — thực ra là nói về khối lượng",
+    "📜 Nguyên nhân: trước khi niutơn thành đơn vị lực chính thức, nhiều nước dùng <b>kilôgam lực (KG)</b> làm đơn vị trọng lượng",
+    "✅ Cách nói đúng: khối lượng đo bằng <b>kg</b>, trọng lượng đo bằng <b>N</b>",
+    "🔢 Người khối lượng 50 kg có trọng lượng khoảng <b>500 N</b>"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Biểu đồ: Trọng lượng theo khối lượng (P = 10m)",
+   "diagram": {
+    "kind": "chart",
+    "title": "Trọng lượng gần đúng của vật",
+    "unit": "N",
+    "bars": [
+     {
+      "label": "100 g",
+      "value": 1
+     },
+     {
+      "label": "1 kg",
+      "value": 10
+     },
+     {
+      "label": "5 kg",
+      "value": 50
+     },
+     {
+      "label": "50 kg",
+      "value": 500
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "IV. Lực hấp dẫn",
+   "bullets": [
+    "🧲 <b>Lực hấp dẫn</b> — lực hút giữa hai vật bất kì có khối lượng, kéo chúng về phía nhau",
     "🌍 Trái Đất hút quả táo, quả táo cũng <b>hút Trái Đất</b>",
     "🌙 Trái Đất hút Mặt Trăng → Mặt Trăng quay quanh Trái Đất",
     "☀️ Mặt Trời hút Trái Đất → Trái Đất quay quanh Mặt Trời",
@@ -94,13 +269,57 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "III. Đo trọng lượng",
+   "title": "IV. Câu hỏi thảo luận: Lực hấp dẫn",
    "bullets": [
-    "⚖️ Dùng <b>lực kế</b> để đo trọng lượng của vật",
-    "🪝 Treo vật vào móc lực kế, giữ lực kế <b>thẳng đứng</b>",
-    "👀 Khi vật đứng yên, số chỉ lực kế là <b>trọng lượng</b> của vật",
-    "📦 Trên vỏ hộp sữa ghi <b>khối lượng tịnh</b> (g), không phải trọng lượng"
+    "❓ <b>CH1:</b> Trái Đất hút quả táo thì quả táo có hút Trái Đất không?",
+    "✅ <b>Có.</b> Quả táo cũng hút Trái Đất — lực này gọi là <b>lực hấp dẫn</b>",
+    "❓ <b>CH2:</b> Trang phục nhà du hành khoảng 50 kg, sao vẫn đi lại dễ dàng trên Mặt Trăng?",
+    "✅ Trên Mặt Trăng, mọi vật chịu <b>lực hấp dẫn nhỏ hơn nhiều lần</b> so với trên Trái Đất",
+    "🌍 Trọng lượng là <b>trường hợp riêng</b> của lực hấp dẫn (lực hấp dẫn của Trái Đất lên vật)"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ tư duy: Các lực hút trong bài",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "LỰC HÚT",
+    "branches": [
+     {
+      "icon": "🌍",
+      "label": "Lực hút Trái Đất",
+      "children": [
+       "Làm vật rơi",
+       "Thẳng đứng, hướng xuống"
+      ]
+     },
+     {
+      "icon": "⚖️",
+      "label": "Trọng lượng P",
+      "children": [
+       "Độ lớn lực hút TĐ",
+       "Đơn vị N",
+       "Đo bằng lực kế"
+      ]
+     },
+     {
+      "icon": "🧲",
+      "label": "Lực hấp dẫn",
+      "children": [
+       "Mọi vật có khối lượng",
+       "Khối lượng lớn → hút mạnh"
+      ]
+     },
+     {
+      "icon": "🌙",
+      "label": "Mặt Trăng",
+      "children": [
+       "Hấp dẫn yếu hơn",
+       "Nhẹ hơn khoảng 6 lần"
+      ]
+     }
+    ]
+   }
   },
   {
    "type": "content",
@@ -109,7 +328,8 @@ registerLesson({
     "🍎 Trái Đất hút quả táo thì quả táo <b>cũng hút Trái Đất</b> — đó là lực hấp dẫn",
     "🧑‍🚀 Nhà du hành mặc bộ đồ 50 kg vẫn đi lại dễ dàng trên Mặt Trăng vì <b>trọng lượng giảm khoảng 6 lần</b>",
     "🌊 Hiện tượng <b>thuỷ triều</b> liên quan đến lực hấp dẫn của Mặt Trăng",
-    "🔢 Vật 5 kg có trọng lượng khoảng <b>50 N</b>"
+    "🔢 Vật 5 kg có trọng lượng khoảng <b>50 N</b>",
+    "💻 Vẽ <b>sơ đồ giải thích lực hấp dẫn</b> và chia sẻ lên Padlet/Google Classroom"
    ]
   }
  ],
@@ -165,23 +385,42 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 43",
-    "items": [
+    "branches": [
+     {
+      "icon": "🌍",
+      "label": "I. Lực hút TĐ",
+      "children": [
+       "Vật thả ra rơi xuống",
+       "Thẳng đứng, hướng xuống"
+      ]
+     },
      {
       "icon": "⚖️",
-      "label": "I. Khối lượng, trọng lượng",
-      "sub": "kg và N"
+      "label": "II. Trọng lượng",
+      "children": [
+       "Kí hiệu P, đơn vị N",
+       "Đo bằng lực kế"
+      ]
+     },
+     {
+      "icon": "🔗",
+      "label": "III. P và m",
+      "children": [
+       "P ≈ 10m",
+       "Đừng nhầm kg với N",
+       "Cân và lực kế"
+      ]
      },
      {
       "icon": "🧲",
-      "label": "II. Lực hấp dẫn",
-      "sub": "Hút giữa các vật"
-     },
-     {
-      "icon": "📏",
-      "label": "III. Đo trọng lượng",
-      "sub": "Bằng lực kế"
+      "label": "IV. Hấp dẫn",
+      "children": [
+       "Hút giữa mọi vật",
+       "Khối lượng lớn hút mạnh",
+       "Mặt Trăng: nhẹ hơn"
+      ]
      }
     ]
    }

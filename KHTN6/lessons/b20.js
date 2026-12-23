@@ -12,6 +12,16 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Khởi động: Vì sao cơ thể lớn lên?",
+   "bullets": [
+    "🐶 <b>Chó con</b> mới sinh có thể bế bằng một tay; khi trưởng thành không bế nổi",
+    "👶 <b>Người</b> lúc nhỏ và khi trưởng thành khác nhau rất nhiều về kích thước",
+    "❓ <b>Điều gì</b> trong cơ thể dẫn đến sự thay đổi đó?",
+    "🔑 <b>Trả lời:</b> nhờ sự lớn lên và sinh sản của tế bào"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Sự lớn lên của tế bào",
    "bullets": [
     "📈 <b>Tế bào trưởng thành</b> có kích thước lớn hơn tế bào mới hình thành",
@@ -19,6 +29,47 @@ registerLesson({
     "🛑 <b>Không lớn mãi:</b> kích thước bị giới hạn bởi màng tế bào (và thành tế bào ở thực vật)",
     "🐢 <b>Tế bào quá lớn</b> → trao đổi chất chậm, nhận và đáp ứng kích thích chậm"
    ]
+  },
+  {
+   "type": "content",
+   "title": "Vì sao tế bào không lớn lên mãi?",
+   "bullets": [
+    "🛡️ <b>Giới hạn</b> bởi màng tế bào (và thành tế bào ở thực vật)",
+    "📐 <b>Tế bào càng lớn</b> thì tỉ lệ diện tích bề mặt / thể tích (S/V) càng giảm",
+    "🚚 <b>Vận chuyển chất</b> đến từng phần trong tế bào chậm hơn",
+    "🐢 <b>Trao đổi chất</b> chậm lại",
+    "📡 <b>Thu nhận và đáp ứng kích thích</b> từ môi trường cũng chậm hơn",
+    "✂️ <b>Vì vậy</b> tế bào lớn đến kích thước nhất định thì phân chia"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Sự lớn lên của tế bào",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "label": "Tế bào chất",
+      "from": "💧 Tế bào mới hình thành",
+      "to": "Tăng kích thước nhiều"
+     },
+     {
+      "label": "Nhân",
+      "from": "🧬 Nhân tế bào",
+      "to": "Thay đổi không nhiều"
+     },
+     {
+      "label": "Giới hạn",
+      "from": "📐 Tế bào quá lớn",
+      "to": "S/V giảm, trao đổi chậm"
+     },
+     {
+      "label": "Kết quả",
+      "from": "🔵 Tế bào trưởng thành",
+      "to": "Phân chia"
+     }
+    ]
+   }
   },
   {
    "type": "content",
@@ -33,24 +84,34 @@ registerLesson({
   },
   {
    "type": "diagram",
-   "title": "Sơ đồ: Quá trình lớn lên và phân chia",
+   "title": "Sơ đồ: Các giai đoạn phân chia tế bào",
    "diagram": {
-    "kind": "flow",
-    "rows": [
+    "kind": "steps",
+    "steps": [
      {
-      "label": "Bước 1",
-      "from": "🔵 Tế bào mới",
-      "to": "Lớn lên, trưởng thành"
+      "icon": "🔵",
+      "title": "Tế bào mới",
+      "text": "Kích thước nhỏ"
      },
      {
-      "label": "Bước 2",
-      "from": "🧬 Phân chia nhân",
-      "to": "2 nhân"
+      "icon": "📈",
+      "title": "Lớn lên",
+      "text": "Tế bào chất tăng"
      },
      {
-      "label": "Bước 3",
-      "from": "💧 Chia tế bào chất",
-      "to": "2 tế bào con"
+      "icon": "🧬",
+      "title": "Chia nhân",
+      "text": "Một nhân thành hai nhân"
+     },
+     {
+      "icon": "💧",
+      "title": "Chia tế bào chất",
+      "text": "Tách thành hai phần"
+     },
+     {
+      "icon": "👯",
+      "title": "2 tế bào con",
+      "text": "Tiếp tục lớn lên"
      }
     ]
    }
@@ -85,6 +146,49 @@ registerLesson({
    }
   },
   {
+   "type": "diagram",
+   "title": "Biểu đồ: Số tế bào sau n lần phân chia",
+   "diagram": {
+    "kind": "chart",
+    "title": "Số tế bào con từ 1 tế bào (2ⁿ)",
+    "unit": "tế bào",
+    "bars": [
+     {
+      "label": "n = 1",
+      "value": 2
+     },
+     {
+      "label": "n = 2",
+      "value": 4
+     },
+     {
+      "label": "n = 3",
+      "value": 8
+     },
+     {
+      "label": "n = 4",
+      "value": 16
+     },
+     {
+      "label": "n = 5",
+      "value": 32
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Câu hỏi và mở rộng",
+   "bullets": [
+    "🔁 <b>Khi nào phân chia?</b> Khi tế bào lớn đến kích thước nhất định (trưởng thành)",
+    "👶 <b>Hợp tử</b> (1 tế bào) → phân chia liên tiếp → hàng tỉ tế bào",
+    "🧮 <b>a tế bào</b> phân chia n lần → a × 2ⁿ tế bào",
+    "📊 <b>Tin học:</b> lập bảng Excel/Google Sheets tính số tế bào sau n lần",
+    "🎞️ <b>Tìm GIF/video</b> tế bào phân chia từ 1 thành 2",
+    "💡 <b>Em có biết:</b> các loại tế bào có khả năng phân chia khác nhau"
+   ]
+  },
+  {
    "type": "content",
    "title": "III. Ý nghĩa của sự lớn lên và sinh sản tế bào",
    "bullets": [
@@ -92,6 +196,17 @@ registerLesson({
     "🩹 <b>Thay thế</b> tế bào chết, già, sai hỏng, bị tổn thương",
     "🌳 <b>Sinh vật đa bào</b> lớn lên do tăng cả kích thước và số lượng tế bào",
     "🦠 <b>Sinh vật đơn bào</b> lớn lên do tăng kích thước tế bào"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Ví dụ ý nghĩa trong thực tế",
+   "bullets": [
+    "📏 <b>Lớn lên (H20.3):</b> trẻ em tăng chiều cao, cân nặng; cây non thành cây trưởng thành",
+    "🩹 <b>Thay thế (H20.4):</b> vết thương lành, da mới thay da chết",
+    "🧑 <b>Tuổi dậy thì:</b> tế bào phân chia mạnh, cơ thể phát triển nhanh",
+    "🧓 <b>Trưởng thành, ngừng lớn:</b> phân chia chủ yếu để thay thế tế bào già, hỏng",
+    "🦠 <b>Đơn bào:</b> lớn lên do tăng kích thước tế bào"
    ]
   },
   {
@@ -120,6 +235,30 @@ registerLesson({
    }
   },
   {
+   "type": "diagram",
+   "title": "Sơ đồ: Ý nghĩa qua các giai đoạn",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "label": "Mới hình thành",
+      "from": "👶 Hợp tử",
+      "to": "Phân chia tạo nhiều tế bào"
+     },
+     {
+      "label": "Đang phát triển",
+      "from": "🧒 Tăng số + kích thước",
+      "to": "Cơ thể lớn lên nhanh"
+     },
+     {
+      "label": "Trưởng thành",
+      "from": "🧑 Ngừng lớn",
+      "to": "Thay tế bào già, tổn thương"
+     }
+    ]
+   }
+  },
+  {
    "type": "content",
    "title": "IV. Luyện tập",
    "bullets": [
@@ -128,6 +267,27 @@ registerLesson({
     "🌹 <b>Bệnh sủi cành ở hoa hồng</b> do vi khuẩn Agrobacterium tumefaciens",
     "🔴 <b>Tế bào bị nhiễm</b> mất kiểm soát phân chia → nhân lên liên tục tạo khối u, ảnh hưởng sinh trưởng"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Bệnh sủi cành ở hoa hồng",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "from": "🦠 Vi khuẩn xâm nhập",
+      "to": "Tế bào bị tổn thương"
+     },
+     {
+      "from": "⚠️ Mất kiểm soát phân chia",
+      "to": "Nhân lên liên tục"
+     },
+     {
+      "from": "🔴 Tạo khối u sần",
+      "to": "Cây sinh trưởng kém"
+     }
+    ]
+   }
   },
   {
    "type": "content",
@@ -139,6 +299,48 @@ registerLesson({
     "😴 <b>Ngủ đủ giấc</b>, sinh hoạt điều độ",
     "⏳ <b>Tuổi dậy thì</b> — giai đoạn cơ thể phát triển nhanh, cần đặc biệt chú ý"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Chăm sóc cơ thể để cao lớn",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "CAO LỚN TỐI ƯU",
+    "branches": [
+     {
+      "icon": "🥦",
+      "label": "Dinh dưỡng",
+      "children": [
+       "Đủ chất, cân đối",
+       "Uống đủ nước"
+      ]
+     },
+     {
+      "icon": "🏀",
+      "label": "Vận động",
+      "children": [
+       "Bơi, bóng rổ",
+       "Nhảy dây"
+      ]
+     },
+     {
+      "icon": "😴",
+      "label": "Nghỉ ngơi",
+      "children": [
+       "Ngủ đủ giấc",
+       "Sinh hoạt điều độ"
+      ]
+     },
+     {
+      "icon": "⏳",
+      "label": "Dậy thì",
+      "children": [
+       "Phát triển nhanh",
+       "Chú ý đặc biệt"
+      ]
+     }
+    ]
+   }
   }
  ],
  "summary_pages": [
@@ -193,28 +395,42 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 20",
-    "items": [
+    "branches": [
      {
       "icon": "📈",
       "label": "Lớn lên",
-      "sub": "Tăng tế bào chất"
+      "children": [
+       "Tế bào chất tăng",
+       "Nhân ít đổi",
+       "Không lớn mãi (S/V)"
+      ]
      },
      {
       "icon": "✂️",
       "label": "Sinh sản",
-      "sub": "1 → 2 tế bào"
-     },
-     {
-      "icon": "🔢",
-      "label": "Số lượng",
-      "sub": "2ⁿ tế bào"
+      "children": [
+       "1 → 2 tế bào con",
+       "Chia nhân rồi tế bào chất",
+       "n lần → 2ⁿ"
+      ]
      },
      {
       "icon": "🌱",
       "label": "Ý nghĩa",
-      "sub": "Lớn lên, thay thế"
+      "children": [
+       "Cơ thể lớn lên",
+       "Thay tế bào già, tổn thương"
+      ]
+     },
+     {
+      "icon": "🏀",
+      "label": "Vận dụng",
+      "children": [
+       "Ăn, ngủ, tập luyện",
+       "Bệnh sủi cành"
+      ]
      }
     ]
    }

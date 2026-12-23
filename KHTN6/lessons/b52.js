@@ -12,7 +12,58 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "I. Chuyển động nhìn thấy của Mặt Trời",
+   "title": "I. Chuyển động “thực” và chuyển động “nhìn thấy”",
+   "bullets": [
+    "🔄 <b>Thí nghiệm:</b> tự quay quanh mình từ trái qua phải → thấy các vật xung quanh chuyển động từ phải qua trái",
+    "🧍 <b>Chuyển động “thực”</b> — chuyển động thật sự của vật (bản thân ta đang quay)",
+    "👀 <b>Chuyển động “nhìn thấy”</b> — chuyển động ta trông thấy nhưng vật không thực sự chuyển động (các vật xung quanh)",
+    "🚗 <b>TH1:</b> ô tô đang chạy — “thực”; cây bên đường lùi lại — “nhìn thấy”",
+    "⛵ <b>TH2:</b> thuyền trôi trên sông — “thực”; cái cầu như chuyển động — “nhìn thấy”",
+    "🏍️ <b>TH3:</b> người ngồi trên xe máy — “thực”; hòn đảo, hàng cây như chạy — “nhìn thấy”"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Phân biệt chuyển động thực và nhìn thấy",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Tình huống",
+     "Chuyển động “thực”",
+     "Chuyển động “nhìn thấy”"
+    ],
+    "rows": [
+     [
+      "Tự quay quanh mình",
+      "Bản thân ta",
+      "Các vật xung quanh"
+     ],
+     [
+      "Đi ô tô",
+      "Xe ô tô",
+      "Cây bên đường"
+     ],
+     [
+      "Đi thuyền",
+      "Thuyền trôi",
+      "Cái cầu"
+     ],
+     [
+      "Đi xe máy",
+      "Người trên xe",
+      "Hòn đảo, cảnh vật"
+     ],
+     [
+      "Nhìn bầu trời",
+      "Trái Đất tự quay",
+      "Mặt Trời mọc, lặn"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "II. Chuyển động nhìn thấy của Mặt Trời",
    "intro": "Quan sát bầu trời hằng ngày, ta thấy:",
    "bullets": [
     "🌅 <b>Buổi sáng</b> Mặt Trời mọc ở phía Đông",
@@ -23,13 +74,48 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "II. Giải thích chuyển động nhìn thấy",
+   "title": "III. Giải thích chuyển động nhìn thấy",
    "bullets": [
     "🌍 <b>Trái Đất tự quay</b> quanh trục của nó theo hướng từ Tây sang Đông",
     "🔄 <b>Vì vậy</b> người trên Trái Đất thấy Mặt Trời chuyển động ngược lại: từ Đông sang Tây",
     "🚆 <b>Giống như</b> ngồi trên tàu đang chạy thấy cây cối bên đường chạy lùi lại",
     "⏱️ <b>Trái Đất quay một vòng</b> quanh trục hết khoảng 24 giờ (1 ngày)"
    ]
+  },
+  {
+   "type": "content",
+   "title": "III. (tiếp) Các cách lí giải trong lịch sử",
+   "bullets": [
+    "🤔 <b>Dự đoán 1:</b> Trái Đất đứng yên, Mặt Trời quay quanh Trái Đất (quan niệm thời trước Công nguyên) — SAI",
+    "🤔 <b>Dự đoán 2:</b> Mặt Trời đứng yên, Trái Đất chỉ quay quanh Mặt Trời — chưa đủ",
+    "✅ <b>Đúng (thế kỉ XVI):</b> Mặt Trời đứng yên, Trái Đất quay quanh Mặt Trời và tự quay quanh trục từ Tây sang Đông",
+    "👀 <b>Kết luận:</b> Mặt Trời mọc, lặn là chuyển động “nhìn thấy”; Trái Đất quay là chuyển động “thực”",
+    "🔭 <b>Quan sát:</b> có thể dùng phần mềm Stellarium xem vị trí Mặt Trời trên bầu trời ảo"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Các quan niệm về chuyển động",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Quan niệm",
+     "Mặt Trời",
+     "Trái Đất"
+    ],
+    "rows": [
+     [
+      "Trước Công nguyên",
+      "Quay quanh Trái Đất",
+      "Đứng yên"
+     ],
+     [
+      "Thế kỉ XVI (đúng)",
+      "Đứng yên",
+      "Quay quanh Mặt Trời + tự quay"
+     ]
+    ]
+   }
   },
   {
    "type": "diagram",
@@ -62,7 +148,7 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "III. Ngày và đêm",
+   "title": "IV. Ngày và đêm",
    "bullets": [
     "🌗 <b>Trái Đất hình cầu</b> nên Mặt Trời chỉ chiếu sáng được một nửa",
     "☀️ <b>Nửa được chiếu sáng</b> là ban ngày",
@@ -97,7 +183,7 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "IV. Thiên thể",
+   "title": "V. Thiên thể",
    "intro": "Thiên thể là các vật thể tự nhiên tồn tại trong không gian vũ trụ:",
    "bullets": [
     "⭐ <b>Sao</b> — thiên thể tự phát sáng (VD: Mặt Trời)",
@@ -139,12 +225,110 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "V. Vận dụng",
+   "title": "V. (tiếp) Thiên thể – khái niệm mở rộng",
+   "bullets": [
+    "🌌 <b>Thiên thể</b> — tên gọi chung các vật thể tự nhiên tồn tại trong không gian vũ trụ",
+    "☄️ <b>Sao chổi</b> — tiểu hành tinh đặc biệt, cấu tạo chủ yếu từ khí đóng băng và bụi, có hình giống cái chổi",
+    "✨ <b>Chòm sao</b> — tập hợp các sao, đường tưởng tượng nối chúng có hình dạng xác định",
+    "💡 <b>Vì sao thấy hành tinh, vệ tinh?</b> — chúng không tự phát sáng nhưng được sao (Mặt Trời) chiếu sáng",
+    "🛰️ <b>Vệ tinh nhân tạo</b> không phải thiên thể vì không phải vật thể tự nhiên"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Mindmap: Thiên thể",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "THIÊN THỂ",
+    "branches": [
+     {
+      "icon": "⭐",
+      "label": "Sao",
+      "children": [
+       "Tự phát sáng",
+       "VD: Mặt Trời"
+      ]
+     },
+     {
+      "icon": "🪐",
+      "label": "Hành tinh",
+      "children": [
+       "Không tự phát sáng",
+       "Quay quanh sao",
+       "VD: Trái Đất, sao Hoả"
+      ]
+     },
+     {
+      "icon": "🌕",
+      "label": "Vệ tinh",
+      "children": [
+       "Không tự phát sáng",
+       "Quay quanh hành tinh",
+       "VD: Mặt Trăng"
+      ]
+     },
+     {
+      "icon": "☄️",
+      "label": "Sao chổi",
+      "children": [
+       "Khí đóng băng, bụi",
+       "Hình cái chổi"
+      ]
+     },
+     {
+      "icon": "✨",
+      "label": "Chòm sao",
+      "children": [
+       "Nhóm sao",
+       "Hình dạng xác định"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "VI. Vận dụng",
    "bullets": [
     "🕰️ <b>Đồng hồ Mặt Trời:</b> bóng của que cắm thay đổi theo vị trí Mặt Trời → xác định giờ trong ngày",
     "🧭 <b>Xác định hướng:</b> buổi sáng đứng quay mặt về phía Mặt Trời là hướng Đông",
-    "🛰️ <b>Vệ tinh Vinasat</b> không phải thiên thể vì do con người tạo ra"
+    "🛰️ <b>Vệ tinh Vinasat</b> không phải thiên thể vì do con người tạo ra",
+    "📸 <b>Sản phẩm:</b> đồng hồ xác định được giờ từ 8 h sáng đến 17 h chiều; chụp ảnh, quay video kết quả"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Làm đồng hồ Mặt Trời đơn giản",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "♻️",
+      "title": "Chuẩn bị",
+      "text": "Bìa cứng tái chế, que thẳng, bút"
+     },
+     {
+      "icon": "📍",
+      "title": "Cắm que",
+      "text": "Cắm que thẳng đứng giữa mặt bìa"
+     },
+     {
+      "icon": "☀️",
+      "title": "Đặt nắng",
+      "text": "Đặt nơi có nắng cả ngày"
+     },
+     {
+      "icon": "🕗",
+      "title": "Đánh dấu",
+      "text": "Mỗi giờ đánh dấu bóng que"
+     },
+     {
+      "icon": "🕰️",
+      "title": "Sử dụng",
+      "text": "Đọc giờ theo vị trí bóng"
+     }
+    ]
+   }
   }
  ],
  "summary_pages": [
@@ -199,28 +383,48 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 52",
-    "items": [
+    "branches": [
      {
-      "icon": "🌅",
-      "label": "Mọc, lặn",
-      "sub": "Đông → Tây"
+      "icon": "🔄",
+      "label": "Thực – nhìn thấy",
+      "children": [
+       "Thực: vật chuyển động thật",
+       "Nhìn thấy: do ta chuyển động"
+      ]
      },
      {
-      "icon": "🌍",
-      "label": "Tự quay",
-      "sub": "Tây → Đông"
+      "icon": "🌅",
+      "label": "Mặt Trời",
+      "children": [
+       "Mọc Đông, lặn Tây",
+       "Do Trái Đất quay Tây → Đông"
+      ]
      },
      {
       "icon": "🌗",
-      "label": "Ngày, đêm",
-      "sub": "Luân phiên"
+      "label": "Ngày – đêm",
+      "children": [
+       "Nửa sáng: ngày",
+       "Nửa tối: đêm",
+       "Luân phiên"
+      ]
      },
      {
-      "icon": "⭐",
+      "icon": "🌌",
       "label": "Thiên thể",
-      "sub": "Sao, hành tinh, vệ tinh"
+      "children": [
+       "Sao, hành tinh, vệ tinh",
+       "Sao chổi, chòm sao"
+      ]
+     },
+     {
+      "icon": "🕰️",
+      "label": "Vận dụng",
+      "children": [
+       "Đồng hồ Mặt Trời"
+      ]
      }
     ]
    }

@@ -14,9 +14,11 @@ registerLesson({
    "type": "content",
    "title": "I. Vì sao cần tiết kiệm năng lượng?",
    "bullets": [
-    "⛽ <b>Nguồn hoá thạch có hạn</b> — than đá, dầu mỏ, khí đốt đang cạn kiệt",
-    "🏭 <b>Ô nhiễm môi trường</b> — đốt nhiên liệu thải khí độc, gây biến đổi khí hậu",
-    "💰 <b>Tiết kiệm tiền</b> — giảm chi phí điện, nước, xăng dầu cho gia đình",
+    "⛽ <b>Bảo tồn nguồn không tái tạo</b> — than đá, dầu mỏ, khí đốt có hạn, đang cạn kiệt",
+    "💰 <b>Tiết kiệm chi phí</b> — giảm tiền điện, nước, xăng dầu cho gia đình và xã hội",
+    "🗑️ <b>Giảm lượng chất thải</b> — dùng ít nhiên liệu thì ít tro, xỉ, rác thải",
+    "🏭 <b>Giảm ô nhiễm không khí</b> — đốt nhiên liệu ít hơn, ít khí thải độc hại",
+    "🌡️ <b>Hạn chế biến đổi khí hậu</b> — giảm khí thải gây hiệu ứng nhà kính",
     "🌍 <b>Bảo vệ tài nguyên</b> — để lại năng lượng cho thế hệ sau"
    ]
   },
@@ -29,23 +31,73 @@ registerLesson({
     "items": [
      {
       "icon": "💰",
-      "label": "Kinh tế",
-      "sub": "Giảm chi phí"
-     },
-     {
-      "icon": "🌍",
-      "label": "Môi trường",
-      "sub": "Giảm ô nhiễm"
+      "label": "Chi phí",
+      "sub": "Giảm tiền điện, xăng"
      },
      {
       "icon": "⛽",
       "label": "Tài nguyên",
-      "sub": "Chậm cạn kiệt"
+      "sub": "Bảo tồn nguồn hoá thạch"
+     },
+     {
+      "icon": "🗑️",
+      "label": "Chất thải",
+      "sub": "Giảm tro, xỉ, rác"
+     },
+     {
+      "icon": "🏭",
+      "label": "Không khí",
+      "sub": "Giảm ô nhiễm"
      },
      {
       "icon": "👨‍👩‍👧",
       "label": "Tương lai",
       "sub": "Cho thế hệ sau"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "I. Ví dụ: Tình huống gây lãng phí năng lượng",
+   "bullets": [
+    "💡 <b>Lãng phí điện:</b> ra khỏi phòng không tắt đèn, quạt, ti vi; sạc điện thoại qua đêm",
+    "❄️ <b>Điều hoà, tủ lạnh:</b> đặt nhiệt độ quá thấp, mở cửa tủ lạnh lâu",
+    "🚰 <b>Lãng phí nước:</b> vừa đánh răng vừa mở vòi, vòi nước rò rỉ không sửa",
+    "🏍️ <b>Lãng phí nhiên liệu:</b> để xe nổ máy khi chờ, đi xe máy cả quãng đường rất gần",
+    "🔥 <b>Đun nấu:</b> để lửa to quá đáy nồi, không đậy vung"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Lãng phí → Cách khắc phục",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "label": "Điện",
+      "from": "💡 Quên tắt đèn, quạt",
+      "to": "Tắt khi ra khỏi phòng"
+     },
+     {
+      "label": "Tủ lạnh",
+      "from": "❄️ Mở cửa tủ lâu",
+      "to": "Lấy đồ nhanh, đóng ngay"
+     },
+     {
+      "label": "Nước",
+      "from": "🚰 Mở vòi khi đánh răng",
+      "to": "Hứng cốc, khoá vòi"
+     },
+     {
+      "label": "Xe",
+      "from": "🏍️ Nổ máy khi chờ",
+      "to": "Tắt máy khi dừng lâu"
+     },
+     {
+      "label": "Bếp",
+      "from": "🔥 Lửa to, không vung",
+      "to": "Lửa vừa, đậy vung"
      }
     ]
    }
@@ -92,6 +144,60 @@ registerLesson({
    }
   },
   {
+   "type": "diagram",
+   "title": "Mindmap: Các biện pháp tiết kiệm năng lượng",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "BIỆN PHÁP",
+    "branches": [
+     {
+      "icon": "🔌",
+      "label": "Điện",
+      "children": [
+       "Tắt khi không dùng",
+       "Đèn LED",
+       "Nhãn năng lượng"
+      ]
+     },
+     {
+      "icon": "🚿",
+      "label": "Nước",
+      "children": [
+       "Khoá vòi",
+       "Sửa rò rỉ",
+       "Tái sử dụng nước"
+      ]
+     },
+     {
+      "icon": "🚲",
+      "label": "Nhiên liệu",
+      "children": [
+       "Đi bộ, xe đạp",
+       "Xe buýt",
+       "Tắt máy khi chờ"
+      ]
+     },
+     {
+      "icon": "☀️",
+      "label": "Tái tạo",
+      "children": [
+       "Pin mặt trời",
+       "Bình nóng lạnh mặt trời",
+       "Gió tự nhiên"
+      ]
+     },
+     {
+      "icon": "♻️",
+      "label": "Tái chế",
+      "children": [
+       "Giảm rác",
+       "Tiết kiệm nguyên liệu"
+      ]
+     }
+    ]
+   }
+  },
+  {
    "type": "content",
    "title": "III. Tiết kiệm năng lượng ở gia đình và trường học",
    "bullets": [
@@ -103,6 +209,85 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "III. (tiếp) Đèn LED và nhãn năng lượng",
+   "bullets": [
+    "💡 <b>Đèn LED</b> — cùng độ sáng nhưng tiêu thụ ít điện hơn nhiều so với đèn sợi đốt",
+    "🔥 <b>Đèn sợi đốt</b> — phần lớn năng lượng điện chuyển thành nhiệt, lãng phí",
+    "⭐ <b>Nhãn năng lượng</b> — nhiều sao thì thiết bị càng tiết kiệm điện",
+    "🧮 <b>Tính tiền điện tiết kiệm</b> — có thể dùng bảng tính so sánh khi thay đèn LED",
+    "📝 <b>Cam kết cá nhân</b> — lập bảng cam kết tiết kiệm điện, nước và thực hiện hằng ngày"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: So sánh đèn sợi đốt và đèn LED",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Tiêu chí",
+     "Đèn sợi đốt",
+     "Đèn LED"
+    ],
+    "rows": [
+     [
+      "Năng lượng có ích",
+      "Ánh sáng (ít)",
+      "Ánh sáng (nhiều)"
+     ],
+     [
+      "Hao phí",
+      "Nhiệt rất lớn",
+      "Nhiệt ít"
+     ],
+     [
+      "Tiền điện",
+      "Cao",
+      "Thấp"
+     ],
+     [
+      "Tuổi thọ",
+      "Ngắn",
+      "Dài"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Các bước tiết kiệm điện ở nhà",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🔍",
+      "title": "Kiểm tra",
+      "text": "Liệt kê thiết bị dùng điện"
+     },
+     {
+      "icon": "⚠️",
+      "title": "Phát hiện",
+      "text": "Tìm chỗ lãng phí điện"
+     },
+     {
+      "icon": "💡",
+      "title": "Thay thế",
+      "text": "Dùng đèn LED, thiết bị dán nhãn"
+     },
+     {
+      "icon": "🔌",
+      "title": "Thói quen",
+      "text": "Tắt, rút phích khi không dùng"
+     },
+     {
+      "icon": "📊",
+      "title": "Theo dõi",
+      "text": "So sánh hoá đơn tiền điện"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "IV. Luyện tập (SGK)",
    "bullets": [
     "✔️ <b>Bài 1:</b> các biện pháp a, b, c, d, e, h đều giúp tiết kiệm năng lượng",
@@ -111,12 +296,58 @@ registerLesson({
    ]
   },
   {
+   "type": "diagram",
+   "title": "Bảng: Đáp án bài 2 (SGK tr.177)",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Biện pháp",
+     "Tiết kiệm",
+     "Năng lượng tái tạo"
+    ],
+    "rows": [
+     [
+      "a)",
+      "Điện, nhiên liệu",
+      "Có"
+     ],
+     [
+      "b)",
+      "Điện",
+      "Có"
+     ],
+     [
+      "c)",
+      "Điện",
+      "Có"
+     ],
+     [
+      "d)",
+      "Điện",
+      "—"
+     ],
+     [
+      "e)",
+      "Điện",
+      "—"
+     ],
+     [
+      "h)",
+      "Nước",
+      "—"
+     ]
+    ]
+   }
+  },
+  {
    "type": "content",
    "title": "Vận dụng",
    "bullets": [
     "📝 <b>Lập kế hoạch</b> tiết kiệm điện cho gia đình em trong 1 tháng",
     "📊 <b>Theo dõi hoá đơn tiền điện</b> trước và sau khi thực hiện",
-    "📢 <b>Tuyên truyền</b> cho người thân cùng tiết kiệm năng lượng"
+    "📢 <b>Tuyên truyền</b> cho người thân cùng tiết kiệm năng lượng",
+    "♻️ <b>Thiết kế sản phẩm tái chế</b> — từ hộp giấy, chai nhựa… góp phần bảo tồn năng lượng, bảo vệ môi trường",
+    "📱 <b>Chia sẻ mẹo</b> tiết kiệm điện, nước lên nhóm lớp"
    ]
   }
  ],
@@ -176,28 +407,44 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 51",
-    "items": [
+    "branches": [
      {
       "icon": "❓",
       "label": "Vì sao",
-      "sub": "Có hạn, ô nhiễm"
+      "children": [
+       "Tiết kiệm chi phí",
+       "Bảo tồn hoá thạch",
+       "Giảm chất thải, ô nhiễm"
+      ]
+     },
+     {
+      "icon": "⚠️",
+      "label": "Lãng phí",
+      "children": [
+       "Quên tắt đèn",
+       "Mở vòi nước",
+       "Nổ máy khi chờ"
+      ]
      },
      {
       "icon": "🔌",
-      "label": "Điện, nước",
-      "sub": "Tắt, khoá khi thôi"
+      "label": "Biện pháp",
+      "children": [
+       "Điện, nước",
+       "Nhiên liệu",
+       "Năng lượng tái tạo"
+      ]
      },
      {
-      "icon": "🚲",
-      "label": "Nhiên liệu",
-      "sub": "Xe đạp, xe buýt"
-     },
-     {
-      "icon": "☀️",
-      "label": "Tái tạo",
-      "sub": "Pin mặt trời"
+      "icon": "♻️",
+      "label": "Vận dụng",
+      "children": [
+       "Đèn LED",
+       "Cam kết cá nhân",
+       "Sản phẩm tái chế"
+      ]
      }
     ]
    }

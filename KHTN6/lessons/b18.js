@@ -12,13 +12,25 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Khởi động: Ngôi nhà và viên gạch",
+   "bullets": [
+    "🏠 <b>Ngôi nhà</b> được xây nên từ nhiều viên gạch",
+    "❓ <b>Sinh vật</b> quanh ta được cấu tạo từ đơn vị cấu trúc nào?",
+    "🧱 <b>Câu trả lời:</b> tế bào — “viên gạch” xây nên cơ thể sống",
+    "👀 <b>Có tế bào</b> nhìn thấy bằng mắt thường",
+    "🔬 <b>Có tế bào</b> rất nhỏ, phải dùng kính hiển vi mới thấy"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Tế bào",
-   "intro": "Mỗi ngôi nhà được xây từ nhiều viên gạch — cơ thể sống được xây từ tế bào:",
    "bullets": [
     "🧱 <b>Tế bào</b> — đơn vị nhỏ nhất, cơ bản nhất cấu tạo nên mọi cơ thể sống",
     "🧬 <b>Đơn vị cơ bản của sự sống</b> — vì mọi cơ thể sống đều cấu tạo từ tế bào",
-    "⚙️ <b>Chức năng:</b> tế bào thực hiện các quá trình sống cơ bản của cơ thể",
-    "🔄 <b>Quá trình sống:</b> trao đổi chất, sinh trưởng, phát triển, sinh sản"
+    "🦠 <b>Ví dụ:</b> vi khuẩn chỉ có 1 tế bào; thực vật, động vật có rất nhiều tế bào",
+    "⚙️ <b>Chức năng:</b> tế bào thực hiện các hoạt động sống cơ bản của cơ thể",
+    "🔄 <b>Hoạt động sống:</b> trao đổi chất, sinh trưởng, phát triển, sinh sản",
+    "🖥️ <b>Mô phỏng 3D</b> giúp quan sát trực quan tế bào mắt thường không thấy"
    ]
   },
   {
@@ -32,6 +44,11 @@ registerLesson({
       "icon": "🔄",
       "label": "Trao đổi chất",
       "sub": "Lấy vào, thải ra"
+     },
+     {
+      "icon": "⚡",
+      "label": "Chuyển hoá năng lượng",
+      "sub": "Cung cấp năng lượng sống"
      },
      {
       "icon": "📈",
@@ -59,6 +76,7 @@ registerLesson({
     "🩸 <b>Hồng cầu</b> — hình đĩa (hình cầu dẹt)",
     "🦠 <b>Vi khuẩn E.coli</b> — hình que",
     "🧠 <b>Tế bào thần kinh</b> — hình sao, có sợi dài",
+    "💪 <b>Tế bào cơ</b> — hình sợi; <b>tế bào biểu bì</b> — nhiều cạnh",
     "🎯 <b>Ý nghĩa:</b> hình dạng phù hợp với chức năng tế bào đảm nhận"
    ]
   },
@@ -66,37 +84,116 @@ registerLesson({
    "type": "diagram",
    "title": "Sơ đồ: Hình dạng một số tế bào",
    "diagram": {
-    "kind": "flow",
+    "kind": "table",
+    "headers": [
+     "Tế bào",
+     "Hình dạng",
+     "Chức năng phù hợp"
+    ],
     "rows": [
-     {
-      "from": "🩸 Hồng cầu",
-      "to": "Hình đĩa, ~7,8 µm"
-     },
-     {
-      "from": "🦠 Vi khuẩn E.coli",
-      "to": "Hình que, 2–3 µm"
-     },
-     {
-      "from": "🧠 Tế bào thần kinh",
-      "to": "Hình sao, sợi dài"
-     },
-     {
-      "from": "🌿 Tế bào biểu bì",
-      "to": "Nhiều cạnh"
-     }
+     [
+      "🩸 Hồng cầu",
+      "Hình đĩa",
+      "Di chuyển, vận chuyển khí"
+     ],
+     [
+      "🦠 Vi khuẩn E.coli",
+      "Hình que",
+      "Sống đơn bào"
+     ],
+     [
+      "🧠 Thần kinh",
+      "Hình sao, sợi dài",
+      "Dẫn truyền thông tin"
+     ],
+     [
+      "💪 Tế bào cơ",
+      "Hình sợi",
+      "Co rút, vận động"
+     ],
+     [
+      "🌿 Biểu bì lá",
+      "Nhiều cạnh, xếp sát",
+      "Che chở"
+     ]
     ]
    }
+  },
+  {
+   "type": "content",
+   "title": "Ý nghĩa của sự đa dạng tế bào",
+   "bullets": [
+    "🎯 <b>Hình dạng và kích thước</b> khác nhau phù hợp với chức năng riêng",
+    "🔄 <b>Giúp cơ thể</b> trao đổi chất và chuyển hoá năng lượng",
+    "📈 <b>Giúp</b> sinh trưởng, phát triển",
+    "🏃 <b>Giúp</b> vận động, cảm ứng",
+    "🧬 <b>Giúp</b> sinh sản"
+   ]
   },
   {
    "type": "content",
    "title": "II.2. Kích thước tế bào",
    "bullets": [
     "📏 <b>Micrômét (µm):</b> 1 µm = 1/1000 mm",
+    "🔬 <b>Đa số tế bào</b> rất nhỏ, cỡ vài đến vài chục µm",
     "👀 <b>Tế bào cỡ 1–10 mm</b> → quan sát bằng mắt thường",
-    "🔬 <b>Tế bào cỡ 1–100 µm</b> → quan sát bằng kính hiển vi quang học",
-    "🥚 <b>Tế bào lớn:</b> trứng cá, trứng đà điểu, tế bào sợi gai (dài ~550 mm)",
-    "🧠 <b>Tế bào thần kinh</b> đường kính nhỏ nhưng dài tới ~120 cm"
+    "🔍 <b>Tế bào cỡ 1–100 µm</b> → quan sát bằng kính hiển vi quang học",
+    "🩸 <b>Hồng cầu người</b> đường kính khoảng 7,8 µm",
+    "🦠 <b>Vi khuẩn E.coli</b> khoảng 2–3 µm × 0,5 µm"
    ]
+  },
+  {
+   "type": "content",
+   "title": "Tế bào kích thước lớn",
+   "bullets": [
+    "🥚 <b>Trứng cá, trứng chim</b> — nhìn thấy bằng mắt thường",
+    "🦤 <b>Trứng đà điểu</b> — đường kính tới hàng chục cm",
+    "🧵 <b>Tế bào sợi gai</b> — dài khoảng 550 mm, đường kính khoảng 0,55 mm",
+    "🧠 <b>Tế bào thần kinh</b> — đường kính nhỏ nhưng dài tới khoảng 120 cm",
+    "🍊 <b>Tép bưởi, tép cam</b> — tế bào thịt quả quan sát được bằng mắt"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Biểu đồ: Chiều dài tế bào lớn",
+   "diagram": {
+    "kind": "chart",
+    "title": "Chiều dài một số tế bào",
+    "unit": "mm",
+    "bars": [
+     {
+      "label": "Sợi gai",
+      "value": 550
+     },
+     {
+      "label": "Thần kinh",
+      "value": 1200
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Biểu đồ: Kích thước tế bào nhỏ",
+   "diagram": {
+    "kind": "chart",
+    "title": "Kích thước một số tế bào nhỏ",
+    "unit": "µm",
+    "bars": [
+     {
+      "label": "Hồng cầu",
+      "value": 7.8
+     },
+     {
+      "label": "E.coli (dài)",
+      "value": 3
+     },
+     {
+      "label": "E.coli (rộng)",
+      "value": 0.5
+     }
+    ]
+   }
   },
   {
    "type": "diagram",
@@ -105,37 +202,82 @@ registerLesson({
     "kind": "flow",
     "rows": [
      {
-      "label": "Mắt thường",
-      "from": "👀 Trứng cá, trứng chim",
-      "to": "Tép bưởi, sợi gai"
+      "label": "1–10 mm",
+      "from": "👀 Mắt thường",
+      "to": "Trứng cá, trứng chim, tép bưởi"
      },
      {
-      "label": "Kính hiển vi",
-      "from": "🔬 Vi khuẩn, hồng cầu",
-      "to": "Tế bào biểu bì"
+      "label": "Vài mm nhỏ",
+      "from": "🔍 Kính lúp",
+      "to": "Tế bào lớn, chi tiết hơn"
+     },
+     {
+      "label": "1–100 µm",
+      "from": "🔬 Kính hiển vi",
+      "to": "Vi khuẩn, hồng cầu, biểu bì"
      }
     ]
    }
   },
   {
    "type": "content",
-   "title": "III. Luyện tập",
+   "title": "Hoạt động: Cuộc trò chuyện về tế bào",
    "bullets": [
-    "❓ <b>Nêu khái niệm, chức năng</b> của tế bào",
-    "👀 <b>Xếp loại:</b> trứng cá, trứng gà → thấy bằng mắt thường",
-    "🔬 <b>Xếp loại:</b> vi khuẩn, hồng cầu, lục lạp → cần kính hiển vi",
-    "🧮 <b>Đổi đơn vị:</b> 7,8 µm = 0,0078 mm"
+    "💬 <b>Câu a:</b> chỉ phát biểu D là đúng, các phát biểu khác sai",
+    "🩸 <b>Câu b:</b> hồng cầu người hình cầu dẹt, đường kính ~7,8 µm",
+    "🦠 <b>E.coli</b> hình que, 2–3 µm × 0,5 µm",
+    "🧮 <b>Đổi đơn vị:</b> 7,8 µm = 0,0078 mm",
+    "🖼️ <b>Tìm tòi:</b> xem ảnh tế bào thần kinh, biểu bì, vi khuẩn qua kính hiển vi"
    ]
   },
   {
    "type": "content",
+   "title": "III. Luyện tập",
+   "bullets": [
+    "❓ <b>Câu 1:</b> tế bào là đơn vị cấu trúc và chức năng cơ bản của cơ thể sống; thực hiện trao đổi chất, sinh trưởng, phát triển, sinh sản",
+    "👀 <b>Mắt thường:</b> trứng cá, trứng gà, trứng đà điểu, tép bưởi, sợi gai",
+    "🔬 <b>Kính hiển vi:</b> vi khuẩn, hồng cầu, tế bào biểu bì, tế bào lá",
+    "🧮 <b>Đổi:</b> 100 µm = 0,1 mm"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Bảng phân loại theo cách quan sát",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Mắt thường",
+     "Kính hiển vi"
+    ],
+    "rows": [
+     [
+      "Trứng cá",
+      "Vi khuẩn"
+     ],
+     [
+      "Trứng gà, trứng đà điểu",
+      "Hồng cầu"
+     ],
+     [
+      "Tép bưởi, tép cam",
+      "Tế bào biểu bì"
+     ],
+     [
+      "Tế bào sợi gai",
+      "Tế bào lá (có lục lạp)"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "IV. Vận dụng",
-   "intro": "Vì sao mỗi loại tế bào lại có hình dạng khác nhau?",
    "bullets": [
     "🎯 <b>Phù hợp chức năng</b> — hình dạng giúp tế bào làm tốt nhiệm vụ của mình",
     "🩸 <b>Hồng cầu</b> hình đĩa → dễ di chuyển trong mạch máu, vận chuyển khí",
     "🧠 <b>Tế bào thần kinh</b> có sợi dài → dẫn truyền thông tin đi xa",
-    "💪 <b>Tế bào cơ</b> hình sợi → co rút giúp cơ thể vận động"
+    "💪 <b>Tế bào cơ</b> hình sợi → co rút giúp cơ thể vận động",
+    "🌿 <b>Tế bào biểu bì</b> xếp sát nhau → che chở, bảo vệ"
    ]
   }
  ],
@@ -200,28 +342,43 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 18",
-    "items": [
+    "branches": [
      {
       "icon": "🧱",
-      "label": "Khái niệm",
-      "sub": "Đơn vị cơ bản"
-     },
-     {
-      "icon": "⚙️",
-      "label": "Chức năng",
-      "sub": "Quá trình sống"
+      "label": "Tế bào",
+      "children": [
+       "Đơn vị cơ bản sự sống",
+       "Trao đổi chất, sinh trưởng",
+       "Phát triển, sinh sản"
+      ]
      },
      {
       "icon": "🔷",
       "label": "Hình dạng",
-      "sub": "Phù hợp chức năng"
+      "children": [
+       "Đa dạng",
+       "Đĩa, que, sao, sợi",
+       "Phù hợp chức năng"
+      ]
      },
      {
       "icon": "📏",
       "label": "Kích thước",
-      "sub": "Đo bằng µm"
+      "children": [
+       "1 µm = 1/1000 mm",
+       "Mắt thường: 1–10 mm",
+       "Kính hiển vi: 1–100 µm"
+      ]
+     },
+     {
+      "icon": "🎯",
+      "label": "Vận dụng",
+      "children": [
+       "Hồng cầu → vận chuyển",
+       "Thần kinh → dẫn truyền"
+      ]
      }
     ]
    }

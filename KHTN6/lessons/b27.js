@@ -12,6 +12,47 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Mở đầu: Vi khuẩn quanh ta",
+   "bullets": [
+    "🧍 <b>Trên cơ thể người</b> có số lượng vi khuẩn rất lớn — trên da, trong miệng, trong ruột",
+    "🌳 <b>Vị trí phân loại</b> — vi khuẩn thuộc giới Khởi sinh (hệ thống 5 giới)",
+    "🤒 <b>Hiện tượng do vi khuẩn:</b> vết thương nhiễm trùng, bệnh lao, thức ăn ôi thiu, ...",
+    "👁️ <b>Không nhìn thấy</b> bằng mắt thường — phải dùng kính hiển vi",
+    "⚡ <b>Sinh sản rất nhanh</b> bằng cách phân đôi (nhân đôi) tế bào",
+    "❓ <b>Câu hỏi:</b> vi khuẩn sống ở đâu? có lợi hay có hại?"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Hiện tượng quen thuộc do vi khuẩn",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "from": "🩹 Vết thương bẩn",
+      "to": "Nhiễm trùng, mưng mủ"
+     },
+     {
+      "from": "🫁 Trực khuẩn lao",
+      "to": "Bệnh lao"
+     },
+     {
+      "from": "🍲 Thức ăn để lâu",
+      "to": "Ôi, thiu"
+     },
+     {
+      "from": "🥛 Sữa + vi khuẩn lactic",
+      "to": "Sữa chua"
+     },
+     {
+      "from": "🍂 Xác lá, xác động vật",
+      "to": "Bị phân huỷ"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "I. Sự đa dạng của vi khuẩn",
    "bullets": [
     "🦠 <b>Vi khuẩn</b> — sinh vật đơn bào, nhân sơ, kích thước rất nhỏ (chỉ thấy dưới kính hiển vi)",
@@ -44,6 +85,45 @@ registerLesson({
       "label": "Hình xoắn",
       "sub": "Xoắn khuẩn"
      }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Các dạng vi khuẩn điển hình",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Hình dạng",
+     "Tên gọi",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "📏 Hình que",
+      "Trực khuẩn",
+      "Vi khuẩn lao"
+     ],
+     [
+      "〰️ Que cong",
+      "Phẩy khuẩn",
+      "Vi khuẩn tả"
+     ],
+     [
+      "⚪ Cầu xếp chuỗi",
+      "Liên cầu khuẩn",
+      "Viêm họng"
+     ],
+     [
+      "🍇 Cầu xếp chùm",
+      "Tụ cầu khuẩn",
+      "Nhiễm trùng da"
+     ],
+     [
+      "🌀 Hình xoắn",
+      "Xoắn khuẩn",
+      "Giang mai"
+     ]
     ]
    }
   },
@@ -96,6 +176,56 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Vì sao vi khuẩn có cấu tạo đơn giản nhất?",
+   "bullets": [
+    "1️⃣ <b>Cơ thể chỉ có 1 tế bào</b> (đơn bào)",
+    "🧬 <b>Nhân sơ</b> — chưa có màng nhân, chỉ có vùng nhân",
+    "🚫 <b>Không có</b> các bào quan có màng như sinh vật nhân thực",
+    "🧱 <b>Hầu hết có thành tế bào</b> bao ngoài màng tế bào",
+    "⭐ <b>Kết luận:</b> vi khuẩn là sinh vật có cấu tạo đơn giản nhất trong thế giới sống"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: So sánh vi khuẩn với tế bào nhân thực",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Đặc điểm",
+     "Vi khuẩn",
+     "Nhân thực"
+    ],
+    "rows": [
+     [
+      "Số tế bào",
+      "1 tế bào",
+      "1 hoặc nhiều"
+     ],
+     [
+      "Màng nhân",
+      "Chưa có",
+      "Có"
+     ],
+     [
+      "Vùng nhân / nhân",
+      "Vùng nhân",
+      "Nhân hoàn chỉnh"
+     ],
+     [
+      "Kích thước",
+      "Rất nhỏ",
+      "Lớn hơn"
+     ],
+     [
+      "Ví dụ",
+      "Vi khuẩn lao",
+      "Trùng giày, người"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "II. Vai trò của vi khuẩn",
    "intro": "Vi khuẩn có lợi trong tự nhiên và đời sống con người:",
    "bullets": [
@@ -103,9 +233,73 @@ registerLesson({
     "🌱 <b>Cố định đạm</b> — giúp cây sử dụng nitơ trong không khí (vi khuẩn nốt sần rễ cây họ Đậu)",
     "🥛 <b>Chế biến thực phẩm</b> — sữa chua, muối dưa, muối cà, phô mai",
     "💊 <b>Sản xuất</b> thuốc kháng sinh, thuốc trừ sâu",
-    "🧫 <b>Vi khuẩn lactic</b> trong sữa chua hỗ trợ tiêu hoá; không ăn dưa, cà muối chưa chín hoặc có váng trắng",
     "🚮 <b>Xử lí</b> rác thải, nước thải, bảo vệ môi trường"
    ]
+  },
+  {
+   "type": "content",
+   "title": "Em có biết? Thực phẩm từ vi khuẩn",
+   "bullets": [
+    "🥛 <b>Sữa chua</b> — chứa vi khuẩn lactic có lợi, hỗ trợ tiêu hoá thức ăn",
+    "🥒 <b>Dưa muối, cà muối</b> — vi khuẩn lactic lên men, kích thích tiêu hoá",
+    "⚠️ <b>Lưu ý:</b> không ăn dưa, cà muối khi chưa “chín” (còn hăng) hoặc đã có váng trắng",
+    "🧀 <b>Phô mai</b> — cũng được làm nhờ vi khuẩn",
+    "🗑️ <b>Vì sao chất thải hữu cơ chôn trong đất bị phân huỷ hết?</b> — nhờ vi khuẩn phân huỷ",
+    "🌾 <b>Ứng dụng:</b> ủ phân hữu cơ (phân compost), xử lí rác thải"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ tư duy: Vai trò của vi khuẩn",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "VAI TRÒ VI KHUẨN",
+    "branches": [
+     {
+      "icon": "🌍",
+      "label": "Tự nhiên",
+      "children": [
+       "Phân huỷ xác, chất thải",
+       "Làm giàu đất",
+       "Làm sạch môi trường"
+      ]
+     },
+     {
+      "icon": "🌱",
+      "label": "Nông nghiệp",
+      "children": [
+       "Cố định đạm",
+       "Nốt sần cây họ Đậu",
+       "Thuốc trừ sâu"
+      ]
+     },
+     {
+      "icon": "🥛",
+      "label": "Thực phẩm",
+      "children": [
+       "Sữa chua",
+       "Dưa, cà muối",
+       "Phô mai"
+      ]
+     },
+     {
+      "icon": "💊",
+      "label": "Y học",
+      "children": [
+       "Sản xuất kháng sinh",
+       "Hỗ trợ tiêu hoá"
+      ]
+     },
+     {
+      "icon": "🚮",
+      "label": "Môi trường",
+      "children": [
+       "Xử lí rác thải",
+       "Xử lí nước thải"
+      ]
+     }
+    ]
+   }
   },
   {
    "type": "content",
@@ -113,10 +307,105 @@ registerLesson({
    "bullets": [
     "🫁 <b>Bệnh ở người</b> — lao, viêm phổi, uốn ván, phong, tả, ...",
     "🍲 <b>Làm hỏng thức ăn</b> — vi khuẩn hoại sinh làm ôi thiu, nhiều loại gây độc → không ăn thức ăn ôi thiu",
-    "🧊 <b>Giữ thức ăn</b> — ngăn vi khuẩn sinh sản bằng giữ lạnh, phơi khô, hun khói",
     "🛡️ <b>Phòng bệnh:</b> ăn chín uống sôi, rửa tay, giữ cơ thể và môi trường sạch sẽ",
-    "💊 <b>Dùng kháng sinh</b> đúng chỉ định bác sĩ; lạm dụng gây kháng thuốc",
-    "⚖️ <b>Có vi khuẩn vừa lợi vừa hại</b> — phân huỷ làm hỏng thức ăn nhưng cũng làm giàu đất"
+    "🐄 <b>Ở động vật, thực vật</b> — vi khuẩn cũng gây bệnh (Hình 27.4–27.6 SGK)",
+    "💊 <b>Chữa bệnh:</b> đi khám, dùng kháng sinh theo đơn bác sĩ"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Bệnh do vi khuẩn",
+   "diagram": {
+    "kind": "tree",
+    "center": "BỆNH DO VI KHUẨN",
+    "items": [
+     {
+      "icon": "🫁",
+      "label": "Lao",
+      "sub": "Trực khuẩn lao"
+     },
+     {
+      "icon": "😷",
+      "label": "Viêm phổi",
+      "sub": "Lây qua hô hấp"
+     },
+     {
+      "icon": "🔩",
+      "label": "Uốn ván",
+      "sub": "Vết thương bẩn"
+     },
+     {
+      "icon": "🚽",
+      "label": "Tả",
+      "sub": "Phẩy khuẩn tả"
+     },
+     {
+      "icon": "🖐️",
+      "label": "Phong",
+      "sub": "Tổn thương da"
+     },
+     {
+      "icon": "🩺",
+      "label": "Giang mai",
+      "sub": "Xoắn khuẩn"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Phòng bệnh và bảo quản thức ăn",
+   "bullets": [
+    "🛡️ <b>Phòng bệnh:</b> ăn chín uống sôi, rửa tay bằng xà phòng, giữ cơ thể và môi trường sạch sẽ",
+    "🚫 <b>Không ăn thức ăn ôi thiu</b> — do vi khuẩn hoại sinh làm hỏng, nhiều loại sinh độc tố",
+    "🧊 <b>Giữ thức ăn:</b> ngăn vi khuẩn sinh sản bằng giữ lạnh, phơi khô, hun khói, ...",
+    "💊 <b>Kháng sinh</b> chỉ dùng theo chỉ định bác sĩ, đủ liều",
+    "⚠️ <b>Lạm dụng kháng sinh</b> → vi khuẩn kháng thuốc, khó chữa bệnh về sau",
+    "📊 <b>Tuyên truyền:</b> làm infographic về vệ sinh cá nhân, dùng kháng sinh an toàn"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Các bước giữ thức ăn không bị ôi thiu",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🧼",
+      "title": "Sơ chế sạch",
+      "text": "Rửa tay, dụng cụ, thực phẩm"
+     },
+     {
+      "icon": "🔥",
+      "title": "Nấu chín",
+      "text": "Diệt phần lớn vi khuẩn"
+     },
+     {
+      "icon": "🫙",
+      "title": "Đậy kín",
+      "text": "Tránh vi khuẩn từ không khí, ruồi"
+     },
+     {
+      "icon": "🧊",
+      "title": "Giữ lạnh",
+      "text": "Làm chậm vi khuẩn sinh sản"
+     },
+     {
+      "icon": "☀️",
+      "title": "Phơi khô / hun khói",
+      "text": "Thiếu nước, vi khuẩn khó phát triển"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Vi khuẩn trên người: lợi hay hại?",
+   "bullets": [
+    "⚖️ <b>Có cả hai</b> — có vi khuẩn có lợi và vi khuẩn có hại",
+    "✅ <b>Có lợi:</b> vi khuẩn đường ruột giúp tiêu hoá",
+    "❌ <b>Có hại:</b> vi khuẩn gây nhiễm khuẩn da, viêm họng, ...",
+    "🔄 <b>Một loại có thể vừa lợi vừa hại:</b> vi khuẩn phân huỷ làm hỏng thức ăn nhưng cũng phân huỷ xác sinh vật, làm giàu đất"
    ]
   },
   {
@@ -168,6 +457,40 @@ registerLesson({
     "🧼 <b>Rửa tay</b> bằng xà phòng trước khi ăn, sau khi đi vệ sinh",
     "⚠️ <b>Không tự ý</b> dùng kháng sinh — dễ gây kháng thuốc"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Hoạt động: Tạo dấu vân tay vi khuẩn",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🧫",
+      "title": "Chuẩn bị",
+      "text": "Khay (đĩa) nuôi vi khuẩn sạch"
+     },
+     {
+      "icon": "🖐️",
+      "title": "Chạm tay",
+      "text": "Ấn nhẹ ngón tay chưa rửa / đã rửa"
+     },
+     {
+      "icon": "🔒",
+      "title": "Đậy kín",
+      "text": "Để nơi ấm vài ngày, không mở"
+     },
+     {
+      "icon": "👀",
+      "title": "Quan sát",
+      "text": "Đếm, so sánh các đám vi khuẩn"
+     },
+     {
+      "icon": "🧼",
+      "title": "Kết luận",
+      "text": "Rửa tay sạch giảm vi khuẩn"
+     }
+    ]
+   }
   }
  ],
  "summary_pages": [
@@ -222,28 +545,53 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 27",
-    "items": [
+    "branches": [
      {
       "icon": "🦠",
       "label": "Đa dạng",
-      "sub": "Hình dạng, cấu tạo"
+      "children": [
+       "Đơn bào, nhân sơ",
+       "Sống khắp nơi",
+       "Que, cầu, xoắn"
+      ]
+     },
+     {
+      "icon": "🧬",
+      "label": "Cấu tạo",
+      "children": [
+       "Thành, màng tế bào",
+       "Chất tế bào, vùng nhân",
+       "Roi (một số)"
+      ]
      },
      {
       "icon": "♻️",
       "label": "Vai trò",
-      "sub": "Tự nhiên, con người"
+      "children": [
+       "Phân huỷ, cố định đạm",
+       "Sữa chua, dưa muối",
+       "Kháng sinh"
+      ]
      },
      {
       "icon": "🤒",
       "label": "Bệnh",
-      "sub": "Lao, uốn ván, tả"
+      "children": [
+       "Lao, tả, uốn ván",
+       "Viêm phổi, phong",
+       "Thức ăn ôi thiu"
+      ]
      },
      {
       "icon": "🛡️",
       "label": "Phòng bệnh",
-      "sub": "Vệ sinh, vaccine"
+      "children": [
+       "Ăn chín uống sôi",
+       "Rửa tay",
+       "Kháng sinh đúng cách"
+      ]
      }
     ]
    }

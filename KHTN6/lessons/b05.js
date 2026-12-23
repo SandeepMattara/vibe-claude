@@ -12,43 +12,70 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Khởi động: Mắt có đáng tin?",
+   "bullets": [
+    "👀 <b>Dự đoán</b> — nhìn hình SGK, đoán xem đoạn thẳng nào dài hơn",
+    "📏 <b>Đo thực tế</b> — kết quả đo thường khác với dự đoán bằng mắt",
+    "⚠️ <b>Giác quan</b> có thể cảm nhận sai độ dài khi chỉ ước lượng",
+    "✅ <b>Kết luận</b> — cần dùng dụng cụ đo để có kết quả chính xác"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Đơn vị đo chiều dài",
    "bullets": [
     "📏 <b>Đơn vị chuẩn</b> — mét (m) trong hệ đo lường hợp pháp của Việt Nam",
     "🛣️ <b>Kilômét (km)</b> — 1 km = 1000 m",
     "📐 <b>Đềximét (dm)</b> — 1 m = 10 dm",
     "✏️ <b>Xentimét (cm)</b> — 1 m = 100 cm",
-    "🔩 <b>Milimét (mm)</b> — 1 m = 1000 mm; 1 cm = 10 mm"
+    "🔩 <b>Milimét (mm)</b> — 1 m = 1000 mm; 1 cm = 10 mm",
+    "📝 <b>Câu hỏi SGK</b>: đo bằng mm – hình d; cm – hình c; m – hình a, b; km – hình e"
    ]
   },
   {
    "type": "diagram",
    "title": "Sơ đồ: Đổi đơn vị chiều dài",
    "diagram": {
-    "kind": "flow",
-    "rows": [
+    "kind": "steps",
+    "steps": [
      {
-      "from": "🛣️ 1 km",
-      "to": "1000 m"
+      "icon": "🛣️",
+      "title": "km",
+      "text": "1 km = 1000 m"
      },
      {
-      "from": "📏 1 m",
-      "to": "10 dm"
+      "icon": "📏",
+      "title": "m",
+      "text": "1 m = 10 dm"
      },
      {
-      "from": "📏 1 m",
-      "to": "100 cm"
+      "icon": "📐",
+      "title": "dm",
+      "text": "1 dm = 10 cm"
      },
      {
-      "from": "📏 1 m",
-      "to": "1000 mm"
+      "icon": "✏️",
+      "title": "cm",
+      "text": "1 cm = 10 mm"
      },
      {
-      "from": "✏️ 1 cm",
-      "to": "10 mm"
+      "icon": "🔩",
+      "title": "mm",
+      "text": "Đơn vị nhỏ nhất thường dùng"
      }
     ]
    }
+  },
+  {
+   "type": "content",
+   "title": "Em có biết? Một số đơn vị khác",
+   "bullets": [
+    "🇬🇧 <b>Inch (in)</b> — 1 inch = 2,54 cm (đo màn hình tivi, điện thoại)",
+    "🦶 <b>Foot (ft)</b> — 1 ft = 30,48 cm (dùng ở Anh, Mỹ)",
+    "⚓ <b>Hải lí</b> — 1 hải lí = 1852 m (dùng trong hàng hải)",
+    "🌌 <b>Năm ánh sáng</b> — quãng đường ánh sáng đi trong 1 năm (đo khoảng cách thiên văn)",
+    "🧮 <b>Đổi đơn vị</b> — có thể dùng máy tính cầm tay hoặc trang chuyển đổi trực tuyến"
+   ]
   },
   {
    "type": "content",
@@ -60,6 +87,18 @@ registerLesson({
     "🔧 <b>Thước kẹp</b> — đo đường kính, độ dày nhỏ chính xác",
     "🔝 <b>GHĐ</b> (giới hạn đo) — độ dài lớn nhất ghi trên thước",
     "🔹 <b>ĐCNN</b> (độ chia nhỏ nhất) — độ dài giữa 2 vạch chia liên tiếp"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Lưu ý khi chọn dụng cụ đo",
+   "bullets": [
+    "📐 <b>Phù hợp</b> với kích thước và hình dáng của vật cần đo",
+    "🔝 <b>Chọn GHĐ</b> lớn hơn giá trị cần đo một chút để chỉ đo một lần",
+    "🔹 <b>Chọn ĐCNN</b> bằng đơn vị muốn đo tới (muốn đo tới mm → thước ĐCNN 1 mm)",
+    "📏 <b>Thước a</b>: GHĐ 100 cm, ĐCNN 0,5 cm (5 mm)",
+    "📏 <b>Thước b</b>: GHĐ 10 cm, ĐCNN 0,5 cm (5 mm)",
+    "📏 <b>Thước c</b>: GHĐ 10 cm, ĐCNN 0,1 cm (1 mm)"
    ]
   },
   {
@@ -93,60 +132,222 @@ registerLesson({
    }
   },
   {
+   "type": "diagram",
+   "title": "Bảng: GHĐ và ĐCNN của các thước (SGK)",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Thước",
+     "GHĐ",
+     "ĐCNN"
+    ],
+    "rows": [
+     [
+      "Thước a",
+      "100 cm",
+      "0,5 cm (5 mm)"
+     ],
+     [
+      "Thước b",
+      "10 cm",
+      "0,5 cm (5 mm)"
+     ],
+     [
+      "Thước c",
+      "10 cm",
+      "0,1 cm (1 mm)"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Biểu đồ: GHĐ của các thước",
+   "diagram": {
+    "kind": "chart",
+    "title": "Giới hạn đo",
+    "unit": "cm",
+    "bars": [
+     {
+      "label": "Thước a",
+      "value": 100
+     },
+     {
+      "label": "Thước b",
+      "value": 10
+     },
+     {
+      "label": "Thước c",
+      "value": 10
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Chọn thước đo thích hợp",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Cần đo",
+     "Thước thích hợp"
+    ],
+    "rows": [
+     [
+      "🦶 Bước chân của em",
+      "Thước thẳng, thước cuộn"
+     ],
+     [
+      "☕ Chu vi ngoài miệng cốc",
+      "Thước dây"
+     ],
+     [
+      "🚪 Độ cao cửa ra vào",
+      "Thước dây, thước cuộn"
+     ],
+     [
+      "☕ Đường kính trong miệng cốc",
+      "Thước kẹp / compa + thước thẳng"
+     ],
+     [
+      "🧪 Đường kính ngoài ống nhựa",
+      "Thước kẹp / compa + thước thẳng"
+     ]
+    ]
+   }
+  },
+  {
    "type": "content",
    "title": "III. Cách đo chiều dài",
    "bullets": [
     "👀 <b>Bước 1: Ước lượng</b> chiều dài cần đo",
     "📏 <b>Bước 2: Chọn thước</b> có GHĐ và ĐCNN phù hợp",
-    "↔️ <b>Bước 3: Đặt thước</b> dọc theo vật, một đầu vật ngang vạch số 0",
-    "👁️ <b>Bước 4: Đặt mắt</b> nhìn theo hướng vuông góc với thước ở đầu kia của vật",
-    "📝 <b>Bước 5: Đọc và ghi</b> kết quả theo vạch chia gần nhất với đầu kia",
-    "⚠️ <b>Lỗi sai</b> — đặt thước lệch, mắt nhìn xiên, không đặt đầu vật ở vạch 0"
+    "↔️ <b>Bước 3: Đặt thước</b> dọc theo chiều dài vật, một đầu vật ngang vạch số 0",
+    "👁️ <b>Bước 4: Đặt mắt</b> nhìn theo hướng vuông góc với cạnh thước ở đầu kia của vật",
+    "📝 <b>Bước 5: Đọc và ghi</b> kết quả theo vạch chia gần nhất với đầu kia của vật"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "III. Cách đo chiều dài (tiếp) – Trả lời câu hỏi",
+   "bullets": [
+    "🎯 <b>Ước lượng trước khi đo</b> giúp chọn thước phù hợp kích thước, hình dạng vật",
+    "1️⃣ <b>Chọn GHĐ, ĐCNN thích hợp</b> → chỉ đo một lần, tránh sai số lớn",
+    "❌ <b>Lỗi 1</b> — đặt thước không dọc theo chiều dài của vật",
+    "❌ <b>Lỗi 2</b> — mắt không nhìn vuông góc với cạnh thước ở đầu kia của vật",
+    "❌ <b>Lỗi 3</b> — đầu vật không ngang vạch số 0",
+    "🔁 <b>Đo nhiều lần</b>, ghi vào bảng (có thể dùng bảng tính) để đánh giá độ tin cậy"
    ]
   },
   {
    "type": "diagram",
    "title": "Sơ đồ: Các bước đo chiều dài",
    "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "👀",
+      "title": "Ước lượng",
+      "text": "Chiều dài cần đo"
+     },
+     {
+      "icon": "📏",
+      "title": "Chọn thước",
+      "text": "GHĐ, ĐCNN phù hợp"
+     },
+     {
+      "icon": "↔️",
+      "title": "Đặt thước",
+      "text": "Dọc vật, đầu vật ở vạch 0"
+     },
+     {
+      "icon": "👁️",
+      "title": "Đặt mắt",
+      "text": "Vuông góc cạnh thước"
+     },
+     {
+      "icon": "📝",
+      "title": "Đọc, ghi",
+      "text": "Theo vạch gần nhất"
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Lỗi sai → Hậu quả",
+   "diagram": {
     "kind": "flow",
     "rows": [
      {
-      "label": "Bước 1",
-      "from": "👀 Ước lượng",
-      "to": "Chiều dài cần đo"
+      "from": "↗️ Đặt thước lệch",
+      "to": "Kết quả sai"
      },
      {
-      "label": "Bước 2",
-      "from": "📏 Chọn thước",
-      "to": "GHĐ, ĐCNN phù hợp"
+      "from": "👁️ Mắt nhìn xiên",
+      "to": "Đọc sai vạch"
      },
      {
-      "label": "Bước 3",
-      "from": "↔️ Đặt thước",
-      "to": "Đầu vật ở vạch 0"
+      "from": "0️⃣ Không đặt ở vạch 0",
+      "to": "Sai số đo"
      },
      {
-      "label": "Bước 4",
-      "from": "👁️ Đặt mắt",
-      "to": "Vuông góc với thước"
-     },
-     {
-      "label": "Bước 5",
-      "from": "📝 Đọc, ghi",
-      "to": "Vạch chia gần nhất"
+      "from": "📏 Thước GHĐ nhỏ",
+      "to": "Phải đo nhiều lần"
      }
     ]
    }
   },
   {
    "type": "content",
-   "title": "IV. Luyện tập – Vận dụng",
+   "title": "IV. Vận dụng cách đo chiều dài vào đo thể tích",
    "bullets": [
-    "🎯 <b>Ước lượng trước khi đo</b> → giúp chọn thước phù hợp, đo nhanh và chính xác",
-    "📄 <b>Đo độ dày 1 tờ giấy</b> → đo cả xấp nhiều tờ rồi chia cho số tờ",
+    "🧊 <b>Đơn vị thể tích</b>: m³, dm³, cm³, lít (l), mililít (ml); 1 l = 1 dm³; 1 ml = 1 cm³",
+    "📦 <b>Vật hình hộp</b> — đo dài a, rộng b, cao c bằng thước rồi tính V = a × b × c",
+    "🧪 <b>Vật rắn bỏ lọt bình chia độ</b> (Hình 5.4a) — thả vật vào bình, thể tích vật = thể tích nước dâng thêm",
+    "🫙 <b>Vật không bỏ lọt</b> (Hình 5.4b) — thả vật vào bình tràn đầy nước, hứng nước tràn ra bình chia độ",
+    "👁️ <b>Đọc bình chia độ</b> — đặt bình thẳng đứng, mắt nhìn ngang mực chất lỏng"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Đo thể tích vật rắn không thấm nước",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "label": "Bỏ lọt",
+      "from": "🧪 Đọc V1 nước ban đầu",
+      "to": "Thả vật, đọc V2"
+     },
+     {
+      "label": "Kết quả",
+      "from": "➖ V vật = V2 – V1",
+      "to": "Thể tích nước dâng"
+     },
+     {
+      "label": "Không lọt",
+      "from": "🫙 Bình tràn đầy nước",
+      "to": "Thả vật vào"
+     },
+     {
+      "label": "Kết quả",
+      "from": "💧 Nước tràn ra",
+      "to": "Đo bằng bình chia độ"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "V. Luyện tập – Vận dụng",
+   "bullets": [
+    "✏️ <b>Đọc kết quả đo bút chì</b> → đọc theo vạch chia gần nhất với đầu kia",
+    "📄 <b>Đo độ dày 1 tờ giấy</b> bằng thước thẳng → đo cả xấp nhiều tờ rồi chia cho số tờ",
     "📦 <b>Đo thể tích hộp</b> → đo dài, rộng, cao rồi nhân: V = a × b × c",
-    "🏠 <b>Đo chiều dài lớp học</b> → dùng thước cuộn",
-    "✏️ <b>Đo bút chì</b> → dùng thước thẳng có ĐCNN 1 mm"
+    "🏠 <b>Đo chiều dài lớp học, bàn học</b> → dùng thước cuộn / thước thẳng",
+    "🍼 <b>Đo thể tích chai nước</b> → dùng bình chia độ",
+    "🎯 <b>Ước lượng trước khi đo</b> → chọn thước phù hợp, đo nhanh và chính xác"
    ]
   }
  ],
@@ -211,28 +412,43 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 5",
-    "items": [
+    "branches": [
      {
       "icon": "📏",
       "label": "Đơn vị",
-      "sub": "Mét (m)"
+      "children": [
+       "Mét (m) chuẩn",
+       "km, dm, cm, mm",
+       "inch, foot"
+      ]
      },
      {
       "icon": "🧰",
       "label": "Dụng cụ",
-      "sub": "GHĐ · ĐCNN"
+      "children": [
+       "Thước thẳng, dây, cuộn, kẹp",
+       "GHĐ, ĐCNN"
+      ]
      },
      {
-      "icon": "👁️",
+      "icon": "👣",
       "label": "Cách đo",
-      "sub": "5 bước"
+      "children": [
+       "Ước lượng, chọn thước",
+       "Đặt thước, đặt mắt",
+       "Đọc, ghi vạch gần nhất"
+      ]
      },
      {
-      "icon": "📦",
-      "label": "Vận dụng",
-      "sub": "Độ dày, thể tích"
+      "icon": "🧪",
+      "label": "Đo thể tích",
+      "children": [
+       "V = a × b × c",
+       "Bình chia độ",
+       "Bình tràn"
+      ]
      }
     ]
    }

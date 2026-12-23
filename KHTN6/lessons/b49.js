@@ -12,9 +12,50 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Mở đầu: Ba cách đun nước",
+   "bullets": [
+    "🪵 Đun nước bằng <b>bếp củi</b>",
+    "⚫ Đun nước bằng <b>bếp than</b>",
+    "🫖 Đun nước bằng <b>ấm điện</b> → <b>ít hao phí năng lượng nhất</b>",
+    "✅ Vì gần như <b>toàn bộ năng lượng</b> cung cấp cho ấm điện dùng để làm nóng nước",
+    "🌫️ Bếp củi, bếp than: nhiều năng lượng bị <b>tổn thất ra môi trường</b>"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: So sánh ba cách đun nước",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Cách đun",
+     "Năng lượng toả ra ngoài",
+     "Hao phí"
+    ],
+    "rows": [
+     [
+      "🪵 Bếp củi",
+      "Nhiều",
+      "Nhiều"
+     ],
+     [
+      "⚫ Bếp than",
+      "Nhiều",
+      "Nhiều"
+     ],
+     [
+      "🫖 Ấm điện",
+      "Rất ít",
+      "Ít nhất"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "I. Năng lượng có ích và năng lượng hao phí",
    "intro": "Năng lượng cung cấp cho thiết bị luôn chia thành 2 phần:",
    "bullets": [
+    "🎯 Khi dùng năng lượng vào một mục đích, luôn có một phần <b>hữu ích (có ích)</b>, phần còn lại là <b>hao phí</b>",
     "✅ <b>Năng lượng có ích</b> — phần dùng đúng mục đích của thiết bị",
     "❌ <b>Năng lượng hao phí</b> — phần không mong muốn, không có ích",
     "⚖️ <b>Năng lượng toàn phần</b> = Năng lượng có ích + Năng lượng hao phí",
@@ -47,6 +88,34 @@ registerLesson({
       "icon": "🔊",
       "label": "Âm",
       "sub": "Tiếng ồn máy"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "I. Ví dụ: Đun sôi nước",
+   "bullets": [
+    "🫖 Năng lượng làm nước <b>tăng nhiệt độ tới khi sôi</b> → <b>năng lượng hữu ích</b>",
+    "🌫️ Năng lượng <b>toả ra môi trường xung quanh</b> → <b>năng lượng hao phí</b>",
+    "🔥 Bếp củi, bếp than toả nhiệt ra không khí nhiều → hao phí lớn"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Năng lượng khi đun nước",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "label": "Hữu ích",
+      "from": "🔥 Năng lượng của bếp",
+      "to": "Làm nước nóng, sôi"
+     },
+     {
+      "label": "Hao phí",
+      "from": "🔥 Năng lượng của bếp",
+      "to": "Toả ra môi trường"
      }
     ]
    }
@@ -87,6 +156,119 @@ registerLesson({
       "label": "Ô tô",
       "from": "🚗 Có ích: Động năng",
       "to": "Hao phí: Nhiệt, âm"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "II. Luôn có năng lượng hao phí — Ví dụ",
+   "bullets": [
+    "🏀 Thả <b>bóng cao su</b> từ trên cao → nảy lên <b>thấp dần</b> sau mỗi lần",
+    "🌡️ Vì năng lượng hao phí thành <b>nhiệt</b> khi đập đất và truyền cho <b>không khí</b>",
+    "🌀 Dùng <b>quạt điện</b> một thời gian → quạt <b>nóng lên</b>",
+    "⚽ Đá quả bóng → bóng lăn một lúc rồi <b>dừng lại</b> (do ma sát)",
+    "💡 Bật <b>bóng đèn</b> một thời gian → bóng <b>nóng lên</b>",
+    "🔎 Nguyên nhân chính: <b>ma sát, lực cản</b>, thiết bị bị <b>nóng lên</b>"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Nguyên nhân gây hao phí",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "HAO PHÍ",
+    "branches": [
+     {
+      "icon": "🧲",
+      "label": "Ma sát",
+      "children": [
+       "Trục – ổ bi",
+       "Bánh xe – mặt đường",
+       "Bóng lăn dừng lại"
+      ]
+     },
+     {
+      "icon": "🌬️",
+      "label": "Lực cản",
+      "children": [
+       "Không khí",
+       "Nước"
+      ]
+     },
+     {
+      "icon": "🌡️",
+      "label": "Nóng lên",
+      "children": [
+       "Quạt nóng",
+       "Bóng đèn nóng",
+       "Động cơ nóng"
+      ]
+     },
+     {
+      "icon": "🔊",
+      "label": "Âm thanh",
+      "children": [
+       "Tiếng động cơ",
+       "Tiếng va chạm"
+      ]
+     },
+     {
+      "icon": "💨",
+      "label": "Khí thải",
+      "children": [
+       "Ô tô, xe máy"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Hoạt động 1: Hao phí khi đi xe đạp",
+   "bullets": [
+    "🚴 Hao phí nhiều nhất ở <b>chỗ tiếp xúc</b>: giữa <b>trục với ổ bi</b>, giữa <b>bánh xe với mặt đường</b>",
+    "✅ <b>Hữu ích:</b> năng lượng làm <b>xe chuyển động</b>",
+    "❌ <b>Hao phí:</b> <b>nhiệt</b> do ma sát, <b>âm thanh</b>, năng lượng thắng lực cản không khí",
+    "🛢️ Tra dầu mỡ, bơm lốp đủ căng → <b>giảm hao phí</b>"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Hoạt động 2: Hao phí khi ô tô chạy",
+   "bullets": [
+    "🚗 Các dạng năng lượng: <b>nhiệt năng, điện năng, động năng, năng lượng âm, quang năng</b>",
+    "🔥 Hao phí: <b>nhiệt năng làm nóng động cơ</b>",
+    "⚙️ Hao phí: <b>ma sát</b> trục – ổ bi, bánh xe – mặt đường, xe – không khí",
+    "💨 Hao phí: <b>khí thải</b> ra môi trường; tiếng ồn",
+    "🌍 Hao phí làm <b>tốn nhiên liệu</b> và <b>ô nhiễm môi trường</b>"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Biến đổi năng lượng ở ô tô",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "label": "Đầu vào",
+      "from": "⛽ Hoá năng (xăng)",
+      "to": "Động cơ"
+     },
+     {
+      "label": "Hữu ích",
+      "from": "⚙️ Động cơ",
+      "to": "Động năng của xe"
+     },
+     {
+      "label": "Hao phí",
+      "from": "⚙️ Động cơ",
+      "to": "Nhiệt năng, âm"
+     },
+     {
+      "label": "Hao phí",
+      "from": "💨 Khí thải",
+      "to": "Nhiệt ra môi trường"
      }
     ]
    }
@@ -137,6 +319,39 @@ registerLesson({
     "✖️ <b>Sai:</b> Hao phí càng lớn thì máy càng hiệu quả",
     "✔️ <b>Đúng:</b> Không thể chế tạo máy sử dụng năng lượng mà không hao phí"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Đúng / Sai (Phiếu học tập 1)",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Nhận định",
+     "Đ/S"
+    ],
+    "rows": [
+     [
+      "Máy cơ, máy điện hao phí chủ yếu là nhiệt",
+      "Đ"
+     ],
+     [
+      "Nồi cơm điện: nhiệt năng là hao phí",
+      "S"
+     ],
+     [
+      "Máy bơm biến hoàn toàn điện → động năng",
+      "S"
+     ],
+     [
+      "Hao phí càng lớn, máy càng hiệu quả",
+      "S"
+     ],
+     [
+      "Không thể chế tạo máy không hao phí",
+      "Đ"
+     ]
+    ]
+   }
   },
   {
    "type": "content",
@@ -203,28 +418,41 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 49",
-    "items": [
+    "branches": [
+     {
+      "icon": "✅",
+      "label": "I. Hữu ích",
+      "children": [
+       "Dùng đúng mục đích",
+       "Đun nước: làm nước sôi"
+      ]
+     },
+     {
+      "icon": "❌",
+      "label": "II. Hao phí",
+      "children": [
+       "Luôn xuất hiện",
+       "Ma sát, nóng lên",
+       "Xe đạp, ô tô"
+      ]
+     },
      {
       "icon": "⚖️",
       "label": "Toàn phần",
-      "sub": "Có ích + hao phí"
+      "children": [
+       "= Hữu ích + hao phí"
+      ]
      },
      {
-      "icon": "🔌",
-      "label": "Thiết bị",
-      "sub": "Đèn, quạt, ô tô"
-     },
-     {
-      "icon": "🔧",
-      "label": "Không tránh khỏi",
-      "sub": "Máy nào cũng hao phí"
-     },
-     {
-      "icon": "📉",
+      "icon": "💡",
       "label": "Giảm hao phí",
-      "sub": "Dầu mỡ, đèn LED"
+      "children": [
+       "Tra dầu mỡ",
+       "Dùng đèn LED",
+       "Tắt điện khi ra"
+      ]
      }
     ]
    }

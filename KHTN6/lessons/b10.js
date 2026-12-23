@@ -12,6 +12,17 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Mở đầu: Nước quanh ta",
+   "bullets": [
+    "🧊 <b>Nước có 3 thể</b> — rắn (nước đá, băng, tuyết), lỏng, khí (hơi nước)",
+    "🌧️ <b>Mưa</b> — hơi nước ngưng tụ thành giọt rơi xuống",
+    "❄️ <b>Tuyết rơi</b> — nước đông đặc ở nhiệt độ rất thấp",
+    "🌫️ <b>Sương mù</b> — hơi nước ngưng tụ gần mặt đất",
+    "❓ <b>Câu hỏi</b> — các thể của chất là gì, chuyển đổi giữa chúng thế nào?"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Các thể của chất",
    "intro": "Chất tồn tại ở 3 thể cơ bản:",
    "bullets": [
@@ -19,6 +30,18 @@ registerLesson({
     "💧 <b>Thể lỏng</b> — có thể tích xác định, hình dạng theo vật chứa (nước, dầu ăn)",
     "💨 <b>Thể khí</b> — không có hình dạng và thể tích xác định (không khí, hơi nước)",
     "🔍 <b>Ví dụ:</b> không thể dùng chất lỏng tạo vật có hình dạng cố định"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "I. Chất quanh ta ở các thể khác nhau",
+   "bullets": [
+    "🧱 <b>Thể rắn</b> — sắt (thép), bê tông, đất, cát, gỗ, than, nến: hình dạng cố định",
+    "💧 <b>Thể lỏng</b> — nước, dầu ăn, xăng, tinh dầu: cần cốc, bình để chứa",
+    "💨 <b>Thể khí</b> — không khí, hơi nước, hơi xăng, carbon dioxide: chứa trong bình kín",
+    "🦴 <b>Trong cơ thể</b> — xương ở thể rắn, máu ở thể lỏng",
+    "🌍 <b>Trên Trái Đất</b> — mọi chất thường ở thể rắn, lỏng hoặc khí",
+    "🚫 <b>Câu hỏi 2</b> — không thể dùng chất lỏng tạo vật có hình dạng cố định"
    ]
   },
   {
@@ -48,13 +71,13 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "Tính chất của chất ở 3 thể",
-   "intro": "So sánh qua quan sát và thí nghiệm:",
+   "title": "Thực hành: Tính chất của chất ở 3 thể",
    "bullets": [
-    "🧱 <b>Rắn:</b> khó bị nén, không chảy được, hình dạng cố định",
-    "💧 <b>Lỏng:</b> khó bị nén, chảy được, lan truyền theo đường ống",
-    "💨 <b>Khí:</b> dễ bị nén, lan toả mọi hướng (mùi nước hoa lan khắp phòng)",
-    "🧊 <b>Đi trên mặt băng dày:</b> nước ở thể rắn, không bị nén, giữ hình dạng"
+    "📦 <b>Hình dạng</b> — rắn: cố định; lỏng: theo phần vật chứa; khí: chiếm đầy vật chứa",
+    "🗜️ <b>Khả năng chịu nén</b> — rắn, lỏng không bị nén; khí nén được dễ dàng",
+    "🌸 <b>Câu 1 – mùi nước hoa</b> — chất khí lan toả trong không gian theo mọi hướng",
+    "🚰 <b>Câu 2 – nước máy</b> — chất lỏng chảy và lan truyền được theo đường ống",
+    "🧊 <b>Câu 3 – đi trên băng dày</b> — nước ở thể rắn: hình dạng cố định, không bị nén, không chảy"
    ]
   },
   {
@@ -82,25 +105,143 @@ registerLesson({
    }
   },
   {
+   "type": "diagram",
+   "title": "Bảng: Đặc điểm ba thể của chất",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Đặc điểm",
+     "Rắn",
+     "Lỏng",
+     "Khí"
+    ],
+    "rows": [
+     [
+      "Hình dạng",
+      "Cố định",
+      "Theo phần vật chứa",
+      "Chiếm đầy vật chứa"
+     ],
+     [
+      "Bị nén",
+      "Không",
+      "Không",
+      "Dễ nén"
+     ],
+     [
+      "Chảy, lan toả",
+      "Không chảy",
+      "Chảy được",
+      "Lan toả mọi hướng"
+     ],
+     [
+      "Ví dụ",
+      "Gỗ, sắt, nến",
+      "Nước, dầu ăn",
+      "Không khí, hơi nước"
+     ]
+    ]
+   }
+  },
+  {
    "type": "content",
-   "title": "II. Sự nóng chảy và sự đông đặc",
+   "title": "II. 1. Sự nóng chảy và sự đông đặc",
    "bullets": [
-    "🧊 <b>Sự nóng chảy</b> — chất chuyển từ thể rắn sang thể lỏng",
-    "❄️ <b>Sự đông đặc</b> — chất chuyển từ thể lỏng sang thể rắn",
-    "🌡️ <b>Nhiệt độ nóng chảy</b> của nước đá là 0 °C",
-    "🥄 <b>Ví dụ:</b> nước đá tan ở nhiệt độ phòng; nến nóng chảy rồi đông lại",
-    "🔩 <b>Thiếc</b> nóng chảy ở 232 °C; thuỷ ngân là chất lỏng ở nhiệt độ thường"
+    "🧊 <b>Sự nóng chảy</b> — chất chuyển từ thể rắn sang thể lỏng, ở <b>nhiệt độ nóng chảy</b>",
+    "❄️ <b>Sự đông đặc</b> — chất chuyển từ thể lỏng sang thể rắn, ở <b>nhiệt độ đông đặc</b>",
+    "🔁 <b>Mỗi chất</b> nóng chảy và đông đặc ở cùng một nhiệt độ (nước: 0 °C)",
+    "🔬 <b>Thí nghiệm</b> — nhiệt độ không đổi trong suốt quá trình nước đá nóng chảy",
+    "🔩 <b>Thiếc</b> nóng chảy ở 232 °C; <b>thuỷ ngân</b> là chất lỏng ở nhiệt độ thường"
    ]
   },
   {
    "type": "content",
-   "title": "Sự hoá hơi và sự ngưng tụ",
+   "title": "II. 1. Trả lời câu hỏi SGK",
+   "bullets": [
+    "🌡️ <b>Câu 1</b> — thuỷ ngân (mercury) là chất lỏng ở nhiệt độ thường",
+    "🧊 <b>Câu 2</b> — cục nước đá tan vì nhiệt độ phòng (25 °C) cao hơn nhiệt độ nóng chảy (0 °C)",
+    "🏔️ <b>Câu 3 – mùa đông</b> — nước thác đóng băng: lỏng → rắn (đông đặc)",
+    "☀️ <b>Mùa hè</b> — băng tan: rắn → lỏng (nóng chảy)",
+    "🕯️ <b>Ví dụ khác</b> — nến nóng chảy khi cháy rồi đông lại khi nguội"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Biểu đồ: Một số mốc nhiệt độ trong bài",
+   "diagram": {
+    "kind": "chart",
+    "title": "Mốc nhiệt độ (°C)",
+    "unit": "°C",
+    "bars": [
+     {
+      "label": "Nước đá nóng chảy",
+      "value": 0
+     },
+     {
+      "label": "Nhiệt độ phòng",
+      "value": 25
+     },
+     {
+      "label": "Nước sôi",
+      "value": 100
+     },
+     {
+      "label": "Thiếc nóng chảy",
+      "value": 232
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "II. 2. Sự hoá hơi và sự ngưng tụ",
    "bullets": [
     "♨️ <b>Sự hoá hơi</b> — chất chuyển từ thể lỏng sang thể hơi",
-    "🌫️ <b>Sự bay hơi</b> — hoá hơi xảy ra trên bề mặt chất lỏng, ở mọi nhiệt độ",
-    "🫖 <b>Sự sôi</b> — hoá hơi xảy ra cả trong lòng và bề mặt, ở nhiệt độ sôi (nước: 100 °C)",
-    "💧 <b>Sự ngưng tụ</b> — chất chuyển từ thể hơi sang thể lỏng",
-    "🥤 <b>Ví dụ:</b> hơi nước đọng thành giọt trên thành cốc nước đá"
+    "💧 <b>Sự ngưng tụ</b> — chất chuyển từ thể hơi sang thể lỏng, xảy ra ở mọi nhiệt độ",
+    "🌫️ <b>Sự bay hơi</b> — hoá hơi trên bề mặt chất lỏng, ở mọi nhiệt độ",
+    "🫖 <b>Sự sôi</b> — hoá hơi cả trên bề mặt và trong lòng chất lỏng, chỉ ở nhiệt độ sôi",
+    "🔬 <b>Thí nghiệm</b> — trong khi nước sôi, nhiệt độ của nước không thay đổi",
+    "🌸 <b>Ví dụ</b> — nước hoa, mùi hoa quả chín bay hơi nên ta ngửi thấy",
+    "🥤 <b>Ngưng tụ</b> — hơi nước đọng thành giọt trên thành cốc nước đá"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: So sánh bay hơi – ngưng tụ – sôi",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Quá trình",
+     "Chuyển thể",
+     "Xảy ra ở"
+    ],
+    "rows": [
+     [
+      "🌫️ Bay hơi",
+      "Lỏng → hơi (bề mặt)",
+      "Mọi nhiệt độ"
+     ],
+     [
+      "💧 Ngưng tụ",
+      "Hơi → lỏng",
+      "Mọi nhiệt độ"
+     ],
+     [
+      "🫖 Sôi",
+      "Lỏng → hơi (cả trong lòng)",
+      "Nhiệt độ sôi xác định"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "II. 2. Trả lời câu hỏi SGK",
+   "bullets": [
+    "🟰 <b>Bay hơi – ngưng tụ giống</b> — đều xảy ra ở mọi nhiệt độ",
+    "↔️ <b>Khác</b> — bay hơi: lỏng → hơi; ngưng tụ: hơi → lỏng (ngược lại)",
+    "🟰 <b>Bay hơi – sôi giống</b> — đều chuyển từ thể lỏng sang thể hơi",
+    "↔️ <b>Khác</b> — sôi ở nhiệt độ xác định, bay hơi ở mọi nhiệt độ"
    ]
   },
   {
@@ -128,6 +269,48 @@ registerLesson({
       "label": "Ngưng tụ",
       "from": "🌫️ Hơi",
       "to": "Lỏng"
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Bốn quá trình chuyển thể",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "CHUYỂN THỂ",
+    "branches": [
+     {
+      "icon": "🧊",
+      "label": "Nóng chảy",
+      "children": [
+       "Rắn → lỏng",
+       "Ở nhiệt độ nóng chảy"
+      ]
+     },
+     {
+      "icon": "❄️",
+      "label": "Đông đặc",
+      "children": [
+       "Lỏng → rắn",
+       "Cùng nhiệt độ nóng chảy"
+      ]
+     },
+     {
+      "icon": "♨️",
+      "label": "Hoá hơi",
+      "children": [
+       "Bay hơi: mọi nhiệt độ",
+       "Sôi: nhiệt độ sôi"
+      ]
+     },
+     {
+      "icon": "💧",
+      "label": "Ngưng tụ",
+      "children": [
+       "Hơi → lỏng",
+       "Mọi nhiệt độ"
+      ]
      }
     ]
    }
@@ -163,7 +346,30 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "Vận dụng / Luyện tập",
+   "title": "Luyện tập",
+   "bullets": [
+    "🌍 <b>Câu 1</b> — nước tồn tại ở thể (1) rắn, lỏng, khí; sông hồ ở thể (2) lỏng, (3) chảy tràn được",
+    "💨 <b>(4) khí</b> — nước không có hình dạng cố định",
+    "🧊 <b>(5) rắn</b> — nước (6) có hình dạng cố định, (7) không chảy lan → đi được trên sông băng",
+    "🌡️ <b>Câu 2</b> — chuyển thể ở nhiệt độ xác định: nóng chảy, đông đặc, sôi",
+    "🔩 <b>Câu 3</b> — thiếc nguội đến (1) 232 °C thì đông đặc; ở nhiệt độ phòng thiếc (2) rắn",
+    "🎈 <b>Helium</b> sôi ở −268 °C → ở nhiệt độ phòng helium ở thể (3) khí"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Vận dụng",
+   "bullets": [
+    "🫙 <b>Bình chứa phải ở thể rắn</b> — vì chất rắn có hình dạng cố định, giữ được chất bên trong",
+    "🌊 <b>Vòng tuần hoàn nước – hoá hơi</b> — nước biển, sông bay hơi bay lên",
+    "☁️ <b>Ngưng tụ</b> — hơi nước gặp lạnh thành mây, mưa",
+    "❄️ <b>Đông đặc</b> — nước gặp rất lạnh thành băng, tuyết",
+    "☀️ <b>Nóng chảy</b> — băng tuyết tan thành nước chảy về sông, biển"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Vận dụng thực tế",
    "bullets": [
     "🏔️ <b>Thác nước mùa đông</b> đóng băng (đông đặc), mùa hè tan (nóng chảy)",
     "👕 <b>Phơi quần áo</b> khô nhờ sự bay hơi",
@@ -228,23 +434,44 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 10",
-    "items": [
+    "branches": [
      {
       "icon": "🧱",
       "label": "Ba thể",
-      "sub": "Rắn · lỏng · khí"
+      "children": [
+       "Rắn: hình dạng cố định",
+       "Lỏng: chảy, theo vật chứa",
+       "Khí: dễ nén, lan toả"
+      ]
      },
      {
       "icon": "🧊",
-      "label": "Nóng chảy/Đông đặc",
-      "sub": "Rắn ↔ lỏng"
+      "label": "Nóng chảy – đông đặc",
+      "children": [
+       "Rắn ⇄ lỏng",
+       "Cùng một nhiệt độ",
+       "Nước: 0 °C"
+      ]
      },
      {
       "icon": "♨️",
-      "label": "Hoá hơi/Ngưng tụ",
-      "sub": "Lỏng ↔ hơi"
+      "label": "Hoá hơi – ngưng tụ",
+      "children": [
+       "Bay hơi: mọi nhiệt độ",
+       "Sôi: nhiệt độ sôi",
+       "Ngưng tụ: hơi → lỏng"
+      ]
+     },
+     {
+      "icon": "🌧️",
+      "label": "Tuần hoàn nước",
+      "children": [
+       "Bay hơi → mây",
+       "Mưa, băng tuyết",
+       "Băng tan"
+      ]
      }
     ]
    }
@@ -307,15 +534,15 @@ registerLesson({
    "explain": "Nước trong quần áo bay hơi."
   },
   {
-   "text": "Nước sôi ở nhiệt độ bao nhiêu (áp suất thường)?",
+   "text": "Trong quá trình nước đá đang nóng chảy, nhiệt độ của nước đá:",
    "options": [
-    "0 °C",
-    "50 °C",
-    "100 °C",
-    "232 °C"
+    "Tăng dần",
+    "Giảm dần",
+    "Không thay đổi",
+    "Lúc tăng lúc giảm"
    ],
    "answer": 2,
-   "explain": "Nước sôi ở 100 °C."
+   "explain": "Thí nghiệm cho thấy nhiệt độ không đổi trong suốt quá trình nóng chảy."
   },
   {
    "text": "Sự sôi khác sự bay hơi ở điểm nào?",

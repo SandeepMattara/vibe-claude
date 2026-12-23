@@ -12,26 +12,119 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "I. Đa dạng động vật",
-   "intro": "Động vật là sinh vật nhân thực, đa bào, sống dị dưỡng, phần lớn có khả năng di chuyển.",
+   "title": "Khởi động: Kể tên động vật",
    "bullets": [
-    "🐜 <b>Số loài lớn</b> — hơn 1,5 triệu loài đã được xác định",
-    "🌍 <b>Nơi sống</b> — trên cạn (trâu, lợn, sư tử), dưới nước (cá, tôm, mực), trong đất (giun, kiến), trong cơ thể sinh vật khác",
-    "🤝 <b>Giống thực vật</b> — cấu tạo từ tế bào, lớn lên và sinh sản",
-    "↔️ <b>Khác thực vật</b> — thành tế bào, hình thức dinh dưỡng, khả năng di chuyển, hệ thần kinh và giác quan",
-    "🦴 <b>Chia thành 2 nhóm</b> — động vật không xương sống và động vật có xương sống"
+    "🐶 <b>Gần gũi</b> — chó, mèo, gà, chim… tiếp xúc hằng ngày",
+    "🦁 <b>Hoang dã</b> — sư tử, hổ, voi, hươu cao cổ…",
+    "🐟 <b>Dưới nước</b> — cá, tôm, mực, sứa…",
+    "❓ <b>Câu hỏi</b> — sinh vật có đặc điểm như thế nào thì xếp vào giới Động vật?",
+    "💡 <b>Gợi ý</b> — đa bào, nhân thực, dị dưỡng, phần lớn di chuyển được"
    ]
   },
   {
    "type": "content",
-   "title": "Động vật không xương sống",
+   "title": "I. Đa dạng động vật",
+   "intro": "Động vật là sinh vật nhân thực, đa bào, sống dị dưỡng, phần lớn có khả năng di chuyển.",
    "bullets": [
+    "🐜 <b>Số loài lớn</b> — hơn 1,5 triệu loài đã được xác định",
+    "🌍 <b>Nơi sống đa dạng</b> — dưới nước, trên cạn, trong đất, trong cơ thể sinh vật khác",
+    "🏞️ <b>Trên cạn</b> — trâu, lợn, sư tử",
+    "🌊 <b>Dưới nước</b> — cá, tôm, trai, mực, cua",
+    "🪱 <b>Trong lòng đất</b> — giun, kiến",
+    "🦠 <b>Trong cơ thể sinh vật khác</b> — giun đũa, sán (kí sinh)",
+    "🦴 <b>Chia thành 2 nhóm</b> — động vật không xương sống và có xương sống"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Môi trường sống của động vật",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Môi trường sống",
+     "Loài động vật"
+    ],
+    "rows": [
+     [
+      "🏞️ Trên cạn",
+      "Trâu, lợn, sư tử"
+     ],
+     [
+      "🌊 Dưới nước",
+      "Cá, tôm, trai, mực, cua"
+     ],
+     [
+      "🪱 Trong lòng đất",
+      "Giun, kiến"
+     ],
+     [
+      "🦠 Trong cơ thể SV khác",
+      "Giun đũa, sán"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "So sánh động vật và thực vật",
+   "bullets": [
+    "🤝 <b>Giống nhau</b> — đều cấu tạo từ tế bào, đều lớn lên và sinh sản",
+    "🧱 <b>Thành tế bào</b> — thực vật có thành xenlulôzơ, động vật không có",
+    "🍽️ <b>Dinh dưỡng</b> — thực vật tự dưỡng (quang hợp), động vật dị dưỡng",
+    "🏃 <b>Di chuyển</b> — phần lớn động vật di chuyển được, thực vật thì không",
+    "🧠 <b>Hệ thần kinh, giác quan</b> — động vật có, thực vật không có"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Động vật khác thực vật",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Đặc điểm",
+     "Thực vật",
+     "Động vật"
+    ],
+    "rows": [
+     [
+      "Thành tế bào",
+      "Có (xenlulôzơ)",
+      "Không có"
+     ],
+     [
+      "Dinh dưỡng",
+      "Tự dưỡng",
+      "Dị dưỡng"
+     ],
+     [
+      "Di chuyển",
+      "Không",
+      "Phần lớn có"
+     ],
+     [
+      "Thần kinh, giác quan",
+      "Không có",
+      "Có"
+     ],
+     [
+      "Giống nhau",
+      "Tế bào, lớn lên, sinh sản",
+      "Tế bào, lớn lên, sinh sản"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "II.1. Động vật không xương sống",
+   "bullets": [
+    "🦴 <b>Đặc điểm chung</b> — cơ thể <b>không có xương sống</b>",
     "🪼 <b>Ruột khoang</b> — đối xứng toả tròn: sứa, thuỷ tức, san hô",
-    "🎗️ <b>Giun dẹp</b> — cơ thể dẹp, đối xứng hai bên: sán lá gan",
+    "🎗️ <b>Giun dẹp</b> — cơ thể dẹp, đối xứng hai bên: sán lá gan, sán dây",
     "🪱 <b>Giun tròn</b> — cơ thể hình trụ: giun đũa, giun kim",
     "〰️ <b>Giun đốt</b> — cơ thể phân đốt: giun đất, rươi",
-    "🐌 <b>Thân mềm</b> — cơ thể mềm, thường có vỏ cứng: ốc nhồi, trai, mực, hàu",
-    "🦗 <b>Chân khớp</b> — phần phụ phân đốt, nối bằng khớp động: châu chấu, gián, tôm, cua"
+    "🐌 <b>Thân mềm</b> — cơ thể mềm, thường có vỏ cứng: ốc nhồi, ốc mít, trai, mực, hàu",
+    "🦗 <b>Chân khớp</b> — phần phụ phân đốt, nối bằng khớp động: châu chấu, gián, ruồi, tôm, cua"
    ]
   },
   {
@@ -75,14 +168,50 @@ registerLesson({
    }
   },
   {
+   "type": "diagram",
+   "title": "Phiếu học tập: Nhận biết ngành",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Tên loài",
+     "Đặc điểm nhận biết",
+     "Ngành"
+    ],
+    "rows": [
+     [
+      "🪼 Sứa",
+      "Đối xứng, khoang thông ra ngoài qua lỗ miệng",
+      "Ruột khoang"
+     ],
+     [
+      "🦗 Châu chấu",
+      "Chân phân đốt, nối bằng khớp động",
+      "Chân khớp"
+     ],
+     [
+      "🦪 Hàu biển",
+      "Cơ thể mềm, có vỏ cứng bọc ngoài",
+      "Thân mềm"
+     ],
+     [
+      "〰️ Rươi",
+      "Cơ thể phân đốt",
+      "Giun đốt"
+     ]
+    ]
+   }
+  },
+  {
    "type": "content",
-   "title": "Động vật có xương sống",
+   "title": "II.2. Động vật có xương sống",
    "bullets": [
+    "🦴 <b>Đặc điểm chung</b> — cơ thể có <b>xương sống</b> (khác cơ bản với nhóm không xương sống)",
     "🐟 <b>Cá</b> — sống dưới nước, thở bằng mang, bơi bằng vây",
     "🐸 <b>Lưỡng cư</b> — da trần ẩm, sống nơi ẩm ướt: ếch, cóc, ếch giun",
     "🦎 <b>Bò sát</b> — da khô có vảy sừng: thằn lằn, rắn, rùa, cá sấu",
-    "🐦 <b>Chim</b> — có lông vũ, chi trước biến thành cánh, mỏ sừng",
-    "🐄 <b>Thú (động vật có vú)</b> — có lông mao, đẻ con, nuôi con bằng sữa"
+    "🐦 <b>Chim</b> — có lông vũ, chi trước biến thành cánh, có mỏ sừng",
+    "🐄 <b>Thú (động vật có vú)</b> — có lông mao, đẻ con, nuôi con bằng sữa mẹ",
+    "🧑 <b>Con người</b> — được xếp vào lớp Động vật có vú"
    ]
   },
   {
@@ -121,15 +250,203 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "III. Vai trò của động vật",
+   "title": "Câu hỏi: Các lớp động vật có xương sống",
    "bullets": [
-    "⚖️ <b>Cân bằng hệ sinh thái</b> — rắn ăn chuột, diều hâu ăn rắn",
-    "🪱 <b>Cải tạo đất</b> — giun, dế, bọ hung",
-    "🦇 <b>Thụ phấn, phát tán hạt</b> — dơi, chim, ong",
-    "🍖 <b>Thức ăn cho người</b> — bò, lợn, gà, tôm; <b>nguyên liệu</b> — lông cừu, ngọc trai",
-    "🐶 <b>Giải trí, an ninh</b> — chó trông nhà; <b>diệt sinh vật hại</b> — ong mắt đỏ diệt sâu, mèo bắt chuột",
-    "🧪 <b>Thí nghiệm, nghiên cứu</b> — chuột, khỉ dùng thử nghiệm thuốc"
+    "🐟 <b>Cá nước ngọt</b> — cá chép, cá mè, cá trắm",
+    "🌊 <b>Cá nước mặn</b> — cá thu, cá chỉ vàng, cá nục, cá đuối",
+    "🐸 <b>Nuôi ếch nơi thiếu ẩm vẫn sống?</b> — được, vì ngoài hô hấp qua da, ếch trưởng thành còn hô hấp bằng phổi",
+    "🐬 <b>Cá heo, cá voi thuộc lớp Thú</b> — hô hấp bằng phổi, đẻ con, nuôi con bằng sữa mẹ, có lông mao (rất ít)",
+    "⚠️ <b>Lưu ý</b> — tên có chữ “cá” chưa chắc thuộc lớp Cá"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: So sánh 5 lớp có xương sống",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Lớp",
+     "Hô hấp",
+     "Bề mặt cơ thể",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "🐟 Cá",
+      "Mang",
+      "Vảy",
+      "Cá chép, cá thu"
+     ],
+     [
+      "🐸 Lưỡng cư",
+      "Da + phổi",
+      "Da trần, ẩm",
+      "Ếch, cóc"
+     ],
+     [
+      "🦎 Bò sát",
+      "Phổi",
+      "Vảy sừng khô",
+      "Rắn, rùa"
+     ],
+     [
+      "🐦 Chim",
+      "Phổi",
+      "Lông vũ",
+      "Chim bồ câu"
+     ],
+     [
+      "🐄 Thú",
+      "Phổi",
+      "Lông mao",
+      "Bò, cá heo, người"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Mindmap: Phân loại giới Động vật",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "ĐỘNG VẬT",
+    "branches": [
+     {
+      "icon": "🪼",
+      "label": "Không xương sống",
+      "children": [
+       "Ruột khoang",
+       "Giun (dẹp, tròn, đốt)",
+       "Thân mềm",
+       "Chân khớp"
+      ]
+     },
+     {
+      "icon": "🦴",
+      "label": "Có xương sống",
+      "children": [
+       "Cá",
+       "Lưỡng cư",
+       "Bò sát",
+       "Chim",
+       "Thú"
+      ]
+     },
+     {
+      "icon": "🌍",
+      "label": "Nơi sống",
+      "children": [
+       "Nước",
+       "Cạn",
+       "Đất",
+       "Cơ thể SV khác"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "III.1. Vai trò đối với tự nhiên",
+   "bullets": [
+    "⚖️ <b>Cân bằng hệ sinh thái</b> — tham gia chuỗi thức ăn",
+    "🔗 <b>Chuỗi thức ăn</b> — chuột → rắn → diều hâu (rắn ăn chuột, diều hâu ăn rắn)",
+    "🪱 <b>Cải tạo đất</b> — giun, dế, bọ hung làm đất tơi xốp",
+    "🐝 <b>Thụ phấn cho cây</b> — ong, bướm, dơi",
+    "🐦 <b>Phát tán hạt</b> — chim, dơi ăn quả và mang hạt đi xa"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Chuỗi thức ăn",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🌾",
+      "title": "Cây lúa",
+      "text": "Sinh vật sản xuất"
+     },
+     {
+      "icon": "🐀",
+      "title": "Chuột",
+      "text": "Ăn lúa"
+     },
+     {
+      "icon": "🐍",
+      "title": "Rắn",
+      "text": "Ăn chuột"
+     },
+     {
+      "icon": "🦅",
+      "title": "Diều hâu",
+      "text": "Ăn rắn"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "III.2. Vai trò đối với con người",
+   "bullets": [
+    "🍖 <b>Cung cấp thức ăn</b> — bò, lợn, gà, tôm, cá",
+    "🧶 <b>Nguyên liệu</b> — lông cừu làm áo, ngọc trai làm trang sức, da làm đồ dùng",
+    "🐶 <b>Giải trí, an ninh</b> — chó trông nhà, chó nghiệp vụ, vật nuôi cảnh",
+    "🐞 <b>Diệt sinh vật gây hại</b> — ong mắt đỏ diệt sâu hại, mèo diệt chuột",
+    "🧪 <b>Thí nghiệm, nghiên cứu</b> — chuột, khỉ dùng thử nghiệm thuốc",
+    "🐃 <b>Sức kéo</b> — trâu, bò, ngựa phục vụ lao động"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Mindmap: Vai trò của động vật",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "VAI TRÒ",
+    "branches": [
+     {
+      "icon": "🌳",
+      "label": "Với tự nhiên",
+      "children": [
+       "Cân bằng sinh thái",
+       "Cải tạo đất",
+       "Thụ phấn, phát tán hạt"
+      ]
+     },
+     {
+      "icon": "🍖",
+      "label": "Thực phẩm, nguyên liệu",
+      "children": [
+       "Thịt, trứng, sữa",
+       "Lông cừu",
+       "Ngọc trai"
+      ]
+     },
+     {
+      "icon": "🐶",
+      "label": "Giải trí, an ninh",
+      "children": [
+       "Chó trông nhà",
+       "Vật nuôi cảnh"
+      ]
+     },
+     {
+      "icon": "🐞",
+      "label": "Bảo vệ mùa màng",
+      "children": [
+       "Ong mắt đỏ diệt sâu",
+       "Mèo diệt chuột"
+      ]
+     },
+     {
+      "icon": "🧪",
+      "label": "Nghiên cứu",
+      "children": [
+       "Chuột, khỉ thử thuốc"
+      ]
+     }
+    ]
+   }
   },
   {
    "type": "content",
@@ -137,10 +454,39 @@ registerLesson({
    "bullets": [
     "🐛 <b>Hại thực vật</b> — ốc bươu vàng, ốc sên, sâu hại ăn lá, hút nhựa",
     "🪳 <b>Gây hại cho người</b> — chuột, gián, ruồi, muỗi",
-    "🪱 <b>Kí sinh gây bệnh</b> cho người và động vật — giun, sán",
-    "🦟 <b>Trung gian truyền bệnh</b> — muỗi, chuột",
+    "🪱 <b>Kí sinh gây bệnh</b> cho người và động vật — giun, sán, chấy, rận",
+    "🦟 <b>Trung gian truyền bệnh</b> — muỗi (sốt xuất huyết, sốt rét), chuột",
     "🧼 <b>Phòng giun sán</b> — ăn chín, uống sôi; rửa tay sạch trước khi ăn và khi chế biến thực phẩm"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Tác hại → Cách phòng",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "label": "Hại cây",
+      "from": "🐌 Ốc bươu vàng, sâu",
+      "to": "Bắt, diệt bảo vệ mùa màng"
+     },
+     {
+      "label": "Kí sinh",
+      "from": "🪱 Giun, sán",
+      "to": "Ăn chín, uống sôi"
+     },
+     {
+      "label": "Truyền bệnh",
+      "from": "🦟 Muỗi",
+      "to": "Ngủ màn, diệt lăng quăng"
+     },
+     {
+      "label": "Truyền bệnh",
+      "from": "🐀 Chuột, gián, ruồi",
+      "to": "Vệ sinh nhà cửa"
+     }
+    ]
+   }
   },
   {
    "type": "diagram",
@@ -185,12 +531,56 @@ registerLesson({
    "type": "content",
    "title": "V. Luyện tập – Vận dụng",
    "bullets": [
-    "🐟 <b>Cá nước ngọt</b> — cá chép, cá mè, cá trắm; <b>cá nước mặn</b> — cá thu, cá nục, cá đuối",
-    "🐸 <b>Nuôi ếch nơi thiếu ẩm vẫn sống?</b> — được, vì ếch trưởng thành còn hô hấp bằng phổi",
-    "🐬 <b>Cá heo, cá voi thuộc lớp Thú</b> — hô hấp bằng phổi, đẻ con, nuôi con bằng sữa",
-    "📋 <b>Lập bảng</b> — tên loài, nơi sống, vai trò/tác hại của động vật em biết",
-    "🧼 <b>Phòng giun sán</b> — ăn chín uống sôi, rửa tay trước khi ăn"
+    "📋 <b>Lập bảng</b> — tên loài, nơi sống, vai trò/tác hại của các động vật em biết",
+    "🔍 <b>Phân biệt</b> — xếp loài vào ngành/lớp dựa vào đặc điểm bên ngoài",
+    "🐟 <b>Ví dụ</b> — cá chép: dưới nước, làm thức ăn",
+    "🦟 <b>Ví dụ</b> — muỗi: nơi ẩm, truyền bệnh",
+    "🧼 <b>Phòng giun sán</b> — ăn chín uống sôi, rửa tay trước khi ăn, giữ vệ sinh"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng luyện tập: Loài – Nơi sống – Vai trò",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Loài",
+     "Nơi sống",
+     "Vai trò / Tác hại"
+    ],
+    "rows": [
+     [
+      "🐟 Cá chép",
+      "Nước ngọt",
+      "Thức ăn"
+     ],
+     [
+      "🐄 Bò",
+      "Trên cạn",
+      "Thức ăn, sức kéo"
+     ],
+     [
+      "🪱 Giun đất",
+      "Trong đất",
+      "Cải tạo đất"
+     ],
+     [
+      "🐝 Ong",
+      "Trên cạn",
+      "Thụ phấn, mật ong"
+     ],
+     [
+      "🦟 Muỗi",
+      "Nơi ẩm",
+      "Truyền bệnh"
+     ],
+     [
+      "🐌 Ốc bươu vàng",
+      "Ruộng nước",
+      "Hại lúa"
+     ]
+    ]
+   }
   }
  ],
  "summary_pages": [
@@ -274,28 +664,53 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 36",
-    "items": [
+    "branches": [
+     {
+      "icon": "🌍",
+      "label": "Đa dạng",
+      "children": [
+       "> 1,5 triệu loài",
+       "Nhiều môi trường sống",
+       "Khác thực vật"
+      ]
+     },
      {
       "icon": "🪼",
       "label": "Không xương sống",
-      "sub": "6 ngành"
+      "children": [
+       "Ruột khoang, giun",
+       "Thân mềm",
+       "Chân khớp"
+      ]
      },
      {
       "icon": "🦴",
       "label": "Có xương sống",
-      "sub": "5 lớp"
+      "children": [
+       "Cá, lưỡng cư",
+       "Bò sát, chim",
+       "Thú (có người)"
+      ]
      },
      {
       "icon": "✅",
       "label": "Vai trò",
-      "sub": "Tự nhiên, con người"
+      "children": [
+       "Cân bằng sinh thái",
+       "Thức ăn, nguyên liệu",
+       "Diệt sinh vật hại"
+      ]
      },
      {
       "icon": "⚠️",
       "label": "Tác hại",
-      "sub": "Truyền bệnh, phá hoại"
+      "children": [
+       "Hại cây trồng",
+       "Kí sinh gây bệnh",
+       "Truyền bệnh"
+      ]
      }
     ]
    }

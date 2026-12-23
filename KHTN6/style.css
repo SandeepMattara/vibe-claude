@@ -384,3 +384,27 @@ body {
   .dg-flow.with-label { grid-template-columns: 1fr auto 1fr; }
   .dg-rlabel { grid-column: 1 / -1; margin-top: 6px; }
 }
+
+.dg-mm { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.dg-branch { background: var(--surface); border: 2px solid var(--primary); border-radius: 14px; padding: 16px 18px; }
+.dg-branch:nth-child(6n+1) { border-color: #22c55e; } .dg-branch:nth-child(6n+2) { border-color: #f59e0b; }
+.dg-branch:nth-child(6n+3) { border-color: #3b82f6; } .dg-branch:nth-child(6n+4) { border-color: #8b5cf6; }
+.dg-branch:nth-child(6n+5) { border-color: #ef4444; } .dg-branch:nth-child(6n+6) { border-color: #f97316; }
+.dg-branch-head { font-weight: 800; font-size: clamp(1.05rem, 1.8vw, 1.35rem); color: #7dd3fc; margin-bottom: 8px; }
+.dg-branch ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.dg-branch li { font-size: clamp(0.95rem, 1.4vw, 1.15rem); padding-left: 14px; position: relative; }
+.dg-branch li::before { content: '•'; position: absolute; left: 0; color: var(--text2); }
+.dg-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: clamp(1rem, 1.5vw, 1.25rem); align-self: flex-start; }
+.dg-table th { background: var(--primary); color: #fff; padding: 14px 16px; text-align: left; }
+.dg-table th:first-child { border-top-left-radius: 12px; } .dg-table th:last-child { border-top-right-radius: 12px; }
+.dg-table td { padding: 14px 16px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.dg-table tr:nth-child(even) td { background: #172033; }
+.dg-steps { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; padding: 12px; }
+.dg-step { position: relative; background: var(--surface); border: 2px solid var(--primary); border-radius: 14px; padding: 26px 14px 18px; text-align: center; display: flex; flex-direction: column; gap: 6px; }
+.dg-step-num { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: var(--primary); color: #fff; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; }
+.dg-chart { width: 100%; display: flex; flex-direction: column; gap: 14px; padding: 12px; }
+.dg-chart-title { font-weight: 800; color: #7dd3fc; font-size: clamp(1.05rem, 1.8vw, 1.35rem); text-align: center; }
+.dg-bar-row { display: grid; grid-template-columns: minmax(110px, 22%) 1fr auto; gap: 12px; align-items: center; font-size: clamp(1rem, 1.5vw, 1.2rem); }
+.dg-bar-track { background: var(--surface); border-radius: 8px; height: 30px; overflow: hidden; }
+.dg-bar { height: 100%; background: linear-gradient(90deg, #3b82f6, #22c55e); border-radius: 8px; }
+.dg-bar-val { font-weight: 700; color: #7dd3fc; }

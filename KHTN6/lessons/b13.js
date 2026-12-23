@@ -12,15 +12,77 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Khởi động: Đồ vật từ đâu mà có?",
+   "bullets": [
+    "💍 <b>Đồ trang sức, gốm sứ, phấn viết, đồ kim loại, bút chì</b> — đều làm từ đất, đá, quặng",
+    "🏷️ <b>Nhiệm vụ:</b> gắn nhãn đồ vật trong phòng — làm từ nguyên liệu tự nhiên hay nhân tạo?",
+    "🍳 <b>Kể tên sản phẩm</b> em có thể tự chế biến từ nguyên liệu",
+    "❓ <b>Câu hỏi:</b> nguyên liệu là gì, có những loại nào?"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Các loại nguyên liệu",
    "bullets": [
-    "⛏️ <b>Nguyên liệu</b> — vật liệu tự nhiên (chưa qua xử lí) dùng để sản xuất, chế biến",
-    "🪨 <b>Nguyên liệu tự nhiên:</b> đá vôi, quặng, đất sét, cát, dầu mỏ, gỗ",
-    "🏭 <b>Nguyên liệu nhân tạo:</b> hoá chất điều chế từ dầu mỏ…",
-    "⛰️ <b>Đá vôi</b> → vôi sống, xi măng",
-    "🔩 <b>Quặng</b> → sắt, nhôm, đồng",
-    "🏺 <b>Đất sét, cát</b> → gạch ngói, gốm, thuỷ tinh"
+    "⛏️ <b>Nguyên liệu</b> — vật liệu con người lấy từ tự nhiên để chế biến, sản xuất",
+    "🪨 <b>Nguyên liệu tự nhiên:</b> đất, đá, cát, quặng, dầu mỏ, gỗ…",
+    "🧪 <b>Nguyên liệu nhân tạo:</b> hoá chất cơ bản điều chế từ dầu mỏ",
+    "🌾 <b>Từ hoá chất (dầu mỏ):</b> phân bón, thuốc trừ sâu, dược phẩm, mĩ phẩm, len, tơ"
    ]
+  },
+  {
+   "type": "content",
+   "title": "Nguyên liệu → Sản phẩm",
+   "bullets": [
+    "⛰️ <b>Đá vôi</b> → vôi sống, xi măng",
+    "🔩 <b>Quặng</b> → sắt, nhôm, đồng, phosphorus…",
+    "⚪ <b>Quặng bauxite</b> → nhôm",
+    "🏺 <b>Đất, đá, cát</b> → xi măng, gạch ngói, đồ gốm, thuỷ tinh",
+    "🛢️ <b>Dầu mỏ</b> → hoá chất cơ bản → phân bón, dược phẩm, mĩ phẩm, tơ"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Phân loại nguyên liệu",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "NGUYÊN LIỆU",
+    "branches": [
+     {
+      "icon": "🪨",
+      "label": "Tự nhiên",
+      "children": [
+       "Đất, đá, cát",
+       "Quặng",
+       "Dầu mỏ"
+      ]
+     },
+     {
+      "icon": "🧪",
+      "label": "Nhân tạo",
+      "children": [
+       "Hoá chất từ dầu mỏ"
+      ]
+     },
+     {
+      "icon": "🏗️",
+      "label": "Sản phẩm xây dựng",
+      "children": [
+       "Vôi, xi măng",
+       "Gạch ngói, gốm"
+      ]
+     },
+     {
+      "icon": "💊",
+      "label": "Sản phẩm hoá chất",
+      "children": [
+       "Phân bón, thuốc trừ sâu",
+       "Dược phẩm, mĩ phẩm",
+       "Len, tơ"
+      ]
+     }
+    ]
+   }
   },
   {
    "type": "diagram",
@@ -33,8 +95,16 @@ registerLesson({
       "to": "Vôi sống, xi măng"
      },
      {
-      "from": "🔩 Quặng",
-      "to": "Sắt, nhôm, đồng"
+      "from": "🔩 Quặng sắt",
+      "to": "Sắt, gang, thép"
+     },
+     {
+      "from": "⚪ Quặng bauxite",
+      "to": "Nhôm"
+     },
+     {
+      "from": "🟤 Quặng apatite",
+      "to": "Phosphorus, phân lân"
      },
      {
       "from": "🏺 Đất sét, cát",
@@ -42,11 +112,7 @@ registerLesson({
      },
      {
       "from": "🛢️ Dầu mỏ",
-      "to": "Hoá chất, nhựa, phân bón"
-     },
-     {
-      "from": "🌳 Gỗ",
-      "to": "Giấy, đồ gỗ"
+      "to": "Hoá chất, phân bón"
      }
     ]
    }
@@ -55,38 +121,136 @@ registerLesson({
    "type": "content",
    "title": "II. Đá vôi",
    "bullets": [
+    "🇻🇳 <b>Vùng nhiều núi đá vôi:</b> Hà Giang, Cao Bằng, Ninh Bình, Quảng Bình, Hà Nam…",
     "🧪 <b>Thành phần chính:</b> calcium carbonate",
+    "🎨 <b>Màu sắc:</b> thường trắng, xám",
     "✋ <b>Tính chất:</b> cứng, không tan trong nước, dễ bị trầy xước khi cọ sát với đinh sắt",
-    "🫧 <b>Sủi bọt</b> khi nhỏ acid (hydrochloric acid) vào",
-    "🔥 <b>Bị phân huỷ</b> khi nung nóng tạo vôi sống",
-    "🏗️ <b>Ứng dụng:</b> sản xuất vôi sống, xi măng, làm đường, chất độn, vật liệu xây dựng"
+    "🫧 <b>Sủi bọt khí</b> khi nhỏ acid (hydrochloric acid) vào",
+    "🔥 <b>Bị phân huỷ</b> khi nung nóng tạo vôi sống"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Thí nghiệm: Tính chất của đá vôi",
+   "bullets": [
+    "🧰 <b>Dụng cụ:</b> viên đá vôi, đĩa, đinh sắt, ống hút nhỏ giọt, hydrochloric acid",
+    "📌 <b>TN a:</b> vạch đinh sắt lên đá vôi → đá vôi dễ bị trầy xước",
+    "💧 <b>TN b:</b> nhỏ vài giọt acid lên đá vôi → có nhiều bọt khí thoát ra",
+    "⚠️ <b>An toàn:</b> acid gây bỏng — dùng ống hút nhỏ giọt, không chạm tay",
+    "✅ <b>Kết luận:</b> đá vôi khá mềm (dễ trầy) và tác dụng với acid"
    ]
   },
   {
    "type": "diagram",
-   "title": "Sơ đồ: Thí nghiệm với đá vôi",
+   "title": "Các bước thí nghiệm với đá vôi",
    "diagram": {
-    "kind": "flow",
-    "rows": [
+    "kind": "steps",
+    "steps": [
      {
-      "label": "Bước 1",
-      "from": "🪨 Đặt đá vôi lên đĩa",
-      "to": "Quan sát màu, độ cứng"
+      "icon": "🪨",
+      "title": "Đặt đá",
+      "text": "Đá vôi lên đĩa"
      },
      {
-      "label": "Bước 2",
-      "from": "📌 Cọ đinh sắt lên đá",
-      "to": "Có vết trầy xước"
+      "icon": "👀",
+      "title": "Quan sát",
+      "text": "Màu sắc, độ cứng"
      },
      {
-      "label": "Bước 3",
-      "from": "💧 Nhỏ vài giọt acid",
-      "to": "Sủi bọt khí"
+      "icon": "📌",
+      "title": "Vạch đinh",
+      "text": "Thấy vết trầy xước"
      },
      {
-      "label": "An toàn",
-      "from": "⚠️ Acid ăn mòn",
-      "to": "Đeo găng, kính"
+      "icon": "💧",
+      "title": "Nhỏ acid",
+      "text": "Dùng ống nhỏ giọt"
+     },
+     {
+      "icon": "🫧",
+      "title": "Quan sát",
+      "text": "Sủi nhiều bọt khí"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Ứng dụng của đá vôi",
+   "bullets": [
+    "🏠 <b>Sản xuất vôi sống</b> — nguyên liệu xây dựng",
+    "🌾 <b>Vôi bón ruộng</b> — làm phân bón, cải tạo đất",
+    "🏗️ <b>Sản xuất xi măng</b> (đá vôi + đất sét)",
+    "🛣️ <b>Làm đường</b>, vật liệu xây dựng",
+    "🛞 <b>Chất độn</b> trong sản xuất cao su",
+    "✏️ <b>Phấn viết</b>, đồ trang trí, tượng đá"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Ứng dụng của đá vôi",
+   "diagram": {
+    "kind": "tree",
+    "center": "ĐÁ VÔI",
+    "items": [
+     {
+      "icon": "🏠",
+      "label": "Vôi sống",
+      "sub": "Xây dựng"
+     },
+     {
+      "icon": "🌾",
+      "label": "Bón ruộng",
+      "sub": "Cải tạo đất"
+     },
+     {
+      "icon": "🏗️",
+      "label": "Xi măng",
+      "sub": "Đá vôi + đất sét"
+     },
+     {
+      "icon": "🛣️",
+      "label": "Làm đường",
+      "sub": "Vật liệu xây"
+     },
+     {
+      "icon": "🛞",
+      "label": "Chất độn",
+      "sub": "Sản xuất cao su"
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Quy trình sản xuất xi măng (sơ lược)",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "⛰️",
+      "title": "Khai thác",
+      "text": "Đá vôi, đất sét"
+     },
+     {
+      "icon": "⚙️",
+      "title": "Nghiền trộn",
+      "text": "Theo tỉ lệ"
+     },
+     {
+      "icon": "🔥",
+      "title": "Nung",
+      "text": "Lò nung nhiệt độ cao"
+     },
+     {
+      "icon": "🪨",
+      "title": "Clinker",
+      "text": "Sản phẩm sau nung"
+     },
+     {
+      "icon": "🏗️",
+      "title": "Nghiền mịn",
+      "text": "Được xi măng"
      }
     ]
    }
@@ -95,65 +259,146 @@ registerLesson({
    "type": "content",
    "title": "Khai thác đá vôi và môi trường",
    "bullets": [
-    "⛰️ <b>Phá huỷ núi đá vôi</b> — mất cảnh quan, ảnh hưởng hang động",
+    "⛰️ <b>Phá huỷ nhiều núi đá vôi</b> — mất cảnh quan, ảnh hưởng hang động",
     "🕳️ <b>Gây sụt lún</b> đất",
     "🌫️ <b>Nung vôi</b> xả khí thải, bụi gây ô nhiễm không khí",
-    "📋 <b>Cần</b> khai thác có kế hoạch, đúng quy định"
+    "📋 <b>Cần</b> khai thác có kế hoạch, đúng quy định, bảo vệ cảnh quan"
    ]
   },
   {
    "type": "content",
    "title": "III. Quặng",
    "bullets": [
-    "⛏️ <b>Quặng</b> — đất đá chứa khoáng chất với hàm lượng cao, dùng khai thác kim loại",
-    "🔴 <b>Quặng sắt</b> → sản xuất gang, thép",
-    "⚪ <b>Quặng bauxite</b> → sản xuất nhôm",
-    "🟤 <b>Quặng apatite</b> → sản xuất phân lân (phosphorus)",
-    "🇻🇳 <b>Việt Nam</b> có trữ lượng lớn: than, bauxite, sắt, apatite"
+    "⛏️ <b>Quặng</b> — đất đá chứa khoáng chất với hàm lượng cao, dùng khai thác kim loại, phi kim",
+    "🔴 <b>Quặng sắt</b> (Thái Nguyên, Hà Tĩnh) → sắt, gang, thép",
+    "⚪ <b>Quặng bauxite</b> (Tây Nguyên) → nhôm",
+    "⚫ <b>Than</b> (Quảng Ninh) → nhiên liệu",
+    "🟤 <b>Quặng apatite</b> → phosphorus, phân lân",
+    "💎 <b>Đá quý</b> → đồ trang sức",
+    "🏭 <b>Từ quặng → kim loại:</b> khai thác → tuyển quặng → tinh luyện"
    ]
   },
   {
    "type": "diagram",
-   "title": "Sơ đồ: Quặng → Sản phẩm",
+   "title": "Bảng: Một số mỏ quặng ở Việt Nam",
    "diagram": {
-    "kind": "flow",
+    "kind": "table",
+    "headers": [
+     "Quặng",
+     "Nơi có nhiều",
+     "Sản phẩm"
+    ],
     "rows": [
+     [
+      "Quặng sắt",
+      "Thái Nguyên, Hà Tĩnh",
+      "Gang, thép"
+     ],
+     [
+      "Bauxite",
+      "Tây Nguyên",
+      "Nhôm"
+     ],
+     [
+      "Than",
+      "Quảng Ninh",
+      "Nhiên liệu"
+     ],
+     [
+      "Apatite",
+      "Lào Cai",
+      "Phân lân"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Từ quặng đến kim loại",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
      {
-      "from": "🔴 Quặng sắt",
-      "to": "Gang, thép"
+      "icon": "⛏️",
+      "title": "Khai thác",
+      "text": "Lấy quặng từ mỏ"
      },
      {
-      "from": "⚪ Quặng bauxite",
-      "to": "Nhôm"
+      "icon": "🔍",
+      "title": "Tuyển quặng",
+      "text": "Loại bỏ đất đá"
      },
      {
-      "from": "🟤 Quặng apatite",
-      "to": "Phân lân"
+      "icon": "🔥",
+      "title": "Tinh luyện",
+      "text": "Tách kim loại"
      },
      {
-      "from": "🟠 Quặng đồng",
-      "to": "Đồng"
+      "icon": "🔩",
+      "title": "Sản phẩm",
+      "text": "Sắt, nhôm, đồng"
      }
     ]
    }
   },
   {
    "type": "content",
-   "title": "Sử dụng nguyên liệu hiệu quả, bền vững",
+   "title": "Khai thác khoáng sản và kinh tế",
    "bullets": [
-    "⚠️ <b>Khai thác quặng</b> gây ô nhiễm, sụt lún đất, mất rừng",
     "💰 <b>Lợi ích:</b> phát triển kinh tế, tạo việc làm, xuất khẩu",
-    "♻️ <b>Tái chế</b> kim loại, giấy, thuỷ tinh",
-    "📋 <b>Khai thác hợp lí</b>, tiết kiệm, có kế hoạch vì tài nguyên có hạn"
+    "⚠️ <b>Tác hại:</b> ô nhiễm môi trường, sụt lún đất, mất rừng, phá cảnh quan",
+    "⏳ <b>Tài nguyên khoáng sản có hạn</b>, không tái tạo được",
+    "📋 <b>Khai thác hợp lí</b>, tiết kiệm, có kế hoạch",
+    "♻️ <b>Tái chế</b> kim loại, giấy, thuỷ tinh để giảm khai thác"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Khai thác khoáng sản – hai mặt",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "from": "💰 Lợi ích",
+      "to": "Kinh tế, việc làm"
+     },
+     {
+      "from": "📦 Lợi ích",
+      "to": "Xuất khẩu"
+     },
+     {
+      "from": "⚠️ Tác hại",
+      "to": "Ô nhiễm môi trường"
+     },
+     {
+      "from": "🕳️ Tác hại",
+      "to": "Sụt lún, mất rừng"
+     },
+     {
+      "from": "✅ Giải pháp",
+      "to": "Hợp lí, tái chế"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Luyện tập",
+   "bullets": [
+    "❓ <b>Câu 1:</b> phải khai thác hợp lí vì khoáng sản có hạn, khai thác bừa bãi gây ô nhiễm, sụt lún, phá cảnh quan",
+    "🏗️ <b>Câu 2:</b> ứng dụng đá vôi — vôi sống, xi măng, đồ gốm, làm đường, bón ruộng",
+    "🫧 <b>Câu 3:</b> tính chất đá vôi — dễ trầy xước, sủi bọt khi gặp acid, bị nung tạo vôi sống",
+    "🖌️ <b>Vẽ sơ đồ</b> quy trình sản xuất xi măng bằng Paint/Canva/sơ đồ tư duy"
    ]
   },
   {
    "type": "content",
-   "title": "Vận dụng / Luyện tập",
+   "title": "Vận dụng",
    "bullets": [
-    "🏗️ <b>Xi măng</b> sản xuất từ đá vôi và đất sét",
-    "🫧 <b>Nhận biết đá vôi:</b> nhỏ giấm hoặc acid thấy sủi bọt",
+    "🌳 <b>Đề xuất bảo vệ tài nguyên rừng, biển</b> Việt Nam: trồng rừng, cấm khai thác trái phép",
+    "🐟 <b>Biển:</b> không đánh bắt huỷ diệt, không xả rác ra biển",
     "🥫 <b>Thu gom vỏ lon nhôm</b> để tái chế, tiết kiệm quặng bauxite",
+    "🫧 <b>Nhận biết đá vôi:</b> nhỏ giấm hoặc acid thấy sủi bọt",
     "🌱 <b>Phân lân</b> bón ruộng làm từ quặng apatite"
    ]
   }
@@ -214,28 +459,43 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 13",
-    "items": [
+    "branches": [
      {
       "icon": "⛏️",
       "label": "Nguyên liệu",
-      "sub": "Tự nhiên, nhân tạo"
+      "children": [
+       "Tự nhiên: đất, đá, quặng",
+       "Nhân tạo: hoá chất từ dầu mỏ"
+      ]
      },
      {
-      "icon": "🪨",
+      "icon": "⛰️",
       "label": "Đá vôi",
-      "sub": "Sủi bọt với acid"
+      "children": [
+       "Calcium carbonate",
+       "Trầy xước, sủi bọt acid",
+       "Vôi, xi măng"
+      ]
      },
      {
       "icon": "🔩",
       "label": "Quặng",
-      "sub": "Sản xuất kim loại"
+      "children": [
+       "Sắt: Thái Nguyên",
+       "Bauxite: Tây Nguyên",
+       "Tuyển, tinh luyện"
+      ]
      },
      {
-      "icon": "♻️",
-      "label": "Bền vững",
-      "sub": "Khai thác hợp lí"
+      "icon": "⚖️",
+      "label": "Khai thác",
+      "children": [
+       "Lợi ích kinh tế",
+       "Ô nhiễm, sụt lún",
+       "Hợp lí, tái chế"
+      ]
      }
     ]
    }

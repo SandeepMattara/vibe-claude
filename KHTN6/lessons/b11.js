@@ -12,23 +12,65 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "I. Oxygen trên Trái Đất",
+   "title": "Khởi động: Vì sao cần bình dưỡng khí?",
    "bullets": [
-    "🌍 <b>Oxygen có ở khắp nơi</b> — trong không khí, nước, đất đá, cơ thể sinh vật",
-    "💨 <b>Trong không khí</b> oxygen ở dạng đơn chất, chiếm khoảng 21% thể tích",
-    "🌱 <b>Cây xanh</b> quang hợp tạo ra oxygen",
-    "🐟 <b>Oxygen tan một ít trong nước</b> giúp cá và sinh vật dưới nước hô hấp"
+    "🤿 <b>Lặn dưới nước</b> — không đủ oxygen để người hô hấp",
+    "🏔️ <b>Núi cao</b> — không khí loãng, lượng oxygen ít",
+    "🚀 <b>Mặt Trăng</b> — không có không khí, không có oxygen",
+    "🫁 <b>Kết luận:</b> oxygen rất quan trọng với sự sống → phải mang theo bình dưỡng khí"
    ]
   },
   {
    "type": "content",
-   "title": "II. Tính chất vật lí của oxygen",
+   "title": "I. Oxygen trên Trái Đất",
    "bullets": [
-    "💨 <b>Thể:</b> ở nhiệt độ thường oxygen là chất khí",
+    "🌍 <b>Oxygen có ở khắp nơi</b> — trong không khí, trong nước, trong đất",
+    "💨 <b>Trong không khí:</b> người, động vật, thực vật hô hấp bình thường nhờ có oxygen",
+    "🐟 <b>Trong nước:</b> cá và nhiều loài rong rêu hô hấp được trong nước",
+    "🪱 <b>Trong đất:</b> nhiều loài giun, dế hô hấp được trong đất xốp",
+    "🌱 <b>Cây xanh</b> quang hợp tạo ra oxygen cho Trái Đất"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Oxygen có ở đâu?",
+   "diagram": {
+    "kind": "tree",
+    "center": "OXYGEN",
+    "items": [
+     {
+      "icon": "💨",
+      "label": "Không khí",
+      "sub": "Người, động vật hô hấp"
+     },
+     {
+      "icon": "💧",
+      "label": "Trong nước",
+      "sub": "Cá, rong rêu"
+     },
+     {
+      "icon": "🪱",
+      "label": "Trong đất",
+      "sub": "Giun, dế"
+     },
+     {
+      "icon": "🌱",
+      "label": "Cây xanh",
+      "sub": "Quang hợp tạo oxygen"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "II.1. Tính chất vật lí của oxygen",
+   "bullets": [
+    "💨 <b>Thể:</b> ở điều kiện thường oxygen là chất khí",
     "👁️ <b>Màu, mùi, vị:</b> không màu, không mùi, không vị",
     "💧 <b>Tính tan:</b> ít tan trong nước",
     "⚖️ <b>Khối lượng:</b> nặng hơn không khí",
-    "🌡️ <b>Hoá lỏng</b> ở -183 °C, oxygen lỏng có màu xanh nhạt"
+    "🌡️ <b>Hoá lỏng</b> ở -183 °C, <b>hoá rắn</b> ở -218 °C",
+    "🔵 <b>Thể lỏng và rắn:</b> oxygen có màu xanh nhạt"
    ]
   },
   {
@@ -62,54 +104,195 @@ registerLesson({
       "icon": "🌡️",
       "label": "Hoá lỏng",
       "sub": "Ở -183 °C"
+     },
+     {
+      "icon": "🧊",
+      "label": "Hoá rắn",
+      "sub": "Ở -218 °C"
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Các mốc nhiệt độ của oxygen",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Mốc",
+     "Nhiệt độ",
+     "Oxygen ở thể"
+    ],
+    "rows": [
+     [
+      "Nhiệt độ phòng",
+      "≈ 25 °C",
+      "Khí"
+     ],
+     [
+      "Lạnh nhất Trái Đất",
+      "-89 °C",
+      "Khí"
+     ],
+     [
+      "Hoá lỏng (sôi)",
+      "-183 °C",
+      "Lỏng, xanh nhạt"
+     ],
+     [
+      "Hoá rắn",
+      "-218 °C",
+      "Rắn, xanh nhạt"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Trả lời câu hỏi SGK (mục II.1)",
+   "bullets": [
+    "🌡️ <b>Nhiệt độ phòng:</b> oxygen tồn tại ở thể khí",
+    "❄️ <b>Ở -89 °C</b> (lạnh nhất từng ghi được) oxygen vẫn ở thể khí vì nhiệt độ sôi là -183 °C",
+    "👀 <b>Không nhìn thấy</b> khí oxygen vì nó là chất khí không màu",
+    "🐠 <b>Oxygen có tan trong nước</b> (dù ít) nên sinh vật dưới nước mới sống được"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "II.2. Tầm quan trọng của oxygen",
+   "bullets": [
+    "🫁 <b>Sự sống:</b> người, động vật, thực vật đều cần oxygen để hô hấp",
+    "🏥 <b>Y tế:</b> bình oxygen cho bệnh nhân thở; thợ lặn, phi hành gia mang bình dưỡng khí",
+    "🔥 <b>Sự cháy:</b> oxygen duy trì sự cháy — thắp sáng, sưởi ấm, nấu ăn",
+    "⛽ <b>Đốt nhiên liệu:</b> than, xăng, dầu, gas cháy trong oxygen tạo năng lượng",
+    "⚠️ <b>Mặt trái:</b> oxygen cũng duy trì hoả hoạn, cháy rừng, cháy nổ",
+    "🧯 <b>Dập lửa:</b> ngăn oxygen tiếp xúc với vật cháy (chăn ướt, cát, bình chữa cháy)"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Vai trò của oxygen",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "OXYGEN",
+    "branches": [
+     {
+      "icon": "🫁",
+      "label": "Sự sống",
+      "children": [
+       "Người hô hấp",
+       "Động vật, thực vật",
+       "Bệnh nhân thở bình oxygen"
+      ]
+     },
+     {
+      "icon": "🔥",
+      "label": "Sự cháy",
+      "children": [
+       "Thắp sáng (nến, đèn)",
+       "Sưởi ấm",
+       "Nấu ăn"
+      ]
+     },
+     {
+      "icon": "⛽",
+      "label": "Đốt nhiên liệu",
+      "children": [
+       "Than, xăng, dầu",
+       "Tạo năng lượng"
+      ]
+     },
+     {
+      "icon": "⚠️",
+      "label": "Tác hại",
+      "children": [
+       "Hoả hoạn",
+       "Cháy rừng, cháy nổ"
+      ]
      }
     ]
    }
   },
   {
    "type": "content",
-   "title": "Tầm quan trọng của oxygen",
-   "bullets": [
-    "🫁 <b>Sự hô hấp:</b> người và động vật, thực vật đều cần oxygen để sống",
-    "🏥 <b>Y tế:</b> bình oxygen cho bệnh nhân khó thở; thợ lặn, phi hành gia mang bình oxygen",
-    "🔥 <b>Sự cháy:</b> oxygen duy trì sự cháy, cháy trong oxygen mạnh hơn trong không khí",
-    "⛽ <b>Đốt nhiên liệu:</b> cần oxygen để đốt than, xăng, gas tạo năng lượng",
-    "🧯 <b>Dập lửa:</b> ngăn oxygen tiếp xúc với vật cháy"
-   ]
-  },
-  {
-   "type": "content",
    "title": "III. Thành phần của không khí",
-   "intro": "Không khí là một hỗn hợp khí:",
+   "intro": "Quan sát biểu đồ Hình 11.3:",
    "bullets": [
     "🔵 <b>Nitrogen</b> — khoảng 78% thể tích",
     "🟢 <b>Oxygen</b> — khoảng 21% thể tích",
-    "⚪ <b>Khí khác</b> — khoảng 1%: carbon dioxide, hơi nước, khí hiếm…",
-    "🥤 <b>Có hơi nước:</b> nước đọng trên thành cốc lạnh",
-    "🕯️ <b>Thí nghiệm úp cốc lên nến:</b> nến tắt khi oxygen hết, nước dâng khoảng 1/5 cốc"
+    "⚪ <b>Khoảng 1% còn lại:</b> carbon dioxide, hơi nước và các khí khác",
+    "🧪 <b>Không khí là hỗn hợp</b> nhiều chất khí"
    ]
   },
   {
    "type": "diagram",
-   "title": "Sơ đồ: Thành phần không khí",
+   "title": "Biểu đồ: Thành phần không khí (theo thể tích)",
    "diagram": {
-    "kind": "tree",
-    "center": "KHÔNG KHÍ",
-    "items": [
+    "kind": "chart",
+    "title": "Tỉ lệ thể tích",
+    "unit": "%",
+    "bars": [
      {
-      "icon": "🔵",
       "label": "Nitrogen",
-      "sub": "≈ 78%"
+      "value": 78
      },
      {
-      "icon": "🟢",
       "label": "Oxygen",
-      "sub": "≈ 21%"
+      "value": 21
      },
      {
-      "icon": "⚪",
-      "label": "Khí khác",
-      "sub": "≈ 1%: CO₂, hơi nước"
+      "label": "CO₂, hơi nước, khí khác",
+      "value": 1
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Thí nghiệm: Tìm hiểu thành phần không khí",
+   "bullets": [
+    "🧊 <b>TN1:</b> cho nước đá vào cốc/ống nghiệm, để ngoài không khí",
+    "💧 <b>Kết quả 1:</b> nước không màu bám ở thành ngoài cốc lạnh → không khí có <b>hơi nước</b>",
+    "🕯️ <b>TN2:</b> đặt nến cháy trong chậu nước (có nước vôi trong / phenolphtalein), úp cốc chia 5 phần lên",
+    "🔥 <b>Kết quả 2a:</b> nến tắt khi oxygen trong cốc đã cháy hết",
+    "🌊 <b>Kết quả 2b:</b> nước dâng lên khoảng 1/5 cốc → oxygen chiếm khoảng 1/5 thể tích không khí"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Các bước thí nghiệm úp cốc lên nến",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "📏",
+      "title": "Chia cốc",
+      "text": "Đánh dấu 5 phần đều nhau"
+     },
+     {
+      "icon": "🕯️",
+      "title": "Đặt nến",
+      "text": "Nến gắn đế, trong chậu nước"
+     },
+     {
+      "icon": "🔥",
+      "title": "Đốt nến",
+      "text": "Thắp nến cháy"
+     },
+     {
+      "icon": "🥛",
+      "title": "Úp cốc",
+      "text": "Úp cốc lên nến"
+     },
+     {
+      "icon": "👀",
+      "title": "Quan sát",
+      "text": "Nến tắt, nước dâng ~1/5"
+     },
+     {
+      "icon": "✅",
+      "title": "Kết luận",
+      "text": "Oxygen ≈ 1/5 không khí"
      }
     ]
    }
@@ -120,19 +303,68 @@ registerLesson({
    "bullets": [
     "🫁 <b>Oxygen</b> cần cho sự hô hấp và sự cháy",
     "🌿 <b>Carbon dioxide</b> là nguyên liệu cho quang hợp của cây xanh",
-    "⛈️ <b>Nitrogen</b> khi có sấm sét chuyển thành chất cung cấp đạm cho cây",
-    "☁️ <b>Hơi nước</b> tạo mây, mưa",
-    "🛡️ <b>Bảo vệ Trái Đất:</b> điều hoà khí hậu, thiên thạch bốc cháy khi cọ xát không khí"
+    "⛈️ <b>Nitrogen</b> khi mưa dông có sấm sét chuyển thành chất chứa nitrogen — phân bón tự nhiên cho cây",
+    "☁️ <b>Hơi nước</b> hình thành mây, mưa",
+    "🌡️ <b>Điều hoà khí hậu</b> cho Trái Đất",
+    "☄️ <b>Bảo vệ Trái Đất:</b> thiên thạch cọ xát với không khí bốc cháy hoặc bay hơi gần hết",
+    "❓ <b>Nếu không khí chỉ có oxygen:</b> sự cháy xảy ra rất mãnh liệt, khó dập, nguy hiểm cho sự sống"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Vai trò các khí trong không khí",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Khí",
+     "Vai trò"
+    ],
+    "rows": [
+     [
+      "Oxygen",
+      "Hô hấp, sự cháy"
+     ],
+     [
+      "Nitrogen",
+      "Đạm tự nhiên cho cây"
+     ],
+     [
+      "Carbon dioxide",
+      "Quang hợp, giữ ấm Trái Đất"
+     ],
+     [
+      "Hơi nước",
+      "Tạo mây, mưa"
+     ],
+     [
+      "Cả không khí",
+      "Điều hoà khí hậu, chắn thiên thạch"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "V.1. Ô nhiễm không khí: nguyên nhân",
+   "bullets": [
+    "☠️ <b>Chất gây ô nhiễm:</b> khói, bụi (bụi mịn), carbon monoxide, sulfur dioxide, khí thải…",
+    "🏭 <b>Nhà máy, sản xuất:</b> khí thải công nghiệp",
+    "🚗 <b>Phương tiện giao thông:</b> khói xe máy, ô tô",
+    "🔥 <b>Đốt rừng/cháy rừng</b>, đốt rác, rơm rạ",
+    "🗑️ <b>Xả rác bừa bãi</b> — rác phân huỷ gây mùi hôi, khí độc",
+    "🌋 <b>Tự nhiên:</b> núi lửa, cháy rừng tự nhiên"
    ]
   },
   {
    "type": "content",
-   "title": "V. Ô nhiễm không khí",
+   "title": "V.1. Ô nhiễm không khí: biểu hiện và hậu quả",
    "bullets": [
-    "☠️ <b>Chất gây ô nhiễm:</b> khói bụi, carbon monoxide, sulfur dioxide, khí thải…",
-    "🏭 <b>Nguồn gây ô nhiễm:</b> nhà máy, phương tiện giao thông, đốt rác, cháy rừng, núi lửa",
-    "😷 <b>Biểu hiện:</b> có mùi khó chịu, giảm tầm nhìn, mưa acid, biến đổi khí hậu, bệnh hô hấp",
-    "📊 <b>Chỉ số AQI</b> cho biết chất lượng không khí"
+    "😷 <b>Biểu hiện:</b> có mùi khó chịu, bụi khói, giảm tầm nhìn, bầu trời mờ đục",
+    "🫁 <b>Sức khoẻ:</b> gây bệnh về hô hấp (ho, hen, viêm phổi), bụi mịn hại phổi",
+    "🌧️ <b>Mưa acid</b> phá huỷ công trình, cây cối",
+    "🌾 <b>Giảm chất lượng đất, nước</b>",
+    "🌡️ <b>Biến đổi khí hậu</b>",
+    "📊 <b>Chỉ số AQI:</b> tra cứu chất lượng không khí tại địa phương để bảo vệ sức khoẻ hằng ngày"
    ]
   },
   {
@@ -154,31 +386,95 @@ registerLesson({
       "to": "Khói bụi"
      },
      {
+      "from": "🗑️ Rác bừa bãi",
+      "to": "Mùi hôi, khí độc"
+     },
+     {
       "from": "☠️ Không khí ô nhiễm",
       "to": "Bệnh hô hấp, mưa acid"
+     },
+     {
+      "from": "🌾 Ô nhiễm kéo dài",
+      "to": "Hại đất, nước"
      }
     ]
    }
   },
   {
    "type": "content",
-   "title": "Bảo vệ môi trường không khí",
+   "title": "V.2. Bảo vệ môi trường không khí",
    "bullets": [
-    "🌳 <b>Trồng nhiều cây xanh</b>",
+    "🌳 <b>Trồng và bảo vệ cây xanh</b>, bảo vệ rừng",
+    "🗑️ <b>Không xả rác bừa bãi</b>, không đốt rác",
     "🚌 <b>Đi phương tiện công cộng</b>, xe đạp, đi bộ",
+    "💡 <b>Tiết kiệm điện</b>",
     "☀️ <b>Dùng năng lượng sạch:</b> mặt trời, gió",
-    "🗑️ <b>Không đốt rác bừa bãi</b>, xử lí khí thải nhà máy",
-    "💡 <b>Tiết kiệm điện</b>"
+    "🏭 <b>Xử lí khí thải</b> nhà máy trước khi thải ra",
+    "🖼️ <b>Tuyên truyền:</b> làm poster (poster số) bảo vệ không khí"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Biện pháp bảo vệ không khí",
+   "diagram": {
+    "kind": "tree",
+    "center": "BẢO VỆ KHÔNG KHÍ",
+    "items": [
+     {
+      "icon": "🌳",
+      "label": "Trồng cây",
+      "sub": "Bảo vệ rừng"
+     },
+     {
+      "icon": "🗑️",
+      "label": "Không xả rác",
+      "sub": "Không đốt rác"
+     },
+     {
+      "icon": "🚌",
+      "label": "Xe công cộng",
+      "sub": "Xe đạp, đi bộ"
+     },
+     {
+      "icon": "💡",
+      "label": "Tiết kiệm điện",
+      "sub": "Tắt khi không dùng"
+     },
+     {
+      "icon": "☀️",
+      "label": "Năng lượng sạch",
+      "sub": "Mặt trời, gió"
+     },
+     {
+      "icon": "🖼️",
+      "label": "Tuyên truyền",
+      "sub": "Poster số"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Luyện tập: Đúng hay sai?",
+   "bullets": [
+    "✅ <b>a) Đúng</b> — oxygen tan được trong nước (ít tan)",
+    "❌ <b>b) Sai</b> — oxygen sinh ra trong quang hợp, không phải hô hấp của cây",
+    "✅ <b>c) Đúng</b> — động vật hô hấp tiêu thụ oxygen",
+    "✅ <b>d), e) Đúng</b> — nến, than, xăng, dầu cháy trong oxygen; đám cháy tắt nếu không có oxygen",
+    "✅ <b>g), h) Đúng</b> — oxygen không màu, ở nhiệt độ phòng là chất khí",
+    "🏭 <b>Câu 3:</b> nguồn ô nhiễm — bụi, khí thải xe, nhà máy, rác thải…"
    ]
   },
   {
    "type": "content",
-   "title": "Vận dụng / Luyện tập",
+   "title": "Vận dụng",
    "bullets": [
-    "❄️ <b>Ở -89 °C</b> oxygen vẫn ở thể khí vì nhiệt độ sôi của oxygen là -183 °C",
+    "🌲 <b>Ý nghĩa trồng rừng:</b> rừng là nguồn cung cấp oxygen, hấp thụ carbon dioxide, giữ bụi",
+    "📝 <b>Lập kế hoạch cá nhân:</b> trồng cây, không xả rác, đi xe đạp, tiết kiệm điện",
+    "🖼️ <b>Thiết kế poster số:</b> chọn bố cục, hình ảnh, thông điệp bảo vệ không khí",
     "🐠 <b>Bể cá</b> cần sục khí vì oxygen ít tan trong nước",
     "🧯 <b>Chăn ướt trùm đám cháy nhỏ</b> → ngăn oxygen, lửa tắt",
-    "😷 <b>Đeo khẩu trang</b> khi ra đường ở nơi AQI cao"
+    "😷 <b>Đeo khẩu trang</b> khi AQI cao"
    ]
   }
  ],
@@ -238,33 +534,52 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 11",
-    "items": [
+    "branches": [
      {
       "icon": "💨",
       "label": "Oxygen",
-      "sub": "Khí, ít tan"
+      "children": [
+       "Khắp nơi: khí, nước, đất",
+       "Khí không màu, ít tan",
+       "Lỏng -183 °C"
+      ]
      },
      {
       "icon": "🫁",
       "label": "Tầm quan trọng",
-      "sub": "Hô hấp, sự cháy"
+      "children": [
+       "Hô hấp",
+       "Sự cháy, nhiên liệu"
+      ]
      },
      {
       "icon": "🌍",
-      "label": "Thành phần",
-      "sub": "78% N₂ · 21% O₂"
+      "label": "Thành phần KK",
+      "children": [
+       "N₂ 78%",
+       "O₂ 21%",
+       "Khác 1%"
+      ]
      },
      {
       "icon": "🛡️",
-      "label": "Vai trò",
-      "sub": "Sự sống, khí hậu"
+      "label": "Vai trò KK",
+      "children": [
+       "Quang hợp, mây mưa",
+       "Điều hoà khí hậu",
+       "Chắn thiên thạch"
+      ]
      },
      {
       "icon": "🏭",
       "label": "Ô nhiễm",
-      "sub": "Nguồn, biện pháp"
+      "children": [
+       "Nhà máy, xe, rác",
+       "Bệnh hô hấp, mưa acid",
+       "Trồng cây, xe công cộng"
+      ]
      }
     ]
    }

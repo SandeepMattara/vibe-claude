@@ -12,13 +12,25 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Khởi động: Đếm hoa tay",
+   "bullets": [
+    "🖐️ <b>Hoa tay</b> — vân ở đầu ngón tay có dạng hình xoáy tròn",
+    "⏱️ <b>Thử thách</b> — tự đếm số hoa tay của mình trong 30 giây",
+    "😣 <b>Khó khăn</b> — vân tay rất nhỏ, khó nhìn rõ bằng mắt thường",
+    "🐞 <b>Vật nhỏ khác</b>: dấu vân tay, con bọ cánh cứng, gân lá cây",
+    "🔍 <b>Giải pháp</b> — dùng <b>kính lúp</b> để nhìn rõ các vật nhỏ"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Tìm hiểu về kính lúp",
    "intro": "Kính lúp là dụng cụ giúp quan sát rõ các vật nhỏ:",
    "bullets": [
     "🔍 <b>Công dụng</b> — phóng to ảnh của vật nhỏ, khoảng 3 đến 20 lần",
     "🔵 <b>Tấm kính</b> — là thấu kính có phần rìa mỏng hơn phần giữa",
     "⭕ <b>Khung kính</b> — giữ và bảo vệ tấm kính",
-    "✋ <b>Tay cầm</b> — giúp cầm và di chuyển kính dễ dàng"
+    "✋ <b>Tay cầm</b> — giúp cầm và di chuyển kính dễ dàng",
+    "🔎 <b>Quan sát qua kính</b> — vật được nhìn thấy to hơn và rõ chi tiết hơn so với mắt thường"
    ]
   },
   {
@@ -50,10 +62,11 @@ registerLesson({
    "type": "content",
    "title": "Các loại kính lúp",
    "bullets": [
-    "✋ <b>Kính lúp cầm tay</b> — phổ biến, dùng quan sát lá cây, côn trùng",
-    "🖥️ <b>Kính lúp để bàn</b> — có giá đỡ, rảnh tay khi làm việc (sửa đồng hồ)",
-    "👓 <b>Kính lúp đeo mắt</b> — đeo như kính, dùng cho thợ kim hoàn, sửa điện tử",
-    "📖 <b>Ứng dụng</b> — đọc chữ nhỏ, quan sát mẫu vật sinh học"
+    "✋ <b>Kính lúp cầm tay</b> — phổ biến; đọc sách, quan sát lá cây, côn trùng",
+    "🖥️ <b>Kính lúp để bàn</b> — có giá đỡ, rảnh tay; soi mẫu vải, vi mạch điện tử",
+    "👓 <b>Kính lúp đeo mắt</b> — đeo như kính; sửa chữa đồng hồ, thiết bị điện tử",
+    "📱 <b>Kính lúp điện tử</b> — ứng dụng trên điện thoại, có zoom (phóng to) và focus (lấy nét)",
+    "🔢 <b>Điểm chung</b> — đều phóng to ảnh của vật từ 3 đến 20 lần"
    ]
   },
   {
@@ -78,42 +91,147 @@ registerLesson({
    }
   },
   {
+   "type": "diagram",
+   "title": "Bảng: Các loại kính lúp và ứng dụng",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Loại kính lúp",
+     "Đặc điểm",
+     "Ứng dụng"
+    ],
+    "rows": [
+     [
+      "✋ Cầm tay",
+      "Có tay cầm",
+      "Đọc sách, xem lá, côn trùng"
+     ],
+     [
+      "🖥️ Để bàn",
+      "Có giá đỡ",
+      "Soi mẫu vải, vi mạch"
+     ],
+     [
+      "👓 Đeo mắt",
+      "Đeo như kính",
+      "Sửa đồng hồ, điện tử"
+     ],
+     [
+      "📱 Điện tử",
+      "App điện thoại",
+      "Chụp ảnh vật nhỏ"
+     ]
+    ]
+   }
+  },
+  {
    "type": "content",
-   "title": "II. Sử dụng và bảo quản kính lúp",
+   "title": "II.1. Sử dụng kính lúp",
    "bullets": [
-    "✋ <b>Cầm kính</b> — tay cầm kính, đặt mặt kính phía trên vật mẫu",
-    "👁️ <b>Điều chỉnh</b> — từ từ dịch chuyển kính lên xuống đến khi nhìn rõ vật",
-    "📏 <b>Lưu ý</b> — dịch kính quá xa vật thì ảnh bị mờ đi",
-    "🧽 <b>Bảo quản</b> — lau bằng khăn mềm hoặc giấy chuyên dụng trước và sau khi dùng",
-    "🚫 <b>Tránh</b> — không để mặt kính tiếp xúc vật nhám, bẩn; không làm rơi kính",
-    "📦 <b>Cất giữ</b> — để nơi khô ráo, trong hộp đựng"
+    "✋ <b>Bước 1</b> — tay cầm kính, đặt kính lúp <b>gần sát</b> vật mẫu, mắt nhìn vào mặt kính",
+    "↕️ <b>Bước 2</b> — từ từ dịch kính <b>ra xa</b> vật cho đến khi nhìn thấy vật rõ nét",
+    "🍃 <b>Quan sát chiếc lá</b> — giữ kính lúp phía trên chiếc lá",
+    "🔍 <b>Dịch kính ra xa dần</b> — ảnh chiếc lá to dần, nhìn rõ chi tiết hơn (gân nhỏ)",
+    "🌫️ <b>Dịch xa thêm chút nữa</b> — ảnh to hơn nhưng bị <b>mờ đi</b>",
+    "🎯 <b>Kết luận</b> — có một khoảng cách thích hợp giữa kính và vật để nhìn rõ nhất"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "II.2. Bảo quản kính lúp",
+   "bullets": [
+    "🧽 <b>Lau chùi</b> — vệ sinh kính thường xuyên bằng khăn mềm hoặc giấy chuyên dụng",
+    "💧 <b>Làm sạch</b> — dùng nước sạch hoặc nước rửa kính lúp chuyên dụng (nếu có)",
+    "🚫 <b>Không để</b> mặt kính tiếp xúc với vật nhám, bẩn (dễ xước, mờ)",
+    "📦 <b>Cất giữ</b> — để nơi khô ráo, trong hộp đựng; không làm rơi kính",
+    "❓ <b>Vì sao phải lau trước và sau khi dùng?</b> — giữ mặt kính sạch, không xước để nhìn rõ, kính bền lâu"
    ]
   },
   {
    "type": "diagram",
    "title": "Sơ đồ: Các bước sử dụng kính lúp",
    "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "✋",
+      "title": "Cầm kính",
+      "text": "Tay cầm kính lúp"
+     },
+     {
+      "icon": "📍",
+      "title": "Đặt sát vật",
+      "text": "Kính gần sát vật, mắt nhìn vào kính"
+     },
+     {
+      "icon": "↕️",
+      "title": "Dịch ra xa",
+      "text": "Từ từ dịch kính ra xa vật"
+     },
+     {
+      "icon": "👁️",
+      "title": "Nhìn rõ nét",
+      "text": "Dừng khi thấy vật rõ nét"
+     },
+     {
+      "icon": "🧽",
+      "title": "Bảo quản",
+      "text": "Lau sạch, cất nơi khô ráo"
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Khoảng cách kính – vật và ảnh",
+   "diagram": {
     "kind": "flow",
     "rows": [
      {
-      "label": "Bước 1",
-      "from": "✋ Cầm tay cầm",
-      "to": "Đặt kính trên vật"
+      "from": "📍 Kính sát vật",
+      "to": "Ảnh nhỏ, chưa rõ chi tiết"
      },
      {
-      "label": "Bước 2",
-      "from": "👁️ Mắt nhìn qua kính",
-      "to": "Quan sát vật"
+      "from": "↕️ Dịch ra xa dần",
+      "to": "Ảnh to dần, rõ nét"
      },
      {
-      "label": "Bước 3",
-      "from": "↕️ Dịch chuyển kính",
-      "to": "Nhìn rõ vật"
+      "from": "🎯 Khoảng cách thích hợp",
+      "to": "Rõ nét nhất"
      },
      {
-      "label": "Bước 4",
-      "from": "🧽 Lau sạch kính",
-      "to": "Cất nơi khô ráo"
+      "from": "⬆️ Dịch quá xa",
+      "to": "Ảnh to hơn nhưng mờ"
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Bảo quản kính lúp",
+   "diagram": {
+    "kind": "tree",
+    "center": "BẢO QUẢN",
+    "items": [
+     {
+      "icon": "🧽",
+      "label": "Lau chùi",
+      "sub": "Khăn mềm, thường xuyên"
+     },
+     {
+      "icon": "💧",
+      "label": "Làm sạch",
+      "sub": "Nước sạch, nước rửa kính"
+     },
+     {
+      "icon": "🚫",
+      "label": "Tránh vật nhám",
+      "sub": "Không xước mặt kính"
+     },
+     {
+      "icon": "📦",
+      "label": "Cất giữ",
+      "sub": "Hộp đựng, khô ráo"
      }
     ]
    }
@@ -122,10 +240,12 @@ registerLesson({
    "type": "content",
    "title": "III. Luyện tập – Vận dụng",
    "bullets": [
-    "🍃 <b>Quan sát gân lá</b> → giữ kính phía trên lá, dịch kính đến khi rõ",
+    "🍃 <b>Quan sát gân lá</b> → đặt kính sát lá rồi dịch ra xa đến khi rõ nét",
+    "🔍 <b>Dịch kính ra xa vật mẫu</b> → ảnh to dần; xa quá thì ảnh mờ",
     "🐜 <b>Quan sát con kiến</b> → dùng kính lúp cầm tay",
     "⌚ <b>Thợ sửa đồng hồ</b> → dùng kính lúp đeo mắt hoặc để bàn",
-    "🧽 <b>Vì sao phải lau kính?</b> → để mặt kính sạch, nhìn rõ, bền lâu"
+    "🧽 <b>Vì sao phải lau kính?</b> → để mặt kính sạch, nhìn rõ, bền lâu",
+    "📱 <b>Vận dụng ở nhà</b> → dùng kính lúp/app kính lúp chụp ảnh lá cây, nấm, kiến, muỗi, da cá, sợi vải, hạt cát"
    ]
   }
  ],
@@ -185,28 +305,43 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 3",
-    "items": [
+    "branches": [
      {
-      "icon": "🔵",
-      "label": "Cấu tạo",
-      "sub": "Kính · khung · tay cầm"
+      "icon": "🔍",
+      "label": "Kính lúp",
+      "children": [
+       "Phóng to 3–20 lần",
+       "Mặt kính, khung, tay cầm"
+      ]
      },
      {
-      "icon": "👓",
-      "label": "Phân loại",
-      "sub": "Cầm tay · bàn · đeo"
+      "icon": "🧰",
+      "label": "Các loại",
+      "children": [
+       "Cầm tay",
+       "Để bàn",
+       "Đeo mắt",
+       "Điện tử"
+      ]
      },
      {
-      "icon": "↕️",
+      "icon": "👁️",
       "label": "Sử dụng",
-      "sub": "Dịch kính đến khi rõ"
+      "children": [
+       "Đặt sát vật",
+       "Dịch ra xa đến khi rõ"
+      ]
      },
      {
       "icon": "🧽",
       "label": "Bảo quản",
-      "sub": "Lau sạch, để khô"
+      "children": [
+       "Lau khăn mềm",
+       "Tránh vật nhám",
+       "Cất khô ráo"
+      ]
      }
     ]
    }
@@ -484,7 +619,7 @@ registerLesson({
    "level": 3,
    "points": 3,
    "text": "Trình bày cách sử dụng kính lúp để quan sát một chiếc lá và nêu cách bảo quản kính lúp.",
-   "answer": "Sử dụng: tay cầm kính, đặt mặt kính phía trên chiếc lá, mắt nhìn qua kính, từ từ dịch chuyển kính lên xuống đến khi nhìn rõ gân lá. Bảo quản: lau kính bằng khăn mềm hoặc giấy chuyên dụng trước và sau khi dùng; không để mặt kính tiếp xúc vật nhám, bẩn; cất nơi khô ráo.",
+   "answer": "Sử dụng: tay cầm kính, đặt kính lúp gần sát chiếc lá, mắt nhìn vào mặt kính, từ từ dịch kính ra xa đến khi nhìn rõ gân lá. Bảo quản: lau kính bằng khăn mềm hoặc giấy chuyên dụng trước và sau khi dùng; không để mặt kính tiếp xúc vật nhám, bẩn; cất nơi khô ráo.",
    "rubric": "Nêu đúng cách sử dụng: 1,5đ. Nêu đúng cách bảo quản: 1,5đ."
   },
   {

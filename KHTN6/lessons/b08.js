@@ -12,6 +12,46 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Mở đầu: Cảm giác có đáng tin?",
+   "bullets": [
+    "🖐️ <b>Thí nghiệm</b> — tay trái nhúng nước ấm, tay phải nhúng nước lạnh",
+    "🥣 <b>Sau đó</b> — nhúng cả hai tay vào bình nước nguội",
+    "🤔 <b>Cảm nhận</b> — tay trái thấy mát, tay phải thấy ấm dù cùng một bình nước",
+    "⚖️ <b>Kết luận</b> — cảm giác nóng, lạnh chỉ mang tính tương đối",
+    "🌡️ <b>Muốn biết chính xác</b> nhiệt độ → phải dùng dụng cụ đo"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Thí nghiệm ba bình nước",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "label": "Trước",
+      "from": "🔥 Tay trái: nước ấm",
+      "to": "Rồi vào nước nguội → thấy mát"
+     },
+     {
+      "label": "Trước",
+      "from": "🧊 Tay phải: nước lạnh",
+      "to": "Rồi vào nước nguội → thấy ấm"
+     },
+     {
+      "label": "Kết luận",
+      "from": "🖐️ Cảm giác",
+      "to": "Không chính xác"
+     },
+     {
+      "label": "Cần",
+      "from": "🌡️ Nhiệt kế",
+      "to": "Đo chính xác"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "I. Đo nhiệt độ",
    "bullets": [
     "🌡️ <b>Nhiệt độ</b> — số đo độ \"nóng\", \"lạnh\" của vật",
@@ -21,6 +61,44 @@ registerLesson({
     "🧊 <b>Nước đá đang tan</b>: 0 °C; 💧 <b>nước đang sôi</b>: 100 °C",
     "🔬 <b>Đơn vị khác</b> — kelvin (K) dùng trong khoa học, độ F (°F)"
    ]
+  },
+  {
+   "type": "content",
+   "title": "I. Trả lời câu hỏi SGK",
+   "bullets": [
+    "🔥 <b>Vật càng nóng</b> thì nhiệt độ của vật càng cao",
+    "🌡️ <b>Thang Xen-xi-út</b> — kí hiệu °C, dùng ở Việt Nam",
+    "🖼️ <b>Câu 3 – chọn nhiệt độ cho mỗi hình</b>: a) 5 °C; b) 327 °C; c) 36,5 °C; d) 0 °C",
+    "🧍 <b>36,5 °C</b> — gần thân nhiệt bình thường của người",
+    "🧊 <b>0 °C</b> — nhiệt độ nước đá đang tan"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Biểu đồ: Nhiệt độ các hình (câu 3)",
+   "diagram": {
+    "kind": "chart",
+    "title": "Nhiệt độ chọn cho mỗi hình",
+    "unit": "°C",
+    "bars": [
+     {
+      "label": "Hình a",
+      "value": 5
+     },
+     {
+      "label": "Hình b",
+      "value": 327
+     },
+     {
+      "label": "Hình c",
+      "value": 36.5
+     },
+     {
+      "label": "Hình d",
+      "value": 0
+     }
+    ]
+   }
   },
   {
    "type": "diagram",
@@ -45,14 +123,55 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "II. Dụng cụ đo nhiệt độ",
+   "title": "II. 1. Sự nở vì nhiệt của chất lỏng",
+   "bullets": [
+    "🧪 <b>Thí nghiệm (Hình 8.4)</b> — đun nóng bình chứa chất lỏng có ống nhỏ",
+    "📈 <b>Hiện tượng</b> — mực chất lỏng trong ống dâng lên",
+    "🔥 <b>Kết luận</b> — chất lỏng nở ra khi nóng lên",
+    "🌡️ <b>Nhiệt độ càng cao</b> — chất lỏng nở ra càng nhiều",
+    "🛠️ <b>Ứng dụng</b> — là cơ sở chế tạo nhiệt kế chất lỏng"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Từ sự nở vì nhiệt đến nhiệt kế",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🔥",
+      "title": "Đun nóng",
+      "text": "Chất lỏng nóng lên"
+     },
+     {
+      "icon": "📈",
+      "title": "Nở ra",
+      "text": "Mực chất lỏng dâng lên"
+     },
+     {
+      "icon": "📏",
+      "title": "Chia vạch",
+      "text": "Mỗi mức ứng với một nhiệt độ"
+     },
+     {
+      "icon": "🌡️",
+      "title": "Nhiệt kế",
+      "text": "Đọc nhiệt độ theo mực chất lỏng"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "II. 2. Các loại nhiệt kế",
    "bullets": [
     "🌡️ <b>Nhiệt kế</b> — dụng cụ dùng để đo nhiệt độ",
-    "📈 <b>Nguyên tắc</b> — dựa trên sự nở vì nhiệt của chất lỏng (rượu, thuỷ ngân)",
-    "🏥 <b>Nhiệt kế y tế</b> — đo thân nhiệt, thang đo từ 35 °C đến 42 °C",
-    "🍷 <b>Nhiệt kế rượu</b> — đo nhiệt độ không khí",
-    "⚗️ <b>Nhiệt kế thuỷ ngân</b> — đo nhiệt độ trong thí nghiệm",
-    "📟 <b>Nhiệt kế điện tử</b> — hiển thị số, an toàn, dễ đọc"
+    "🍷 <b>Nhiệt kế rượu</b> — đo nhiệt độ không khí, không cần chính xác cao",
+    "⚗️ <b>Nhiệt kế thuỷ ngân</b> — đo nhiệt độ trong phòng thí nghiệm",
+    "🏥 <b>Nhiệt kế y tế</b> — đo thân nhiệt, thang đo 35 °C – 42 °C",
+    "📟 <b>Nhiệt kế điện tử</b> — hiển thị số, an toàn, dễ đọc",
+    "🔴 <b>Nhiệt kế hồng ngoại</b> — đo nhanh, không cần chạm vào người",
+    "☠️ <b>Thuỷ ngân độc</b> — nên nhiệt kế thuỷ ngân dần được thay bằng nhiệt kế điện tử"
    ]
   },
   {
@@ -81,20 +200,104 @@ registerLesson({
       "icon": "📟",
       "label": "Điện tử",
       "sub": "Hiện số"
+     },
+     {
+      "icon": "🔴",
+      "label": "Hồng ngoại",
+      "sub": "Không cần chạm"
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: So sánh nhiệt kế y tế",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Tiêu chí",
+     "Thuỷ ngân",
+     "Điện tử",
+     "Hồng ngoại"
+    ],
+    "rows": [
+     [
+      "Cách đọc",
+      "Mực thuỷ ngân",
+      "Số trên màn hình",
+      "Số trên màn hình"
+     ],
+     [
+      "Thời gian",
+      "2–3 phút",
+      "Đến tiếng bíp",
+      "Rất nhanh"
+     ],
+     [
+      "Tiếp xúc",
+      "Kẹp nách",
+      "Dưới lưỡi/nách",
+      "Không chạm"
+     ],
+     [
+      "An toàn",
+      "Dễ vỡ, độc",
+      "An toàn",
+      "An toàn"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "III. 1. Nhiệt kế y tế thuỷ ngân",
+   "bullets": [
+    "🧻 <b>Bước 1</b> — dùng bông y tế lau sạch thân và bầu nhiệt kế",
+    "🤚 <b>Bước 2</b> — vẩy mạnh cho thuỷ ngân tụt xuống (dưới 35 °C)",
+    "💪 <b>Bước 3</b> — tay phải cầm thân, đặt bầu vào nách trái, kẹp cánh tay lại",
+    "⏳ <b>Bước 4</b> — chờ khoảng 2–3 phút, lấy ra đọc nhiệt độ",
+    "⚠️ <b>Lưu ý</b> — khi vẩy tránh va chạm vật khác; khi đọc không cầm vào bầu",
+    "☠️ <b>Nhiệt kế vỡ</b> — thuỷ ngân độc, báo ngay người lớn"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Các bước: Dùng nhiệt kế thuỷ ngân",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🧻",
+      "title": "Lau sạch",
+      "text": "Thân và bầu bằng bông y tế"
+     },
+     {
+      "icon": "🤚",
+      "title": "Vẩy",
+      "text": "Cho thuỷ ngân tụt xuống"
+     },
+     {
+      "icon": "💪",
+      "title": "Kẹp nách",
+      "text": "Bầu ở nách trái, kẹp tay"
+     },
+     {
+      "icon": "⏳",
+      "title": "Chờ 2–3 phút",
+      "text": "Lấy ra, đọc nhiệt độ"
      }
     ]
    }
   },
   {
    "type": "content",
-   "title": "III. Sử dụng nhiệt kế y tế",
+   "title": "III. 2. Nhiệt kế y tế điện tử",
    "bullets": [
-    "🤚 <b>Nhiệt kế thuỷ ngân — B1:</b> vẩy mạnh cho thuỷ ngân tụt xuống dưới vạch 35 °C",
-    "💪 <b>B2:</b> kẹp nhiệt kế vào nách, chờ khoảng 2–3 phút",
-    "👁️ <b>B3:</b> lấy ra, đọc nhiệt độ theo mực thuỷ ngân",
-    "🧽 <b>Nhiệt kế điện tử — B1:</b> lau sạch đầu kim loại, bấm nút bật",
-    "👅 <b>B2:</b> đặt đầu nhiệt kế dưới lưỡi hoặc kẹp nách, chờ tiếng bíp",
-    "📟 <b>B3:</b> lấy ra, đọc số trên màn hình rồi tắt máy"
+    "🧽 <b>Bước 1</b> — lau sạch đầu kim loại của nhiệt kế",
+    "🔘 <b>Bước 2</b> — bấm nút khởi động",
+    "👅 <b>Bước 3</b> — đặt đầu kim loại của nhiệt kế xuống lưỡi",
+    "🔔 <b>Bước 4</b> — chờ tín hiệu \"bíp\", rút nhiệt kế ra đọc nhiệt độ",
+    "⏻ <b>Bước 5</b> — tắt nút khởi động"
    ]
   },
   {
@@ -105,30 +308,57 @@ registerLesson({
     "rows": [
      {
       "label": "Bước 1",
-      "from": "🧽 Lau sạch nhiệt kế",
-      "to": "Bấm nút bật"
+      "from": "🧽 Lau đầu kim loại",
+      "to": "Sạch, vệ sinh"
      },
      {
       "label": "Bước 2",
-      "from": "💪 Đặt vào nách/lưỡi",
-      "to": "Chờ tiếng bíp"
+      "from": "🔘 Bấm khởi động",
+      "to": "Nhiệt kế bật"
      },
      {
       "label": "Bước 3",
-      "from": "📟 Lấy nhiệt kế ra",
-      "to": "Đọc số hiển thị"
+      "from": "👅 Đặt dưới lưỡi",
+      "to": "Chờ tiếng bíp"
      },
      {
       "label": "Bước 4",
-      "from": "🔘 Tắt máy",
-      "to": "Lau sạch, cất"
+      "from": "📟 Rút ra",
+      "to": "Đọc nhiệt độ"
+     },
+     {
+      "label": "Bước 5",
+      "from": "⏻ Tắt máy",
+      "to": "Cất nhiệt kế"
      }
     ]
    }
   },
   {
    "type": "content",
-   "title": "IV. Luyện tập – Vận dụng",
+   "title": "Luyện tập",
+   "bullets": [
+    "✏️ <b>Câu 1</b> — Để đo (1) <b>nhiệt độ</b>, dùng (2)(3)(4) <b>nhiệt kế</b> thuỷ ngân, rượu, điện tử",
+    "🇻🇳 <b>(5)</b> — Ở Việt Nam dùng <b>thang nhiệt độ</b> Celsius",
+    "🏥 <b>Câu 2: 1 – C</b> — Nhiệt kế y tế điện tử: đo thân nhiệt ở bệnh viện, nhà",
+    "🍷 <b>2 – B</b> — Nhiệt kế rượu: đo nhiệt độ không cần chính xác cao",
+    "⚗️ <b>3 – A</b> — Nhiệt kế thuỷ ngân: đo nhiệt độ trong phòng thí nghiệm"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Vận dụng: Thực hành đo nhiệt độ",
+   "bullets": [
+    "🎯 <b>Chọn nhiệt kế phù hợp</b> — đo thân nhiệt hoặc nước trong cốc",
+    "🥤 <b>Đo nước</b> — dùng nhiệt kế thí nghiệm, không dùng nhiệt kế y tế",
+    "🚫 <b>Khi đọc</b> — không cầm vào bầu nhiệt kế",
+    "📈 <b>Theo dõi nước nóng lên</b> — ghi nhiệt độ theo thời gian, vẽ đồ thị",
+    "🔁 <b>Đo nhiều lần</b> — so sánh, đánh giá độ tin cậy"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Vận dụng thực tế",
    "bullets": [
     "🤒 <b>Thân nhiệt 39 °C</b> → bị sốt, cần báo người lớn",
     "🍷 <b>Đo nhiệt độ phòng</b> → dùng nhiệt kế rượu",
@@ -199,28 +429,51 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 8",
-    "items": [
+    "branches": [
      {
       "icon": "🌡️",
       "label": "Nhiệt độ",
-      "sub": "Độ nóng, lạnh"
+      "children": [
+       "Đo độ nóng lạnh",
+       "Thang Celsius °C",
+       "0 °C đá tan, 100 °C sôi"
+      ]
      },
      {
-      "icon": "🇻🇳",
-      "label": "Thang đo",
-      "sub": "°C · K · °F"
+      "icon": "🖐️",
+      "label": "Cảm giác",
+      "children": [
+       "Chỉ tương đối",
+       "Cần dụng cụ đo"
+      ]
+     },
+     {
+      "icon": "📈",
+      "label": "Nở vì nhiệt",
+      "children": [
+       "Chất lỏng nóng nở ra",
+       "Cơ sở chế tạo nhiệt kế"
+      ]
      },
      {
       "icon": "🧰",
       "label": "Nhiệt kế",
-      "sub": "Y tế · rượu · điện tử"
+      "children": [
+       "Rượu, thuỷ ngân",
+       "Y tế, điện tử",
+       "Hồng ngoại"
+      ]
      },
      {
       "icon": "🏥",
       "label": "Đo thân nhiệt",
-      "sub": "Kẹp nách, đọc số"
+      "children": [
+       "Thuỷ ngân: kẹp nách 2–3 phút",
+       "Điện tử: dưới lưỡi, chờ bíp",
+       "Không cầm bầu khi đọc"
+      ]
      }
     ]
    }
@@ -272,15 +525,15 @@ registerLesson({
    "explain": "Nước sôi ở 100 °C (áp suất thường)."
   },
   {
-   "text": "Nhiệt kế thường hoạt động dựa trên hiện tượng:",
+   "text": "Khi nhiệt độ tăng, chất lỏng trong nhiệt kế:",
    "options": [
-    "Sự nở vì nhiệt của chất lỏng",
-    "Sự bay hơi",
-    "Sự đông đặc",
-    "Sự phản xạ ánh sáng"
+    "Nở ra, mực chất lỏng dâng lên",
+    "Co lại, mực chất lỏng hạ xuống",
+    "Không thay đổi",
+    "Bay hơi hết"
    ],
    "answer": 0,
-   "explain": "Chất lỏng nở ra khi nóng, co lại khi lạnh."
+   "explain": "Chất lỏng nở ra khi nóng lên; nhiệt độ càng cao nở càng nhiều."
   },
   {
    "text": "Thang đo của nhiệt kế y tế thường từ:",

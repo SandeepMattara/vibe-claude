@@ -12,6 +12,35 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Mở đầu: Xoa tay và vỗ tay",
+   "bullets": [
+    "🥶 Trời lạnh, <b>xoa hai bàn tay</b> vào nhau → tay nóng lên",
+    "🔥 Vì có sự chuyển hoá <b>động năng → nhiệt năng</b>, làm tay ấm lên",
+    "👏 <b>Vỗ hai tay</b> vào nhau → nghe tiếng vỗ tay",
+    "🔊 Vì có sự chuyển hoá <b>động năng → năng lượng âm</b>"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Xoa tay, vỗ tay",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "label": "Xoa tay",
+      "from": "🤲 Động năng",
+      "to": "Nhiệt năng (tay ấm)"
+     },
+     {
+      "label": "Vỗ tay",
+      "from": "👏 Động năng",
+      "to": "Năng lượng âm"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "I. Năng lượng chuyển từ dạng này sang dạng khác",
    "intro": "Khi một thiết bị hoạt động, năng lượng thường được chuyển hoá:",
    "bullets": [
@@ -52,6 +81,102 @@ registerLesson({
       "label": "Đốt củi",
       "from": "🪵 Hoá năng",
       "to": "Nhiệt + Ánh sáng"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "I. Chuyển hoá năng lượng (tiếp) — Quả bóng rổ (Hình 48.1)",
+   "bullets": [
+    "🏀 Ném bóng lên: <b>động năng → thế năng</b> (bóng càng lên cao càng chậm)",
+    "⬇️ Bóng rơi xuống: <b>thế năng → động năng</b> (bóng rơi càng nhanh)",
+    "💥 Bóng chạm đất: cơ năng chuyển thành <b>năng lượng âm</b> (tiếng động) và <b>nhiệt năng</b>",
+    "🔄 Năng lượng có thể chuyển hoá <b>từ dạng này sang dạng khác</b>",
+    "➡️ Năng lượng có thể truyền <b>từ vật này sang vật khác</b>"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Các bước: Năng lượng của quả bóng rổ",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🤾",
+      "title": "Ném lên",
+      "text": "Động năng lớn"
+     },
+     {
+      "icon": "⬆️",
+      "title": "Bay lên",
+      "text": "Động năng → thế năng"
+     },
+     {
+      "icon": "🔝",
+      "title": "Cao nhất",
+      "text": "Thế năng lớn nhất"
+     },
+     {
+      "icon": "⬇️",
+      "title": "Rơi xuống",
+      "text": "Thế năng → động năng"
+     },
+     {
+      "icon": "💥",
+      "title": "Chạm đất",
+      "text": "→ Âm + nhiệt năng"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Câu hỏi SGK mục I",
+   "bullets": [
+    "💡 <b>CH1:</b> Đèn bật sáng có <b>điện năng</b> và <b>quang năng</b> (năng lượng ánh sáng): điện năng → quang năng",
+    "🌀 <b>CH2a:</b> Ba dạng năng lượng: <b>nhiệt năng, động năng, năng lượng âm</b>",
+    "📺 <b>CH2b:</b> Thiết bị biến điện năng thành dạng khác: <b>quạt, ti vi, điện thoại</b>…",
+    "🧪 <b>CH3:</b> Hoá năng chuyển thành <b>điện, thế, nhiệt, ánh sáng, âm, động năng</b>",
+    "✍️ <b>CH4:</b> Điền: (1) động năng; (2) nhiệt năng; (3) năng lượng ánh sáng; (4) động năng; (5) điện năng; (6) thế năng"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Hoá năng chuyển hoá thành",
+   "diagram": {
+    "kind": "tree",
+    "center": "HOÁ NĂNG",
+    "items": [
+     {
+      "icon": "⚡",
+      "label": "Điện năng",
+      "sub": "Pin, ắc quy"
+     },
+     {
+      "icon": "🌡️",
+      "label": "Nhiệt năng",
+      "sub": "Đốt củi, gas"
+     },
+     {
+      "icon": "💡",
+      "label": "Ánh sáng",
+      "sub": "Nến cháy"
+     },
+     {
+      "icon": "🏃",
+      "label": "Động năng",
+      "sub": "Người, ô tô"
+     },
+     {
+      "icon": "⬆️",
+      "label": "Thế năng",
+      "sub": "Leo lên cao"
+     },
+     {
+      "icon": "🔊",
+      "label": "Âm",
+      "sub": "Pháo nổ"
      }
     ]
    }
@@ -155,6 +280,72 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Thí nghiệm: Hai quả cầu va chạm (Hình 48.5)",
+   "bullets": [
+    "🧰 Hai quả cầu (1), (2) treo cạnh nhau, sát một <b>tấm bìa</b> có đánh dấu vị trí",
+    "✋ Kéo quả cầu (2) đến <b>điểm B</b> rồi thả ra",
+    "💥 Quả cầu (2) về vị trí ban đầu, <b>va chạm</b> quả cầu (1)",
+    "⬆️ Quả cầu (1) lên tới <b>điểm A cùng độ cao với B</b>",
+    "✅ Kết luận: năng lượng <b>không tự sinh ra hoặc mất đi</b>, chỉ <b>truyền từ vật này sang vật khác</b>"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Các bước: Thí nghiệm hai quả cầu",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "✋",
+      "title": "Kéo cầu (2)",
+      "text": "Đến điểm B, có thế năng"
+     },
+     {
+      "icon": "⬇️",
+      "title": "Thả ra",
+      "text": "Thế năng → động năng"
+     },
+     {
+      "icon": "💥",
+      "title": "Va chạm",
+      "text": "Truyền năng lượng cho cầu (1)"
+     },
+     {
+      "icon": "⬆️",
+      "title": "Cầu (1) lên A",
+      "text": "A cao bằng B"
+     },
+     {
+      "icon": "⚖️",
+      "title": "Kết luận",
+      "text": "Năng lượng được bảo toàn"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Vận dụng định luật: Em bé chơi xích đu",
+   "bullets": [
+    "👶 Muốn xích đu luôn lên tới <b>độ cao ban đầu</b>, thỉnh thoảng bố phải <b>đẩy</b>",
+    "🌬️ Vì xích đu và em bé va chạm không khí, <b>lực cản không khí</b> làm tiêu hao một phần năng lượng",
+    "🔥 Phần năng lượng đó <b>không mất đi</b> mà chuyển thành <b>nhiệt</b> cho không khí, xích đu",
+    "🤲 Người bố <b>truyền thêm năng lượng</b> bù lại phần đã chuyển hoá",
+    "📜 Định luật bảo toàn năng lượng <b>luôn đúng trong mọi trường hợp</b>"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Câu hỏi SGK mục II — Điền từ",
+   "bullets": [
+    "✍️ (1) <b>thế năng</b>; (2) <b>thế năng</b>; (3) <b>động năng</b>",
+    "✍️ (4) <b>động năng</b>; (5) <b>thế năng</b>; (6) <b>điện năng</b>",
+    "✍️ (7) <b>năng lượng âm</b>; (8) <b>chuyển hoá</b>",
+    "✍️ (9) <b>bảo toàn</b>; (10) <b>tự mất đi</b>"
+   ]
+  },
+  {
+   "type": "content",
    "title": "V. Luyện tập (SGK)",
    "bullets": [
     "🌬️ <b>Tuabin điện gió</b> sản xuất điện từ động năng của gió",
@@ -162,6 +353,43 @@ registerLesson({
     "🏐 <b>Ném vật lên cao:</b> Động năng → Thế năng",
     "🔨 <b>Đập búa vào thanh đồng</b> nhiều lần: Động năng → Nhiệt năng (thanh đồng nóng lên)"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Luyện tập và vận dụng",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Tình huống",
+     "Chuyển hoá năng lượng"
+    ],
+    "rows": [
+     [
+      "🌬️ Tuabin điện gió",
+      "Động năng gió → điện năng"
+     ],
+     [
+      "💧 Nước đổ từ đập",
+      "Thế năng → động năng"
+     ],
+     [
+      "🏐 Ném vật lên",
+      "Động năng → thế năng"
+     ],
+     [
+      "🔨 Búa đập thanh đồng",
+      "Động năng → nhiệt năng"
+     ],
+     [
+      "🤲 Xoa tay",
+      "Động năng → nhiệt năng"
+     ],
+     [
+      "👏 Vỗ tay",
+      "Động năng → năng lượng âm"
+     ]
+    ]
+   }
   }
  ],
  "summary_pages": [
@@ -219,28 +447,42 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 48",
-    "items": [
+    "branches": [
      {
       "icon": "🔄",
-      "label": "Chuyển dạng",
-      "sub": "Dạng này → dạng khác"
+      "label": "I. Chuyển hoá",
+      "children": [
+       "Dạng này → dạng khác",
+       "Đèn: điện → ánh sáng",
+       "Bóng rổ: động ↔ thế"
+      ]
      },
      {
       "icon": "➡️",
-      "label": "Truyền",
-      "sub": "Vật này → vật khác"
+      "label": "Truyền năng lượng",
+      "children": [
+       "Vật → vật",
+       "Đá bóng, va chạm"
+      ]
      },
      {
       "icon": "🕰️",
-      "label": "Con lắc đơn",
-      "sub": "Thế năng ⇄ động năng"
+      "label": "Con lắc",
+      "children": [
+       "Cao: thế năng max",
+       "Thấp: động năng max"
+      ]
      },
      {
       "icon": "📜",
-      "label": "Bảo toàn",
-      "sub": "Không tự sinh, mất"
+      "label": "II. Bảo toàn",
+      "children": [
+       "Không tự sinh, mất",
+       "Chỉ chuyển hoá, truyền",
+       "Luôn đúng"
+      ]
      }
     ]
    }

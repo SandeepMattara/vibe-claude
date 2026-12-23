@@ -12,6 +12,16 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Khởi động: Thực vật quanh ta",
+   "bullets": [
+    "🖼️ <b>Quan sát bộ sưu tập ảnh</b> — kể tên các loài thực vật trong hình",
+    "🏆 <b>Trò chơi</b> — các nhóm thi kể tên thêm các loài thực vật em biết",
+    "🌏 <b>Thực vật muôn vàn loài</b> — có vai trò vô cùng quan trọng trong tự nhiên và đời sống",
+    "🎯 <b>Bài học:</b> sự đa dạng, các nhóm thực vật, vai trò của thực vật"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Đa dạng thực vật",
    "intro": "Thực vật là sinh vật nhân thực, đa bào, có diệp lục, tự tổng hợp chất hữu cơ nhờ quang hợp.",
    "bullets": [
@@ -19,8 +29,83 @@ registerLesson({
     "🌳 <b>Kích thước khác nhau</b> — rất nhỏ bé, trung bình đến rất lớn",
     "🇻🇳 <b>Ở Việt Nam</b> — ngành Hạt kín nhiều loài nhất (khoảng 10 300 loài), Hạt trần ít nhất (69 loài)",
     "🗂️ <b>Chia thành 2 nhóm lớn</b> — thực vật không có mạch và thực vật có mạch",
-    "🌿 <b>4 ngành chính</b> — Rêu, Dương xỉ, Hạt trần, Hạt kín"
+    "🌿 <b>4 ngành chính</b> — Rêu, Dương xỉ, Hạt trần, Hạt kín",
+    "📕 <b>Sách đỏ Việt Nam</b> — ghi tên các loài cây quý hiếm cần bảo tồn (vd tra cứu trên Internet)",
+    "🔎 <b>Nhận xét</b> — số lượng loài giữa các ngành chênh lệch rất lớn"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Biểu đồ: Số loài thực vật ở Việt Nam",
+   "diagram": {
+    "kind": "chart",
+    "title": "Số loài ở Việt Nam (theo giáo án)",
+    "unit": "loài",
+    "bars": [
+     {
+      "label": "Hạt kín",
+      "value": 10300
+     },
+     {
+      "label": "Hạt trần",
+      "value": 69
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Cơ sở chia nhóm thực vật",
+   "bullets": [
+    "❓ <b>Dựa vào đâu?</b> — dựa vào việc có hay không có <b>hệ mạch dẫn</b>",
+    "🟩 <b>Thực vật không có mạch</b> — không có hệ mạch dẫn, chưa có rễ, thân, lá thật. VD: rêu",
+    "🌿 <b>Thực vật có mạch</b> — có hệ mạch dẫn phát triển (vận chuyển nước, chất dinh dưỡng)",
+    "🌱 <b>Có mạch, không có hạt</b> — Dương xỉ (sinh sản bằng bào tử)",
+    "🌰 <b>Có mạch, có hạt</b> — Hạt trần (hạt lộ trên lá noãn hở), Hạt kín (hạt trong quả)"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Phân chia các nhóm thực vật",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "THỰC VẬT",
+    "branches": [
+     {
+      "icon": "🟩",
+      "label": "Không có mạch",
+      "children": [
+       "Rêu",
+       "Không rễ, thân, lá thật",
+       "Sinh sản bằng bào tử"
+      ]
+     },
+     {
+      "icon": "🌿",
+      "label": "Có mạch, không hạt",
+      "children": [
+       "Dương xỉ",
+       "Sinh sản bằng bào tử"
+      ]
+     },
+     {
+      "icon": "🌲",
+      "label": "Có mạch, hạt trần",
+      "children": [
+       "Thông, vạn tuế",
+       "Hạt lộ trên lá noãn hở"
+      ]
+     },
+     {
+      "icon": "🌸",
+      "label": "Có mạch, hạt kín",
+      "children": [
+       "Có hoa, quả",
+       "Hạt nằm trong quả"
+      ]
+     }
+    ]
+   }
   },
   {
    "type": "content",
@@ -92,6 +177,51 @@ registerLesson({
    }
   },
   {
+   "type": "diagram",
+   "title": "Phiếu học tập: Đặc điểm các ngành thực vật",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Ngành",
+     "Kích thước / Nơi sống",
+     "Sinh sản / Vị trí hạt"
+    ],
+    "rows": [
+     [
+      "Rêu (không mạch)",
+      "1–2 cm; nơi ẩm ướt, ít ánh sáng",
+      "Bào tử; không có hạt"
+     ],
+     [
+      "Dương xỉ (có mạch)",
+      "20–50 cm; ẩm mát: bờ ruộng, chân tường, rừng",
+      "Bào tử; không có hạt"
+     ],
+     [
+      "Hạt trần (có mạch)",
+      "Kích thước lớn; nhiều khu rừng",
+      "Hạt; lộ trên lá noãn hở"
+     ],
+     [
+      "Hạt kín (có mạch)",
+      "Tuỳ loài; thích nghi nhiều môi trường",
+      "Hoa, quả; hạt trong quả"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Nhận biết nhanh các ngành",
+   "bullets": [
+    "🌀 <b>Dương xỉ</b> — lá non cuộn tròn ở đầu",
+    "🌲 <b>Hạt trần</b> — chưa có hoa, quả; hạt nằm lộ (thông, vạn tuế)",
+    "🍅 <b>Hạt kín</b> — hoa li, ổi, chanh, cà chua…",
+    "🧩 <b>Bài tập phân loại</b> — xếp các loài vào ngành và giải thích dựa vào mạch dẫn, hạt, hoa, quả",
+    "🖥️ <b>Hoạt động nhóm</b> — dùng phần mềm sơ đồ tư duy vẽ sơ đồ phân loại 4 ngành"
+   ]
+  },
+  {
    "type": "content",
    "title": "III. Vai trò của thực vật với môi trường",
    "bullets": [
@@ -99,8 +229,69 @@ registerLesson({
     "🌡️ <b>Điều hoà không khí</b> — giảm nhiệt độ môi trường, giảm hiệu ứng nhà kính",
     "🛡️ <b>Bảo vệ đất và nguồn nước</b> — giảm nhẹ thiên tai như sạt lở, lũ quét",
     "🌧️ <b>Rừng cản nước mưa</b> — nơi đồi trọc nước chảy mạnh, cuốn trôi lớp đất màu",
-    "🏡 <b>Tạo tính thẩm mỹ</b> — cây lưỡi hổ, trầu bà, thường xuân, kim tiền làm sạch không khí trong nhà"
-   ]
+    "🏡 <b>Tạo tính thẩm mỹ</b> cho ngôi nhà; cây lưỡi hổ, kim tiền, trầu bà, thường xuân giúp làm sạch không khí",
+    "🌳 <b>Biện pháp bảo vệ</b> — trồng nhiều cây xanh, bảo vệ rừng, không chặt phá cây bừa bãi"
+   ],
+   "intro": "Vì sao không khí ở công viên, vườn quốc gia trong lành, mát mẻ? — Vì có rất nhiều cây xanh."
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Nơi có rừng và nơi đồi trọc khi mưa",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "",
+     "Nơi có rừng",
+     "Nơi đồi trọc"
+    ],
+    "rows": [
+     [
+      "Vật cản nước mưa",
+      "Tán lá, thân, rễ cây",
+      "Không có"
+     ],
+     [
+      "Lượng nước chảy trên mặt đất",
+      "Nhỏ",
+      "Lớn"
+     ],
+     [
+      "Lớp đất bề mặt",
+      "Được giữ lại",
+      "Bị cuốn trôi chất dinh dưỡng"
+     ],
+     [
+      "Lâu ngày",
+      "Đất ổn định",
+      "Xói mòn, sạt lở, lũ quét"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Mất rừng dẫn đến thiên tai",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "from": "🪓 Chặt phá rừng",
+      "to": "Đồi trọc"
+     },
+     {
+      "from": "🌧️ Mưa lớn",
+      "to": "Nước chảy mạnh"
+     },
+     {
+      "from": "🟫 Đất màu bị cuốn trôi",
+      "to": "Xói mòn"
+     },
+     {
+      "from": "⛰️ Lâu ngày",
+      "to": "Sạt lở, lũ quét"
+     }
+    ]
+   }
   },
   {
    "type": "content",
@@ -113,7 +304,8 @@ registerLesson({
     "🪵 <b>Nguyên liệu xây dựng, công nghiệp</b> — gỗ lim, xoan; bông, cao su",
     "🌺 <b>Làm cảnh</b> — hoa hồng, hoa lan, cây cảnh",
     "⚠️ <b>Một số có hại</b> — cây thuốc phiện, cần sa, cây có độc"
-   ]
+   ],
+   "intro": "Con người và động vật sẽ ra sao nếu không có thực vật? — Thiếu oxygen, thức ăn, nơi ở."
   },
   {
    "type": "diagram",
@@ -156,6 +348,39 @@ registerLesson({
    }
   },
   {
+   "type": "diagram",
+   "title": "Bảng: Thực vật có ích cho con người",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Vai trò",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "Lương thực, thực phẩm",
+      "Lúa, ngô, rau, quả"
+     ],
+     [
+      "Làm thuốc",
+      "Tía tô, nhân sâm, ngải cứu"
+     ],
+     [
+      "Lấy gỗ, nguyên liệu",
+      "Lim, xoan; bông, cao su"
+     ],
+     [
+      "Làm cảnh",
+      "Hoa hồng, hoa lan, cây cảnh"
+     ],
+     [
+      "Với động vật",
+      "Thức ăn (cỏ), nơi ở (cây)"
+     ]
+    ]
+   }
+  },
+  {
    "type": "content",
    "title": "IV. Luyện tập – Vận dụng",
    "bullets": [
@@ -163,7 +388,8 @@ registerLesson({
     "🧱 <b>Tránh rêu mọc ở chân tường, bậc thềm</b> — giữ các khu vực đó luôn khô ráo",
     "🪴 <b>Cây nên trồng trong nhà</b> — lan, mai, lưỡi hổ, thường xuân, trầu bà",
     "🌳 <b>Hạn chế xói mòn, lũ quét</b> — trồng nhiều cây xanh, bảo vệ rừng",
-    "🥬 <b>Ở nhà</b> — chăm sóc cây xanh, chọn thực phẩm sạch"
+    "🥬 <b>Ở nhà</b> — chăm sóc cây xanh, chọn thực phẩm sạch",
+    "🎨 <b>Dự án nhóm</b> — làm bài trình chiếu/poster số về vai trò của rừng trong điều hoà khí hậu, bảo vệ môi trường"
    ]
   }
  ],
@@ -228,28 +454,52 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 34",
-    "items": [
+    "branches": [
      {
       "icon": "🌈",
       "label": "Đa dạng",
-      "sub": "4 ngành thực vật"
+      "children": [
+       "Nhiều loài, nhiều kích thước",
+       "Trên cạn, dưới nước",
+       "Hạt kín nhiều loài nhất"
+      ]
+     },
+     {
+      "icon": "🗂️",
+      "label": "Các nhóm",
+      "children": [
+       "Không mạch: Rêu",
+       "Có mạch: Dương xỉ",
+       "Hạt trần, Hạt kín"
+      ]
      },
      {
       "icon": "🌍",
       "label": "Môi trường",
-      "sub": "Khí hậu, đất, nước"
+      "children": [
+       "Cân bằng O₂/CO₂",
+       "Điều hoà khí hậu",
+       "Chống xói mòn, lũ"
+      ]
      },
      {
       "icon": "🧑‍🌾",
-      "label": "Con người",
-      "sub": "Thức ăn, thuốc, gỗ"
+      "label": "Con người, động vật",
+      "children": [
+       "Thức ăn, oxygen",
+       "Thuốc, gỗ, cảnh",
+       "Nơi ở cho động vật"
+      ]
      },
      {
       "icon": "🌳",
       "label": "Bảo vệ",
-      "sub": "Trồng cây, giữ rừng"
+      "children": [
+       "Trồng cây",
+       "Bảo vệ rừng"
+      ]
      }
     ]
    }

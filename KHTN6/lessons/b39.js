@@ -12,82 +12,256 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Mục đích buổi tìm hiểu",
+   "bullets": [
+    "🔁 <b>Nhắc lại</b> — đa dạng sinh học: vai trò, nguyên nhân và hậu quả suy giảm",
+    "🌳 <b>Quan sát</b> — thực vật, động vật trong các môi trường sống khác nhau",
+    "⭐ <b>Nhận biết vai trò</b> của sinh vật quan sát được",
+    "🗂️ <b>Phân loại</b> — xếp sinh vật vào lớp/ngành dựa trên đặc điểm mẫu thật",
+    "🗺️ <b>Gợi ý</b> — dùng bản đồ số xác định vị trí, tìm khu vực đa dạng sinh học cao"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Chuẩn bị",
    "bullets": [
     "🔍 <b>Dụng cụ quan sát</b> — kính lúp, ống nhòm",
     "📷 <b>Ghi hình</b> — máy ảnh, điện thoại",
     "✂️ <b>Thu mẫu</b> — kéo cắt cây, panh, vợt, túi nilon, hộp nhựa",
-    "📒 <b>Ghi chép</b> — sổ, bút, bảng ghi kết quả",
+    "📒 <b>Ghi chép</b> — sổ, bút, bảng ghi kết quả, phiếu học tập",
     "🧢 <b>Trang phục</b> — mũ, giày, găng tay, nước uống"
    ]
   },
   {
+   "type": "diagram",
+   "title": "Sơ đồ: Dụng cụ và công dụng",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Dụng cụ",
+     "Công dụng"
+    ],
+    "rows": [
+     [
+      "🔍 Kính lúp",
+      "Xem chi tiết nhỏ (lá, côn trùng)"
+     ],
+     [
+      "🔭 Ống nhòm",
+      "Xem chim, động vật ở xa"
+     ],
+     [
+      "📷 Máy ảnh/điện thoại",
+      "Chụp ảnh, ghi chú, định vị"
+     ],
+     [
+      "✂️ Kéo, panh, vợt",
+      "Thu mẫu vật"
+     ],
+     [
+      "🧺 Túi, hộp nhựa",
+      "Đựng mẫu"
+     ],
+     [
+      "📒 Sổ, bút",
+      "Ghi chép kết quả"
+     ]
+    ]
+   }
+  },
+  {
    "type": "content",
-   "title": "II. Hướng dẫn chung",
+   "title": "II.1. Hướng dẫn chung",
    "intro": "Các cách tìm hiểu sinh vật ngoài thiên nhiên:",
    "bullets": [
     "👀 <b>Quan sát bằng mắt thường</b> — môi trường sống, hình dạng sinh vật",
     "🔍 <b>Quan sát bằng kính lúp</b> — chi tiết nhỏ của lá, côn trùng",
     "🔭 <b>Quan sát bằng ống nhòm</b> — chim, động vật ở xa",
-    "📷 <b>Chụp ảnh</b> và 📒 <b>ghi chép</b> thông tin quan sát được",
+    "📷 <b>Chụp ảnh</b> lại sinh vật và đặc điểm nổi bật",
+    "📒 <b>Ghi chép</b> thông tin quan sát được",
     "🗃️ <b>Làm bộ sưu tập</b> — ảnh, mẫu vật đã chú thích"
    ]
   },
   {
    "type": "diagram",
+   "title": "Sơ đồ: 6 cách tìm hiểu sinh vật",
+   "diagram": {
+    "kind": "tree",
+    "center": "CÁCH TÌM HIỂU",
+    "items": [
+     {
+      "icon": "👀",
+      "label": "Mắt thường",
+      "sub": "Môi trường, hình dạng"
+     },
+     {
+      "icon": "🔍",
+      "label": "Kính lúp",
+      "sub": "Chi tiết nhỏ"
+     },
+     {
+      "icon": "🔭",
+      "label": "Ống nhòm",
+      "sub": "Vật ở xa"
+     },
+     {
+      "icon": "📷",
+      "label": "Chụp ảnh",
+      "sub": "Lưu hình"
+     },
+     {
+      "icon": "📒",
+      "label": "Ghi chép",
+      "sub": "Thông tin"
+     },
+     {
+      "icon": "🗃️",
+      "label": "Bộ sưu tập",
+      "sub": "Ảnh, mẫu vật"
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
    "title": "Sơ đồ: Các bước tìm hiểu sinh vật",
    "diagram": {
-    "kind": "flow",
-    "rows": [
+    "kind": "steps",
+    "steps": [
      {
-      "label": "Bước 1",
-      "from": "🌳 Quan sát môi trường",
-      "to": "Ghi tên sinh vật"
+      "icon": "🌳",
+      "title": "Bước 1",
+      "text": "Quan sát môi trường, ghi tên sinh vật"
      },
      {
-      "label": "Bước 2",
-      "from": "⭐ Nhận biết vai trò",
-      "to": "Của thực vật, động vật"
+      "icon": "⭐",
+      "title": "Bước 2",
+      "text": "Nhận biết vai trò của sinh vật"
      },
      {
-      "label": "Bước 3",
-      "from": "🗂️ Quan sát hình thái",
-      "to": "Phân loại lớp/ngành"
+      "icon": "🗂️",
+      "title": "Bước 3",
+      "text": "Quan sát hình thái, phân loại"
      },
      {
-      "label": "Bước 4",
-      "from": "🥅 Bắt – thả mẫu",
-      "to": "Đúng cách"
+      "icon": "🥅",
+      "title": "Bước 4",
+      "text": "Bắt – thả mẫu đúng cách"
      },
      {
-      "label": "Bước 5",
-      "from": "📊 Báo cáo",
-      "to": "Phiếu học tập, tập san"
+      "icon": "📊",
+      "title": "Bước 5",
+      "text": "Báo cáo: phiếu học tập, tập san"
      }
     ]
    }
   },
   {
    "type": "content",
-   "title": "III. Tìm hiểu thực vật",
+   "title": "II.2. NV1: Môi trường sống và vai trò",
    "bullets": [
-    "🌳 <b>Ở mỗi môi trường</b> — ghi tên các loài thực vật, chỉ ra vai trò của chúng",
-    "🌿 <b>Quan sát</b> — rễ, thân, lá, hoa, quả, nơi sống của cây",
-    "🗂️ <b>Phân loại</b> — xếp vào Rêu, Dương xỉ, Hạt trần, Hạt kín",
-    "📷 <b>Chụp ảnh</b> hoặc lấy mẫu nhỏ (lá, cành) để làm tiêu bản",
-    "🏷️ <b>Gắn tên</b> — có thể dùng khoá lưỡng phân hoặc ứng dụng nhận diện cây"
+    "🌍 <b>Ở mỗi môi trường</b> — quan sát cùng lúc cả thực vật và động vật",
+    "📝 <b>Ghi tên</b> các loài thực vật, động vật trong các môi trường sống khác nhau",
+    "⭐ <b>Chỉ ra vai trò</b> của các loài quan sát được (cho bóng mát, thức ăn, thụ phấn…)",
+    "📷 <b>Chụp ảnh</b> các loài sinh vật quan sát được",
+    "☁️ <b>Lưu trữ</b> ảnh vào thư mục chung của nhóm"
    ]
   },
   {
    "type": "content",
-   "title": "IV. Tìm hiểu động vật",
+   "title": "III. Tìm hiểu thực vật (NV2)",
+   "bullets": [
+    "🌿 <b>Quan sát</b> — rễ, thân, lá, hoa, quả, nơi sống của cây",
+    "🗂️ <b>Phân loại</b> — xếp vào Rêu, Dương xỉ, Hạt trần, Hạt kín",
+    "🟩 <b>Rêu</b> — nhỏ, chưa có mạch dẫn, sống nơi ẩm",
+    "🌿 <b>Dương xỉ</b> — có mạch dẫn, sinh sản bằng bào tử",
+    "🌲 <b>Hạt trần</b> — có hạt nằm lộ; 🌺 <b>Hạt kín</b> — có hoa, quả, hạt nằm trong quả",
+    "📷 <b>Chụp ảnh</b> hoặc lấy mẫu nhỏ; 🏷️ <b>gắn tên</b> bằng khoá lưỡng phân hoặc ứng dụng nhận diện cây"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Nhận biết nhóm thực vật",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Nhóm",
+     "Đặc điểm nhận biết",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "🟩 Rêu",
+      "Không mạch dẫn, nơi ẩm",
+      "Rêu tường"
+     ],
+     [
+      "🌿 Dương xỉ",
+      "Có mạch, bào tử",
+      "Cây dương xỉ"
+     ],
+     [
+      "🌲 Hạt trần",
+      "Hạt lộ, chưa có hoa",
+      "Thông, vạn tuế"
+     ],
+     [
+      "🌺 Hạt kín",
+      "Có hoa, quả",
+      "Dâm bụt, bưởi"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "IV. Tìm hiểu động vật (NV2)",
    "bullets": [
     "🐾 <b>Quan sát</b> — tên loài, môi trường sống, vai trò, hình dạng, màu sắc",
     "🦎 <b>Ghi chép đặc điểm thích nghi</b> của động vật với môi trường sống",
     "🔍 <b>Động vật nhỏ</b> — bắt mẫu đúng cách, quan sát bằng kính lúp rồi thả lại",
     "🐦 <b>Loài bay lượn, bơi (chim, cá)</b> — dùng ống nhòm hoặc thu mẫu rồi quan sát",
-    "🗂️ <b>Phân loại</b> — không xương sống / có xương sống, xếp vào các nhóm"
+    "🗂️ <b>Phân loại</b> — không xương sống / có xương sống, xếp vào các ngành/lớp"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Đặc điểm thích nghi của động vật",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Động vật",
+     "Môi trường",
+     "Đặc điểm thích nghi"
+    ],
+    "rows": [
+     [
+      "🐟 Cá",
+      "Nước",
+      "Vây, thân thoi, thở mang"
+     ],
+     [
+      "🐦 Chim",
+      "Trên không",
+      "Lông vũ, cánh"
+     ],
+     [
+      "🪱 Giun đất",
+      "Trong đất",
+      "Thân dài, đào đất"
+     ],
+     [
+      "🦗 Châu chấu",
+      "Trên cạn",
+      "Chân sau khoẻ, nhảy"
+     ],
+     [
+      "🦎 Tắc kè",
+      "Cây",
+      "Màu nguỵ trang"
+     ]
+    ]
+   }
   },
   {
    "type": "diagram",
@@ -143,11 +317,101 @@ registerLesson({
    "type": "content",
    "title": "VI. Báo cáo kết quả",
    "bullets": [
-    "📝 <b>Phiếu học tập</b> — tên sinh vật, môi trường sống, vai trò, đặc điểm, nhóm phân loại",
+    "📝 <b>Phiếu học tập 1, 2</b> — tên sinh vật, môi trường sống, vai trò, đặc điểm, nhóm phân loại",
     "📰 <b>Trình bày</b> — tập san điện tử, bài trình chiếu, bộ sưu tập ảnh có chú thích",
     "🔄 <b>So sánh giữa các nhóm</b> — loài nào quan sát được, loài nào không",
     "💚 <b>Lan toả thông điệp</b> bảo vệ thiên nhiên qua ảnh và sản phẩm của nhóm"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Mẫu phiếu học tập",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Tên sinh vật",
+     "Môi trường",
+     "Vai trò",
+     "Nhóm"
+    ],
+    "rows": [
+     [
+      "🌺 Dâm bụt",
+      "Trên cạn",
+      "Làm cảnh",
+      "Hạt kín"
+     ],
+     [
+      "🐝 Ong",
+      "Trên cạn",
+      "Thụ phấn",
+      "Chân khớp"
+     ],
+     [
+      "🐟 Cá rô",
+      "Ao",
+      "Thức ăn",
+      "Cá"
+     ],
+     [
+      "🐌 Ốc sên",
+      "Ẩm ướt",
+      "Hại cây",
+      "Thân mềm"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Mindmap: Bài 39",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "TÌM HIỂU SINH VẬT",
+    "branches": [
+     {
+      "icon": "🧰",
+      "label": "Chuẩn bị",
+      "children": [
+       "Kính lúp, ống nhòm",
+       "Dụng cụ thu mẫu"
+      ]
+     },
+     {
+      "icon": "🌿",
+      "label": "Thực vật",
+      "children": [
+       "Rêu, dương xỉ",
+       "Hạt trần, hạt kín"
+      ]
+     },
+     {
+      "icon": "🐾",
+      "label": "Động vật",
+      "children": [
+       "Không xương sống",
+       "Có xương sống",
+       "Thích nghi"
+      ]
+     },
+     {
+      "icon": "📊",
+      "label": "Báo cáo",
+      "children": [
+       "Phiếu học tập",
+       "Tập san, ảnh"
+      ]
+     },
+     {
+      "icon": "⚠️",
+      "label": "An toàn",
+      "children": [
+       "Tránh loài độc",
+       "Bảo vệ thiên nhiên"
+      ]
+     }
+    ]
+   }
   }
  ],
  "summary_pages": [
@@ -210,33 +474,40 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 39",
-    "items": [
+    "branches": [
      {
       "icon": "🧰",
       "label": "Chuẩn bị",
-      "sub": "Dụng cụ, trang phục"
+      "children": [
+       "Kính lúp, ống nhòm",
+       "Máy ảnh, sổ"
+      ]
      },
      {
-      "icon": "🌿",
-      "label": "Thực vật",
-      "sub": "Quan sát, phân loại"
+      "icon": "👀",
+      "label": "Cách tìm hiểu",
+      "children": [
+       "Quan sát, chụp ảnh",
+       "Ghi chép, sưu tập"
+      ]
      },
      {
-      "icon": "🐾",
-      "label": "Động vật",
-      "sub": "Quan sát, phân loại"
+      "icon": "🗂️",
+      "label": "Phân loại",
+      "children": [
+       "Thực vật 4 nhóm",
+       "Động vật theo ngành/lớp"
+      ]
      },
      {
-      "icon": "⚠️",
-      "label": "An toàn",
-      "sub": "Tự bảo vệ, bảo vệ thiên nhiên"
-     },
-     {
-      "icon": "📝",
+      "icon": "📊",
       "label": "Báo cáo",
-      "sub": "Bảng, poster"
+      "children": [
+       "Phiếu học tập",
+       "So sánh các nhóm"
+      ]
      }
     ]
    }

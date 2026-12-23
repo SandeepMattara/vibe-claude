@@ -12,6 +12,16 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Khởi động",
+   "bullets": [
+    "🔄 <b>Nhắc lại:</b> tế bào thực hiện trao đổi chất, sinh trưởng, phát triển, sinh sản",
+    "🔬 <b>Tế bào</b> rất nhỏ nhưng làm được các quá trình sống cơ bản",
+    "❓ <b>Vấn đề:</b> tế bào được cấu tạo từ những thành phần nào?",
+    "⚙️ <b>Mỗi thành phần</b> có chức năng gì giúp tế bào sống?"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Cấu tạo tế bào",
    "intro": "Mọi tế bào đều có 3 thành phần chính:",
    "bullets": [
@@ -19,6 +29,17 @@ registerLesson({
     "🕳️ <b>Lỗ nhỏ trên màng</b> — nơi trao đổi chất với môi trường bên ngoài",
     "💧 <b>Tế bào chất</b> — nằm giữa màng tế bào và nhân/vùng nhân; nơi diễn ra hoạt động sống",
     "🧬 <b>Nhân / vùng nhân</b> — chứa vật chất di truyền, trung tâm điều khiển hoạt động sống"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Nhân tế bào và vật chất di truyền",
+   "bullets": [
+    "🧬 <b>Vật chất di truyền</b> — mang thông tin quy định đặc điểm của sinh vật, truyền cho thế hệ sau",
+    "🧵 <b>ADN (DNA)</b> — phân tử mang thông tin di truyền, nằm trong nhân/vùng nhân",
+    "🎀 <b>Nhiễm sắc thể</b> — cấu trúc chứa ADN trong nhân tế bào",
+    "🎛️ <b>Nhân</b> điều khiển mọi hoạt động sống của tế bào",
+    "🔎 <b>Câu hỏi SGK:</b> thành phần chung của mọi tế bào là màng, tế bào chất, nhân/vùng nhân"
    ]
   },
   {
@@ -43,6 +64,43 @@ registerLesson({
    }
   },
   {
+   "type": "diagram",
+   "title": "Sơ đồ: Cấu tạo tế bào",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "TẾ BÀO",
+    "branches": [
+     {
+      "icon": "🛡️",
+      "label": "Màng tế bào",
+      "children": [
+       "Bao bọc tế bào chất",
+       "Lỗ nhỏ: trao đổi chất",
+       "Có ở mọi tế bào"
+      ]
+     },
+     {
+      "icon": "💧",
+      "label": "Tế bào chất",
+      "children": [
+       "Giữa màng và nhân",
+       "Chứa các bào quan",
+       "Nơi diễn ra hoạt động sống"
+      ]
+     },
+     {
+      "icon": "🧬",
+      "label": "Nhân / vùng nhân",
+      "children": [
+       "Chứa vật chất di truyền",
+       "ADN, nhiễm sắc thể",
+       "Điều khiển hoạt động sống"
+      ]
+     }
+    ]
+   }
+  },
+  {
    "type": "content",
    "title": "II. Tế bào nhân sơ và tế bào nhân thực",
    "bullets": [
@@ -52,6 +110,45 @@ registerLesson({
     "🏢 <b>Nhân thực</b> — tế bào chất có hệ thống nội màng, nhiều bào quan có màng (ti thể, lưới nội chất, bộ máy Golgi…)",
     "🤝 <b>Giống nhau:</b> đều có màng tế bào, tế bào chất, nhân hoặc vùng nhân"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Bảng so sánh nhân sơ – nhân thực",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Đặc điểm",
+     "Nhân sơ",
+     "Nhân thực"
+    ],
+    "rows": [
+     [
+      "Màng tế bào, tế bào chất",
+      "Có",
+      "Có"
+     ],
+     [
+      "Màng nhân",
+      "Không (vùng nhân)",
+      "Có (nhân hoàn chỉnh)"
+     ],
+     [
+      "Hệ thống nội màng",
+      "Không",
+      "Có"
+     ],
+     [
+      "Bào quan",
+      "Chỉ ribosome",
+      "Ti thể, lưới nội chất, Golgi…"
+     ],
+     [
+      "Ví dụ",
+      "Vi khuẩn",
+      "Thực vật, động vật, nấm"
+     ]
+    ]
+   }
   },
   {
    "type": "diagram",
@@ -94,6 +191,62 @@ registerLesson({
    ]
   },
   {
+   "type": "content",
+   "title": "Vai trò thành tế bào, không bào, lục lạp",
+   "bullets": [
+    "🧱 <b>Thành tế bào</b> — như “khung nhà”, bảo vệ, giữ hình dạng, giúp cây cứng cáp dù không có xương",
+    "💦 <b>Không bào</b> — như “hồ chứa nước” của cây",
+    "🌿 <b>Lục lạp</b> — chứa sắc tố (diệp lục) tạo màu xanh cho cây",
+    "☀️ <b>Quang hợp:</b> lục lạp dùng ánh sáng tổng hợp chất hữu cơ → thực vật tự dưỡng",
+    "🌍 <b>Ý nghĩa quang hợp:</b> tạo thức ăn và khí oxygen cho sự sống trên Trái Đất",
+    "🐾 <b>Động vật</b> không có lục lạp → lấy chất hữu cơ có sẵn, sống dị dưỡng"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Bảng so sánh tế bào thực vật – động vật",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Đặc điểm",
+     "Thực vật",
+     "Động vật"
+    ],
+    "rows": [
+     [
+      "Loại tế bào",
+      "Nhân thực",
+      "Nhân thực"
+     ],
+     [
+      "Màng, tế bào chất, nhân",
+      "Có",
+      "Có"
+     ],
+     [
+      "Thành tế bào",
+      "Có",
+      "Không"
+     ],
+     [
+      "Không bào",
+      "To, ở trung tâm",
+      "Nhỏ / ở một số ĐV đơn bào"
+     ],
+     [
+      "Lục lạp",
+      "Có",
+      "Không"
+     ],
+     [
+      "Dinh dưỡng",
+      "Tự dưỡng",
+      "Dị dưỡng"
+     ]
+    ]
+   }
+  },
+  {
    "type": "diagram",
    "title": "Sơ đồ: Tế bào thực vật – động vật",
    "diagram": {
@@ -123,24 +276,102 @@ registerLesson({
    }
   },
   {
+   "type": "diagram",
+   "title": "Sơ đồ: Thành phần riêng của tế bào thực vật",
+   "diagram": {
+    "kind": "tree",
+    "center": "TẾ BÀO THỰC VẬT",
+    "items": [
+     {
+      "icon": "🧱",
+      "label": "Thành tế bào",
+      "sub": "Khung nhà, cây cứng cáp"
+     },
+     {
+      "icon": "💦",
+      "label": "Không bào",
+      "sub": "Hồ chứa nước"
+     },
+     {
+      "icon": "🌿",
+      "label": "Lục lạp",
+      "sub": "Màu xanh, quang hợp"
+     }
+    ]
+   }
+  },
+  {
    "type": "content",
-   "title": "IV. Luyện tập",
+   "title": "Tìm tòi số",
    "bullets": [
-    "❓ <b>Thành phần có ở mọi tế bào:</b> màng tế bào (không phải lục lạp, không bào, hệ thống nội màng)",
-    "🔎 <b>Nhận biết tế bào thực vật:</b> có thành tế bào, lục lạp, không bào trung tâm",
-    "🦠 <b>Tế bào nhân sơ:</b> chưa có màng nhân — ví dụ vi khuẩn",
-    "🧬 <b>Tế bào nhân thực:</b> có màng nhân — ví dụ tế bào thực vật, động vật"
+    "🎬 <b>Tìm video</b> mô phỏng chức năng màng, tế bào chất và nhân",
+    "🏷️ <b>Đọc chú thích</b> sơ đồ cấu tạo tế bào từ tài liệu điện tử",
+    "🖌️ <b>Vẽ mô hình</b> tế bào thực vật và động vật bằng Paint, Canva",
+    "🤝 <b>Thuyết trình nhóm</b> so sánh hai loại tế bào"
    ]
   },
   {
    "type": "content",
-   "title": "V. Vận dụng",
-   "intro": "Vì sao rau củ và thịt cùng để ngăn đá, khi rã đông rau bị dập nát còn thịt vẫn bình thường?",
+   "title": "IV. Luyện tập",
+   "bullets": [
+    "🦠 <b>Câu 1 – Tế bào nhân sơ:</b> chưa có màng nhân, vật chất di truyền ở vùng nhân — ví dụ vi khuẩn",
+    "🧬 <b>Câu 1 – Tế bào nhân thực:</b> có nhân hoàn chỉnh, có màng nhân — ví dụ tế bào thực vật, động vật",
+    "🔎 <b>Câu 2:</b> hình có thành tế bào, lục lạp, không bào → tế bào thực vật",
+    "❓ <b>Câu 3:</b> thành phần có ở mọi tế bào là <b>màng tế bào</b> (A)",
+    "🚫 <b>Không phải</b> lục lạp, không bào, hệ thống nội màng"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "V. Vận dụng: Bảo quản thực phẩm",
    "bullets": [
     "🧊 <b>Nước trong tế bào</b> đông thành đá, dãn nở",
     "🥬 <b>Rau củ:</b> phá vỡ thành tế bào → tế bào mất hình dạng, rau bị nhũn",
     "🥩 <b>Thịt:</b> tế bào động vật không có thành tế bào nên không bị như vậy",
     "✅ <b>Bảo quản:</b> thịt, cá để ngăn đá; rau để ngăn mát"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Vì sao rau rã đông bị nhũn?",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "from": "🧊 Nước trong tế bào đông đá",
+      "to": "Dãn nở thể tích"
+     },
+     {
+      "label": "Rau củ",
+      "from": "🥬 Có thành tế bào",
+      "to": "Thành bị phá vỡ, rau nhũn"
+     },
+     {
+      "label": "Thịt",
+      "from": "🥩 Không có thành tế bào",
+      "to": "Không bị dập nát"
+     },
+     {
+      "label": "Cách bảo quản",
+      "from": "✅ Thịt, cá",
+      "to": "Ngăn đá"
+     },
+     {
+      "label": "Cách bảo quản",
+      "from": "✅ Rau củ",
+      "to": "Ngăn mát"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Em có biết / Em có thể",
+   "bullets": [
+    "🌍 <b>Màu xanh</b> của hành tinh do diệp lục trong lục lạp của thực vật",
+    "💨 <b>Oxygen</b> ta thở chủ yếu do quang hợp của cây xanh tạo ra",
+    "🏠 <b>Em có thể:</b> làm mô hình tế bào bằng vật liệu có sẵn (túi nilon, thạch, hạt đậu…)",
+    "📋 <b>Thực hành ở nhà</b> rồi báo cáo nhận xét kết quả"
    ]
   }
  ],
@@ -200,28 +431,43 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 19",
-    "items": [
+    "branches": [
      {
       "icon": "🧩",
       "label": "Cấu tạo",
-      "sub": "Màng · chất · nhân"
+      "children": [
+       "Màng tế bào",
+       "Tế bào chất",
+       "Nhân / vùng nhân"
+      ]
      },
      {
       "icon": "🦠",
-      "label": "Nhân sơ",
-      "sub": "Không màng nhân"
-     },
-     {
-      "icon": "🧬",
-      "label": "Nhân thực",
-      "sub": "Có màng nhân"
+      "label": "Nhân sơ – nhân thực",
+      "children": [
+       "Có/không màng nhân",
+       "Vi khuẩn: nhân sơ",
+       "Chỉ ribosome vs nhiều bào quan"
+      ]
      },
      {
       "icon": "🌿",
       "label": "Thực vật – động vật",
-      "sub": "Thành, lục lạp, không bào"
+      "children": [
+       "Thành tế bào",
+       "Không bào lớn",
+       "Lục lạp → tự dưỡng"
+      ]
+     },
+     {
+      "icon": "🧊",
+      "label": "Vận dụng",
+      "children": [
+       "Rau rã đông nhũn",
+       "Thịt ngăn đá, rau ngăn mát"
+      ]
      }
     ]
    }

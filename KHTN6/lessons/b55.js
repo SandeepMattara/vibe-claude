@@ -92,13 +92,55 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "II. (tiếp) Năm ánh sáng",
+   "bullets": [
+    "💡 <b>Năm ánh sáng</b> — quãng đường ánh sáng đi được trong 1 năm, dùng đo khoảng cách rất lớn trong vũ trụ",
+    "⚡ <b>Tốc độ ánh sáng</b> khoảng 3.10<sup>8</sup> m/s (300 000 km mỗi giây)",
+    "🧮 <b>Tính:</b> 3.10<sup>8</sup> × 365,25 × 24 × 3600 ≈ 9,467.10<sup>15</sup> m",
+    "📏 <b>Như vậy</b> 1 năm ánh sáng ≈ 9 467 tỉ km",
+    "⚠️ <b>Lưu ý:</b> năm ánh sáng là đơn vị đo <b>độ dài</b>, không phải đơn vị đo thời gian"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Cách tính 1 năm ánh sáng",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "⚡",
+      "title": "Tốc độ",
+      "text": "Ánh sáng đi 3.10⁸ m mỗi giây"
+     },
+     {
+      "icon": "⏱️",
+      "title": "Đổi 1 năm ra giây",
+      "text": "365,25 × 24 × 3600 giây"
+     },
+     {
+      "icon": "✖️",
+      "title": "Nhân",
+      "text": "Tốc độ × thời gian"
+     },
+     {
+      "icon": "📏",
+      "title": "Kết quả",
+      "text": "≈ 9,467.10¹⁵ m"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "III. Hệ Mặt Trời trong Ngân Hà",
    "bullets": [
     "📍 <b>Vị trí:</b> Hệ Mặt Trời nằm ở rìa một vòng xoắn của Ngân Hà",
     "📏 <b>Cách tâm Ngân Hà</b> khoảng 26 000 năm ánh sáng",
     "🔄 <b>Hệ Mặt Trời chuyển động</b> quanh tâm Ngân Hà",
+    "🚀 <b>Tốc độ</b> chuyển động quanh tâm Ngân Hà cỡ 220 000 m/s (220 km/s)",
     "🤏 <b>Kích thước</b> Hệ Mặt Trời vô cùng nhỏ so với Ngân Hà",
-    "👀 <b>Từ Trái Đất</b> ta chỉ thấy một phần nhỏ của vòng xoắn nên trông giống một dòng sông"
+    "👀 <b>Từ Trái Đất</b> ta chỉ thấy một phần nhỏ của vòng xoắn nên trông giống một dòng sông",
+    "🌃 <b>Dải Ngân Hà</b> không chuyển động trên bầu trời đêm như các sao ta thấy, vì Ngân Hà có kích thước rất lớn so với Hệ Mặt Trời"
    ]
   },
   {
@@ -127,6 +169,86 @@ registerLesson({
    }
   },
   {
+   "type": "diagram",
+   "title": "Bảng: So sánh Hệ Mặt Trời và Ngân Hà",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Tiêu chí",
+     "Hệ Mặt Trời",
+     "Ngân Hà"
+    ],
+    "rows": [
+     [
+      "Trung tâm",
+      "Mặt Trời",
+      "Tâm Ngân Hà"
+     ],
+     [
+      "Thành phần",
+      "1 sao, 8 hành tinh…",
+      "Hàng trăm tỉ thiên thể"
+     ],
+     [
+      "Kích thước",
+      "Vô cùng nhỏ",
+      "Rất lớn"
+     ],
+     [
+      "Đơn vị khoảng cách hay dùng",
+      "AU",
+      "Năm ánh sáng"
+     ],
+     [
+      "Quan hệ",
+      "Nằm ở rìa 1 vòng xoắn",
+      "Chứa Hệ Mặt Trời"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Mindmap: Hệ Mặt Trời trong Ngân Hà",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "HỆ MẶT TRỜI",
+    "branches": [
+     {
+      "icon": "📍",
+      "label": "Vị trí",
+      "children": [
+       "Rìa một vòng xoắn",
+       "Cách tâm ≈ 26 000 năm ánh sáng"
+      ]
+     },
+     {
+      "icon": "🔄",
+      "label": "Chuyển động",
+      "children": [
+       "Quanh tâm Ngân Hà",
+       "≈ 220 000 m/s"
+      ]
+     },
+     {
+      "icon": "🤏",
+      "label": "Kích thước",
+      "children": [
+       "Vô cùng nhỏ so với Ngân Hà"
+      ]
+     },
+     {
+      "icon": "👀",
+      "label": "Nhìn từ Trái Đất",
+      "children": [
+       "Thấy một phần vòng xoắn",
+       "Như dòng sông bạc"
+      ]
+     }
+    ]
+   }
+  },
+  {
    "type": "content",
    "title": "IV. Luyện tập",
    "bullets": [
@@ -143,6 +265,40 @@ registerLesson({
     "🌀 <b>Xoay mô hình</b> để thấy chuyển động của các vòng xoắn quanh tâm",
     "🧐 <b>Kiểm chứng thông tin</b> trên mạng về vũ trụ từ các nguồn khoa học tin cậy"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Làm mô hình Ngân Hà bằng giấy",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🟦",
+      "title": "Chuẩn bị",
+      "text": "Bìa xanh thẫm, kéo, bút màu, đinh ghim"
+     },
+     {
+      "icon": "🌀",
+      "title": "Vẽ",
+      "text": "Vẽ tâm và 4 vòng xoắn"
+     },
+     {
+      "icon": "✂️",
+      "title": "Cắt",
+      "text": "Cắt bìa theo kiểu chong chóng"
+     },
+     {
+      "icon": "📍",
+      "title": "Đánh dấu",
+      "text": "Đánh dấu Hệ Mặt Trời ở rìa"
+     },
+     {
+      "icon": "🔄",
+      "title": "Ghim, xoay",
+      "text": "Ghim tâm, xoay quanh tâm"
+     }
+    ]
+   }
   }
  ],
  "summary_pages": [
@@ -206,28 +362,43 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 55",
-    "items": [
+    "branches": [
      {
       "icon": "🌌",
       "label": "Thiên hà",
-      "sub": "Sao, khí, bụi"
+      "children": [
+       "Rất nhiều sao, hành tinh",
+       "Khí, bụi vũ trụ",
+       "Liên kết bằng lực hấp dẫn"
+      ]
      },
      {
-      "icon": "🏠",
+      "icon": "🌀",
       "label": "Ngân Hà",
-      "sub": "Thiên hà của ta"
+      "children": [
+       "Chứa Hệ Mặt Trời",
+       "Xoắn ốc, 4 vòng xoắn",
+       "Ngân = bạc, Hà = sông"
+      ]
+     },
+     {
+      "icon": "💡",
+      "label": "Năm ánh sáng",
+      "children": [
+       "Đơn vị độ dài",
+       "≈ 9,467.10¹⁵ m"
+      ]
      },
      {
       "icon": "📍",
-      "label": "Vị trí HMT",
-      "sub": "Rìa vòng xoắn"
-     },
-     {
-      "icon": "🔄",
-      "label": "Chuyển động",
-      "sub": "Quanh tâm Ngân Hà"
+      "label": "Hệ Mặt Trời",
+      "children": [
+       "Ở rìa vòng xoắn",
+       "Cách tâm ≈ 26 000 năm ánh sáng",
+       "Quay quanh tâm"
+      ]
      }
     ]
    }

@@ -12,6 +12,18 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Mục tiêu bài thực hành",
+   "intro": "Kiểm chứng lí thuyết: tế bào → mô → cơ quan → hệ cơ quan → cơ thể",
+   "bullets": [
+    "🦠 <b>Làm tiêu bản</b> và quan sát <b>cơ thể đơn bào</b> trong nước ao, hồ",
+    "🧍 Quan sát và mô tả một số <b>hệ cơ quan</b> của cơ thể người",
+    "🌿 Quan sát và mô tả các <b>cơ quan của thực vật</b>",
+    "🎥 <b>Quay video</b> sinh vật trong giọt nước ao; lưu bảng mô tả vào <b>tệp nhóm</b>",
+    "🗣️ Phát triển kĩ năng <b>quan sát, trình bày</b>"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Chuẩn bị",
    "bullets": [
     "🔬 <b>Kính hiển vi</b> có vật kính 10x, 40x",
@@ -20,6 +32,97 @@ registerLesson({
     "🧍 <b>Mẫu 2:</b> mô hình, tranh ảnh một số hệ cơ quan ở người",
     "🌿 <b>Mẫu 3:</b> cây lúa (hoặc cây hành), cây rau ngót, cây bưởi nhỏ, cây ớt…"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Chuẩn bị thực hành",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "CHUẨN BỊ",
+    "branches": [
+     {
+      "icon": "🔬",
+      "label": "Thiết bị",
+      "children": [
+       "Kính hiển vi 10x, 40x",
+       "Lam kính, lamen"
+      ]
+     },
+     {
+      "icon": "🧪",
+      "label": "Dụng cụ",
+      "children": [
+       "Cốc đong, thìa",
+       "Ống nhỏ giọt, giấy thấm"
+      ]
+     },
+     {
+      "icon": "💧",
+      "label": "Mẫu đơn bào",
+      "children": [
+       "Nước ao/hồ",
+       "2–3 mẫu ở ao khác nhau"
+      ]
+     },
+     {
+      "icon": "🧍",
+      "label": "Hệ cơ quan người",
+      "children": [
+       "Mô hình",
+       "Tranh ảnh giải phẫu"
+      ]
+     },
+     {
+      "icon": "🌿",
+      "label": "Cây xanh",
+      "children": [
+       "Hành/lúa, ớt",
+       "Rau ngót, bưởi nhỏ, hoa hồng"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Tổ chức thực hành",
+   "bullets": [
+    "👥 Chia nhóm, mỗi nhóm <b>không quá 5 HS</b>",
+    "⏱️ <b>Nội dung 1</b> – tiêu bản nước ao: <b>10–12 phút</b>",
+    "⏱️ <b>Nội dung 2</b> – hệ cơ quan người: <b>10–12 phút</b>",
+    "⏱️ <b>Nội dung 3</b> – cơ quan cây xanh: <b>7–10 phút</b>",
+    "🔁 Các nhóm <b>trao đổi tiêu bản</b>, mẫu vật để thấy nhiều sinh vật khác nhau",
+    "🏅 Bám sát phần <b>thu hoạch</b>; điểm thực hành dùng làm <b>điểm thưởng</b>"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Nội dung – thời gian – yêu cầu",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Nội dung",
+     "Thời gian",
+     "Yêu cầu đạt được"
+    ],
+    "rows": [
+     [
+      "💧 Tiêu bản nước ao",
+      "10–12 phút",
+      "Ít bọt khí; thấy > 2 sinh vật đơn bào"
+     ],
+     [
+      "🧍 Hệ cơ quan người",
+      "10–12 phút",
+      "Nêu ≥ 3 hệ, cơ quan, vị trí, chức năng"
+     ],
+     [
+      "🌿 Cơ quan cây xanh",
+      "7–10 phút",
+      "Xác định hệ, mô tả hình dạng, chức năng"
+     ]
+    ]
+   }
   },
   {
    "type": "content",
@@ -63,6 +166,83 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Một số sinh vật đơn bào trong nước ao (Hình 24.2)",
+   "bullets": [
+    "🥿 <b>Trùng giày</b> — hình chiếc giày, di chuyển nhờ <b>lông bơi</b>",
+    "🌿 <b>Trùng roi xanh</b> — có <b>roi</b> để bơi, có <b>hạt diệp lục</b> màu xanh",
+    "🫧 <b>Trùng biến hình (amip)</b> — hình dạng <b>không cố định</b>, di chuyển bằng <b>chân giả</b>",
+    "🟢 <b>Tảo đơn bào</b> — màu xanh, có diệp lục",
+    "✏️ <b>Vẽ lại</b>, đối chiếu Hình 24.2 để <b>gọi tên</b>; nhờ GV hỗ trợ nếu chưa biết tên"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Sinh vật đơn bào thường gặp",
+   "diagram": {
+    "kind": "tree",
+    "center": "NƯỚC AO",
+    "items": [
+     {
+      "icon": "🥿",
+      "label": "Trùng giày",
+      "sub": "Lông bơi"
+     },
+     {
+      "icon": "🌿",
+      "label": "Trùng roi xanh",
+      "sub": "Roi, diệp lục"
+     },
+     {
+      "icon": "🫧",
+      "label": "Trùng biến hình",
+      "sub": "Chân giả"
+     },
+     {
+      "icon": "🟢",
+      "label": "Tảo đơn bào",
+      "sub": "Màu xanh"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Không thấy sinh vật? Xử lí lỗi",
+   "bullets": [
+    "💧 <b>Lấy mẫu sai chỗ</b> → lấy nước ở <b>đáy, gần rong rêu</b> nơi có nhiều sinh vật",
+    "🥄 <b>Chưa khuấy đều</b> → khuấy kĩ trước khi hút mẫu",
+    "🫧 <b>Nhiều bọt khí</b> → đậy lamen nghiêng từ một cạnh",
+    "🌫️ <b>Ảnh mờ, tối</b> → chỉnh <b>ánh sáng, tiêu cự</b>; tìm ở 10x trước",
+    "🎥 <b>Quay video</b> sinh vật di chuyển qua kính hiển vi để báo cáo"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Lỗi thường gặp → cách khắc phục",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "from": "💧 Mẫu nghèo sinh vật",
+      "to": "Lấy nước gần rong, đáy"
+     },
+     {
+      "from": "🥄 Sinh vật lắng đáy cốc",
+      "to": "Khuấy đều trước khi hút"
+     },
+     {
+      "from": "🫧 Bọt khí",
+      "to": "Trượt lamen từ một cạnh"
+     },
+     {
+      "from": "🌫️ Hình mờ",
+      "to": "Chỉnh ánh sáng, tiêu cự"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "II.2. Quan sát hệ cơ quan ở người",
    "bullets": [
     "🍽️ <b>Hệ tiêu hoá:</b> ống tiêu hoá (miệng, thực quản, dạ dày, ruột, hậu môn) + tuyến tiêu hoá (gan, tuỵ, túi mật); kéo dài từ đầu đến khoang bụng",
@@ -70,6 +250,35 @@ registerLesson({
     "🧠 <b>Hệ thần kinh:</b> não, tuỷ sống, dây thần kinh; não ở đầu, tuỷ sống trong xương sống",
     "🎯 <b>Yêu cầu:</b> nêu tên ít nhất 3 hệ cơ quan, vị trí và chức năng các cơ quan"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Hệ cơ quan ở người",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Hệ cơ quan",
+     "Cơ quan cấu tạo",
+     "Vị trí"
+    ],
+    "rows": [
+     [
+      "🍽️ Tiêu hoá",
+      "Ống tiêu hoá + gan, tuỵ, túi mật",
+      "Từ đầu qua ngực đến bụng"
+     ],
+     [
+      "🩸 Tuần hoàn",
+      "Tim, mạch máu, máu",
+      "Tim ở ngực; mạch khắp cơ thể"
+     ],
+     [
+      "🧠 Thần kinh",
+      "Não, tuỷ sống, dây thần kinh",
+      "Não ở đầu; tuỷ trong xương sống"
+     ]
+    ]
+   }
   },
   {
    "type": "content",
@@ -110,6 +319,56 @@ registerLesson({
      }
     ]
    }
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Thu hoạch cơ quan cây xanh",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Cơ quan",
+     "🧅 Cây hành",
+     "🌶️ Cây ớt"
+    ],
+    "rows": [
+     [
+      "Rễ",
+      "Rễ chùm, trắng",
+      "Rễ cọc"
+     ],
+     [
+      "Thân",
+      "Ngắn",
+      "Hoá gỗ, phân nhánh"
+     ],
+     [
+      "Lá",
+      "Hình ống, bẹ trắng",
+      "Đơn, so le, thuôn nhọn"
+     ],
+     [
+      "Hoa",
+      "—",
+      "Trắng, ở kẽ lá"
+     ],
+     [
+      "Quả",
+      "—",
+      "Thuôn, đỏ/vàng"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Thu hoạch",
+   "bullets": [
+    "✏️ <b>Vẽ</b> hình dạng, cấu tạo các sinh vật đơn bào quan sát được và <b>gọi tên</b>",
+    "📋 Hoàn thành <b>bảng hệ cơ quan người</b>: cơ quan cấu tạo, vị trí",
+    "📋 Hoàn thành <b>bảng cơ quan cây xanh</b>: tên cây, cơ quan, mô tả",
+    "💾 <b>Số hoá</b> kết quả: lưu bảng mô tả, ảnh, video vào <b>thư mục nhóm</b>",
+    "📝 Kết quả phụ thuộc <b>quan sát thực tế</b> của từng nhóm"
+   ]
   },
   {
    "type": "content",
@@ -173,6 +432,50 @@ registerLesson({
      }
     ]
    }
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Nối hệ cơ quan – chức năng",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Hệ cơ quan",
+     "Đáp án",
+     "Chức năng"
+    ],
+    "rows": [
+     [
+      "1. Tiêu hoá",
+      "C",
+      "Biến đổi thức ăn, cung cấp dinh dưỡng"
+     ],
+     [
+      "2. Tuần hoàn",
+      "G",
+      "Vận chuyển O₂, chất dinh dưỡng, chất thải"
+     ],
+     [
+      "3. Bài tiết",
+      "D",
+      "Lọc máu tạo nước tiểu"
+     ],
+     [
+      "4. Hô hấp",
+      "A",
+      "Trao đổi O₂, CO₂"
+     ],
+     [
+      "5. Vận động",
+      "B",
+      "Di chuyển, vận động"
+     ],
+     [
+      "6. Thần kinh",
+      "E",
+      "Điều khiển, phối hợp"
+     ]
+    ]
+   }
   }
  ],
  "summary_pages": [
@@ -227,28 +530,44 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 24",
-    "items": [
+    "branches": [
      {
-      "icon": "🦠",
+      "icon": "💧",
       "label": "Đơn bào",
-      "sub": "Nước ao"
+      "children": [
+       "Tiêu bản nước ao",
+       "Trùng giày, roi xanh, amip",
+       "Quan sát 10x → 40x"
+      ]
      },
      {
       "icon": "🧍",
       "label": "Hệ cơ quan người",
-      "sub": "Mô hình, tranh"
+      "children": [
+       "Tiêu hoá",
+       "Tuần hoàn",
+       "Thần kinh"
+      ]
      },
      {
       "icon": "🌿",
       "label": "Cây xanh",
-      "sub": "Hành, ớt"
+      "children": [
+       "Hành: rễ chùm, lá ống",
+       "Ớt: rễ cọc, hoa, quả",
+       "Hệ chồi + hệ rễ"
+      ]
      },
      {
-      "icon": "⚠️",
-      "label": "An toàn",
-      "sub": "Rửa tay, cẩn thận"
+      "icon": "📝",
+      "label": "Thu hoạch",
+      "children": [
+       "Vẽ, gọi tên",
+       "Hoàn thành bảng",
+       "Lưu ảnh, video"
+      ]
      }
     ]
    }

@@ -12,6 +12,17 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Mở đầu: Làm sao phân biệt các loài?",
+   "bullets": [
+    "🌳 <b>Khu vườn</b> có rất nhiều sinh vật: thực vật, động vật, nấm, ...",
+    "❓ <b>Câu hỏi:</b> làm thế nào để phân biệt và gọi tên được từng loài?",
+    "🔎 <b>Cách làm:</b> dựa vào các đặc điểm quan sát được để chia sinh vật thành từng nhóm",
+    "🗝️ <b>Khoá phân loại</b> — công cụ giúp xác định tên sinh vật dựa trên đặc điểm",
+    "🎮 <b>Làm quen:</b> trò chơi / phần mềm phân loại ảo giúp tập chia nhóm theo đặc điểm"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Khoá lưỡng phân là gì?",
    "bullets": [
     "🔑 <b>Khoá lưỡng phân</b> — kiểu khoá phân loại sinh vật phổ biến nhất",
@@ -20,6 +31,51 @@ registerLesson({
     "🎯 <b>Mục đích</b> — giúp nhận ra và gọi tên từng sinh vật",
     "↔️ <b>Ví dụ đặc điểm đối lập:</b> có chân / không có chân; có cánh / không có cánh"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ tư duy: Khoá lưỡng phân",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "KHOÁ LƯỠNG PHÂN",
+    "branches": [
+     {
+      "icon": "🔑",
+      "label": "Là gì?",
+      "children": [
+       "Khoá phân loại",
+       "Phổ biến nhất",
+       "Lưỡng phân = chia đôi"
+      ]
+     },
+     {
+      "icon": "↔️",
+      "label": "Nguyên tắc",
+      "children": [
+       "Tách 2 nhóm",
+       "Đặc điểm đối lập",
+       "Lặp lại đến loài"
+      ]
+     },
+     {
+      "icon": "🎯",
+      "label": "Mục đích",
+      "children": [
+       "Nhận ra sinh vật",
+       "Gọi tên loài"
+      ]
+     },
+     {
+      "icon": "🐾",
+      "label": "Ví dụ đối lập",
+      "children": [
+       "Có chân / không chân",
+       "Có cánh / không cánh",
+       "Có vây / không vây"
+      ]
+     }
+    ]
+   }
   },
   {
    "type": "diagram",
@@ -61,6 +117,50 @@ registerLesson({
    }
   },
   {
+   "type": "diagram",
+   "title": "Bảng: Khoá lưỡng phân chó – gà – cá – rắn",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Bước",
+     "Đặc điểm đối lập",
+     "Kết quả"
+    ],
+    "rows": [
+     [
+      "1a",
+      "Có chân",
+      "→ bước 2"
+     ],
+     [
+      "1b",
+      "Không có chân",
+      "→ bước 3"
+     ],
+     [
+      "2a",
+      "Có 4 chân",
+      "Chó"
+     ],
+     [
+      "2b",
+      "Có 2 chân",
+      "Gà"
+     ],
+     [
+      "3a",
+      "Có vây",
+      "Cá"
+     ],
+     [
+      "3b",
+      "Không có vây",
+      "Rắn"
+     ]
+    ]
+   }
+  },
+  {
    "type": "content",
    "title": "II. Cách xây dựng khoá lưỡng phân",
    "intro": "Các bước xây dựng khoá lưỡng phân:",
@@ -76,32 +176,83 @@ registerLesson({
    "type": "diagram",
    "title": "Sơ đồ: Các bước xây dựng",
    "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "👀",
+      "title": "Quan sát",
+      "text": "Liệt kê đặc điểm hình thái từng sinh vật"
+     },
+     {
+      "icon": "↔️",
+      "title": "Chọn đặc điểm",
+      "text": "Chia nhóm thành 2 nhóm đối lập"
+     },
+     {
+      "icon": "🔁",
+      "title": "Chia tiếp",
+      "text": "Mỗi nhóm tách thành 2 nhóm nhỏ hơn"
+     },
+     {
+      "icon": "✅",
+      "title": "Dừng lại",
+      "text": "Khi mỗi nhóm còn 1 sinh vật"
+     },
+     {
+      "icon": "🗺️",
+      "title": "Hoàn thiện",
+      "text": "Vẽ sơ đồ khoá lưỡng phân"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Tập phân loại trước khi phân loại sinh vật",
+   "bullets": [
+    "🧑‍🤝‍🧑 <b>Các bạn trong lớp:</b> nam – nữ",
+    "👗 <b>Trang phục:</b> mặc váy – không mặc váy",
+    "💇 <b>Tóc:</b> tóc xoăn – tóc thẳng",
+    "🎒 <b>Đồ dùng trong cặp:</b> sách, vở, bút, thước, ... cũng chia được theo đặc điểm đối lập",
+    "✏️ <b>Ví dụ:</b> dùng để viết – không dùng để viết; làm bằng giấy – không làm bằng giấy",
+    "🔀 <b>Đổi đặc điểm</b> → được cách phân loại khác, miễn là đặc điểm đối lập"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Phân loại đồ dùng trong cặp",
+   "diagram": {
     "kind": "flow",
     "rows": [
      {
-      "label": "1",
-      "from": "👀 Quan sát",
-      "to": "Liệt kê đặc điểm"
+      "label": "Bước 1",
+      "from": "✏️ Dùng để viết",
+      "to": "Bút chì, bút bi"
      },
      {
-      "label": "2",
-      "from": "↔️ Chọn đặc điểm",
-      "to": "Chia 2 nhóm đối lập"
+      "label": "Bước 1",
+      "from": "📚 Không dùng để viết",
+      "to": "Sách, vở, thước"
      },
      {
-      "label": "3",
-      "from": "🔁 Chia tiếp",
-      "to": "Nhóm nhỏ hơn"
+      "label": "Bước 2",
+      "from": "🖊️ Có mực",
+      "to": "Bút bi"
      },
      {
-      "label": "4",
-      "from": "✅ Còn 1 sinh vật",
-      "to": "Dừng chia"
+      "label": "Bước 2",
+      "from": "✏️ Không có mực",
+      "to": "Bút chì"
      },
      {
-      "label": "5",
-      "from": "🗺️ Hoàn thiện",
-      "to": "Vẽ sơ đồ khoá"
+      "label": "Bước 3",
+      "from": "📄 Làm bằng giấy",
+      "to": "Sách, vở"
+     },
+     {
+      "label": "Bước 3",
+      "from": "📏 Không bằng giấy",
+      "to": "Thước"
      }
     ]
    }
@@ -118,6 +269,35 @@ registerLesson({
    ]
   },
   {
+   "type": "diagram",
+   "title": "Bảng: Đặc điểm nên và không nên chọn",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Nên chọn ✅",
+     "Không nên chọn ❌"
+    ],
+    "rows": [
+     [
+      "Có chân / không có chân",
+      "To / nhỏ (mơ hồ)"
+     ],
+     [
+      "Có cánh / không có cánh",
+      "Đẹp / xấu"
+     ],
+     [
+      "Có vỏ cứng / không vỏ cứng",
+      "Có cánh / có lông (không đối lập)"
+     ],
+     [
+      "Sống trên cạn / dưới nước",
+      "Thấy bằng kính hiển vi điện tử"
+     ]
+    ]
+   }
+  },
+  {
    "type": "content",
    "title": "Vận dụng / Luyện tập",
    "bullets": [
@@ -126,7 +306,8 @@ registerLesson({
     "🐾 <b>Câu 2:</b> Áp dụng xây dựng khoá lưỡng phân cho một nhóm động vật",
     "🌊 <b>Gợi ý đặc điểm:</b> sống trên cạn – sống dưới nước",
     "🐚 <b>Tiếp:</b> cơ thể có vỏ cứng – không có vỏ cứng",
-    "🪽 <b>Tiếp:</b> có cánh – không có cánh"
+    "🪽 <b>Tiếp:</b> có cánh – không có cánh",
+    "💻 <b>Công cụ số:</b> có thể vẽ sơ đồ khoá bằng phần mềm sơ đồ tư duy, Canva, PowerPoint"
    ]
   },
   {
@@ -149,6 +330,57 @@ registerLesson({
       "label": "Bước 3",
       "from": "🪽 Có cánh",
       "to": "Không có cánh"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Ví dụ minh hoạ: dùng gợi ý cho 4 loài",
+   "bullets": [
+    "🦀 <b>Chọn 4 loài:</b> cua, cá, chim sẻ, mèo (ví dụ minh hoạ)",
+    "🌊 <b>Bước 1:</b> sống dưới nước (cua, cá) – sống trên cạn (chim sẻ, mèo)",
+    "🐚 <b>Bước 2:</b> có vỏ cứng (cua) – không có vỏ cứng (cá)",
+    "🪽 <b>Bước 3:</b> có cánh (chim sẻ) – không có cánh (mèo)",
+    "📏 <b>4 loài → 3 bước</b> phân chia",
+    "🔀 <b>Có thể đổi</b> thứ tự hoặc đặc điểm khác vẫn đúng nếu đối lập"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ cây: Khoá lưỡng phân 4 loài",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "label": "1",
+      "from": "🌊 Sống dưới nước",
+      "to": "Cua, cá"
+     },
+     {
+      "label": "1",
+      "from": "🏞️ Sống trên cạn",
+      "to": "Chim sẻ, mèo"
+     },
+     {
+      "label": "2",
+      "from": "🦀 Có vỏ cứng",
+      "to": "Cua"
+     },
+     {
+      "label": "2",
+      "from": "🐟 Không vỏ cứng",
+      "to": "Cá"
+     },
+     {
+      "label": "3",
+      "from": "🐦 Có cánh",
+      "to": "Chim sẻ"
+     },
+     {
+      "label": "3",
+      "from": "🐈 Không có cánh",
+      "to": "Mèo"
      }
     ]
    }
@@ -206,23 +438,46 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 26",
-    "items": [
+    "branches": [
      {
       "icon": "🔑",
       "label": "Khái niệm",
-      "sub": "Đặc điểm đối lập"
+      "children": [
+       "Khoá phổ biến nhất",
+       "Chia đôi",
+       "Đặc điểm đối lập"
+      ]
      },
      {
       "icon": "🪜",
       "label": "Cách xây dựng",
-      "sub": "Chia đôi đến hết"
+      "children": [
+       "Quan sát, liệt kê",
+       "Chia 2 nhóm",
+       "Lặp đến loài",
+       "Vẽ sơ đồ"
+      ]
      },
      {
       "icon": "⚠️",
       "label": "Lưu ý",
-      "sub": "Dễ quan sát"
+      "children": [
+       "Dễ quan sát",
+       "Đối lập rõ",
+       "Nhiều cách",
+       "Bước ≥ số loài − 1"
+      ]
+     },
+     {
+      "icon": "✍️",
+      "label": "Luyện tập",
+      "children": [
+       "Đồ dùng trong cặp",
+       "Bạn trong lớp",
+       "Cạn/nước, vỏ, cánh"
+      ]
      }
     ]
    }

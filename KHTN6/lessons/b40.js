@@ -12,10 +12,21 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "I. Lực",
+   "title": "Khởi động",
+   "bullets": [
+    "🍎 <b>Vì sao</b> thả vật từ trên cao, vật lại rơi xuống đất mà không bay ngang?",
+    "⛵ <b>Vì sao</b> thuyền buồm di chuyển được?",
+    "🔎 <b>Bài học</b> — lực là gì, nhận biết lực quanh ta, tác dụng của lực",
+    "⚠️ <b>Lưu ý</b> — lực là nguyên nhân làm <b>thay đổi</b> chuyển động (nhanh, chậm, đổi hướng), không phải nguyên nhân gây ra chuyển động"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "I. Lực và sự đẩy, kéo",
    "intro": "Trong đời sống, ta luôn thực hiện các hoạt động đẩy hoặc kéo:",
    "bullets": [
     "👐 <b>Lực</b> — là sự đẩy hoặc sự kéo của vật này lên vật khác",
+    "🅰️ <b>Mẫu câu</b> — khi vật A đẩy hoặc kéo vật B, ta nói <b>vật A tác dụng lực lên vật B</b>",
     "🧑‍🤝‍🧑 Lực luôn có <b>vật tác dụng lực</b> và <b>vật chịu tác dụng lực</b>",
     "🚪 <b>Lực đẩy</b> — đẩy cửa, đẩy xe hàng, đá quả bóng",
     "🪢 <b>Lực kéo</b> — kéo co, kéo gầu nước, kéo ngăn bàn",
@@ -52,24 +63,62 @@ registerLesson({
    }
   },
   {
+   "type": "diagram",
+   "title": "Bảng: Vật A tác dụng lực lên vật B",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Vật tác dụng (A)",
+     "Vật chịu tác dụng (B)",
+     "Đẩy/Kéo"
+    ],
+    "rows": [
+     [
+      "✋ Tay",
+      "Cửa",
+      "Đẩy"
+     ],
+     [
+      "🦶 Chân",
+      "Quả bóng",
+      "Đẩy"
+     ],
+     [
+      "✋ Tay",
+      "Gầu nước",
+      "Kéo"
+     ],
+     [
+      "💨 Gió",
+      "Cánh buồm",
+      "Đẩy"
+     ],
+     [
+      "🧲 Nam châm",
+      "Đinh sắt",
+      "Kéo (hút)"
+     ]
+    ]
+   }
+  },
+  {
    "type": "content",
-   "title": "II. Tác dụng của lực",
-   "intro": "Lực tác dụng lên vật có thể:",
+   "title": "II.1. Lực và chuyển động của vật",
+   "intro": "5 biểu hiện lực làm thay đổi chuyển động:",
    "bullets": [
-    "▶️ <b>Làm vật bắt đầu chuyển động</b> — đẩy xe đang đứng yên",
+    "▶️ <b>Làm vật bắt đầu chuyển động</b> — đẩy xe đang đứng yên (cũng là thay đổi trạng thái chuyển động)",
     "⏩ <b>Làm vật chuyển động nhanh lên</b> — đạp mạnh bàn đạp xe",
-    "⏪ <b>Làm vật chậm lại, dừng lại</b> — thủ môn bắt bóng",
-    "↪️ <b>Làm vật đổi hướng chuyển động</b> — cầu thủ đánh đầu",
-    "🔨 <b>Làm vật biến dạng</b> — bóp quả bóng cao su, kéo lò xo",
-    "🔁 Lực có thể vừa làm vật <b>biến đổi chuyển động</b> vừa làm vật <b>biến dạng</b>"
+    "⏪ <b>Làm vật chậm lại</b>; ⏹️ <b>dừng lại</b> — thủ môn bắt bóng",
+    "↪️ <b>Làm vật đổi hướng chuyển động</b> — cầu thủ đánh đầu, vợt đánh quả cầu lông",
+    "⛵ <b>Ví dụ</b> — gió thổi lá buồm làm thay đổi hướng chuyển động của thuyền"
    ]
   },
   {
    "type": "diagram",
-   "title": "Sơ đồ: Tác dụng của lực",
+   "title": "Sơ đồ: 5 biểu hiện thay đổi chuyển động",
    "diagram": {
     "kind": "tree",
-    "center": "TÁC DỤNG CỦA LỰC",
+    "center": "THAY ĐỔI CHUYỂN ĐỘNG",
     "items": [
      {
       "icon": "▶️",
@@ -83,18 +132,130 @@ registerLesson({
      },
      {
       "icon": "⏪",
-      "label": "Chậm, dừng lại",
+      "label": "Chậm lại",
+      "sub": "Phanh xe"
+     },
+     {
+      "icon": "⏹️",
+      "label": "Dừng lại",
       "sub": "Thủ môn bắt bóng"
      },
      {
       "icon": "↪️",
       "label": "Đổi hướng",
-      "sub": "Đánh đầu bóng"
+      "sub": "Vợt đánh cầu"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Khi không còn lực tác dụng",
+   "bullets": [
+    "❌ <b>Hiểu sai</b> — “lực là nguyên nhân gây ra chuyển động”",
+    "✅ <b>Hiểu đúng</b> — lực là nguyên nhân làm <b>thay đổi</b> chuyển động",
+    "🚫 Không có lực → vật <b>không thể</b> nhanh dần, chậm lại, đổi hướng hay dừng lại",
+    "➡️ <b>Kết luận</b> — vật đang chuyển động mà không còn lực tác dụng sẽ <b>tiếp tục chuyển động thẳng với tốc độ không đổi</b>"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Có lực và không có lực",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Khi có lực",
+     "Khi không có lực"
+    ],
+    "rows": [
+     [
+      "Có thể nhanh dần",
+      "Tốc độ không đổi"
+     ],
+     [
+      "Có thể chậm lại",
+      "Không chậm lại"
+     ],
+     [
+      "Có thể đổi hướng",
+      "Chuyển động thẳng"
+     ],
+     [
+      "Có thể dừng lại",
+      "Tiếp tục chuyển động"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "II.2. Lực và hình dạng của vật",
+   "bullets": [
+    "🔨 <b>Lực có thể làm vật biến dạng</b> (thay đổi hình dạng)",
+    "🌀 <b>Lò xo bị nén</b> — chiều dài lò xo ngắn lại",
+    "🎗️ <b>Dây chun bị kéo dãn</b> — chiều dài dài thêm",
+    "⚽ <b>Tay ép quả bóng cao su</b> — quả bóng bị móp vào",
+    "🏹 <b>Kéo dây cung</b> — dây cung bị biến dạng",
+    "🔁 Lực có thể <b>vừa</b> làm biến đổi chuyển động <b>vừa</b> làm biến dạng vật (đá bóng)"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Lực làm biến dạng",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "from": "🌀 Nén lò xo",
+      "to": "Lò xo ngắn lại"
+     },
+     {
+      "from": "🎗️ Kéo dây chun",
+      "to": "Dây chun dài ra"
+     },
+     {
+      "from": "⚽ Ép bóng cao su",
+      "to": "Bóng bị móp"
+     },
+     {
+      "from": "🏹 Kéo dây cung",
+      "to": "Dây cung cong"
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Mindmap: Tác dụng của lực",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "TÁC DỤNG CỦA LỰC",
+    "branches": [
+     {
+      "icon": "🏃",
+      "label": "Biến đổi chuyển động",
+      "children": [
+       "Bắt đầu chuyển động",
+       "Nhanh lên, chậm lại",
+       "Dừng lại",
+       "Đổi hướng"
+      ]
      },
      {
       "icon": "🔨",
       "label": "Biến dạng",
-      "sub": "Bóp quả bóng"
+      "children": [
+       "Lò xo nén",
+       "Dây chun dãn",
+       "Bóng bị móp"
+      ]
+     },
+     {
+      "icon": "🔁",
+      "label": "Cả hai",
+      "children": [
+       "Đá bóng: bóng móp và bay đi"
+      ]
      }
     ]
    }
@@ -104,11 +265,56 @@ registerLesson({
    "title": "III. Lực tiếp xúc và lực không tiếp xúc",
    "bullets": [
     "✋ <b>Lực tiếp xúc</b> — xuất hiện khi vật gây ra lực có tiếp xúc với vật chịu lực",
-    "⚽ Ví dụ lực tiếp xúc: chân đá bóng, tay kéo xe, búa đóng đinh",
+    "⚽ Ví dụ: lực sút của chân lên bóng, tay đẩy thùng hàng, tay kéo xe, búa đóng đinh",
     "🧲 <b>Lực không tiếp xúc</b> — xuất hiện khi vật gây ra lực không tiếp xúc với vật chịu lực",
-    "🧷 Ví dụ: nam châm hút đinh sắt từ xa",
-    "🍎 Ví dụ: Trái Đất hút quả táo rơi xuống"
+    "🧷 Ví dụ: lực đẩy/hút giữa hai nam châm, nam châm hút đinh sắt",
+    "🍎 Ví dụ: Trái Đất hút búa, quả táo rơi tự do (trọng lực)"
    ]
+  },
+  {
+   "type": "content",
+   "title": "Thí nghiệm 1 & 2",
+   "bullets": [
+    "🌀 <b>TN1 (lò xo)</b> — đặt xe xa lò xo: lò xo bung ra không làm xe chuyển động vì lực đẩy không tác dụng lên xe",
+    "📍 Phải đặt xe <b>trong đoạn OB</b> (chạm lò xo) thì lò xo bung mới đẩy xe chuyển động",
+    "🧲 <b>TN2 (nam châm)</b> — xe B chưa chạm xe A, khi đến gần lực từ đã hút làm xe A chuyển động",
+    "✋ <b>Kết luận</b> — lò xo tác dụng lên xe ở TN1: <b>lực tiếp xúc</b>",
+    "🧲 <b>Kết luận</b> — xe B (nam châm) tác dụng lên xe A ở TN2: <b>lực không tiếp xúc</b>"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: So sánh 2 loại lực",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Tiêu chí",
+     "Lực tiếp xúc",
+     "Lực không tiếp xúc"
+    ],
+    "rows": [
+     [
+      "Tiếp xúc giữa 2 vật",
+      "Có",
+      "Không"
+     ],
+     [
+      "Thí nghiệm",
+      "Lò xo đẩy xe",
+      "Nam châm hút xe"
+     ],
+     [
+      "Ví dụ",
+      "Chân sút bóng",
+      "Trái Đất hút búa"
+     ],
+     [
+      "Ví dụ",
+      "Tay kéo xe",
+      "Hai nam châm đẩy nhau"
+     ]
+    ]
+   }
   },
   {
    "type": "diagram",
@@ -141,12 +347,61 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "Luyện tập / Vận dụng",
+   "title": "Luyện tập",
+   "bullets": [
+    "📋 <b>Câu 1</b> — với mỗi hiện tượng, xác định: đẩy hay kéo; tiếp xúc hay không tiếp xúc; biến đổi chuyển động hay biến dạng",
+    "❓ <b>Câu 2</b> — vật đang chuyển động, không còn lực tác dụng thì sẽ?",
+    "✅ <b>Đáp án</b> — D. tiếp tục chuyển động thẳng với tốc độ không đổi",
+    "🏸 <b>Vợt đánh cầu</b> → đẩy, tiếp xúc, đổi hướng chuyển động"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Xác định loại lực và tác dụng",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Hiện tượng",
+     "Loại lực",
+     "Tác dụng"
+    ],
+    "rows": [
+     [
+      "⚽ Chân đá bóng",
+      "Đẩy, tiếp xúc",
+      "Chuyển động + biến dạng"
+     ],
+     [
+      "🏹 Kéo dây cung",
+      "Kéo, tiếp xúc",
+      "Biến dạng"
+     ],
+     [
+      "🧲 Nam châm hút kẹp",
+      "Kéo, không tiếp xúc",
+      "Biến đổi chuyển động"
+     ],
+     [
+      "🍎 Táo rơi",
+      "Kéo, không tiếp xúc",
+      "Biến đổi chuyển động"
+     ],
+     [
+      "🏸 Vợt đánh cầu",
+      "Đẩy, tiếp xúc",
+      "Đổi hướng"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Vận dụng",
    "bullets": [
     "🏹 <b>Kéo dây cung</b> → dây cung biến dạng, mũi tên bay đi",
-    "🧑‍🎤 <b>Gió thổi</b> → cành cây nghiêng, lá bay — lực tiếp xúc",
+    "🍃 <b>Gió thổi</b> → cành cây nghiêng, lá bay — lực tiếp xúc",
     "🧲 <b>Nam châm hút kẹp giấy</b> → lực không tiếp xúc",
-    "🏸 <b>Vợt đánh cầu</b> → quả cầu đổi hướng chuyển động",
+    "🧠 <b>Vẽ sơ đồ tư duy</b> tổng kết bài học",
     "🤔 Hãy tìm thêm ví dụ về lực trong hoạt động hằng ngày của em"
    ]
   }
@@ -212,23 +467,41 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 40",
-    "items": [
+    "branches": [
      {
       "icon": "👐",
-      "label": "I. Lực",
-      "sub": "Đẩy hoặc kéo"
+      "label": "Lực",
+      "children": [
+       "Sự đẩy hoặc kéo",
+       "A tác dụng lực lên B"
+      ]
      },
      {
-      "icon": "🔁",
-      "label": "II. Tác dụng",
-      "sub": "Chuyển động, biến dạng"
+      "icon": "🏃",
+      "label": "Thay đổi chuyển động",
+      "children": [
+       "Bắt đầu, nhanh, chậm",
+       "Dừng, đổi hướng",
+       "Không lực: thẳng đều"
+      ]
+     },
+     {
+      "icon": "🔨",
+      "label": "Biến dạng",
+      "children": [
+       "Lò xo, dây chun",
+       "Bóng bị móp"
+      ]
      },
      {
       "icon": "🧲",
-      "label": "III. Phân loại",
-      "sub": "Tiếp xúc / không"
+      "label": "Loại lực",
+      "children": [
+       "Tiếp xúc",
+       "Không tiếp xúc"
+      ]
      }
     ]
    }

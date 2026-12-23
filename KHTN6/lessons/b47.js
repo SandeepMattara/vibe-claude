@@ -57,6 +57,62 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "I. Nhận biết năng lượng (tiếp) — Qua biểu hiện",
+   "bullets": [
+    "👀 Ta <b>nhận biết năng lượng qua biểu hiện</b> của nó",
+    "🥵 <b>Hoá năng</b> của thức ăn → <b>cơ thể ấm lên</b>; đi bộ, chạy nhảy, đi xe đạp, chơi bóng",
+    "✋ <b>Năng lượng âm</b> → bàn tay áp vào màng loa ti vi thấy <b>rung nhẹ</b>",
+    "🥛 <b>Năng lượng âm</b> → mặt nước trong <b>cốc thuỷ tinh đặt gần loa rung động</b>",
+    "🔥 <b>Năng lượng nhiệt</b> → vật <b>nóng lên</b>; 💡 <b>ánh sáng</b> → nhìn thấy vật sáng",
+    "🏃 <b>Động năng</b> → vật <b>chuyển động</b>"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Dấu hiệu nhận biết năng lượng",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Dạng năng lượng",
+     "Dấu hiệu",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "🧪 Hoá năng",
+      "Cơ thể ấm, hoạt động",
+      "Ăn rồi chạy nhảy"
+     ],
+     [
+      "🔊 Năng lượng âm",
+      "Vật rung, nghe tiếng",
+      "Màng loa, cốc nước rung"
+     ],
+     [
+      "🌡️ Nhiệt năng",
+      "Vật nóng lên",
+      "Ấm nước sôi"
+     ],
+     [
+      "💡 Ánh sáng",
+      "Thấy vật sáng",
+      "Đèn, Mặt Trời"
+     ],
+     [
+      "🏃 Động năng",
+      "Vật chuyển động",
+      "Xe chạy, gió thổi"
+     ],
+     [
+      "⚡ Điện năng",
+      "Thiết bị điện chạy",
+      "Quạt quay, TV bật"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "Những vật sử dụng năng lượng quanh ta",
    "bullets": [
     "⚡ <b>Điện năng:</b> đèn pin, ti vi, quạt, tủ lạnh, máy tính",
@@ -64,6 +120,52 @@ registerLesson({
     "💡 <b>Ánh sáng:</b> đèn dầu, mặt trời, nến",
     "🔊 <b>Âm thanh:</b> loa, chuông, nhạc cụ, còi"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Năng lượng trong lớp học và gia đình",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "QUANH TA",
+    "branches": [
+     {
+      "icon": "⚡",
+      "label": "Điện",
+      "children": [
+       "Đèn pin",
+       "Ti vi, quạt",
+       "Tủ lạnh"
+      ]
+     },
+     {
+      "icon": "🌡️",
+      "label": "Nhiệt",
+      "children": [
+       "Ấm đun nước",
+       "Xoong",
+       "Bình nước nóng"
+      ]
+     },
+     {
+      "icon": "💡",
+      "label": "Ánh sáng",
+      "children": [
+       "Đèn dầu",
+       "Nến",
+       "Mặt Trời"
+      ]
+     },
+     {
+      "icon": "🔊",
+      "label": "Âm thanh",
+      "children": [
+       "Loa",
+       "Chuông",
+       "Còi"
+      ]
+     }
+    ]
+   }
   },
   {
    "type": "content",
@@ -171,6 +273,62 @@ registerLesson({
    }
   },
   {
+   "type": "diagram",
+   "title": "Bảng 47.1: Phân loại năng lượng theo nguồn phát",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Dạng năng lượng",
+     "Nguồn phát / vật có"
+    ],
+    "rows": [
+     [
+      "🏃 Động năng",
+      "Vật đang chuyển động"
+     ],
+     [
+      "⬆️ Thế năng hấp dẫn",
+      "Vật ở trên cao"
+     ],
+     [
+      "🏹 Thế năng đàn hồi",
+      "Vật bị biến dạng (dây cung, lò xo)"
+     ],
+     [
+      "⚡ Năng lượng điện",
+      "Dòng điện"
+     ],
+     [
+      "💡 Năng lượng ánh sáng",
+      "Nguồn sáng (Mặt Trời, đèn)"
+     ],
+     [
+      "🔊 Năng lượng âm",
+      "Nguồn âm (loa, chuông)"
+     ],
+     [
+      "🌡️ Năng lượng nhiệt",
+      "Vật nóng (lửa, bếp)"
+     ],
+     [
+      "🧪 Năng lượng hoá học",
+      "Thức ăn, nhiên liệu, pin"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Câu hỏi SGK mục II",
+   "bullets": [
+    "1️⃣ <b>Câu 1</b> — Dạng năng lượng chính được sử dụng trong các hình:",
+    "💡 a) <b>Năng lượng ánh sáng</b>",
+    "⬆️ b) <b>Thế năng hấp dẫn</b>",
+    "⚡ c) <b>Điện năng</b>",
+    "🔗 <b>Câu 2</b> — Ghép hoạt động với nguồn năng lượng: xem slide <b>Bài tập vận dụng</b>"
+   ]
+  },
+  {
    "type": "content",
    "title": "IV. Chuyển hoá năng lượng",
    "intro": "Năng lượng có thể chuyển từ dạng này sang dạng khác:",
@@ -234,8 +392,78 @@ registerLesson({
     "🧹 <b>Máy hút bụi</b> hoạt động → nguồn: Điện",
     "🌊 <b>Chong chóng giấy</b> quay → nguồn: Gió (Động năng)",
     "🚴 <b>Đạp xe trong công viên</b> → nguồn: Thực phẩm (Hoá năng)",
-    "🔊 <b>Cốc nước rung</b> gần loa → nguồn: Âm thanh"
+    "🔊 <b>Cốc nước rung</b> gần loa → nguồn: Âm thanh",
+    "⚽ <b>Cầu thủ chuyền bóng</b> cho đồng đội → nguồn: Thực phẩm (Hoá năng)"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Hoạt động → Nguồn năng lượng",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "from": "🧹 Máy hút bụi",
+      "to": "Điện"
+     },
+     {
+      "from": "🌊 Chong chóng giấy",
+      "to": "Gió"
+     },
+     {
+      "from": "🚴 Đạp xe",
+      "to": "Thực phẩm"
+     },
+     {
+      "from": "🥛 Cốc nước rung",
+      "to": "Âm thanh"
+     },
+     {
+      "from": "⚽ Chuyền bóng",
+      "to": "Thực phẩm"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Vận dụng: Dạng năng lượng tiện dụng nhất",
+   "bullets": [
+    "❓ Dạng năng lượng nào <b>dễ vận chuyển</b> và <b>dễ chuyển hoá</b> thành dạng khác?",
+    "⚡ <b>Năng lượng điện</b> — truyền đi xa dễ dàng bằng <b>dây dẫn</b>",
+    "🔄 Điện dễ chuyển thành <b>ánh sáng</b> (đèn), <b>nhiệt</b> (bàn là), <b>động năng</b> (quạt), <b>âm</b> (loa)",
+    "🏠 Vì vậy điện được dùng <b>rộng rãi nhất</b> trong gia đình, trường học, nhà máy"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Điện năng chuyển thành dạng khác",
+   "diagram": {
+    "kind": "tree",
+    "center": "ĐIỆN NĂNG",
+    "items": [
+     {
+      "icon": "💡",
+      "label": "Ánh sáng",
+      "sub": "Bóng đèn"
+     },
+     {
+      "icon": "🌡️",
+      "label": "Nhiệt",
+      "sub": "Bàn là, ấm điện"
+     },
+     {
+      "icon": "🌀",
+      "label": "Động năng",
+      "sub": "Quạt, máy giặt"
+     },
+     {
+      "icon": "🔊",
+      "label": "Âm thanh",
+      "sub": "Loa, chuông điện"
+     }
+    ]
+   }
   }
  ],
  "summary_pages": [
@@ -314,28 +542,51 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 47",
-    "items": [
+    "branches": [
      {
-      "icon": "👁️",
-      "label": "Nhận biết",
-      "sub": "Ấm · chuyển động · sáng · âm"
+      "icon": "👀",
+      "label": "I. Nhận biết",
+      "children": [
+       "Qua biểu hiện",
+       "Cơ thể ấm, vật rung",
+       "Vật nóng, sáng"
+      ]
      },
      {
-      "icon": "7️⃣",
-      "label": "Bảy dạng",
-      "sub": "Đ·T·Đ·S·Â·N·H"
+      "icon": "🗂️",
+      "label": "II. Các dạng",
+      "children": [
+       "Động, thế năng",
+       "Điện, ánh sáng",
+       "Âm, nhiệt, hoá"
+      ]
      },
      {
-      "icon": "🔗",
-      "label": "Nguồn phát",
-      "sub": "MT→sáng · điện→ĐN"
+      "icon": "☀️",
+      "label": "III. Nguồn phát",
+      "children": [
+       "Mặt Trời",
+       "Dòng điện, nhiên liệu",
+       "Nguồn âm"
+      ]
      },
      {
       "icon": "🔄",
-      "label": "Chuyển hoá",
-      "sub": "Nến: hoá→sáng+nhiệt"
+      "label": "IV. Chuyển hoá",
+      "children": [
+       "Nến: hoá → sáng",
+       "Thuỷ điện: thế → điện"
+      ]
+     },
+     {
+      "icon": "⚡",
+      "label": "Vận dụng",
+      "children": [
+       "Điện dễ vận chuyển",
+       "Dễ chuyển hoá"
+      ]
      }
     ]
    }

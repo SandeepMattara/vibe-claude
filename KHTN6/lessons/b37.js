@@ -12,15 +12,61 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Mục đích buổi thực hành",
+   "bullets": [
+    "🐾 <b>Nhắc lại</b> — động vật là sinh vật đa bào, lớn lên khi phát triển, hầu hết di chuyển được",
+    "👀 <b>Quan sát</b> — các nhóm động vật ngoài thiên nhiên (sân trường, vườn, ao hồ…)",
+    "🔎 <b>Nhận biết</b> — tên loài, môi trường sống, đặc điểm hình dạng, màu sắc",
+    "🦵 <b>Tìm hiểu</b> — cơ quan di chuyển và cách di chuyển",
+    "🗂️ <b>Phân loại</b> — xếp loài vào nhóm không xương sống / có xương sống"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Chuẩn bị",
    "bullets": [
     "🔍 <b>Dụng cụ quan sát</b> — kính lúp, ống nhòm",
-    "📷 <b>Ghi hình</b> — máy ảnh hoặc điện thoại",
+    "📷 <b>Ghi hình</b> — máy ảnh hoặc điện thoại (quay video, ghi âm tiếng kêu)",
     "🥅 <b>Bắt mẫu nhỏ</b> — vợt, hộp nhựa có lỗ thoáng, panh",
-    "📒 <b>Ghi chép</b> — sổ, bút, phiếu quan sát",
+    "📒 <b>Ghi chép</b> — sổ, bút, phiếu/bảng tính quan sát",
     "🧢 <b>Trang phục</b> — mũ, giày, găng tay, nước uống",
     "👥 <b>Chia nhóm</b> 5–6 HS, mỗi nhóm quan sát một khu vực"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Dụng cụ thực hành",
+   "diagram": {
+    "kind": "tree",
+    "center": "DỤNG CỤ",
+    "items": [
+     {
+      "icon": "🔍",
+      "label": "Kính lúp",
+      "sub": "Quan sát vật nhỏ"
+     },
+     {
+      "icon": "🔭",
+      "label": "Ống nhòm",
+      "sub": "Quan sát vật xa"
+     },
+     {
+      "icon": "📷",
+      "label": "Máy ảnh",
+      "sub": "Chụp, quay, ghi âm"
+     },
+     {
+      "icon": "🥅",
+      "label": "Vợt, hộp",
+      "sub": "Bắt mẫu nhỏ"
+     },
+     {
+      "icon": "📒",
+      "label": "Sổ ghi chép",
+      "sub": "Ghi kết quả"
+     }
+    ]
+   }
   },
   {
    "type": "content",
@@ -28,7 +74,7 @@ registerLesson({
    "bullets": [
     "🗺️ <b>Bước 1</b> — quan sát động vật ở các khu vực khác nhau; chụp ảnh, ghi tên loài và môi trường sống",
     "🔍 <b>Bước 2</b> — quan sát màu sắc, hình dạng, đặc điểm đặc trưng bằng kính lúp, ống nhòm",
-    "🦵 <b>Chú ý</b> — cơ quan di chuyển và cách di chuyển của từng loài",
+    "🦵 <b>Chú ý</b> — cơ quan di chuyển (chân, cánh, vây…) và cách di chuyển (bò, bay, bơi, nhảy…)",
     "🎥 <b>Ghi lại</b> — quay video, ghi âm tiếng kêu; tránh thiếu sáng, rung máy",
     "📝 <b>Thu hoạch</b> — hoàn thành bảng: tên động vật, môi trường sống, đặc điểm"
    ]
@@ -37,42 +83,145 @@ registerLesson({
    "type": "diagram",
    "title": "Sơ đồ: Các bước quan sát ngoài thiên nhiên",
    "diagram": {
-    "kind": "flow",
-    "rows": [
+    "kind": "steps",
+    "steps": [
      {
-      "label": "Bước 1",
-      "from": "🗺️ Quan sát từng khu vực",
-      "to": "Chụp ảnh, ghi tên"
+      "icon": "👥",
+      "title": "Chia nhóm",
+      "text": "Mỗi nhóm một khu vực"
      },
      {
-      "label": "Bước 2",
-      "from": "🔍 Kính lúp, ống nhòm",
-      "to": "Màu sắc, hình dạng"
+      "icon": "🗺️",
+      "title": "Bước 1",
+      "text": "Tìm loài, chụp ảnh, ghi tên, nơi sống"
      },
      {
-      "label": "Ghi chú",
-      "from": "🦵 Cơ quan di chuyển",
-      "to": "Cách di chuyển"
+      "icon": "🔍",
+      "title": "Bước 2",
+      "text": "Quan sát màu sắc, hình dạng, đặc điểm"
      },
      {
-      "label": "Thu hoạch",
-      "from": "📝 Bảng kết quả",
-      "to": "Tên, môi trường, đặc điểm"
+      "icon": "🦵",
+      "title": "Di chuyển",
+      "text": "Ghi cơ quan và cách di chuyển"
+     },
+     {
+      "icon": "📝",
+      "title": "Thu hoạch",
+      "text": "Hoàn thành bảng, trả lời câu hỏi"
      }
     ]
    }
   },
   {
+   "type": "diagram",
+   "title": "Bảng: Cơ quan và cách di chuyển",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Động vật",
+     "Cơ quan di chuyển",
+     "Cách di chuyển"
+    ],
+    "rows": [
+     [
+      "🐟 Cá",
+      "Vây, đuôi",
+      "Bơi"
+     ],
+     [
+      "🐦 Chim",
+      "Cánh, chân",
+      "Bay, đi"
+     ],
+     [
+      "🐸 Ếch",
+      "Chân sau dài",
+      "Nhảy, bơi"
+     ],
+     [
+      "🐌 Ốc sên",
+      "Chân bụng (cơ)",
+      "Bò"
+     ],
+     [
+      "🦗 Châu chấu",
+      "Chân, cánh",
+      "Nhảy, bay"
+     ],
+     [
+      "🐱 Mèo, chó",
+      "Bốn chân",
+      "Đi, chạy"
+     ]
+    ]
+   }
+  },
+  {
    "type": "content",
-   "title": "III. Kết quả quan sát",
+   "title": "III. Kết quả quan sát (Câu 1)",
    "intro": "Ví dụ bảng thu hoạch:",
    "bullets": [
     "🦐 <b>Tôm, cua</b> — dưới nước — chân phân đốt",
     "🐟 <b>Cá</b> — dưới nước — cơ thể hình thoi, dẹp hai bên",
     "🐦 <b>Chim, gà, vịt</b> — trên cạn — lông vũ bao phủ cơ thể, có cánh",
     "🐱 <b>Mèo, chó</b> — trên cạn — có lông bao phủ, có bốn chân",
-    "📊 <b>Nhận xét</b> — gặp nhiều nhất nhóm có xương sống, ít nhất nhóm không xương sống"
+    "➕ <b>Có thể gặp thêm</b> — kiến, bướm, ốc sên, giun đất, ếch, thằn lằn…"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng thu hoạch mẫu",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Tên động vật",
+     "Môi trường sống",
+     "Đặc điểm"
+    ],
+    "rows": [
+     [
+      "🦐 Tôm",
+      "Dưới nước",
+      "Chân phân đốt"
+     ],
+     [
+      "🐟 Cá",
+      "Dưới nước",
+      "Hình thoi, dẹp hai bên"
+     ],
+     [
+      "🦀 Cua",
+      "Dưới nước",
+      "Chân phân đốt"
+     ],
+     [
+      "🐦 Chim",
+      "Trên cạn",
+      "Lông vũ, có cánh"
+     ],
+     [
+      "🐱 Mèo",
+      "Trên cạn",
+      "Có lông, bốn chân"
+     ],
+     [
+      "🦆 Vịt",
+      "Trên cạn",
+      "Lông vũ, có cánh"
+     ],
+     [
+      "🐶 Chó",
+      "Trên cạn",
+      "Có lông, bốn chân"
+     ],
+     [
+      "🐔 Gà",
+      "Trên cạn",
+      "Lông vũ, có cánh"
+     ]
+    ]
+   }
   },
   {
    "type": "diagram",
@@ -82,7 +231,7 @@ registerLesson({
     "rows": [
      {
       "from": "🦐 Tôm, cua",
-      "to": "Chân khớp"
+      "to": "Chân khớp (không xương sống)"
      },
      {
       "from": "🐟 Cá",
@@ -97,8 +246,110 @@ registerLesson({
       "to": "Lớp Thú"
      },
      {
-      "from": "🦎 Tắc kè, bọ ngựa",
-      "to": "Nguỵ trang giỏi"
+      "from": "🐌 Ốc sên",
+      "to": "Thân mềm"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Câu 2a. Nhận xét kết quả",
+   "bullets": [
+    "📊 <b>Gặp nhiều nhất</b> — nhóm động vật có xương sống (theo ví dụ giáo án)",
+    "📉 <b>Gặp ít nhất</b> — nhóm động vật không xương sống (theo ví dụ)",
+    "📏 <b>Hình dạng, kích thước</b> — rất đa dạng: từ nhỏ (kiến) đến lớn (chó, gà)",
+    "🦵 <b>Cơ quan di chuyển</b> — vây (cá), cánh (chim), chân (thú, côn trùng)",
+    "🏃 <b>Cách di chuyển</b> — bơi, bay, đi, chạy, bò, nhảy"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Câu 2b. Động vật có ích / có hại cho cây",
+   "bullets": [
+    "🐝 <b>Có ích</b> — ong, bướm giúp thụ phấn",
+    "🪱 <b>Có ích</b> — giun đất làm tơi xốp đất",
+    "🐦 <b>Có ích</b> — chim ăn sâu, phát tán hạt",
+    "🐛 <b>Có hại</b> — sâu ăn lá",
+    "🐌 <b>Có hại</b> — ốc sên ăn lá, chồi non"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Có ích – Có hại cho cây",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Nhóm",
+     "Động vật",
+     "Tác động"
+    ],
+    "rows": [
+     [
+      "✅ Có ích",
+      "Ong, bướm",
+      "Thụ phấn"
+     ],
+     [
+      "✅ Có ích",
+      "Giun đất",
+      "Làm tơi đất"
+     ],
+     [
+      "✅ Có ích",
+      "Chim sâu",
+      "Ăn sâu hại"
+     ],
+     [
+      "❌ Có hại",
+      "Sâu",
+      "Ăn lá"
+     ],
+     [
+      "❌ Có hại",
+      "Ốc sên",
+      "Ăn chồi non"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Câu 2c. Nguỵ trang ở động vật",
+   "bullets": [
+    "🦎 <b>Tắc kè</b> — màu da trùng màu môi trường",
+    "🐴 <b>Cá ngựa</b> — màu, hình dạng giống rong rêu",
+    "🦑 <b>Mực</b> — đổi màu theo môi trường",
+    "🦗 <b>Bọ ngựa</b> — màu xanh/nâu giống lá, cành",
+    "🛡️ <b>Lợi ích</b> — nguỵ trang, tránh bị kẻ thù hoặc con mồi phát hiện"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Nguỵ trang",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "from": "🦎 Tắc kè",
+      "to": "Màu giống thân cây"
+     },
+     {
+      "from": "🐴 Cá ngựa",
+      "to": "Giống rong biển"
+     },
+     {
+      "from": "🦑 Mực",
+      "to": "Đổi màu theo nền"
+     },
+     {
+      "from": "🦗 Bọ ngựa",
+      "to": "Giống lá, cành"
+     },
+     {
+      "label": "Kết quả",
+      "from": "🛡️ Khó bị phát hiện",
+      "to": "Tránh kẻ thù, dễ bắt mồi"
      }
     ]
    }
@@ -111,18 +362,65 @@ registerLesson({
     "👥 <b>Đi theo nhóm</b>, không tách đoàn, nghe hướng dẫn của giáo viên",
     "🌊 <b>Tránh xa</b> nơi nước sâu, bờ ao trơn trượt",
     "💚 <b>Bảo vệ động vật</b> — không làm hại, không phá tổ, thả lại sau khi quan sát",
-    "🧼 <b>Rửa tay</b> sạch sau khi tham quan"
+    "🧼 <b>Rửa tay</b> sạch sau khi tham quan",
+    "📷 <b>Quay phim tốt</b> — đủ sáng, giữ máy chắc tay"
    ]
   },
   {
    "type": "content",
-   "title": "V. Thu hoạch – Vận dụng",
+   "title": "V. Thu hoạch – Chia sẻ (Câu 3)",
    "bullets": [
-    "🦎 <b>Nguỵ trang</b> — tắc kè, cá ngựa, mực, bọ ngựa có màu sắc, hình dạng giống môi trường",
-    "🛡️ <b>Ý nghĩa</b> — giúp chúng tránh bị kẻ thù hoặc con mồi phát hiện",
-    "🌱 <b>Có ích / có hại cho cây</b> — nêu tên các động vật quan sát được (ong thụ phấn; sâu, ốc sên hại cây)",
-    "🖼️ <b>Chia sẻ</b> ảnh, video, ghi âm hoặc vẽ lại một loài đã quan sát"
+    "🖼️ <b>Chia sẻ</b> ảnh, video, ghi âm hoặc vẽ lại một loài đã quan sát",
+    "💾 <b>Lưu trữ</b> bảng thu hoạch vào thư mục học tập của nhóm",
+    "🗣️ <b>Thảo luận</b> — so sánh kết quả giữa các nhóm/khu vực",
+    "📄 <b>Nộp bài</b> thu hoạch cho giáo viên"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Mindmap: Bài thực hành 37",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "QUAN SÁT ĐỘNG VẬT",
+    "branches": [
+     {
+      "icon": "🧰",
+      "label": "Chuẩn bị",
+      "children": [
+       "Kính lúp, ống nhòm",
+       "Máy ảnh",
+       "Sổ ghi chép"
+      ]
+     },
+     {
+      "icon": "👀",
+      "label": "Tiến hành",
+      "children": [
+       "Quan sát khu vực",
+       "Màu sắc, hình dạng",
+       "Cách di chuyển"
+      ]
+     },
+     {
+      "icon": "📋",
+      "label": "Thu hoạch",
+      "children": [
+       "Bảng kết quả",
+       "Có ích / có hại",
+       "Nguỵ trang"
+      ]
+     },
+     {
+      "icon": "⚠️",
+      "label": "An toàn",
+      "children": [
+       "Tránh con có độc",
+       "Đi theo nhóm",
+       "Bảo vệ động vật"
+      ]
+     }
+    ]
+   }
   }
  ],
  "summary_pages": [
@@ -180,28 +478,41 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 37",
-    "items": [
+    "branches": [
      {
       "icon": "🧰",
       "label": "Chuẩn bị",
-      "sub": "Kính lúp, ống nhòm"
+      "children": [
+       "Kính lúp, ống nhòm",
+       "Máy ảnh, sổ"
+      ]
      },
      {
       "icon": "👀",
       "label": "Tiến hành",
-      "sub": "Quan sát, ghi chép"
+      "children": [
+       "Quan sát, chụp ảnh",
+       "Ghi tên, nơi sống"
+      ]
      },
      {
       "icon": "📋",
       "label": "Kết quả",
-      "sub": "Xếp vào nhóm"
+      "children": [
+       "Xếp vào nhóm",
+       "Có ích / có hại",
+       "Nguỵ trang"
+      ]
      },
      {
       "icon": "⚠️",
       "label": "An toàn",
-      "sub": "Tránh con có độc"
+      "children": [
+       "Tránh con có độc",
+       "Rửa tay"
+      ]
      }
     ]
    }

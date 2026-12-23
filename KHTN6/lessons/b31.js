@@ -12,6 +12,17 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Mục đích thực hành",
+   "bullets": [
+    "🧫 <b>Làm được tiêu bản</b> nguyên sinh vật từ mẫu nước ao, hồ, nước ngâm rơm",
+    "🔬 <b>Quan sát</b> hình dạng, cấu tạo của trùng roi và trùng giày bằng kính hiển vi",
+    "🌀 <b>Quan sát khả năng di chuyển</b> — roi bơi (trùng roi), lông bơi (trùng giày)",
+    "✏️ <b>Vẽ được hình</b> nguyên sinh vật quan sát được",
+    "📸 <b>Ghi lại bằng ảnh số</b> — chụp ảnh/quay video qua thị kính làm báo cáo"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Chuẩn bị",
    "bullets": [
     "🔬 <b>Dụng cụ</b> — kính hiển vi, lam kính, lamen, ống nhỏ giọt, giấy thấm, cốc thuỷ tinh",
@@ -19,6 +30,51 @@ registerLesson({
     "🟢 <b>Đối tượng</b> — trùng roi xanh, trùng giày",
     "🧪 <b>Có thể dùng</b> thêm vài sợi bông để hạn chế trùng di chuyển nhanh"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Chuẩn bị thực hành",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "CHUẨN BỊ",
+    "branches": [
+     {
+      "icon": "🔬",
+      "label": "Thiết bị",
+      "children": [
+       "Kính hiển vi",
+       "Cốc thuỷ tinh",
+       "Ống nhỏ giọt"
+      ]
+     },
+     {
+      "icon": "🪟",
+      "label": "Làm tiêu bản",
+      "children": [
+       "Lam kính",
+       "Lamen",
+       "Giấy thấm"
+      ]
+     },
+     {
+      "icon": "🌊",
+      "label": "Mẫu vật",
+      "children": [
+       "Nước ao, hồ",
+       "Nước ngâm rơm",
+       "Ngâm 5–7 ngày"
+      ]
+     },
+     {
+      "icon": "🦠",
+      "label": "Đối tượng",
+      "children": [
+       "Trùng roi xanh",
+       "Trùng giày"
+      ]
+     }
+    ]
+   }
   },
   {
    "type": "content",
@@ -35,41 +91,53 @@ registerLesson({
    "type": "diagram",
    "title": "Sơ đồ: Các bước quan sát",
    "diagram": {
-    "kind": "flow",
-    "rows": [
+    "kind": "steps",
+    "steps": [
      {
-      "label": "1",
-      "from": "🫙 Lấy mẫu",
-      "to": "Cốc thuỷ tinh"
+      "icon": "🫙",
+      "title": "Lấy mẫu",
+      "text": "Chuyển mẫu vật vào cốc thuỷ tinh"
      },
      {
-      "label": "2",
-      "from": "💧 Làm tiêu bản",
-      "to": "Lam kính + lamen"
+      "icon": "💧",
+      "title": "Làm tiêu bản",
+      "text": "Nhỏ 1–2 giọt, đậy lamen, thấm nước thừa"
      },
      {
-      "label": "3",
-      "from": "🔬 Vật kính 10x",
-      "to": "Tìm mẫu"
+      "icon": "🔬",
+      "title": "Vật kính 10x",
+      "text": "Đặt tiêu bản lên bàn kính, tìm mẫu"
      },
      {
-      "label": "4",
-      "from": "🔍 Vật kính 40x",
-      "to": "Quan sát chi tiết"
+      "icon": "🔍",
+      "title": "Vật kính 40x",
+      "text": "Quan sát hình dạng, cấu tạo, di chuyển"
      },
      {
-      "label": "5",
-      "from": "✏️ Vẽ hình",
-      "to": "Ghi chú bộ phận"
+      "icon": "✏️",
+      "title": "Vẽ hình",
+      "text": "Vẽ và ghi chú các bộ phận"
      }
     ]
    }
   },
   {
    "type": "content",
+   "title": "Ghi lại kết quả bằng ảnh số",
+   "bullets": [
+    "📱 <b>Chụp ảnh qua thị kính</b> — dùng điện thoại hoặc camera gắn kính hiển vi",
+    "🎥 <b>Quay video ngắn</b> — ghi lại cách trùng roi, trùng giày di chuyển",
+    "😵 <b>Lỗi thường gặp</b> — trùng bơi nhanh nên ảnh bị nhoè, mờ, mất mẫu khỏi thị trường",
+    "🧶 <b>Khắc phục</b> — đặt vài sợi bông lên lam kính để hạn chế trùng di chuyển; chụp nhiều tấm",
+    "🗂️ <b>Sắp xếp</b> — chọn ảnh rõ nét nhất, lưu vào thư mục \"Đa dạng sinh học\" của nhóm"
+   ]
+  },
+  {
+   "type": "content",
    "title": "III. Kết quả: Trùng roi xanh",
    "bullets": [
     "🟢 <b>Hình dạng</b> — hình thoi, thuôn về hai đầu; hình dạng thay đổi khi di chuyển",
+    "🔁 <b>Hình dạng tương đối ổn định</b> — chỉ thay đổi khi cơ thể di chuyển",
     "🪢 <b>Roi bơi</b> — ở đầu phía trước, xoáy vào nước: vừa tiến vừa xoay quanh trục như mũi khoan",
     "🍃 <b>Hạt diệp lục</b> — hình tròn hay bầu dục, giúp quang hợp (tự dưỡng)",
     "🔴 <b>Điểm mắt</b> — màu đỏ, giúp cảm nhận ánh sáng",
@@ -77,60 +145,174 @@ registerLesson({
    ]
   },
   {
-   "type": "content",
-   "title": "Kết quả: Trùng giày",
-   "bullets": [
-    "👟 <b>Hình dạng</b> — đế giày, thuôn trước, phình sau, lõm giữa; dài khoảng 100–300 µm",
-    "🛡️ <b>Hình dạng tương đối cố định</b> nhờ có màng bao bọc",
-    "〰️ <b>Lông bơi</b> — lớp lông ngắn phủ toàn thân, rung kế tiếp tạo làn sóng: vừa tiến vừa xoay",
-    "🧭 <b>Lông vùng đuôi</b> dài hơn, dùng để lái",
-    "👄 <b>Rãnh miệng</b> — lấy thức ăn vào cơ thể"
-   ]
-  },
-  {
    "type": "diagram",
-   "title": "Sơ đồ: So sánh trùng roi và trùng giày",
+   "title": "Sơ đồ: Cấu tạo trùng roi xanh",
    "diagram": {
-    "kind": "flow",
-    "rows": [
+    "kind": "tree",
+    "center": "TRÙNG ROI",
+    "items": [
      {
-      "label": "Hình dạng",
-      "from": "🟢 Trùng roi: hình thoi",
-      "to": "👟 Trùng giày: đế giày"
+      "icon": "🟢",
+      "label": "Hình thoi",
+      "sub": "Thuôn hai đầu"
      },
      {
-      "label": "Ổn định",
-      "from": "Thay đổi khi bơi",
-      "to": "Tương đối cố định"
+      "icon": "🪢",
+      "label": "Roi bơi",
+      "sub": "Ở đầu, xoáy như khoan"
      },
      {
-      "label": "Di chuyển",
-      "from": "🪢 Roi bơi",
-      "to": "〰️ Lông bơi"
+      "icon": "🍃",
+      "label": "Hạt diệp lục",
+      "sub": "Quang hợp, tự dưỡng"
      },
      {
-      "label": "Màu sắc",
-      "from": "🍃 Xanh (lục lạp)",
-      "to": "Không màu"
+      "icon": "🔴",
+      "label": "Điểm mắt",
+      "sub": "Cảm nhận ánh sáng"
      },
      {
-      "label": "Dinh dưỡng",
-      "from": "🌱 Tự dưỡng",
-      "to": "🍽️ Dị dưỡng"
+      "icon": "🧬",
+      "label": "Nhân",
+      "sub": "Trong chất tế bào"
      }
     ]
    }
   },
   {
    "type": "content",
-   "title": "Lưu ý an toàn / Vận dụng",
+   "title": "Kết quả: Trùng giày",
    "bullets": [
-    "🔬 <b>Cầm kính hiển vi</b> bằng 2 tay, nhẹ nhàng",
+    "👟 <b>Hình dạng</b> — đế giày, thuôn nhỏ phía trước, phình to phía sau, lõm ở giữa (mất đối xứng); dài khoảng 100–300 µm",
+    "🛡️ <b>Hình dạng tương đối cố định</b> nhờ có màng bao bọc",
+    "〰️ <b>Lông bơi</b> — lớp lông ngắn phủ toàn thân, mọc theo vòng xoắn; rung kế tiếp tạo làn sóng → vừa tiến vừa xoay nhịp nhàng",
+    "🧭 <b>Lông vùng đuôi</b> dài hơn, dùng để lái",
+    "👄 <b>Rãnh miệng</b> — lấy thức ăn vào cơ thể"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Cấu tạo trùng giày",
+   "diagram": {
+    "kind": "tree",
+    "center": "TRÙNG GIÀY",
+    "items": [
+     {
+      "icon": "👟",
+      "label": "Hình đế giày",
+      "sub": "Lõm giữa, mất đối xứng"
+     },
+     {
+      "icon": "🛡️",
+      "label": "Màng bao",
+      "sub": "Giữ hình dạng cố định"
+     },
+     {
+      "icon": "〰️",
+      "label": "Lông bơi",
+      "sub": "Phủ toàn thân"
+     },
+     {
+      "icon": "🧭",
+      "label": "Lông đuôi",
+      "sub": "Dài hơn, để lái"
+     },
+     {
+      "icon": "👄",
+      "label": "Rãnh miệng",
+      "sub": "Lấy thức ăn"
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Cách di chuyển",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "label": "Trùng roi",
+      "from": "🪢 Roi xoáy vào nước",
+      "to": "Tiến + xoay như mũi khoan"
+     },
+     {
+      "label": "Trùng giày",
+      "from": "〰️ Lông bơi rung lần lượt",
+      "to": "Làn sóng: tiến + xoay"
+     },
+     {
+      "label": "Lái",
+      "from": "🧭 Lông đuôi dài",
+      "to": "Đổi hướng bơi"
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: So sánh trùng roi và trùng giày",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Đặc điểm",
+     "Trùng roi xanh",
+     "Trùng giày"
+    ],
+    "rows": [
+     [
+      "Hình dạng",
+      "Hình thoi",
+      "Đế giày"
+     ],
+     [
+      "Độ ổn định",
+      "Thay đổi khi bơi",
+      "Tương đối cố định"
+     ],
+     [
+      "Cơ quan di chuyển",
+      "Roi bơi (ở đầu)",
+      "Lông bơi (toàn thân)"
+     ],
+     [
+      "Màu sắc",
+      "Xanh lục",
+      "Không màu"
+     ],
+     [
+      "Dinh dưỡng",
+      "Tự dưỡng (quang hợp)",
+      "Dị dưỡng"
+     ],
+     [
+      "Bộ phận riêng",
+      "Điểm mắt, lục lạp",
+      "Rãnh miệng, lông đuôi"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Lưu ý an toàn",
+   "bullets": [
+    "🔬 <b>Cầm kính hiển vi</b> bằng 2 tay (một tay cầm thân, một tay đỡ chân kính), nhẹ nhàng",
     "🪟 <b>Lam kính, lamen</b> dễ vỡ, cẩn thận tránh đứt tay",
+    "🔭 <b>Không để vật kính 40x</b> chạm vào lamen khi điều chỉnh",
     "🧼 <b>Rửa tay</b> sạch sau khi tiếp xúc mẫu nước ao",
-    "📝 <b>Thu hoạch 1:</b> Vẽ hình trùng roi và trùng giày quan sát được",
-    "❓ <b>Thu hoạch 2:</b> Phân biệt — trùng roi có roi bơi, trùng giày có lông bơi",
-    "🌀 <b>Thu hoạch 3:</b> Trùng roi dùng roi xoáy vào nước; trùng giày vừa tiến vừa xoay nhờ lông bơi rung theo làn sóng"
+    "🧹 <b>Vệ sinh, cất dụng cụ</b> đúng chỗ; giữ gìn thiết bị phòng thực hành"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Thu hoạch",
+   "bullets": [
+    "📝 <b>Câu 1:</b> Vẽ hình trùng roi và trùng giày em quan sát được (ghi chú bộ phận)",
+    "❓ <b>Câu 2 – Phân biệt:</b> trùng roi có roi bơi, trùng giày có lông bơi; trùng roi hình thoi màu xanh, trùng giày hình đế giày",
+    "🌀 <b>Câu 3 – Trùng roi:</b> di chuyển bằng roi bơi xoáy vào nước",
+    "〰️ <b>Câu 3 – Trùng giày:</b> vừa tiến vừa xoay nhờ lông bơi rung theo kiểu làn sóng, mọc theo vòng xoắn quanh cơ thể",
+    "🗂️ <b>Báo cáo số:</b> nộp kèm ảnh/video quan sát rõ nét nhất của nhóm"
    ]
   }
  ],
@@ -186,28 +368,53 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 31",
-    "items": [
+    "branches": [
      {
       "icon": "🧰",
       "label": "Chuẩn bị",
-      "sub": "Dụng cụ, mẫu vật"
+      "children": [
+       "Kính hiển vi",
+       "Lam kính, lamen",
+       "Nước ao, ngâm rơm"
+      ]
      },
      {
       "icon": "🪜",
       "label": "Các bước",
-      "sub": "Tiêu bản, quan sát"
+      "children": [
+       "Làm tiêu bản",
+       "Vật kính 10x → 40x",
+       "Vẽ hình, chụp ảnh"
+      ]
      },
      {
       "icon": "🟢",
       "label": "Trùng roi",
-      "sub": "Roi, lục lạp"
+      "children": [
+       "Hình thoi",
+       "Roi bơi",
+       "Diệp lục, điểm mắt"
+      ]
      },
      {
       "icon": "👟",
       "label": "Trùng giày",
-      "sub": "Lông bơi"
+      "children": [
+       "Hình đế giày",
+       "Lông bơi",
+       "Lông đuôi để lái"
+      ]
+     },
+     {
+      "icon": "📝",
+      "label": "Thu hoạch",
+      "children": [
+       "Vẽ hình",
+       "Phân biệt",
+       "Cách di chuyển"
+      ]
      }
     ]
    }

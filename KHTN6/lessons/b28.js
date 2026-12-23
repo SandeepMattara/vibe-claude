@@ -12,6 +12,17 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Mở đầu: Sữa chua được làm thế nào?",
+   "bullets": [
+    "🥛 <b>Sữa chua</b> là món ăn quen thuộc hằng ngày",
+    "🦠 <b>Sữa chua do vi khuẩn lactic</b> lên men sữa tạo thành",
+    "🎯 <b>Mục tiêu buổi thực hành:</b> tự làm sữa chua và quan sát vi khuẩn trong sữa chua bằng kính hiển vi",
+    "👥 <b>Làm việc theo nhóm</b> 4–6 bạn; mỗi nhóm một bộ dụng cụ, mẫu vật",
+    "📝 <b>Cuối giờ</b> hoàn thành bài thu hoạch"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Chuẩn bị",
    "bullets": [
     "🥛 <b>Nguyên liệu</b> — 1 hộp sữa đặc, 1 hộp sữa chua (làm giống), 1 lít nước",
@@ -19,6 +30,101 @@ registerLesson({
     "🔬 <b>Quan sát</b> — kính hiển vi, lam kính, lamen, ống nhỏ giọt, giấy thấm",
     "🧼 <b>Vệ sinh</b> — dụng cụ phải được khử trùng sạch sẽ",
     "🌡️ <b>Mẫu sữa chua</b> để quan sát nên để ở khoảng 25 °C trước thí nghiệm"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Chuẩn bị thực hành",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "CHUẨN BỊ",
+    "branches": [
+     {
+      "icon": "🥛",
+      "label": "Nguyên liệu",
+      "children": [
+       "1 hộp sữa đặc",
+       "1 hộp sữa chua làm giống",
+       "1 lít nước"
+      ]
+     },
+     {
+      "icon": "🫙",
+      "label": "Làm sữa chua",
+      "children": [
+       "Nồi đun, cốc, thìa",
+       "Nhiệt kế",
+       "Lọ thuỷ tinh, thùng xốp"
+      ]
+     },
+     {
+      "icon": "🔬",
+      "label": "Quan sát",
+      "children": [
+       "Kính hiển vi",
+       "Lam kính, lamen",
+       "Ống nhỏ giọt, giấy thấm"
+      ]
+     },
+     {
+      "icon": "🧼",
+      "label": "Vệ sinh",
+      "children": [
+       "Khử trùng dụng cụ",
+       "Rửa tay sạch"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "III. Quan sát vi khuẩn trong sữa chua",
+   "bullets": [
+    "💧 <b>Bước 1:</b> Dùng ống nhỏ giọt lấy 1 giọt nước sữa chua nhỏ lên lam kính",
+    "🪟 <b>Bước 2:</b> Đậy lamen, dùng giấy thấm hút nước thừa",
+    "🔬 <b>Bước 3:</b> Đặt tiêu bản lên kính hiển vi, quan sát ở vật kính 10x rồi 40x",
+    "✏️ <b>Bước 4:</b> Vẽ hình, ghi lại hình dạng và cách sắp xếp của vi khuẩn",
+    "🦠 <b>Kết quả:</b> thấy nhiều vi khuẩn lactic rất nhỏ, sống riêng lẻ hoặc thành đám"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Các bước quan sát vi khuẩn",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "label": "1",
+      "from": "💧 Lấy mẫu",
+      "to": "Nhỏ lên lam kính"
+     },
+     {
+      "label": "2",
+      "from": "🪟 Đậy lamen",
+      "to": "Thấm nước thừa"
+     },
+     {
+      "label": "3",
+      "from": "🔬 Quan sát",
+      "to": "Vật kính 10x → 40x"
+     },
+     {
+      "label": "4",
+      "from": "✏️ Ghi nhận",
+      "to": "Vẽ hình vi khuẩn"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Vì sao mẫu sữa chua để ở khoảng 25 °C?",
+   "bullets": [
+    "🌡️ <b>Để mẫu ở khoảng 25 °C</b> trước khi làm thí nghiệm quan sát",
+    "🦠 <b>Ở nhiệt độ phòng</b> vi khuẩn lactic hoạt động, nhân lên → dễ quan sát hơn",
+    "🧊 <b>Trong tủ lạnh</b> vi khuẩn gần như ngừng hoạt động, sinh sản rất chậm",
+    "❓ <b>Dự đoán:</b> sữa chua ăn hằng ngày không cất tủ lạnh → vi khuẩn nhân lên nhanh, sữa chua chua gắt, hỏng"
    ]
   },
   {
@@ -67,43 +173,102 @@ registerLesson({
    }
   },
   {
+   "type": "diagram",
+   "title": "Biểu đồ: Nhiệt độ trong quá trình làm sữa chua",
+   "diagram": {
+    "kind": "chart",
+    "title": "Nhiệt độ các bước (°C)",
+    "unit": "°C",
+    "bars": [
+     {
+      "label": "Đun sôi nước",
+      "value": 100
+     },
+     {
+      "label": "Để nguội tới",
+      "value": 50
+     },
+     {
+      "label": "Nước pha sữa (tối đa)",
+      "value": 45
+     },
+     {
+      "label": "Nước pha sữa (tối thiểu)",
+      "value": 40
+     },
+     {
+      "label": "Mẫu để quan sát",
+      "value": 25
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Đánh giá sản phẩm sữa chua",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Tiêu chí",
+     "Sản phẩm đạt"
+    ],
+    "rows": [
+     [
+      "Trạng thái",
+      "Đông lại, sánh"
+     ],
+     [
+      "Bề mặt",
+      "Mịn"
+     ],
+     [
+      "Vị",
+      "Chua nhẹ"
+     ],
+     [
+      "Mùi",
+      "Thơm"
+     ],
+     [
+      "Thời gian ủ",
+      "10–12 giờ"
+     ]
+    ]
+   }
+  },
+  {
    "type": "content",
-   "title": "III. Quan sát vi khuẩn trong sữa chua",
+   "title": "Quan sát tiêu bản nhuộm (nếu có)",
    "bullets": [
-    "💧 <b>Bước 1:</b> Dùng ống nhỏ giọt lấy 1 giọt nước sữa chua nhỏ lên lam kính",
-    "🪟 <b>Bước 2:</b> Đậy lamen, dùng giấy thấm hút nước thừa",
-    "🔬 <b>Bước 3:</b> Đặt tiêu bản lên kính hiển vi, quan sát ở vật kính 10x rồi 40x",
-    "✏️ <b>Bước 4:</b> Vẽ hình, ghi lại hình dạng và cách sắp xếp của vi khuẩn",
-    "🦠 <b>Kết quả:</b> thấy nhiều vi khuẩn lactic rất nhỏ, sống riêng lẻ hoặc thành đám",
-    "🎨 <b>Quan sát thêm</b> tiêu bản nhuộm Gram (nếu có): phân biệt vi khuẩn Gram dương, Gram âm"
+    "🎨 <b>Tiêu bản nhuộm</b> — vi khuẩn được nhuộm màu để dễ quan sát",
+    "🔬 <b>Quan sát</b> bằng kính hiển vi ở vật kính 10x hoặc 40x",
+    "🟣 <b>Nhuộm Gram</b> — chia vi khuẩn thành 2 nhóm: Gram dương và Gram âm",
+    "🟣 <b>Gram dương</b> — bắt màu tím",
+    "🔴 <b>Gram âm</b> — bắt màu đỏ (hồng)",
+    "✏️ <b>Ghi lại</b> hình dạng, màu sắc của vi khuẩn trong từng mẫu"
    ]
   },
   {
    "type": "diagram",
-   "title": "Sơ đồ: Các bước quan sát vi khuẩn",
+   "title": "Bảng: Phân biệt vi khuẩn khi nhuộm Gram",
    "diagram": {
-    "kind": "flow",
+    "kind": "table",
+    "headers": [
+     "Nhóm",
+     "Màu sau nhuộm",
+     "Ghi chú"
+    ],
     "rows": [
-     {
-      "label": "1",
-      "from": "💧 Lấy mẫu",
-      "to": "Nhỏ lên lam kính"
-     },
-     {
-      "label": "2",
-      "from": "🪟 Đậy lamen",
-      "to": "Thấm nước thừa"
-     },
-     {
-      "label": "3",
-      "from": "🔬 Quan sát",
-      "to": "Vật kính 10x → 40x"
-     },
-     {
-      "label": "4",
-      "from": "✏️ Ghi nhận",
-      "to": "Vẽ hình vi khuẩn"
-     }
+     [
+      "Gram dương",
+      "Tím",
+      "Thành tế bào dày"
+     ],
+     [
+      "Gram âm",
+      "Đỏ / hồng",
+      "Thành tế bào mỏng"
+     ]
     ]
    }
   },
@@ -120,6 +285,46 @@ registerLesson({
    ]
   },
   {
+   "type": "diagram",
+   "title": "Sơ đồ: Nguyên nhân → kết quả",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "from": "🦠 Vi khuẩn lactic",
+      "to": "Lên men đường"
+     },
+     {
+      "from": "🍶 Tạo axit lactic",
+      "to": "Sữa đông, vị chua"
+     },
+     {
+      "from": "🔥 Nước sôi pha men",
+      "to": "Vi khuẩn chết, không lên men"
+     },
+     {
+      "from": "🌞 Để ngoài sau ủ",
+      "to": "Quá chua, hỏng"
+     },
+     {
+      "from": "🧊 Cất tủ lạnh",
+      "to": "Giữ sữa chua ngon"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "III. Thu hoạch",
+   "bullets": [
+    "✏️ <b>Câu 1:</b> Vẽ hình vi khuẩn trong sữa chua quan sát ở các độ phóng đại khác nhau",
+    "🦠 <b>Câu 2:</b> Nhận xét hình dạng, cách sắp xếp — vi khuẩn sống độc lập hoặc thành đám (tuỳ mẫu)",
+    "🔥 <b>Câu 3a:</b> Không dùng nước sôi pha sữa chua làm giống — nhiệt độ cao làm chết vi khuẩn",
+    "🌞 <b>Câu 3b:</b> Để sản phẩm ngoài tủ lạnh — vi khuẩn lactic nhân lên nhanh, sữa chua quá chua, không dùng được",
+    "🧊 <b>Kết luận:</b> sau khi làm xong cần bảo quản sữa chua trong tủ lạnh"
+   ]
+  },
+  {
    "type": "content",
    "title": "Lưu ý an toàn / Vận dụng",
    "bullets": [
@@ -128,6 +333,40 @@ registerLesson({
     "🔬 <b>Cầm lam kính</b> nhẹ nhàng, tránh vỡ gây đứt tay",
     "🎥 <b>Vận dụng:</b> quay video các bước làm sữa chua của nhóm, chia sẻ sản phẩm cho lớp nhận xét"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Các bước báo cáo sản phẩm của nhóm",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🎥",
+      "title": "Quay video",
+      "text": "Ghi lại các thao tác làm sữa chua"
+     },
+     {
+      "icon": "📸",
+      "title": "Chụp ảnh",
+      "text": "Sản phẩm và hình vi khuẩn"
+     },
+     {
+      "icon": "☁️",
+      "title": "Chia sẻ",
+      "text": "Padlet, Google Drive, nhóm Zalo lớp"
+     },
+     {
+      "icon": "💬",
+      "title": "Nhận xét",
+      "text": "Cả lớp và GV đánh giá"
+     },
+     {
+      "icon": "📝",
+      "title": "Nộp thu hoạch",
+      "text": "Hoàn thiện, nộp cho GV"
+     }
+    ]
+   }
   }
  ],
  "summary_pages": [
@@ -182,28 +421,53 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 28",
-    "items": [
+    "branches": [
      {
       "icon": "🧰",
       "label": "Chuẩn bị",
-      "sub": "Nguyên liệu, dụng cụ"
+      "children": [
+       "Sữa đặc, sữa chua",
+       "Nhiệt kế, lọ thuỷ tinh",
+       "Kính hiển vi"
+      ]
      },
      {
       "icon": "🥛",
       "label": "Làm sữa chua",
-      "sub": "3 bước, ủ ấm"
+      "children": [
+       "Nước ~50 °C",
+       "Pha sữa + men",
+       "Ủ 10–12 giờ"
+      ]
      },
      {
       "icon": "🔬",
       "label": "Quan sát",
-      "sub": "Vi khuẩn lactic"
+      "children": [
+       "Giọt sữa chua",
+       "Vật kính 10x → 40x",
+       "Nhuộm Gram"
+      ]
+     },
+     {
+      "icon": "📝",
+      "label": "Thu hoạch",
+      "children": [
+       "Vẽ vi khuẩn",
+       "Không dùng nước sôi",
+       "Bảo quản tủ lạnh"
+      ]
      },
      {
       "icon": "⚠️",
       "label": "An toàn",
-      "sub": "Sạch, tránh bỏng"
+      "children": [
+       "Khử trùng",
+       "Tránh bỏng",
+       "Cẩn thận lam kính"
+      ]
      }
     ]
    }

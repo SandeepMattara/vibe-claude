@@ -12,6 +12,27 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Khởi động: Cửa hàng sách",
+   "bullets": [
+    "📚 Vào <b>cửa hàng sách</b>, em dễ tìm cuốn sách cần vì sách được <b>xếp thành từng nhóm</b>",
+    "🌍 Thế giới sống có <b>vô số loài</b> sinh vật rất đa dạng",
+    "❓ Các nhà khoa học <b>phân loại</b> thế giới sống thế nào để dễ tìm một loài?",
+    "⚠️ Nếu <b>không phân loại</b> → khó tìm, khó nghiên cứu, dễ nhầm lẫn"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Hoạt động: Sắp xếp đồ dùng học tập",
+   "bullets": [
+    "📘 <b>Nhóm 1:</b> sách, vở, truyện…",
+    "✏️ <b>Nhóm 2:</b> bút, thước kẻ, keo dán…",
+    "🧩 Sắp xếp dựa vào <b>đặc điểm chung</b> giữa các đồ vật",
+    "✅ <b>Lợi ích:</b> đồ dùng <b>ngăn nắp</b>, <b>tìm kiếm dễ dàng</b> hơn",
+    "🧬 Tương tự, <b>phân loại sinh học</b> giúp sắp xếp thế giới sống"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Sự cần thiết của việc phân loại thế giới sống",
    "intro": "Giống như sách trong cửa hàng được xếp thành từng nhóm, sinh vật cũng cần được phân loại.",
    "bullets": [
@@ -54,6 +75,16 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Em có biết: Lịch sử phân loại",
+   "bullets": [
+    "👨‍🔬 <b>Linnaeus</b> (Thuỵ Điển, thế kỉ XVIII) — đặt nền móng cho phân loại học, đặt <b>tên khoa học</b> gồm 2 phần",
+    "🌐 <b>Whittaker</b> (năm 1969) — đề xuất hệ thống <b>năm giới</b> sinh vật",
+    "🔎 Tìm thêm thông tin trên <b>Internet</b> về hai nhà khoa học này",
+    "🧪 Hệ thống phân loại <b>thay đổi</b> khi khoa học phát triển"
+   ]
+  },
+  {
+   "type": "content",
    "title": "II. Các bậc phân loại sinh vật",
    "intro": "Sinh vật được phân loại theo các bậc từ thấp đến cao:",
    "bullets": [
@@ -61,9 +92,7 @@ registerLesson({
     "⬆️ <b>Từ thấp đến cao:</b> Loài → Chi (giống) → Họ → Bộ → Lớp → Ngành → Giới",
     "👥 <b>Bậc càng thấp</b> — các sinh vật càng giống nhau nhiều đặc điểm",
     "🌐 <b>Bậc càng cao</b> — số lượng loài càng nhiều, ít điểm giống nhau",
-    "📐 <b>Lưu ý</b> — đây là hệ thống cơ bản, thực tế các bậc có thể chia nhỏ thêm",
-    "🏷️ <b>Tên khoa học</b> — viết bằng tiếng Latinh: Tên chi + tên loài (vd: <i>Homo sapiens</i>)",
-    "🗣️ <b>Tên địa phương</b> — tên gọi thông thường, khác nhau theo vùng miền"
+    "📐 <b>Lưu ý</b> — đây là hệ thống cơ bản, thực tế các bậc có thể chia nhỏ thêm"
    ]
   },
   {
@@ -104,6 +133,112 @@ registerLesson({
      }
     ]
    }
+  },
+  {
+   "type": "diagram",
+   "title": "Ví dụ: Vị trí phân loại của con người",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Bậc phân loại",
+     "Con người"
+    ],
+    "rows": [
+     [
+      "🌐 Giới",
+      "Động vật"
+     ],
+     [
+      "🌳 Ngành",
+      "Dây sống"
+     ],
+     [
+      "🗃️ Lớp",
+      "Thú (Động vật có vú)"
+     ],
+     [
+      "📦 Bộ",
+      "Linh trưởng"
+     ],
+     [
+      "🏠 Họ",
+      "Người (Hominidae)"
+     ],
+     [
+      "🌿 Chi",
+      "Homo"
+     ],
+     [
+      "🧬 Loài",
+      "Homo sapiens"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Tên gọi của sinh vật",
+   "bullets": [
+    "🏷️ Sinh vật có <b>2 cách gọi tên:</b> tên địa phương và tên khoa học",
+    "🗣️ <b>Tên địa phương</b> — tên thông thường, <b>khác nhau</b> theo vùng miền (dứa – thơm – khóm)",
+    "🔬 <b>Tên khoa học</b> — viết bằng <b>tiếng Latinh</b>: Tên chi + tên loài",
+    "✍️ <b>Ví dụ:</b> con người — <i>Homo sapiens</i>",
+    "🌍 Tên khoa học giúp các nhà khoa học <b>toàn thế giới</b> gọi thống nhất một loài"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Tên địa phương và tên khoa học",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Tiêu chí",
+     "🗣️ Tên địa phương",
+     "🔬 Tên khoa học"
+    ],
+    "rows": [
+     [
+      "Ngôn ngữ",
+      "Tiếng địa phương",
+      "Tiếng Latinh"
+     ],
+     [
+      "Cấu tạo",
+      "Tuỳ vùng",
+      "Tên chi + tên loài"
+     ],
+     [
+      "Phạm vi",
+      "Một vùng, miền",
+      "Toàn thế giới"
+     ],
+     [
+      "Ví dụ",
+      "Quả dứa / thơm / khóm",
+      "Homo sapiens (người)"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Trò chơi: Kể tên sinh vật theo nhóm",
+   "bullets": [
+    "👥 Chia lớp <b>2 đội</b>, lần lượt lên bảng kể tên",
+    "🐟 <b>Động vật sống dưới nước:</b> cá, tôm, cua, mực…",
+    "🐦 <b>Động vật biết bay:</b> chim sẻ, dơi, ong, bướm…",
+    "🧠 Nhóm theo <b>đặc điểm chung</b> chính là cách <b>phân loại</b>"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Giới là gì?",
+   "bullets": [
+    "🌐 <b>Giới</b> — đơn vị phân loại <b>lớn nhất</b>, bao gồm các ngành sinh vật có chung những đặc điểm nhất định",
+    "🖐️ Thế giới sống được chia thành <b>5 giới</b> (Hình 25.4)",
+    "🔬 Tiêu chí: <b>loại tế bào</b> (nhân sơ/nhân thực), <b>số lượng tế bào</b>, <b>cách dinh dưỡng</b>",
+    "🖌️ Vẽ <b>sơ đồ 5 giới</b> bằng Paint, Canva hoặc phần mềm soạn thảo"
+   ]
   },
   {
    "type": "content",
@@ -148,6 +283,115 @@ registerLesson({
       "icon": "🐘",
       "label": "Động vật",
       "sub": "Đa bào, dị dưỡng"
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Đặc điểm 5 giới",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Giới",
+     "Tế bào",
+     "Cơ thể",
+     "Dinh dưỡng"
+    ],
+    "rows": [
+     [
+      "🦠 Khởi sinh",
+      "Nhân sơ",
+      "Đơn bào",
+      "Tự / dị dưỡng"
+     ],
+     [
+      "🔬 Nguyên sinh",
+      "Nhân thực",
+      "Đa số đơn bào",
+      "Tự / dị dưỡng"
+     ],
+     [
+      "🍄 Nấm",
+      "Nhân thực",
+      "Đơn / đa bào",
+      "Dị dưỡng"
+     ],
+     [
+      "🌱 Thực vật",
+      "Nhân thực",
+      "Đa bào",
+      "Tự dưỡng"
+     ],
+     [
+      "🐘 Động vật",
+      "Nhân thực",
+      "Đa bào",
+      "Dị dưỡng"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Hoạt động: Xếp sinh vật vào giới (SGK)",
+   "bullets": [
+    "🍄 <b>Giới Nấm:</b> hình B",
+    "🌱 <b>Giới Thực vật:</b> hình A, hình C",
+    "🐘 <b>Giới Động vật:</b> hình D, hình E, hình G",
+    "✅ <b>Trả lời khởi động:</b> thế giới sống chia thành <b>5 giới</b>, mỗi giới có các bậc nhỏ hơn → tìm một sinh vật <b>dễ dàng</b>"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Ví dụ đại diện mỗi giới",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "5 GIỚI",
+    "branches": [
+     {
+      "icon": "🦠",
+      "label": "Khởi sinh",
+      "children": [
+       "Vi khuẩn",
+       "Vi khuẩn lam"
+      ]
+     },
+     {
+      "icon": "🔬",
+      "label": "Nguyên sinh",
+      "children": [
+       "Trùng roi",
+       "Trùng giày",
+       "Tảo"
+      ]
+     },
+     {
+      "icon": "🍄",
+      "label": "Nấm",
+      "children": [
+       "Nấm men",
+       "Nấm rơm",
+       "Nấm mốc"
+      ]
+     },
+     {
+      "icon": "🌱",
+      "label": "Thực vật",
+      "children": [
+       "Cây lúa",
+       "Rêu, dương xỉ",
+       "Cây hoa hồng"
+      ]
+     },
+     {
+      "icon": "🐘",
+      "label": "Động vật",
+      "children": [
+       "Con mèo",
+       "Con cá",
+       "Con người"
+      ]
      }
     ]
    }
@@ -217,23 +461,43 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 25",
-    "items": [
+    "branches": [
      {
       "icon": "🗂️",
-      "label": "Sự cần thiết",
-      "sub": "Dễ tìm, dễ nghiên cứu"
+      "label": "Phân loại",
+      "children": [
+       "Sắp xếp theo đặc điểm chung",
+       "Dễ tìm, xác định vị trí",
+       "Thấy quan hệ"
+      ]
      },
      {
-      "icon": "⬆️",
+      "icon": "🪜",
       "label": "Bậc phân loại",
-      "sub": "Loài → Giới"
+      "children": [
+       "Loài → Chi → Họ",
+       "→ Bộ → Lớp → Ngành → Giới"
+      ]
      },
      {
       "icon": "🌐",
       "label": "5 giới",
-      "sub": "Khởi sinh → Động vật"
+      "children": [
+       "Khởi sinh, Nguyên sinh",
+       "Nấm",
+       "Thực vật, Động vật"
+      ]
+     },
+     {
+      "icon": "🏷️",
+      "label": "Tên gọi",
+      "children": [
+       "Tên địa phương",
+       "Tên khoa học (Latinh)",
+       "Homo sapiens"
+      ]
      }
     ]
    }

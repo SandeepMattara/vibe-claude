@@ -12,6 +12,17 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Khởi động: Nấm có ở quanh ta",
+   "bullets": [
+    "❓ <b>Câu hỏi:</b> Vì sao những \"cây nấm\" nhỏ bé lại được coi là sinh vật to lớn nhất trên Trái Đất?",
+    "🧵 <b>Gợi ý:</b> phần ta thấy chỉ là mũ nấm; hệ <b>sợi nấm</b> dưới đất có thể lan rộng rất lớn (xem Em có biết – SGK)",
+    "🍄 <b>Nấm ăn quen thuộc</b> — nấm kim châm, nấm rơm, nấm hương",
+    "🍞 <b>Cũng là nấm</b> — đám mốc đen trên bánh mì, mộc nhĩ",
+    "🎯 <b>Bài học:</b> nhận diện nấm, sự đa dạng, vai trò, tác hại và ứng dụng của nấm"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Sự đa dạng của nấm",
    "intro": "Nấm có mặt ở khắp nơi: trong đất, trên cây gỗ mục, thức ăn ôi thiu, trên cơ thể sinh vật.",
    "bullets": [
@@ -22,6 +33,58 @@ registerLesson({
     "🚫 <b>Không có diệp lục</b> — sống dị dưỡng: hoại sinh, kí sinh hoặc cộng sinh",
     "🌱 <b>Sinh sản</b> — chủ yếu bằng bào tử"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Đặc điểm chung của nấm",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "NẤM",
+    "branches": [
+     {
+      "icon": "🧫",
+      "label": "Cấu tạo",
+      "children": [
+       "Nhân thực",
+       "Đơn bào hoặc đa bào",
+       "Không có diệp lục"
+      ]
+     },
+     {
+      "icon": "🍽️",
+      "label": "Dinh dưỡng",
+      "children": [
+       "Dị dưỡng",
+       "Hoại sinh",
+       "Kí sinh, cộng sinh"
+      ]
+     },
+     {
+      "icon": "🔍",
+      "label": "Kích thước",
+      "children": [
+       "Thấy bằng mắt thường",
+       "Phải dùng kính hiển vi"
+      ]
+     },
+     {
+      "icon": "🌡️",
+      "label": "Nơi sống",
+      "children": [
+       "Nóng ẩm",
+       "Giàu dinh dưỡng",
+       "Có loài chịu khắc nghiệt"
+      ]
+     },
+     {
+      "icon": "🌱",
+      "label": "Sinh sản",
+      "children": [
+       "Chủ yếu bằng bào tử"
+      ]
+     }
+    ]
+   }
   },
   {
    "type": "content",
@@ -110,14 +173,111 @@ registerLesson({
    }
   },
   {
+   "type": "diagram",
+   "title": "Bảng: So sánh các nhóm nấm",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Nhóm nấm",
+     "Sinh sản",
+     "Ví dụ"
+    ],
+    "rows": [
+     [
+      "Nấm đảm",
+      "Bào tử đảm",
+      "Nấm rơm, nấm hương, nấm sò, linh chi"
+     ],
+     [
+      "Nấm túi",
+      "Bào tử túi",
+      "Nấm men rượu, một số nấm mốc"
+     ],
+     [
+      "Nấm tiếp hợp",
+      "Mốc sinh trưởng nhanh",
+      "Mốc làm ôi thiu bánh mì, đào, dâu, khoai lang"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Nhận diện nấm bằng công nghệ",
+   "bullets": [
+    "📱 <b>Ứng dụng nhận diện qua ảnh</b> — chụp ảnh để tập phân loại các đại diện nấm",
+    "🌐 <b>Tìm hình ảnh trên Internet</b> — so sánh nấm đơn bào (nấm men) với nấm đa bào (nấm mũ, nấm mốc)",
+    "✅ <b>Dùng nguồn tin cậy</b> — trang khoa học, y tế; đối chiếu với SGK",
+    "⚠️ <b>Lưu ý:</b> ứng dụng có thể nhận nhầm — tuyệt đối không ăn nấm lạ chỉ dựa vào kết quả ứng dụng"
+   ]
+  },
+  {
    "type": "content",
    "title": "II. Vai trò của nấm",
    "bullets": [
     "♻️ <b>Trong tự nhiên</b> — phân huỷ chất thải, xác động vật, thực vật thành chất đơn giản cho cây xanh, làm sạch môi trường",
     "🍲 <b>Làm thực phẩm</b> — nấm kim châm, nấm rơm, nấm sò, nấm hương",
     "🏭 <b>Công nghiệp chế biến thực phẩm</b> — nấm men, nấm mốc: sản xuất bánh mì, bia, rượu",
-    "💊 <b>Làm dược liệu</b> — nấm linh chi, đông trùng hạ thảo"
+    "💊 <b>Làm dược liệu</b> — nấm linh chi, đông trùng hạ thảo",
+    "🏡 <b>Trồng nấm làm thực phẩm</b> — nấm cần độ ẩm lớn nên phải tưới nước đủ và sạch",
+    "🎨 <b>Hoạt động:</b> thiết kế poster số (Canva/PowerPoint) giới thiệu quy trình trồng nấm sạch tại gia đình"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Vai trò của nấm đối với con người",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Vai trò",
+     "Tên các loại nấm"
+    ],
+    "rows": [
+     [
+      "Dùng làm thực phẩm",
+      "Nấm kim châm, nấm rơm, nấm sò, nấm hương…"
+     ],
+     [
+      "Công nghiệp chế biến thực phẩm",
+      "Nấm men, nấm mốc (bánh mì, bia, rượu…)"
+     ],
+     [
+      "Dùng làm dược liệu",
+      "Nấm linh chi, đông trùng hạ thảo…"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Lưu ý khi trồng nấm",
+   "bullets": [
+    "💧 <b>Vì sao phải tưới nước?</b> — nấm có nhu cầu độ ẩm khá lớn",
+    "🥀 <b>Tưới không đủ nước</b> — nấm khó phát triển",
+    "🚱 <b>Nước tưới bẩn</b> — vi sinh vật khác từ nước bẩn cạnh tranh dinh dưỡng → nấm phát triển kém",
+    "🌑 <b>Nơi trồng</b> — ẩm, thoáng, sạch sẽ, giàu chất dinh dưỡng (rơm, mùn cưa…)"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Nước tưới và sự phát triển của nấm",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "from": "💧 Đủ nước, nước sạch",
+      "to": "✅ Nấm phát triển tốt"
+     },
+     {
+      "from": "🥀 Thiếu nước",
+      "to": "❌ Nấm khó phát triển"
+     },
+     {
+      "from": "🚱 Nước bẩn",
+      "to": "❌ Vi sinh vật cạnh tranh"
+     }
+    ]
+   }
   },
   {
    "type": "content",
@@ -133,40 +293,137 @@ registerLesson({
   },
   {
    "type": "diagram",
+   "title": "Sơ đồ: Bệnh do nấm và cách phòng",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "BỆNH DO NẤM",
+    "branches": [
+     {
+      "icon": "🧑",
+      "label": "Ở người",
+      "children": [
+       "Nấm lưỡi",
+       "Lang ben",
+       "Hắc lào"
+      ]
+     },
+     {
+      "icon": "🍊",
+      "label": "Ở thực vật",
+      "children": [
+       "Bệnh mốc cam"
+      ]
+     },
+     {
+      "icon": "🐕",
+      "label": "Ở động vật",
+      "children": [
+       "Bệnh nấm da"
+      ]
+     },
+     {
+      "icon": "☠️",
+      "label": "Ngộ độc",
+      "children": [
+       "Ăn nấm độc",
+       "Thức ăn nhiễm mốc"
+      ]
+     },
+     {
+      "icon": "🛡️",
+      "label": "Phòng bệnh",
+      "children": [
+       "Thuốc kháng nấm",
+       "Tránh nguồn lây",
+       "Vệ sinh cá nhân, môi trường"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Tìm hiểu một bệnh do nấm (làm việc nhóm)",
+   "bullets": [
+    "🦠 <b>Nguyên nhân</b> — bệnh do loại nấm nào gây ra",
+    "🔎 <b>Biểu hiện</b> — dấu hiệu trên da, lưỡi, lá, quả…",
+    "🔁 <b>Con đường lây</b> — tiếp xúc người bệnh, vật nuôi; dùng chung quần áo, khăn; bào tử phát tán",
+    "🛡️ <b>Cách phòng</b> — vệ sinh, không dùng chung đồ cá nhân, giữ nơi ở khô thoáng",
+    "🗂️ <b>Lưu tư liệu</b> — ảnh, đặc điểm nấm độc từ nguồn tin cậy vào thư mục học tập số"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Nấm độc và ngộ độc nấm",
+   "bullets": [
+    "☠️ <b>Triệu chứng</b> — loạn nhịp thở, chóng mặt, buồn nôn, rối loạn tiêu hoá",
+    "🧠 <b>Nặng hơn</b> — tổn thương gan thận, co giật, rối loạn thần kinh, tim mạch, hôn mê",
+    "🤮 <b>Sơ cứu</b> — cố gắng cho người bệnh nôn ra thức ăn có nấm trong 1 giờ đầu",
+    "🏥 <b>Đưa ngay đến cơ sở y tế</b> — nhân viên y tế rửa dạ dày (trong 1–2 giờ sau ăn), có thể cho uống than hoạt",
+    "🚫 <b>Phòng tránh</b> — không hái, ăn nấm lạ, nấm có màu sắc sặc sỡ",
+    "🏷️ <b>Thực phẩm</b> — màu sắc bất thường, quá hạn sử dụng dễ chứa nấm mốc độc hại"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Các bước xử lí khi ngộ độc nấm",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🚨",
+      "title": "Nhận biết",
+      "text": "Buồn nôn, chóng mặt sau khi ăn nấm"
+     },
+     {
+      "icon": "🤮",
+      "title": "Gây nôn",
+      "text": "Trong 1 giờ đầu sau khi ăn"
+     },
+     {
+      "icon": "🏥",
+      "title": "Đến cơ sở y tế",
+      "text": "Gọi người lớn, đưa đi ngay"
+     },
+     {
+      "icon": "💉",
+      "title": "Y tế xử lí",
+      "text": "Rửa dạ dày, uống than hoạt"
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
    "title": "Sơ đồ: Lợi ích và tác hại của nấm",
    "diagram": {
-    "kind": "flow",
+    "kind": "table",
+    "headers": [
+     "",
+     "Lợi ích",
+     "Tác hại"
+    ],
     "rows": [
-     {
-      "label": "Lợi ích",
-      "from": "♻️ Phân huỷ xác",
-      "to": "Tạo chất khoáng cho đất"
-     },
-     {
-      "label": "Lợi ích",
-      "from": "🍲 Nấm rơm, nấm hương",
-      "to": "Làm thức ăn"
-     },
-     {
-      "label": "Lợi ích",
-      "from": "💊 Linh chi, đông trùng",
-      "to": "Làm dược liệu"
-     },
-     {
-      "label": "Tác hại",
-      "from": "☠️ Nấm độc",
-      "to": "Ngộ độc"
-     },
-     {
-      "label": "Tác hại",
-      "from": "🦶 Lang ben, hắc lào",
-      "to": "Bệnh ở người"
-     },
-     {
-      "label": "Tác hại",
-      "from": "🍊 Mốc cam",
-      "to": "Bệnh ở thực vật"
-     }
+     [
+      "Tự nhiên",
+      "Phân huỷ xác, làm sạch môi trường",
+      "Gây bệnh mốc cam ở cây"
+     ],
+     [
+      "Thức ăn",
+      "Nấm rơm, nấm hương, nấm sò",
+      "Nấm độc gây ngộ độc"
+     ],
+     [
+      "Chế biến",
+      "Nấm men làm bánh mì, bia, rượu",
+      "Mốc làm ôi thiu thức ăn"
+     ],
+     [
+      "Sức khoẻ",
+      "Linh chi, đông trùng hạ thảo",
+      "Lang ben, hắc lào, nấm lưỡi"
+     ]
     ]
    }
   },
@@ -174,12 +431,11 @@ registerLesson({
    "type": "content",
    "title": "IV. Luyện tập – Vận dụng",
    "bullets": [
+    "🍞 <b>Ứng dụng của nấm:</b> làm thực phẩm; sản xuất thực phẩm lên men (bia, bánh mì…); làm dược liệu, sản xuất thuốc",
     "❌ <b>Phát biểu sai:</b> “Nấm có cấu tạo cơ thể giống vi khuẩn” — nấm là sinh vật nhân thực",
     "👕 <b>Vì sao bệnh nấm ngoài da dễ lây?</b> — bào tử nấm tồn tại lâu trên quần áo, cơ thể người bệnh, lây qua tiếp xúc, dùng chung quần áo",
-    "💧 <b>Vì sao cần tưới nước cho nấm?</b> — nấm cần độ ẩm lớn; thiếu nước nấm khó phát triển",
-    "🚱 <b>Nước tưới bẩn</b> — vi sinh vật khác cạnh tranh dinh dưỡng, nấm phát triển kém",
     "🚑 <b>Ngộ độc nấm</b> — gây nôn trong 1 giờ đầu, nhanh chóng đưa đến cơ sở y tế",
-    "🏡 <b>Ở nhà</b> — nhóm 3–4 bạn thử trồng/quan sát nấm và ghi lại kết quả"
+    "🏡 <b>Vận dụng ở nhà:</b> nhóm 3–4 bạn thử trồng/quan sát nấm (vd mốc trên bánh mì), ghi lại kết quả sau vài ngày"
    ]
   }
  ],
@@ -239,28 +495,53 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 32",
-    "items": [
+    "branches": [
      {
       "icon": "🌈",
       "label": "Đa dạng",
-      "sub": "Hình dạng, kích thước"
+      "children": [
+       "Nhân thực, dị dưỡng",
+       "Đơn bào / đa bào",
+       "Nơi nóng ẩm"
+      ]
      },
      {
       "icon": "🗂️",
       "label": "Các nhóm",
-      "sub": "Đảm · túi · tiếp hợp"
+      "children": [
+       "Nấm đảm",
+       "Nấm túi",
+       "Nấm tiếp hợp"
+      ]
      },
      {
       "icon": "✅",
       "label": "Vai trò",
-      "sub": "Thức ăn, thuốc, phân huỷ"
+      "children": [
+       "Phân huỷ",
+       "Thực phẩm",
+       "Dược liệu, lên men"
+      ]
      },
      {
       "icon": "⚠️",
       "label": "Bệnh do nấm",
-      "sub": "Lang ben, hắc lào"
+      "children": [
+       "Lang ben, hắc lào",
+       "Mốc cam",
+       "Ngộ độc nấm"
+      ]
+     },
+     {
+      "icon": "🛡️",
+      "label": "Phòng bệnh",
+      "children": [
+       "Thuốc kháng nấm",
+       "Vệ sinh",
+       "Không ăn nấm lạ"
+      ]
      }
     ]
    }

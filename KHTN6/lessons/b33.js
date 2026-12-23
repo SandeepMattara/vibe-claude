@@ -12,6 +12,16 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Khởi động",
+   "bullets": [
+    "🍞 <b>Đồ ăn quanh ta</b> rất dễ bị hỏng, mốc (bánh mì, cơm nguội, cam, quýt…)",
+    "❓ <b>Câu hỏi 1:</b> Trong điều kiện nào nấm dễ hình thành và phát triển?",
+    "❓ <b>Câu hỏi 2:</b> Các loại nấm có hình dạng và cấu tạo giống nhau không?",
+    "🎯 <b>Mục tiêu:</b> quan sát nấm mốc bằng kính lúp, kính hiển vi; quan sát hình dạng ngoài, cấu tạo nấm quả; vẽ và ghi chú"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Chuẩn bị",
    "intro": "Dụng cụ và mẫu vật cần có cho bài thực hành:",
    "bullets": [
@@ -22,6 +32,51 @@ registerLesson({
     "💧 <b>Khác</b> — nước cất, ống nhỏ giọt, giấy thấm",
     "🧤 <b>Bảo hộ</b> — khẩu trang, găng tay"
    ]
+  },
+  {
+   "type": "content",
+   "title": "Chuẩn bị mẫu nấm mốc tại nhà",
+   "bullets": [
+    "🍞 <b>Chọn vật thể</b> — bánh mì, quả cam, cơm…",
+    "💧 <b>Làm ẩm nhẹ</b> rồi để trong hộp/túi kín, nơi ấm, tối",
+    "📅 <b>Theo dõi vài ngày</b> đến khi thấy đám mốc rõ",
+    "📱 <b>Chụp ảnh mỗi ngày</b> — làm minh chứng và chuỗi ảnh các giai đoạn phát triển của mốc",
+    "🛍️ <b>Mang đến lớp</b> trong túi kín, không mở ra ngửi"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Quy trình tạo mẫu nấm mốc",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🍞",
+      "title": "Chọn mẫu",
+      "text": "Bánh mì, cam, cơm"
+     },
+     {
+      "icon": "💧",
+      "title": "Làm ẩm",
+      "text": "Để nơi ấm, tối, kín"
+     },
+     {
+      "icon": "📅",
+      "title": "Ủ vài ngày",
+      "text": "Theo dõi đám mốc"
+     },
+     {
+      "icon": "📱",
+      "title": "Chụp ảnh",
+      "text": "Ghi lại từng giai đoạn"
+     },
+     {
+      "icon": "🛍️",
+      "title": "Mang đến lớp",
+      "text": "Đựng trong túi kín"
+     }
+    ]
+   }
   },
   {
    "type": "content",
@@ -80,6 +135,16 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Chia sẻ hình ảnh trong nhóm",
+   "bullets": [
+    "📷 <b>Chụp ảnh</b> nấm sò, mộc nhĩ, nấm rơm từ nhiều góc",
+    "☁️ <b>Google Drive nhóm</b> — cùng tải lên, chia sẻ, quản lí ảnh quan sát",
+    "🏷️ <b>Đặt tên ảnh rõ ràng</b> — tên mẫu + ngày quan sát",
+    "📚 <b>Dùng ảnh</b> từ không gian chung để làm bài thu hoạch"
+   ]
+  },
+  {
+   "type": "content",
    "title": "III. Quan sát nấm mốc",
    "intro": "Quan sát màu sắc đám mốc bằng mắt thường, hình dạng sợi mốc bằng kính lúp và kính hiển vi.",
    "bullets": [
@@ -94,27 +159,68 @@ registerLesson({
    "type": "diagram",
    "title": "Sơ đồ: Các bước quan sát nấm mốc",
    "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🪡",
+      "title": "Gắp mốc",
+      "text": "Panh gắp đám mốc nhỏ lên lam kính"
+     },
+     {
+      "icon": "💧",
+      "title": "Nhỏ nước cất",
+      "text": "1–2 giọt lên đám mốc"
+     },
+     {
+      "icon": "✂️",
+      "title": "Tách mốc",
+      "text": "Dùng kim tách thành mảnh nhỏ"
+     },
+     {
+      "icon": "🔲",
+      "title": "Đậy lamen",
+      "text": "Thấm nước thừa"
+     },
+     {
+      "icon": "🔬",
+      "title": "Quan sát",
+      "text": "Vật kính 10x rồi 40x"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Điều kiện nấm mốc phát triển",
+   "bullets": [
+    "💧 <b>Độ ẩm cao</b> — nấm mốc phát triển mạnh nơi ẩm ướt",
+    "🌡️ <b>Nhiệt độ ấm</b> — phù hợp cho bào tử nảy mầm",
+    "🍞 <b>Giàu chất dinh dưỡng</b> — bánh mì, hoa quả, cơm…",
+    "❌ <b>Sự cố: mốc không mọc</b> — do nhiệt độ hoặc độ ẩm không phù hợp (quá khô, quá lạnh)",
+    "🔄 <b>Mốc các nhóm khác nhau</b> — giả thuyết: khác vật thể, khác thời gian ủ, khác nhiệt độ, độ ẩm"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Điều kiện và kết quả",
+   "diagram": {
     "kind": "flow",
     "rows": [
      {
-      "label": "Bước 1",
-      "from": "🪡 Panh gắp mốc",
-      "to": "Lên lam kính"
+      "from": "💧🌡️ Ẩm + ấm",
+      "to": "✅ Mốc phát triển nhanh"
      },
      {
-      "label": "Bước 2",
-      "from": "💧 Nhỏ 1–2 giọt",
-      "to": "Nước cất lên mốc"
+      "from": "🏜️ Quá khô",
+      "to": "❌ Mốc không mọc"
      },
      {
-      "label": "Bước 3",
-      "from": "✂️ Dùng kim",
-      "to": "Tách mốc thành mảnh"
+      "from": "❄️ Quá lạnh",
+      "to": "❌ Mốc chậm / không mọc"
      },
      {
-      "label": "Bước 4",
-      "from": "🔲 Đậy lamen",
-      "to": "Soi 10x và 40x"
+      "from": "🍞🍊 Khác vật thể",
+      "to": "🎨 Màu mốc khác nhau"
      }
     ]
    }
@@ -156,13 +262,48 @@ registerLesson({
    }
   },
   {
+   "type": "diagram",
+   "title": "Bảng: Mẫu thu hoạch",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Mẫu",
+     "Quan sát bằng",
+     "Đặc điểm"
+    ],
+    "rows": [
+     [
+      "Mốc bánh mì",
+      "Mắt, kính hiển vi",
+      "Màu đám mốc, sợi nấm, túi bào tử"
+     ],
+     [
+      "Mốc quả cam",
+      "Mắt, kính hiển vi",
+      "Màu xanh, bào tử dạng chuỗi"
+     ],
+     [
+      "Nấm sò, nấm rơm",
+      "Mắt, kính lúp",
+      "Mũ, phiến, cuống nấm"
+     ],
+     [
+      "Mộc nhĩ",
+      "Mắt, kính lúp",
+      "Hình tai, không cuống rõ"
+     ]
+    ]
+   }
+  },
+  {
    "type": "content",
    "title": "V. Lưu ý an toàn",
    "bullets": [
     "😷 <b>Đeo khẩu trang</b> khi quan sát nấm mốc, tránh hít bào tử",
     "🚫 <b>Không ăn, không nếm</b> mẫu nấm thực hành",
     "🔬 <b>Cẩn thận</b> với lam kính, lamen dễ vỡ, kim nhọn",
-    "🧼 <b>Rửa tay</b> bằng xà phòng sau khi thực hành, thu gom mẫu đúng nơi quy định"
+    "🧼 <b>Rửa tay</b> bằng xà phòng sau khi thực hành, thu gom mẫu đúng nơi quy định",
+    "🗑️ <b>Mẫu mốc</b> — bọc kín khi bỏ đi, không để bào tử phát tán"
    ]
   },
   {
@@ -237,28 +378,52 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 33",
-    "items": [
+    "branches": [
      {
       "icon": "🧰",
       "label": "Chuẩn bị",
-      "sub": "Kính lúp, kính hiển vi"
-     },
-     {
-      "icon": "🍄",
-      "label": "Nấm quả",
-      "sub": "Mũ, phiến, bao gốc"
+      "children": [
+       "Kính lúp, hiển vi",
+       "Mẫu mốc ủ ở nhà",
+       "Nấm sò, mộc nhĩ"
+      ]
      },
      {
       "icon": "🍞",
       "label": "Nấm mốc",
-      "sub": "Sợi, túi bào tử"
+      "children": [
+       "Gắp, nhỏ nước, tách",
+       "Soi 10x, 40x",
+       "Sợi + bào tử"
+      ]
+     },
+     {
+      "icon": "🍄",
+      "label": "Nấm quả",
+      "children": [
+       "Mũ, phiến, cuống",
+       "Vảy, cổ, bao gốc",
+       "Sợi nấm"
+      ]
+     },
+     {
+      "icon": "🌡️",
+      "label": "Điều kiện",
+      "children": [
+       "Ẩm, ấm",
+       "Giàu dinh dưỡng"
+      ]
      },
      {
       "icon": "😷",
       "label": "An toàn",
-      "sub": "Khẩu trang, rửa tay"
+      "children": [
+       "Khẩu trang",
+       "Không ăn mẫu",
+       "Rửa tay"
+      ]
      }
     ]
    }

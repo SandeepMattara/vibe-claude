@@ -12,6 +12,17 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Mục tiêu thực hành",
+   "bullets": [
+    "🔁 <b>Ôn bài 34</b> — thực vật đa dạng, gồm 4 ngành: Rêu, Dương xỉ, Hạt trần, Hạt kín",
+    "🔍 <b>Quan sát</b> mẫu vật thật: rêu, dương xỉ, thông, bí ngô",
+    "🗂️ <b>Phân chia</b> mẫu vật vào đúng ngành theo tiêu chí đã học",
+    "🏆 <b>Nhận xét</b> ưu thế, sự tiến hoá của ngành Hạt kín so với các ngành khác",
+    "📱 <b>Ghi hình, tra cứu</b> — chụp ảnh, chú thích, dùng ứng dụng định danh cây"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Chuẩn bị",
    "bullets": [
     "👥 <b>Chia nhóm</b> 5–6 HS, mỗi nhóm một khay mẫu và bộ dụng cụ giống nhau",
@@ -21,6 +32,41 @@ registerLesson({
     "🌲 <b>Mẫu Hạt trần</b> — cành thông có nón đực, nón cái",
     "🎃 <b>Mẫu Hạt kín</b> — cây bí ngô có hoa, quả"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Khay mẫu vật",
+   "diagram": {
+    "kind": "tree",
+    "center": "KHAY MẪU",
+    "items": [
+     {
+      "icon": "🟩",
+      "label": "Rêu",
+      "sub": "Không có mạch"
+     },
+     {
+      "icon": "🌿",
+      "label": "Dương xỉ",
+      "sub": "Có mạch, bào tử"
+     },
+     {
+      "icon": "🌲",
+      "label": "Thông",
+      "sub": "Hạt trần, có nón"
+     },
+     {
+      "icon": "🎃",
+      "label": "Bí ngô",
+      "sub": "Hạt kín, hoa, quả"
+     },
+     {
+      "icon": "🔬",
+      "label": "Dụng cụ",
+      "sub": "Kính lúp, hiển vi, dao lam"
+     }
+    ]
+   }
   },
   {
    "type": "content",
@@ -38,32 +84,157 @@ registerLesson({
    "type": "diagram",
    "title": "Sơ đồ: Các bước thực hành",
    "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🟩",
+      "title": "Rêu",
+      "text": "Cắt ngang thân thật mỏng, soi kính"
+     },
+     {
+      "icon": "🌿",
+      "title": "Dương xỉ",
+      "text": "Lá non cuộn, túi bào tử"
+     },
+     {
+      "icon": "🌲",
+      "title": "Thông",
+      "text": "Nón đực, nón cái, vị trí hạt"
+     },
+     {
+      "icon": "🎃",
+      "title": "Bí ngô",
+      "text": "Hoa, quả, hạt trong quả"
+     },
+     {
+      "icon": "📷",
+      "title": "Chụp ảnh",
+      "text": "Chú thích bộ phận, định danh"
+     },
+     {
+      "icon": "📋",
+      "title": "Thu hoạch",
+      "text": "Xếp mẫu vào ngành, nêu lí do"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Quan sát cơ quan sinh dưỡng",
+   "bullets": [
+    "📏 <b>Kích thước cơ thể</b> — rêu rất nhỏ; dương xỉ trung bình; thông, bí ngô lớn hơn nhiều",
+    "🌱 <b>Rễ</b> — rêu chỉ có rễ giả; dương xỉ, thông, bí ngô có rễ thật",
+    "🧵 <b>Thân</b> — rêu không có mạch dẫn; dương xỉ, thông, bí ngô có mạch dẫn",
+    "🍃 <b>Lá</b> — rêu lá nhỏ, mỏng; dương xỉ lá non cuộn tròn; thông lá hình kim; bí ngô lá to, bản rộng",
+    "🔪 <b>Kĩ thuật</b> — lát cắt thân rêu càng mỏng, đều thì soi kính hiển vi càng rõ, đẹp"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: So sánh cơ quan sinh dưỡng",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Mẫu",
+     "Rễ thật?",
+     "Mạch dẫn?",
+     "Lá"
+    ],
+    "rows": [
+     [
+      "Rêu",
+      "Không (rễ giả)",
+      "Không",
+      "Nhỏ, mỏng"
+     ],
+     [
+      "Dương xỉ",
+      "Có",
+      "Có",
+      "Lá non cuộn tròn"
+     ],
+     [
+      "Thông",
+      "Có",
+      "Có",
+      "Hình kim"
+     ],
+     [
+      "Bí ngô",
+      "Có",
+      "Có",
+      "To, bản rộng"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Quan sát cơ quan sinh sản",
+   "bullets": [
+    "🟩 <b>Rêu</b> — sinh sản bằng bào tử (túi bào tử ở ngọn cây)",
+    "🌿 <b>Dương xỉ</b> — túi bào tử tập trung thành ổ ở mặt dưới lá",
+    "🌲 <b>Thông</b> — cơ quan sinh sản là nón: nón đực và nón cái",
+    "🔸 <b>Nón đực</b> — nhỏ, mọc thành cụm, mang túi phấn",
+    "🌰 <b>Nón cái</b> — lớn hơn, mọc riêng lẻ, mang noãn; hạt nằm lộ trên lá noãn hở",
+    "🎃 <b>Bí ngô</b> — có hoa, quả; hạt nằm trong quả, được quả bao bọc"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Cơ quan sinh sản và vị trí hạt",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Mẫu",
+     "Cơ quan sinh sản",
+     "Hạt"
+    ],
+    "rows": [
+     [
+      "Rêu",
+      "Bào tử",
+      "Không có"
+     ],
+     [
+      "Dương xỉ",
+      "Túi bào tử (ổ)",
+      "Không có"
+     ],
+     [
+      "Thông",
+      "Nón đực, nón cái",
+      "Lộ trên lá noãn hở"
+     ],
+     [
+      "Bí ngô",
+      "Hoa, quả",
+      "Nằm trong quả"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Nón đực và nón cái của thông",
+   "diagram": {
     "kind": "flow",
     "rows": [
      {
-      "label": "Bước 1",
-      "from": "🟩 Rêu",
-      "to": "Cắt ngang thân, soi"
+      "label": "Kích thước",
+      "from": "🔸 Nón đực: nhỏ",
+      "to": "🌰 Nón cái: lớn hơn"
      },
      {
-      "label": "Bước 2",
-      "from": "🌿 Dương xỉ",
-      "to": "Lá non, túi bào tử"
+      "label": "Cách mọc",
+      "from": "Thành cụm",
+      "to": "Riêng lẻ"
      },
      {
-      "label": "Bước 3",
-      "from": "🌲 Thông",
-      "to": "Nón đực, nón cái"
-     },
-     {
-      "label": "Bước 4",
-      "from": "🎃 Bí ngô",
-      "to": "Hoa, quả, hạt"
-     },
-     {
-      "label": "Bước 5",
-      "from": "📋 Thu hoạch",
-      "to": "Xếp mẫu vào ngành"
+      "label": "Mang",
+      "from": "Túi phấn",
+      "to": "Noãn → hạt"
      }
     ]
    }
@@ -135,12 +306,62 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Ưu thế của ngành Hạt kín",
+   "bullets": [
+    "🌸 <b>Có hoa</b> — cơ quan sinh sản hoàn thiện nhất",
+    "🍈 <b>Có quả bao bọc hạt</b> — hạt được bảo vệ tốt hơn hạt trần (hạt thông lộ ra ngoài)",
+    "🌍 <b>Thích nghi nhiều môi trường</b> — số loài nhiều nhất, phân bố rộng nhất",
+    "📈 <b>Kết luận</b> — Hạt kín là ngành tiến hoá nhất trong giới Thực vật"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Mức độ tiến hoá",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🟩",
+      "title": "Rêu",
+      "text": "Chưa có mạch, rễ giả, bào tử"
+     },
+     {
+      "icon": "🌿",
+      "title": "Dương xỉ",
+      "text": "Có mạch, rễ thật, bào tử"
+     },
+     {
+      "icon": "🌲",
+      "title": "Hạt trần",
+      "text": "Có hạt, hạt lộ"
+     },
+     {
+      "icon": "🌸",
+      "title": "Hạt kín",
+      "text": "Có hoa, quả, hạt kín"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "IV. Lưu ý an toàn",
    "bullets": [
     "🔪 <b>Cẩn thận</b> khi dùng dao lam, kim nhọn",
     "🚫 <b>Không ăn, nếm</b> mẫu thực vật lạ, có thể có độc",
     "🌱 <b>Thu mẫu vừa đủ</b> — không bẻ cây bừa bãi, bảo vệ cây xanh",
     "🧼 <b>Vệ sinh</b> — dọn khay, rửa tay sau thực hành"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Ghi hình và định danh mẫu vật",
+   "bullets": [
+    "📷 <b>Chụp ảnh</b> các bộ phận: rễ, thân, lá, cơ quan sinh sản; chú thích tên bộ phận trực tiếp trên ảnh",
+    "📱 <b>Ứng dụng định danh cây</b> — kiểm chứng tên gọi, tên khoa học, đặc điểm của mẫu",
+    "🗂️ <b>Sắp xếp ảnh</b> vào thư mục theo từng ngành trên Google Drive của nhóm",
+    "🔗 <b>Album \"Phân loại thực vật\"</b> — chia sẻ qua đường liên kết",
+    "🔄 <b>Đối chiếu</b> kết quả với hình trong SGK, tranh ảnh GV cung cấp"
    ]
   },
   {
@@ -152,6 +373,40 @@ registerLesson({
     "📱 <b>Ứng dụng định danh cây</b> — kiểm chứng tên và đặc điểm mẫu vật",
     "🏫 <b>Quan sát cây quanh trường, nhà</b> và xếp vào các ngành đã học"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Phiếu học tập: Bảng thu hoạch",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Mẫu vật",
+     "Ngành",
+     "Lí do"
+    ],
+    "rows": [
+     [
+      "Rêu thường",
+      "Rêu",
+      "Sinh sản bằng bào tử, không có mạch dẫn"
+     ],
+     [
+      "Dương xỉ",
+      "Dương xỉ",
+      "Bào tử trong ổ/túi; lá non cuộn tròn"
+     ],
+     [
+      "Thông",
+      "Hạt trần",
+      "Có nón; hạt lộ trên lá noãn hở"
+     ],
+     [
+      "Bí ngô",
+      "Hạt kín",
+      "Có quả thực sự, hạt nằm trong quả"
+     ]
+    ]
+   }
   }
  ],
  "summary_pages": [
@@ -210,28 +465,52 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 35",
-    "items": [
+    "branches": [
      {
       "icon": "🧰",
       "label": "Chuẩn bị",
-      "sub": "Dụng cụ, mẫu vật"
+      "children": [
+       "Rêu, dương xỉ",
+       "Thông, bí ngô",
+       "Kính lúp, hiển vi"
+      ]
      },
      {
-      "icon": "🔍",
-      "label": "Tiến hành",
-      "sub": "Quan sát, so sánh"
+      "icon": "🌱",
+      "label": "Sinh dưỡng",
+      "children": [
+       "Rễ thật hay giả",
+       "Có mạch dẫn?",
+       "Hình dạng lá"
+      ]
+     },
+     {
+      "icon": "🌰",
+      "label": "Sinh sản",
+      "children": [
+       "Bào tử",
+       "Nón đực, nón cái",
+       "Hoa, quả"
+      ]
      },
      {
       "icon": "📋",
       "label": "Kết quả",
-      "sub": "Xếp vào 4 ngành"
+      "children": [
+       "Xếp vào 4 ngành",
+       "Hạt kín tiến hoá nhất"
+      ]
      },
      {
       "icon": "⚠️",
       "label": "An toàn",
-      "sub": "Dụng cụ, vệ sinh"
+      "children": [
+       "Dao lam, kim",
+       "Không nếm mẫu",
+       "Rửa tay"
+      ]
      }
     ]
    }

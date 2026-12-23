@@ -22,6 +22,36 @@ registerLesson({
    ]
   },
   {
+   "type": "diagram",
+   "title": "Sơ đồ: Lực cản của nước là gì?",
+   "diagram": {
+    "kind": "tree",
+    "center": "LỰC CẢN CỦA NƯỚC",
+    "items": [
+     {
+      "icon": "🌊",
+      "label": "Do nước",
+      "sub": "Tác dụng lên vật"
+     },
+     {
+      "icon": "🤝",
+      "label": "Lực tiếp xúc",
+      "sub": "Vật chạm nước"
+     },
+     {
+      "icon": "↩️",
+      "label": "Chiều",
+      "sub": "Ngược chiều chuyển động"
+     },
+     {
+      "icon": "🚧",
+      "label": "Tác dụng",
+      "sub": "Cản trở chuyển động"
+     }
+    ]
+   }
+  },
+  {
    "type": "content",
    "title": "Thí nghiệm về lực cản của nước",
    "bullets": [
@@ -36,28 +66,73 @@ registerLesson({
    "type": "diagram",
    "title": "Sơ đồ: Thí nghiệm lực cản của nước",
    "diagram": {
-    "kind": "flow",
-    "rows": [
+    "kind": "steps",
+    "steps": [
      {
-      "label": "Bước 1",
-      "from": "🛒 Kéo xe, hộp không nước",
-      "to": "Số chỉ nhỏ"
+      "icon": "🧰",
+      "title": "Chuẩn bị",
+      "text": "Xe lăn, hộp nhựa, lực kế, nước"
      },
      {
-      "label": "Bước 2",
-      "from": "💧 Đổ nước vào hộp",
-      "to": "Kéo xe như cũ"
+      "icon": "🛒",
+      "title": "Lần 1",
+      "text": "Hộp không nước, kéo xe, đọc lực kế"
      },
      {
-      "label": "Kết quả",
-      "from": "📊 Có nước",
-      "to": "Số chỉ lớn hơn"
+      "icon": "💧",
+      "title": "Lần 2",
+      "text": "Đổ nước vào hộp, kéo như cũ"
      },
      {
-      "label": "Kết luận",
-      "from": "🌊 Nước",
-      "to": "Cản trở chuyển động"
+      "icon": "📊",
+      "title": "So sánh",
+      "text": "Có nước số chỉ lớn hơn"
+     },
+     {
+      "icon": "🌊",
+      "title": "Kết luận",
+      "text": "Nước cản trở chuyển động"
      }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Thảo luận: Kết quả thí nghiệm",
+   "bullets": [
+    "❓ <b>CH1:</b> Vì sao số chỉ lực kế khi có nước lớn hơn khi chưa có nước?",
+    "✅ Nước <b>cản trở chuyển động</b> của xe lăn nên cần <b>lực lớn hơn</b> để kéo",
+    "❓ <b>CH2:</b> So sánh đi lội trong nước với đi trên đất",
+    "✅ Lội nước <b>di chuyển rất khó khăn</b> hơn đi trên đất",
+    "🌬️ Tương tự, chạy ngược gió cũng thấy khó do <b>lực cản của không khí</b>"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: So sánh hai lần kéo xe lăn",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Lần kéo",
+     "Trong hộp",
+     "Số chỉ lực kế"
+    ],
+    "rows": [
+     [
+      "Lần 1",
+      "Không có nước",
+      "Nhỏ hơn"
+     ],
+     [
+      "Lần 2",
+      "Có nước",
+      "Lớn hơn"
+     ],
+     [
+      "Kết luận",
+      "Nước cản trở",
+      "Cần lực kéo lớn hơn"
+     ]
     ]
    }
   },
@@ -71,6 +146,52 @@ registerLesson({
     "🐬 Cá heo, tàu ngầm có <b>hình dạng thon</b> để giảm lực cản",
     "🏊 Vận động viên bơi mặc đồ bơi bó sát, đội mũ bơi để <b>giảm lực cản</b>"
    ]
+  },
+  {
+   "type": "content",
+   "title": "II. Thí nghiệm với hai tấm cản",
+   "bullets": [
+    "🧪 <b>Câu hỏi:</b> dùng hai tấm cản kích thước khác nhau để chứng tỏ lực cản phụ thuộc diện tích mặt cản",
+    "✋ <b>Cách làm:</b> lấy tay đẩy lần lượt hai tấm cản trong nước",
+    "🟥 Đẩy <b>tấm cản lớn</b> → tay thấy <b>nặng hơn</b>",
+    "🟩 Đẩy <b>tấm cản nhỏ</b> → tay thấy <b>nhẹ hơn</b>",
+    "✅ <b>Kết luận:</b> diện tích mặt cản càng lớn thì lực cản của nước càng lớn",
+    "🎥 Tìm video về hình dạng <b>khí động học</b> của cá heo, tàu ngầm"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Các bước thí nghiệm hai tấm cản",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🟥",
+      "title": "Chuẩn bị",
+      "text": "Hai tấm cản to, nhỏ; chậu nước"
+     },
+     {
+      "icon": "✋",
+      "title": "Đẩy tấm lớn",
+      "text": "Cảm nhận độ nặng tay"
+     },
+     {
+      "icon": "✋",
+      "title": "Đẩy tấm nhỏ",
+      "text": "Cùng cách đẩy, cảm nhận"
+     },
+     {
+      "icon": "⚖️",
+      "title": "So sánh",
+      "text": "Tấm lớn nặng tay hơn"
+     },
+     {
+      "icon": "✅",
+      "title": "Kết luận",
+      "text": "Mặt cản lớn, lực cản lớn"
+     }
+    ]
+   }
   },
   {
    "type": "diagram",
@@ -96,6 +217,17 @@ registerLesson({
      }
     ]
    }
+  },
+  {
+   "type": "content",
+   "title": "Lực cản của nước: có lợi và có hại",
+   "bullets": [
+    "✅ <b>Có lợi:</b> mái chèo bản rộng đẩy nước giúp <b>thuyền tiến lên</b>",
+    "✅ <b>Có lợi:</b> chân vịt, chân có màng (vịt, ếch) <b>đẩy nước</b> để bơi",
+    "❌ <b>Có hại:</b> cản trở người bơi, tàu thuyền → <b>giảm tốc độ</b>",
+    "🔽 <b>Giảm lực cản:</b> làm vật thon, mũi nhọn, bề mặt trơn, thu nhỏ mặt cản",
+    "🔼 <b>Tăng lực cản (khi cần):</b> mở rộng bản mái chèo, chân chèo"
+   ]
   },
   {
    "type": "diagram",
@@ -128,6 +260,49 @@ registerLesson({
       "icon": "🛶",
       "label": "Mái chèo",
       "sub": "Bản rộng đẩy nước"
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ tư duy: Ứng dụng lực cản của nước",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "LỰC CẢN NƯỚC",
+    "branches": [
+     {
+      "icon": "🔽",
+      "label": "Giảm lực cản",
+      "children": [
+       "Thân thon, mũi nhọn",
+       "Đồ bơi bó sát",
+       "Giữ người thẳng"
+      ]
+     },
+     {
+      "icon": "🔼",
+      "label": "Tận dụng lực cản",
+      "children": [
+       "Mái chèo bản rộng",
+       "Chân có màng"
+      ]
+     },
+     {
+      "icon": "🐬",
+      "label": "Trong tự nhiên",
+      "children": [
+       "Cá heo thon",
+       "Cá thân trơn"
+      ]
+     },
+     {
+      "icon": "🚤",
+      "label": "Kĩ thuật",
+      "children": [
+       "Tàu ngầm thon",
+       "Thuyền mũi nhọn"
+      ]
      }
     ]
    }
@@ -195,23 +370,42 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 45",
-    "items": [
+    "branches": [
      {
       "icon": "🌊",
       "label": "I. Lực cản",
-      "sub": "Cản chuyển động"
+      "children": [
+       "Nước cản vật chuyển động",
+       "Ngược chiều chuyển động",
+       "Lực tiếp xúc"
+      ]
+     },
+     {
+      "icon": "🛒",
+      "label": "Thí nghiệm 1",
+      "children": [
+       "Kéo xe lăn",
+       "Có nước: lực kế lớn hơn"
+      ]
      },
      {
       "icon": "📐",
       "label": "II. Đặc điểm",
-      "sub": "Phụ thuộc mặt cản"
+      "children": [
+       "Phụ thuộc mặt cản",
+       "Mặt cản lớn → cản lớn",
+       "Thí nghiệm 2 tấm cản"
+      ]
      },
      {
       "icon": "🏊",
       "label": "Vận dụng",
-      "sub": "Bơi, tàu thuyền"
+      "children": [
+       "Đồ bơi, mũ bơi",
+       "Mái chèo, thuyền"
+      ]
      }
     ]
    }

@@ -12,6 +12,17 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Mở đầu: Virus là gì?",
+   "bullets": [
+    "❓ <b>Em đã từng nghe về virus?</b> — cúm, COVID-19, sốt xuất huyết, ...",
+    "🦟 <b>Sốt xuất huyết</b> — bệnh do virus, lây qua trung gian truyền bệnh là muỗi, có thể gây tử vong",
+    "🛏️ <b>Phòng sốt xuất huyết:</b> diệt muỗi, ngủ màn, dọn nơi muỗi đẻ trứng",
+    "🤔 <b>Câu hỏi:</b> cách phòng đó có áp dụng được cho mọi bệnh do virus không?",
+    "📖 <b>Trả lời sau bài học:</b> không — mỗi bệnh có con đường lây khác nhau, cần cách phòng phù hợp"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Hình dạng và cấu tạo đơn giản của virus",
    "bullets": [
     "🦠 <b>Virus</b> — dạng sống vô cùng nhỏ bé, không có cấu tạo tế bào, chỉ nhân lên được trong tế bào sinh vật sống",
@@ -49,6 +60,95 @@ registerLesson({
       "label": "Kí sinh",
       "sub": "Trong tế bào vật chủ"
      }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Virus là vật sống hay vật không sống?",
+   "bullets": [
+    "🧱 <b>Chưa có cấu tạo tế bào điển hình</b> — chỉ có vỏ protein và lõi vật chất di truyền",
+    "🚫 <b>Không tự trao đổi chất</b>, không tự chuyển hoá năng lượng",
+    "🏠 <b>Kí sinh bắt buộc</b> — chỉ nhân lên được bên trong tế bào sống của vật chủ",
+    "🪨 <b>Ngoài tế bào vật chủ</b> virus như một vật không sống",
+    "🔬 <b>Quan sát hình 3D</b> virus SARS-CoV-2, HIV trên các trang mô phỏng để thấy hình dạng"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Phân biệt virus và vi khuẩn",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Đặc điểm",
+     "Vi khuẩn",
+     "Virus"
+    ],
+    "rows": [
+     [
+      "Cấu tạo tế bào",
+      "Có (nhân sơ)",
+      "Chưa có"
+     ],
+     [
+      "Thành phần",
+      "Thành, màng, chất TB, vùng nhân",
+      "Vỏ protein + lõi"
+     ],
+     [
+      "Kích thước",
+      "Nhỏ",
+      "Nhỏ hơn rất nhiều"
+     ],
+     [
+      "Quan sát bằng",
+      "Kính hiển vi quang học",
+      "Kính hiển vi điện tử"
+     ],
+     [
+      "Sống, sinh sản",
+      "Tự sống, phân đôi",
+      "Chỉ nhân lên trong TB sống"
+     ],
+     [
+      "Ví dụ",
+      "Vi khuẩn lao, tả",
+      "Cúm, HIV, sởi"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Phiếu học tập: Thành phần cấu tạo một số virus",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Virus",
+     "Thành phần 1",
+     "Thành phần 2"
+    ],
+    "rows": [
+     [
+      "HIV",
+      "Vỏ protein",
+      "Vật chất di truyền"
+     ],
+     [
+      "Sởi",
+      "Vỏ protein",
+      "Vật chất di truyền"
+     ],
+     [
+      "Dại",
+      "Vỏ protein",
+      "Vật chất di truyền"
+     ],
+     [
+      "Dengue (sốt xuất huyết)",
+      "Vỏ protein",
+      "Vật chất di truyền"
+     ]
     ]
    }
   },
@@ -95,6 +195,42 @@ registerLesson({
    ]
   },
   {
+   "type": "diagram",
+   "title": "Sơ đồ tư duy: Vai trò và ứng dụng của virus",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "ỨNG DỤNG VIRUS",
+    "branches": [
+     {
+      "icon": "🏥",
+      "label": "Y học",
+      "children": [
+       "Sản xuất vaccine",
+       "Hormone, protein",
+       "Chế phẩm sinh học"
+      ]
+     },
+     {
+      "icon": "🌾",
+      "label": "Nông nghiệp",
+      "children": [
+       "Thuốc trừ sâu sinh học",
+       "Không ô nhiễm"
+      ]
+     },
+     {
+      "icon": "🧬",
+      "label": "Chuyển gen",
+      "children": [
+       "Từ loài này sang loài khác",
+       "Giống cây năng suất cao",
+       "Vật nuôi chất lượng"
+      ]
+     }
+    ]
+   }
+  },
+  {
    "type": "content",
    "title": "III. Một số bệnh do virus và cách phòng",
    "bullets": [
@@ -104,6 +240,50 @@ registerLesson({
     "🛣️ <b>Hiểu con đường lây</b> để phòng: đeo khẩu trang, rửa tay bằng xà phòng, diệt muỗi (sốt xuất huyết)",
     "💉 <b>Tiêm vaccine</b> — virus, vi khuẩn đã chết hoặc suy yếu giúp cơ thể làm quen trước với mầm bệnh"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Bệnh do virus – đường lây – phòng",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Bệnh",
+     "Đường lây chính",
+     "Cách phòng"
+    ],
+    "rows": [
+     [
+      "Cúm, COVID-19",
+      "Hô hấp",
+      "Khẩu trang, rửa tay, vaccine"
+     ],
+     [
+      "Thuỷ đậu, quai bị",
+      "Hô hấp, tiếp xúc",
+      "Vaccine, cách li"
+     ],
+     [
+      "Sốt xuất huyết",
+      "Muỗi đốt",
+      "Diệt muỗi, ngủ màn"
+     ],
+     [
+      "Viêm gan B",
+      "Máu, mẹ sang con",
+      "Vaccine viêm gan B"
+     ],
+     [
+      "HIV/AIDS",
+      "Máu, mẹ sang con",
+      "Không dùng chung kim tiêm"
+     ],
+     [
+      "Dại",
+      "Chó, mèo cắn",
+      "Tiêm vaccine dại"
+     ]
+    ]
+   }
   },
   {
    "type": "diagram",
@@ -136,13 +316,61 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Vaccine và phòng bệnh do virus",
+   "bullets": [
+    "💉 <b>Vaccine</b> — tạo từ chính virus, vi khuẩn đã chết hoặc đã làm suy yếu",
+    "🧠 <b>Cơ chế:</b> tiêm vào cơ thể giúp cơ thể “làm quen trước” với mầm bệnh và tìm cách đối phó",
+    "🔢 <b>Cần tiêm nhiều loại vaccine</b> — mỗi loại chỉ phòng được một (hoặc vài) bệnh nhất định",
+    "📋 <b>Vaccine thường gặp:</b> viêm gan B, sởi, thuỷ đậu, cúm, COVID-19, ...",
+    "🐕 <b>Vaccine dại</b> không tiêm đại trà; tiêm ngay khi bị chó, mèo cắn vì virus dại cần thời gian ủ bệnh, tiêm kịp vẫn phòng được",
+    "📰 <b>Tin dịch bệnh:</b> tra cứu từ nguồn chính thống (Bộ Y tế, WHO), không tin đồn trên mạng xã hội"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Cơ chế tác động của vaccine",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🧪",
+      "title": "Tạo vaccine",
+      "text": "Từ mầm bệnh đã chết hoặc suy yếu"
+     },
+     {
+      "icon": "💉",
+      "title": "Tiêm vào cơ thể",
+      "text": "Mầm bệnh yếu không gây bệnh"
+     },
+     {
+      "icon": "🧠",
+      "title": "Làm quen",
+      "text": "Cơ thể nhận biết mầm bệnh"
+     },
+     {
+      "icon": "🛡️",
+      "title": "Ghi nhớ",
+      "text": "Có sẵn cách đối phó"
+     },
+     {
+      "icon": "✅",
+      "title": "Khi nhiễm thật",
+      "text": "Cơ thể chống lại nhanh"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "Vận dụng / Luyện tập",
    "bullets": [
-    "❓ <b>Câu 1:</b> Virus là gì? Nêu cấu tạo một virus",
-    "✅ <b>Câu 2:</b> Câu đúng — Virus chưa có cấu tạo tế bào (vaccine KHÔNG phòng được mọi bệnh do virus)",
-    "🦠 <b>Câu 3:</b> Nhóm bệnh đều do virus — cúm, quai bị, viêm gan B, thuỷ đậu",
-    "🐕 <b>Câu 4*:</b> Vaccine phòng dại thường chỉ tiêm khi bị chó, mèo cắn",
-    "💉 <b>Cần tiêm nhiều loại vaccine</b> vì mỗi vaccine chỉ phòng một (hoặc vài) bệnh nhất định"
+    "❓ <b>Câu 1:</b> Virus là gì? Nêu cấu tạo — dạng sống rất nhỏ, chưa có cấu tạo tế bào; gồm vỏ protein + lõi vật chất di truyền",
+    "✅ <b>Câu 2:</b> Đáp án B — Virus chưa có cấu tạo tế bào",
+    "❌ <b>Câu 2 — vì sao sai:</b> A (virus không phải tế bào), C (không nhân lên ngoài tế bào sống), D (vaccine không phòng được mọi bệnh)",
+    "🦠 <b>Câu 3:</b> Đáp án C — cúm, quai bị, viêm gan B, thuỷ đậu",
+    "🚫 <b>Câu 3 — nhóm khác lẫn bệnh không do virus:</b> hắc lào (nấm), lao, tả (vi khuẩn), ...",
+    "🐕 <b>Câu 4*:</b> Vaccine dại chỉ tiêm khi bị chó, mèo cắn (xem slide Vaccine)",
+    "📽️ <b>Sản phẩm:</b> bài trình chiếu (PowerPoint/Canva) về cơ chế vaccine"
    ]
   }
  ],
@@ -198,28 +426,52 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 29",
-    "items": [
+    "branches": [
      {
-      "icon": "🧬",
-      "label": "Cấu tạo",
-      "sub": "Lõi + vỏ protein"
+      "icon": "🔬",
+      "label": "Đặc điểm",
+      "children": [
+       "Rất nhỏ",
+       "Chưa có cấu tạo TB",
+       "Kí sinh bắt buộc"
+      ]
      },
      {
-      "icon": "🌀",
-      "label": "Hình dạng",
-      "sub": "Xoắn, khối, hỗn hợp"
+      "icon": "🧬",
+      "label": "Cấu tạo, hình dạng",
+      "children": [
+       "Vỏ protein + lõi",
+       "Xoắn, khối, hỗn hợp"
+      ]
      },
      {
       "icon": "💉",
-      "label": "Vai trò",
-      "sub": "Vaccine, chế phẩm"
+      "label": "Ứng dụng",
+      "children": [
+       "Vaccine",
+       "Chế phẩm sinh học",
+       "Thuốc trừ sâu, chuyển gen"
+      ]
      },
      {
       "icon": "🤧",
       "label": "Bệnh",
-      "sub": "Cách phòng chống"
+      "children": [
+       "Người: cúm, COVID-19",
+       "Động vật: tai xanh",
+       "Thực vật: khảm"
+      ]
+     },
+     {
+      "icon": "🛡️",
+      "label": "Phòng bệnh",
+      "children": [
+       "Hiểu đường lây",
+       "Khẩu trang, rửa tay",
+       "Tiêm vaccine"
+      ]
      }
     ]
    }

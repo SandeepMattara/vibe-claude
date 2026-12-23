@@ -14,11 +14,12 @@ registerLesson({
    "type": "content",
    "title": "I. Vì sao ta nhìn thấy Mặt Trăng?",
    "bullets": [
-    "🌕 <b>Mặt Trăng</b> là vệ tinh tự nhiên của Trái Đất",
-    "🚫 <b>Mặt Trăng không tự phát sáng</b>",
-    "☀️ <b>Ta nhìn thấy Mặt Trăng</b> vì nó phản xạ ánh sáng Mặt Trời chiếu tới",
-    "🌗 <b>Luôn chỉ có một nửa</b> Mặt Trăng được Mặt Trời chiếu sáng",
-    "🔄 <b>Mặt Trăng chuyển động</b> quanh Trái Đất"
+    "⚪ <b>Hình dạng:</b> Mặt Trăng có dạng hình cầu",
+    "🌕 <b>Vệ tinh:</b> Mặt Trăng là vệ tinh tự nhiên của Trái Đất (không phải sao, không phải hành tinh)",
+    "🔄 <b>Chuyển động:</b> Mặt Trăng chuyển động quanh Trái Đất",
+    "🚫 <b>Không tự phát sáng</b> — ta nhìn thấy Mặt Trăng vì nó phản chiếu ánh sáng Mặt Trời chiếu vào",
+    "🌗 <b>Chỉ một nửa được chiếu sáng</b> — vì Mặt Trăng hình cầu, nửa còn lại nằm trong bóng tối",
+    "❌ <b>Quan niệm sai:</b> “Mặt Trăng tự phát sáng”, “Mặt Trăng là hành tinh”"
    ]
   },
   {
@@ -38,6 +39,47 @@ registerLesson({
      {
       "from": "🌍 Người trên Trái Đất",
       "to": "Nhìn thấy phần sáng"
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Mindmap: Đặc điểm Mặt Trăng",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "MẶT TRĂNG",
+    "branches": [
+     {
+      "icon": "⚪",
+      "label": "Hình dạng",
+      "children": [
+       "Hình cầu"
+      ]
+     },
+     {
+      "icon": "🌕",
+      "label": "Loại thiên thể",
+      "children": [
+       "Vệ tinh của Trái Đất"
+      ]
+     },
+     {
+      "icon": "🔄",
+      "label": "Chuyển động",
+      "children": [
+       "Quanh Trái Đất",
+       "Một vòng ≈ 1 tháng"
+      ]
+     },
+     {
+      "icon": "☀️",
+      "label": "Ánh sáng",
+      "children": [
+       "Không tự phát sáng",
+       "Phản chiếu ánh sáng Mặt Trời",
+       "Luôn sáng một nửa"
+      ]
      }
     ]
    }
@@ -91,6 +133,62 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "II. (tiếp) Pha của Mặt Trăng và thời gian",
+   "bullets": [
+    "🌙 <b>Pha của Mặt Trăng</b> — hình dạng Mặt Trăng ta nhìn thấy trên bầu trời, thay đổi mỗi ngày",
+    "🌑 <b>Không trăng (trăng non)</b> — nửa tối của Mặt Trăng hướng hoàn toàn về Trái Đất",
+    "🌕 <b>Trăng tròn</b> — nửa sáng hướng hoàn toàn về Trái Đất",
+    "⏳ <b>Không trăng → trăng tròn</b> (và ngược lại) mất khoảng 2 tuần",
+    "🔁 <b>Hai lần trăng tròn liên tiếp</b> cách nhau khoảng 4 tuần",
+    "↔️ <b>Trăng khuyết đầu tháng và cuối tháng</b> giống hình dạng nhưng ngược phía"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Pha Mặt Trăng và ngày âm lịch",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Pha",
+     "Hình dạng",
+     "Ngày âm lịch"
+    ],
+    "rows": [
+     [
+      "🌑 Không trăng",
+      "Không thấy",
+      "Khoảng mùng 1"
+     ],
+     [
+      "🌒 Lưỡi liềm đầu tháng",
+      "Khuyết, sáng một ít",
+      "Sau mùng 1"
+     ],
+     [
+      "🌓 Bán nguyệt đầu tháng",
+      "Nửa hình tròn",
+      "Khoảng 7–8"
+     ],
+     [
+      "🌕 Trăng tròn",
+      "Tròn đầy",
+      "Khoảng 15"
+     ],
+     [
+      "🌗 Bán nguyệt cuối tháng",
+      "Nửa, ngược phía",
+      "Khoảng 22–23"
+     ],
+     [
+      "🌘 Lưỡi liềm cuối tháng",
+      "Khuyết, ngược phía",
+      "Cuối tháng"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "III. Giải thích các pha của Mặt Trăng",
    "bullets": [
     "🔄 <b>Mặt Trăng quay quanh Trái Đất</b>, vị trí giữa Mặt Trời – Trái Đất – Mặt Trăng thay đổi",
@@ -123,6 +221,51 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "III. (tiếp) Mô hình quan sát các pha Mặt Trăng",
+   "bullets": [
+    "⏱️ <b>Mặt Trăng quay một vòng</b> quanh Trái Đất mất khoảng 1 tháng",
+    "👀 <b>Nguyên nhân:</b> Mặt Trăng di chuyển trên quỹ đạo nên ta nhìn nó ở các góc nhìn khác nhau",
+    "💡 <b>Mô hình:</b> đèn (Mặt Trời), quả bóng (Mặt Trăng), đầu người quan sát (Trái Đất)",
+    "🔄 <b>Cách làm:</b> cầm bóng, quay quanh mình, quan sát phần bóng được đèn chiếu sáng",
+    "📽️ <b>Trình bày:</b> làm bài trình chiếu giải thích hiện tượng trăng tròn, trăng khuyết"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Các bước làm mô hình quan sát pha Mặt Trăng",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "💡",
+      "title": "Đặt đèn",
+      "text": "Đèn sáng làm Mặt Trời"
+     },
+     {
+      "icon": "⚪",
+      "title": "Cầm bóng",
+      "text": "Quả bóng làm Mặt Trăng"
+     },
+     {
+      "icon": "🧑",
+      "title": "Người quan sát",
+      "text": "Đầu em làm Trái Đất"
+     },
+     {
+      "icon": "🔄",
+      "title": "Quay chậm",
+      "text": "Quay bóng một vòng quanh mình"
+     },
+     {
+      "icon": "📝",
+      "title": "Ghi lại",
+      "text": "Vẽ phần sáng ở mỗi vị trí"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "IV. Luyện tập — Đoán ngày âm lịch",
    "bullets": [
     "🌑 <b>Không thấy trăng</b> → khoảng đầu tháng (mùng 1)",
@@ -133,12 +276,65 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "V. Lịch Âm và tác dụng",
+   "bullets": [
+    "📅 <b>Lịch Âm</b> — được lập dựa vào chu kì các pha (hình dạng nhìn thấy) của Mặt Trăng",
+    "🔁 <b>Một tháng âm lịch</b> ứng với một chu kì pha Mặt Trăng (khoảng 1 tháng)",
+    "🌾 <b>Nông nghiệp:</b> người nông dân dựa vào lịch Âm để tính mùa vụ, gieo trồng",
+    "🎑 <b>Lễ, Tết:</b> Tết Nguyên đán, rằm, Trung thu… tính theo lịch Âm",
+    "📱 <b>Ứng dụng lịch âm dương</b> giúp theo dõi chu kì thực tế của Mặt Trăng"
+   ]
+  },
+  {
+   "type": "content",
    "title": "Vận dụng — Vai trò của Mặt Trăng",
    "bullets": [
     "🌊 <b>Thuỷ triều:</b> lực hút của Mặt Trăng gây ra thuỷ triều lên xuống",
     "📅 <b>Âm lịch:</b> các pha Mặt Trăng dùng để làm lịch âm",
-    "🎑 <b>Đời sống:</b> Tết Trung thu vào ngày rằm tháng 8 âm lịch (trăng tròn)"
+    "🎑 <b>Đời sống:</b> Tết Trung thu vào ngày rằm tháng 8 âm lịch (trăng tròn)",
+    "🧬 <b>Tiến hoá:</b> Mặt Trăng có vai trò trong sự tiến hoá của sự sống trên Trái Đất",
+    "✏️ <b>Bài tập:</b> vẽ sơ đồ vị trí Mặt Trời – Trái Đất – Mặt Trăng khi thấy trăng bán nguyệt (ba thiên thể tạo góc vuông)"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Vai trò của Mặt Trăng",
+   "diagram": {
+    "kind": "tree",
+    "center": "VAI TRÒ MẶT TRĂNG",
+    "items": [
+     {
+      "icon": "🌙",
+      "label": "Chiếu sáng",
+      "sub": "Ban đêm"
+     },
+     {
+      "icon": "🌊",
+      "label": "Thuỷ triều",
+      "sub": "Nước lên xuống"
+     },
+     {
+      "icon": "📅",
+      "label": "Âm lịch",
+      "sub": "Theo pha Mặt Trăng"
+     },
+     {
+      "icon": "🌾",
+      "label": "Mùa vụ",
+      "sub": "Tính thời vụ"
+     },
+     {
+      "icon": "🎑",
+      "label": "Lễ hội",
+      "sub": "Rằm, Trung thu"
+     },
+     {
+      "icon": "🧬",
+      "label": "Tiến hoá",
+      "sub": "Ảnh hưởng sự sống"
+     }
+    ]
+   }
   }
  ],
  "summary_pages": [
@@ -207,28 +403,43 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 53",
-    "items": [
+    "branches": [
      {
-      "icon": "☀️",
-      "label": "Vì sao thấy",
-      "sub": "Phản xạ ánh sáng"
+      "icon": "🌕",
+      "label": "Mặt Trăng",
+      "children": [
+       "Vệ tinh, hình cầu",
+       "Không tự phát sáng",
+       "Luôn sáng một nửa"
+      ]
      },
      {
       "icon": "🌗",
       "label": "Các pha",
-      "sub": "Không trăng → tròn"
+      "children": [
+       "Không trăng, lưỡi liềm",
+       "Bán nguyệt, trăng tròn",
+       "Chu kì ≈ 1 tháng"
+      ]
      },
      {
-      "icon": "🔄",
+      "icon": "👀",
       "label": "Giải thích",
-      "sub": "Quay quanh Trái Đất"
+      "children": [
+       "Quay quanh Trái Đất",
+       "Góc nhìn khác nhau"
+      ]
      },
      {
-      "icon": "🌊",
-      "label": "Vai trò",
-      "sub": "Thuỷ triều, âm lịch"
+      "icon": "📅",
+      "label": "Ứng dụng",
+      "children": [
+       "Lịch Âm",
+       "Thuỷ triều",
+       "Mùa vụ, lễ Tết"
+      ]
      }
     ]
    }

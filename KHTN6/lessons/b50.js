@@ -12,6 +12,16 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Mở đầu: Biểu đồ sản xuất điện",
+   "bullets": [
+    "📊 Trong sản xuất điện, <b>năng lượng tái tạo</b> đang dùng với <b>tỉ lệ thấp</b>",
+    "🛢️ <b>Năng lượng hoá thạch</b> (than, dầu, khí) chiếm <b>phần lớn</b>",
+    "⚠️ Nguồn hoá thạch bị <b>dùng quá mức</b> → sẽ <b>cạn kiệt nhanh</b>",
+    "♻️ Cần <b>tăng cường sử dụng năng lượng tái tạo</b> — năng lượng sạch cho tương lai"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Năng lượng tái tạo là gì?",
    "bullets": [
     "♻️ <b>Năng lượng tái tạo</b> — năng lượng từ nguồn có sẵn trong thiên nhiên, được bổ sung liên tục hoặc tái tạo trong thời gian ngắn",
@@ -46,6 +56,65 @@ registerLesson({
       "from": "🛢️ Dầu mỏ, khí đốt",
       "to": "Hàng triệu năm hình thành"
      }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "I. Năng lượng trong tự nhiên (tiếp)",
+   "bullets": [
+    "🌿 <b>Nguồn tái tạo:</b> có sẵn trong thiên nhiên, <b>liên tục được bổ sung</b> qua các quá trình tự nhiên",
+    "⏳ <b>Nguồn không tái tạo:</b> mất <b>hàng triệu đến hàng trăm triệu năm</b> để hình thành",
+    "📉 Không tái tạo <b>không thể bổ sung nhanh</b> → sẽ <b>cạn kiệt trong tương lai gần</b>",
+    "🔣 Nhận biết các nguồn năng lượng qua <b>kí hiệu Hình 50.1</b>"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Đồ dùng trong lớp, trong nhà dùng nguồn năng lượng nào?",
+   "bullets": [
+    "☀️ <b>Nguồn tái tạo:</b> máy nước nóng năng lượng Mặt Trời, chong chóng",
+    "💡 <b>Nguồn tái tạo</b> (nếu điện từ thuỷ điện, điện gió, điện mặt trời): bóng đèn, quạt",
+    "🏍️ <b>Nguồn không tái tạo:</b> xe máy (xăng)",
+    "🔥 <b>Nguồn không tái tạo:</b> bếp gas, lò sưởi (đốt than, gas)"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: So sánh hai loại nguồn năng lượng",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Tiêu chí",
+     "Tái tạo",
+     "Không tái tạo"
+    ],
+    "rows": [
+     [
+      "Nguồn gốc",
+      "Có sẵn trong thiên nhiên",
+      "Hình thành rất lâu"
+     ],
+     [
+      "Bổ sung",
+      "Liên tục, nhanh",
+      "Không bổ sung nhanh"
+     ],
+     [
+      "Trữ lượng",
+      "Dồi dào",
+      "Sẽ cạn kiệt"
+     ],
+     [
+      "Môi trường",
+      "Ít ô nhiễm",
+      "Gây ô nhiễm"
+     ],
+     [
+      "Ví dụ",
+      "Mặt Trời, gió, nước",
+      "Than, dầu, khí"
+     ]
     ]
    }
   },
@@ -91,6 +160,97 @@ registerLesson({
       "icon": "🌋",
       "label": "Địa nhiệt",
       "sub": "Nhiệt lòng đất"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Câu hỏi SGK: Nếu hết dầu và than?",
+   "bullets": [
+    "🏭 Nếu không còn dầu, than: <b>nhà máy, xí nghiệp</b> không hoạt động được",
+    "🚗 <b>Phương tiện giao thông</b> không hoạt động được",
+    "😟 Cuộc sống con người bị <b>ảnh hưởng nặng nề</b>",
+    "💡 Cần <b>tiết kiệm</b> nhiên liệu hoá thạch",
+    "🔍 Đồng thời <b>tìm kiếm nguồn năng lượng mới</b> (tái tạo)"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Hậu quả nếu cạn kiệt hoá thạch",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "from": "🛢️ Hết dầu, than",
+      "to": "Nhà máy ngừng"
+     },
+     {
+      "from": "🛢️ Hết dầu, than",
+      "to": "Xe cộ ngừng"
+     },
+     {
+      "from": "💡 Giải pháp 1",
+      "to": "Tiết kiệm năng lượng"
+     },
+     {
+      "from": "🔍 Giải pháp 2",
+      "to": "Dùng năng lượng tái tạo"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Hoạt động: Năng lượng từ Mặt Trời",
+   "bullets": [
+    "🔋 <b>Pin mặt trời</b> chuyển hoá <b>năng lượng ánh sáng → điện năng</b>",
+    "🌿 Thực vật lấy <b>ánh sáng Mặt Trời</b> để tạo ra thực phẩm (chất hữu cơ)",
+    "🐄 Chất thải người, động vật, xác thực vật → <b>nhiên liệu sinh học</b> (sinh khối)",
+    "✅ <b>Ưu điểm:</b> sẵn có, <b>vô hạn</b>, <b>không gây ô nhiễm</b> môi trường",
+    "❌ <b>Nhược điểm:</b> giá thành, <b>chi phí lắp đặt cao</b>; pin mặt trời hỏng thành <b>rác thải</b>"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Năng lượng Mặt Trời",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "MẶT TRỜI",
+    "branches": [
+     {
+      "icon": "🔋",
+      "label": "Pin mặt trời",
+      "children": [
+       "Ánh sáng → điện",
+       "Đèn sân vườn"
+      ]
+     },
+     {
+      "icon": "🌿",
+      "label": "Thực vật",
+      "children": [
+       "Quang hợp",
+       "Tạo thực phẩm",
+       "→ sinh khối"
+      ]
+     },
+     {
+      "icon": "✅",
+      "label": "Ưu điểm",
+      "children": [
+       "Sẵn có, vô hạn",
+       "Không ô nhiễm"
+      ]
+     },
+     {
+      "icon": "❌",
+      "label": "Nhược điểm",
+      "children": [
+       "Chi phí cao",
+       "Rác thải pin",
+       "Phụ thuộc thời tiết"
+      ]
      }
     ]
    }
@@ -143,6 +303,43 @@ registerLesson({
     "♻️ <b>Tái tạo:</b> Mặt Trời, gió, nước, sinh khối, địa nhiệt, thuỷ triều",
     "⛽ <b>Không tái tạo:</b> than đá, dầu mỏ, khí tự nhiên, xăng, dầu diesel"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Liệt kê nguồn năng lượng (Phiếu học tập 1)",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Tái tạo",
+     "Không tái tạo"
+    ],
+    "rows": [
+     [
+      "☀️ Mặt Trời",
+      "⚫ Than đá"
+     ],
+     [
+      "🌬️ Gió",
+      "🛢️ Dầu mỏ"
+     ],
+     [
+      "💧 Nước (thuỷ điện)",
+      "🔥 Khí tự nhiên"
+     ],
+     [
+      "🌊 Thuỷ triều",
+      "⛽ Xăng"
+     ],
+     [
+      "🌱 Sinh khối",
+      "🚛 Dầu diesel"
+     ],
+     [
+      "🌋 Địa nhiệt",
+      "☢️ Urani (hạt nhân)"
+     ]
+    ]
+   }
   },
   {
    "type": "content",
@@ -221,28 +418,43 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 50",
-    "items": [
+    "branches": [
      {
-      "icon": "♻️",
-      "label": "Khái niệm",
-      "sub": "Bổ sung liên tục"
+      "icon": "🌍",
+      "label": "I. Trong tự nhiên",
+      "children": [
+       "Tái tạo: bổ sung liên tục",
+       "Không tái tạo: cạn kiệt"
+      ]
      },
      {
-      "icon": "☀️",
-      "label": "Các nguồn",
-      "sub": "Nắng, gió, nước..."
+      "icon": "♻️",
+      "label": "II. Nguồn tái tạo",
+      "children": [
+       "Mặt Trời, gió",
+       "Nước, sinh khối",
+       "Địa nhiệt"
+      ]
      },
      {
       "icon": "⚖️",
-      "label": "Ưu, hạn chế",
-      "sub": "Sạch nhưng đắt"
+      "label": "III. Ưu – nhược",
+      "children": [
+       "Sạch, dồi dào",
+       "Chi phí cao",
+       "Phụ thuộc thời tiết"
+      ]
      },
      {
       "icon": "🏠",
       "label": "Vận dụng",
-      "sub": "Thay nhiên liệu hoá thạch"
+      "children": [
+       "Nước nóng mặt trời",
+       "Biogas",
+       "Tiết kiệm điện"
+      ]
      }
     ]
    }

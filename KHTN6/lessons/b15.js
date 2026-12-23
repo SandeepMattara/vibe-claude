@@ -12,29 +12,153 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Khởi động: Bữa ăn gia đình em",
+   "bullets": [
+    "🍽️ <b>Kể lại</b> việc chuẩn bị bữa ăn ở gia đình",
+    "🛒 <b>Chọn thực phẩm an toàn</b> — tươi, rõ nguồn gốc, còn hạn sử dụng",
+    "🎨 <b>Hoạt động nhóm:</b> cắt/vẽ hình thực phẩm an toàn dán lên giấy",
+    "❓ <b>Câu hỏi:</b> lương thực, thực phẩm có vai trò gì? Bảo quản thế nào?"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Vai trò của lương thực, thực phẩm",
    "bullets": [
     "🍚 <b>Lương thực</b> — thức ăn chứa nhiều tinh bột: gạo, ngô, khoai, sắn, lúa mì",
     "🥩 <b>Thực phẩm</b> — sản phẩm con người ăn uống: thịt, cá, trứng, sữa, rau, quả",
-    "🌾 <b>Nguồn gốc thực vật:</b> gạo, ngô, khoai, đậu, lạc, vừng, rau xanh, quả",
-    "🐄 <b>Nguồn gốc động vật:</b> thịt, cá, trứng, sữa, mật ong, mỡ",
+    "🌾 <b>Nguồn gốc thực vật:</b> gạo, ngô, khoai lang, mía, quả, đậu đỗ, dầu thực vật, bơ, lạc, vừng, rau xanh",
+    "🐄 <b>Nguồn gốc động vật:</b> mật ong, cá, thịt, trứng, mỡ lợn, sữa",
     "💪 <b>Vai trò:</b> cung cấp năng lượng và chất dinh dưỡng cho cơ thể sống, lớn lên"
    ]
   },
   {
    "type": "content",
-   "title": "II. Các nhóm chất dinh dưỡng",
+   "title": "Ăn sống – nấu chín – bảo quản",
    "bullets": [
-    "🍞 <b>Carbohydrate</b> (chất bột đường) — nguồn năng lượng chính: gạo, ngô, khoai, bánh mì",
-    "🥚 <b>Protein</b> (chất đạm) — xây dựng, phát triển cơ thể: thịt, cá, trứng, đậu",
-    "🧈 <b>Lipid</b> (chất béo) — dự trữ năng lượng: dầu ăn, mỡ, bơ, lạc",
-    "🥕 <b>Vitamin</b> — tăng sức đề kháng: rau, quả (vitamin A tốt cho mắt, D tốt cho xương)",
-    "🥛 <b>Chất khoáng</b> — calcium cho xương: sữa, tôm, cua, cá"
+    "🥗 <b>Có thể ăn sống:</b> rau xanh, củ quả tươi, sữa…",
+    "🍖 <b>Phải nấu chín:</b> cá, thịt…",
+    "☠️ <b>Cần bảo quản đúng cách</b> vì dễ hư hỏng, sinh chất độc hại cho sức khoẻ",
+    "📱 <b>Quét mã QR</b> trên bao bì để tra nguồn gốc, tiêu chuẩn an toàn thực phẩm"
    ]
   },
   {
    "type": "diagram",
-   "title": "Sơ đồ: Nhóm chất dinh dưỡng",
+   "title": "Sơ đồ: Nguồn gốc lương thực, thực phẩm",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "LƯƠNG THỰC, THỰC PHẨM",
+    "branches": [
+     {
+      "icon": "🌾",
+      "label": "Thực vật",
+      "children": [
+       "Gạo, ngô, khoai",
+       "Đậu đỗ, lạc, vừng",
+       "Rau, quả, dầu thực vật"
+      ]
+     },
+     {
+      "icon": "🐄",
+      "label": "Động vật",
+      "children": [
+       "Thịt, cá, trứng",
+       "Sữa, mỡ lợn",
+       "Mật ong"
+      ]
+     },
+     {
+      "icon": "🥗",
+      "label": "Ăn sống",
+      "children": [
+       "Rau xanh",
+       "Củ quả tươi, sữa"
+      ]
+     },
+     {
+      "icon": "🍖",
+      "label": "Nấu chín",
+      "children": [
+       "Thịt",
+       "Cá"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "II.1. Carbohydrate — nguồn năng lượng chính",
+   "bullets": [
+    "🍞 <b>Carbohydrate</b> (chất bột đường) — nguồn cung cấp năng lượng chính cho cơ thể",
+    "🍚 <b>Lúa gạo:</b> cơm, bún, phở, bánh đúc, bánh tẻ, bánh nếp",
+    "🌽 <b>Ngô:</b> bánh bột ngô, bỏng ngô, xôi ngô",
+    "🍠 <b>Khoai lang:</b> luộc, nướng, bánh khoai lang rán",
+    "🥖 <b>Khác:</b> sắn, lúa mì (bánh mì), mía (đường)"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Lương thực → Món ăn",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "from": "🍚 Lúa gạo",
+      "to": "Cơm, bún, phở, bánh"
+     },
+     {
+      "from": "🌽 Ngô",
+      "to": "Bỏng ngô, xôi ngô"
+     },
+     {
+      "from": "🍠 Khoai lang",
+      "to": "Luộc, nướng, bánh rán"
+     },
+     {
+      "from": "🌾 Lúa mì",
+      "to": "Bánh mì, mì sợi"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Sự biến đổi và bảo quản lương thực",
+   "bullets": [
+    "🍚 <b>Gạo ẩm</b> (hộp có thấm nước): mềm hơn, dễ nghiền vụn, dễ mốc",
+    "🍛 <b>Cơm để lâu:</b> mùi ôi thiu, mềm nát, có đốm mốc trắng, đen, xanh lá",
+    "🌽 <b>Ngô, gạo:</b> đóng bao, cho vào chum, vại, thùng phuy, để nơi khô ráo",
+    "🥔 <b>Sắn:</b> làm sạch, gọt vỏ, thái lát, phơi khô, đóng bao",
+    "🍠 <b>Khoai:</b> hong khô, phủ cát, để nơi khô ráo",
+    "🍲 <b>Cơm, cháo đã nấu:</b> không để lẫn thức ăn khác, để nơi thoáng mát hoặc tủ lạnh"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "II.2. Protein và Lipid",
+   "bullets": [
+    "🥚 <b>Protein</b> (chất đạm) — xây dựng, phát triển cơ thể, cơ bắp",
+    "🫘 <b>Protein thực vật:</b> các loại đậu, đỗ",
+    "🐟 <b>Protein động vật:</b> thịt, cá, trứng, sữa",
+    "🧈 <b>Lipid</b> (chất béo): bơ, dầu thực vật, lạc, vừng, sữa, mỡ",
+    "👍 <b>Mặt tốt của lipid:</b> dự trữ, cung cấp năng lượng, giúp hấp thu một số vitamin",
+    "👎 <b>Mặt xấu:</b> dư thừa chất béo gây rối loạn trao đổi chất, béo phì, sinh bệnh"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "II.3. Chất khoáng và vitamin",
+   "bullets": [
+    "🥛 <b>Calcium</b> (chất khoáng) cho xương, răng: thuỷ sản, hải sản (cá, tôm, cua), sữa, trứng",
+    "🥕 <b>Vitamin A</b> — tốt cho mắt (thiếu → quáng gà): cà rốt, gấc, gan",
+    "☀️ <b>Vitamin D</b> — giúp xương phát triển (thiếu → còi xương): sữa, trứng, tắm nắng",
+    "🍊 <b>Vitamin</b> nói chung tăng sức đề kháng: rau, quả tươi",
+    "🗺️ <b>Thực phẩm vùng miền</b> và thực phẩm nhập khẩu cũng cung cấp đủ các nhóm chất"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Năm nhóm chất dinh dưỡng",
    "diagram": {
     "kind": "tree",
     "center": "CHẤT DINH DƯỠNG",
@@ -57,76 +181,71 @@ registerLesson({
      {
       "icon": "🥕",
       "label": "Vitamin",
-      "sub": "Tăng đề kháng"
+      "sub": "Mắt, xương, đề kháng"
      },
      {
       "icon": "🥛",
       "label": "Chất khoáng",
-      "sub": "Xương, răng"
+      "sub": "Calcium cho xương"
      }
     ]
    }
   },
   {
    "type": "diagram",
-   "title": "Sơ đồ: Thực phẩm → Chất dinh dưỡng",
+   "title": "Bảng: Nhóm chất – Thực phẩm – Vai trò",
    "diagram": {
-    "kind": "flow",
+    "kind": "table",
+    "headers": [
+     "Nhóm chất",
+     "Thực phẩm",
+     "Vai trò"
+    ],
     "rows": [
-     {
-      "from": "🍚 Gạo, ngô, khoai",
-      "to": "Carbohydrate"
-     },
-     {
-      "from": "🐟 Thịt, cá, trứng, đậu",
-      "to": "Protein"
-     },
-     {
-      "from": "🥜 Dầu ăn, mỡ, lạc",
-      "to": "Lipid"
-     },
-     {
-      "from": "🥬 Rau xanh, quả",
-      "to": "Vitamin"
-     },
-     {
-      "from": "🦐 Sữa, tôm, cua",
-      "to": "Calcium"
-     }
+     [
+      "Carbohydrate",
+      "Gạo, ngô, khoai",
+      "Năng lượng chính"
+     ],
+     [
+      "Protein",
+      "Thịt, cá, trứng, đậu",
+      "Phát triển cơ thể"
+     ],
+     [
+      "Lipid",
+      "Dầu, mỡ, bơ, lạc",
+      "Dự trữ năng lượng"
+     ],
+     [
+      "Vitamin A",
+      "Cà rốt, gấc",
+      "Tốt cho mắt"
+     ],
+     [
+      "Vitamin D",
+      "Sữa, trứng, nắng",
+      "Xương phát triển"
+     ],
+     [
+      "Calcium",
+      "Tôm, cua, sữa",
+      "Xương, răng chắc"
+     ]
     ]
    }
   },
   {
    "type": "content",
-   "title": "Ăn uống hợp lí",
+   "title": "Sự biến đổi và bảo quản thực phẩm",
    "bullets": [
-    "🍱 <b>Ăn đa dạng</b> nhiều loại thực phẩm để đủ chất dinh dưỡng",
-    "⚖️ <b>Cân đối</b> các nhóm chất theo tháp dinh dưỡng",
-    "🍟 <b>Hạn chế đồ ăn nhanh</b>, nhiều dầu mỡ, đường",
-    "⚠️ <b>Ăn quá nhiều, ít vận động</b> → béo phì, sức khoẻ kém",
-    "🧈 <b>Thừa chất béo</b> gây rối loạn trao đổi chất, sinh bệnh"
-   ]
-  },
-  {
-   "type": "content",
-   "title": "III. Sự biến đổi và bảo quản",
-   "intro": "Thí nghiệm: để gạo, cơm, rau, thịt vài ngày:",
-   "bullets": [
-    "🍚 <b>Gạo ẩm:</b> mềm, dễ vụn, dễ mốc",
-    "🍛 <b>Cơm để lâu:</b> mùi ôi thiu, mềm nát, có đốm mốc trắng, đen, xanh",
-    "🥬 <b>Rau để lâu:</b> héo, úa vàng, thối",
-    "☠️ <b>Thực phẩm hư hỏng</b> sinh chất độc, gây ngộ độc"
-   ]
-  },
-  {
-   "type": "content",
-   "title": "Cách bảo quản lương thực, thực phẩm",
-   "bullets": [
-    "☀️ <b>Lương thực khô</b> (gạo, ngô): để nơi khô ráo, thoáng mát, đậy kín",
-    "❄️ <b>Làm lạnh, đông lạnh:</b> thịt, cá, rau để tủ lạnh",
-    "🧂 <b>Ướp muối, phơi khô, sấy:</b> cá khô, mực khô",
-    "🫙 <b>Đóng hộp, hút chân không</b>",
-    "🥫 <b>Chú ý hạn sử dụng</b>, không ăn thực phẩm ôi thiu"
+    "🥬 <b>Rau để lâu:</b> hư, thối, thân lá úa vàng",
+    "🐟 <b>Cá, thịt để lâu:</b> bốc mùi thiu, thối",
+    "🥛 <b>Sữa để lâu:</b> nổi váng, chua, mất mùi thơm",
+    "❄️ <b>Thịt tươi dùng ngắn ngày:</b> để ngăn đá tủ lạnh",
+    "🔥 <b>Thịt tươi dùng dài ngày:</b> sấy khô, hun khói",
+    "🍖 <b>Thịt chín:</b> để tủ lạnh",
+    "🧂 <b>Cách khác:</b> ướp muối, phơi khô, đóng hộp; chú ý hạn sử dụng"
    ]
   },
   {
@@ -137,30 +256,96 @@ registerLesson({
     "rows": [
      {
       "from": "🌾 Gạo, ngô khô",
-      "to": "Khô ráo, đậy kín"
+      "to": "Khô ráo, chum vại"
      },
      {
-      "from": "🥩 Thịt, cá tươi",
-      "to": "Tủ lạnh, đông lạnh"
+      "from": "🥔 Sắn, khoai",
+      "to": "Phơi khô, phủ cát"
+     },
+     {
+      "from": "🍲 Cơm, cháo",
+      "to": "Thoáng mát, tủ lạnh"
+     },
+     {
+      "from": "🥩 Thịt tươi",
+      "to": "Ngăn đá; sấy, hun khói"
      },
      {
       "from": "🐟 Cá, mực",
       "to": "Ướp muối, phơi khô"
      },
      {
-      "from": "🥫 Đồ hộp",
-      "to": "Xem hạn sử dụng"
+      "from": "🍖 Thịt chín",
+      "to": "Tủ lạnh"
      }
     ]
    }
   },
   {
    "type": "content",
-   "title": "Vận dụng / Luyện tập",
+   "title": "III. Sức khoẻ và chế độ dinh dưỡng",
    "bullets": [
-    "👀 <b>Bị quáng gà</b> cần bổ sung vitamin A (cà rốt, gấc)",
-    "🦴 <b>Trẻ em còi xương</b> cần vitamin D, calcium (sữa, tắm nắng)",
-    "🥗 <b>Bữa ăn đủ chất:</b> cơm + thịt/cá + rau + quả",
+    "🍱 <b>Khẩu phần mỗi bữa</b> nên có nhiều loại thức ăn khác nhau",
+    "⚖️ <b>Đủ và cân đối</b> các nhóm chất dinh dưỡng → cơ thể khoẻ mạnh",
+    "🍟 <b>Hạn chế đồ ăn nhanh</b>, nhiều dầu mỡ, đường",
+    "⚠️ <b>Ăn quá nhiều, ít vận động</b> → béo phì; ăn thiếu chất → suy dinh dưỡng",
+    "🥗 <b>Bữa ăn đủ chất:</b> cơm + thịt/cá/đậu + rau + quả"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Bữa ăn cân đối",
+   "diagram": {
+    "kind": "tree",
+    "center": "BỮA ĂN ĐỦ CHẤT",
+    "items": [
+     {
+      "icon": "🍚",
+      "label": "Cơm",
+      "sub": "Carbohydrate"
+     },
+     {
+      "icon": "🐟",
+      "label": "Thịt, cá, đậu",
+      "sub": "Protein"
+     },
+     {
+      "icon": "🫒",
+      "label": "Dầu ăn",
+      "sub": "Lipid"
+     },
+     {
+      "icon": "🥬",
+      "label": "Rau xanh",
+      "sub": "Vitamin, khoáng"
+     },
+     {
+      "icon": "🍎",
+      "label": "Quả tươi",
+      "sub": "Vitamin"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Luyện tập",
+   "bullets": [
+    "🔗 <b>Câu 1 (nối):</b> protein — thịt, cá, sữa; carbohydrate — bánh mì, khoai, cơm",
+    "🧈 <b>Lipid</b> — dầu ăn, bơ, lạc; <b>vitamin</b> — rau, quả",
+    "📋 <b>Câu 2:</b> kể tên thực phẩm trong hình và xếp vào nhóm chất dinh dưỡng",
+    "🌐 <b>Tra cứu</b> bảng thành phần dinh dưỡng (Viện Dinh dưỡng Quốc gia)"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Vận dụng",
+   "bullets": [
+    "💪 <b>a) Phát triển cơ bắp:</b> thịt, cá, trứng, sữa, đậu (protein)",
+    "🥕 <b>b) Nhiều vitamin:</b> rau xanh, quả tươi (cà rốt, cam, gấc)",
+    "⚡ <b>c) Nhiều năng lượng:</b> gạo, ngô, khoai, bánh mì (carbohydrate), dầu mỡ",
+    "🦴 <b>d) Xương phát triển tốt:</b> sữa, tôm, cua, cá (calcium), vitamin D",
+    "📝 <b>Thiết kế thực đơn một ngày</b> đủ chất cho lứa tuổi THCS",
     "🍞 <b>Bánh mì có đốm mốc</b> không nên ăn"
    ]
   }
@@ -231,23 +416,50 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 15",
-    "items": [
+    "branches": [
      {
       "icon": "🍚",
       "label": "Vai trò",
-      "sub": "Năng lượng, dinh dưỡng"
+      "children": [
+       "Năng lượng, dinh dưỡng",
+       "Thực vật / động vật",
+       "Ăn sống / nấu chín"
+      ]
+     },
+     {
+      "icon": "🍞",
+      "label": "Carbohydrate",
+      "children": [
+       "Gạo, ngô, khoai",
+       "Năng lượng chính"
+      ]
      },
      {
       "icon": "🥚",
-      "label": "Nhóm chất",
-      "sub": "5 nhóm"
+      "label": "Chất khác",
+      "children": [
+       "Protein: phát triển",
+       "Lipid: dự trữ",
+       "Vit A mắt, D xương"
+      ]
      },
      {
       "icon": "❄️",
       "label": "Bảo quản",
-      "sub": "Khô, lạnh, ướp"
+      "children": [
+       "Khô ráo, tủ lạnh",
+       "Sấy, hun khói, ướp muối"
+      ]
+     },
+     {
+      "icon": "🥗",
+      "label": "Dinh dưỡng",
+      "children": [
+       "Đa dạng, cân đối",
+       "Hạn chế dầu mỡ"
+      ]
      }
     ]
    }

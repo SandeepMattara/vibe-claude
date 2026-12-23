@@ -13,22 +13,55 @@ registerLesson({
   {
    "type": "content",
    "title": "I. Khái niệm Khoa học tự nhiên",
-   "intro": "Khoa học tự nhiên là một nhánh của khoa học:",
+   "intro": "Khoa học tự nhiên là gì?",
    "bullets": [
-    "🔍 <b>Nghiên cứu</b> các sự vật, hiện tượng, quy luật tự nhiên",
-    "🌍 <b>Ảnh hưởng</b> của tự nhiên đến cuộc sống con người và môi trường",
-    "🧪 <b>Hoạt động nghiên cứu</b>: quan sát, thí nghiệm, tìm hiểu tự nhiên",
+    "🌦️ <b>Hiện tượng tự nhiên</b> — những sự vật, hiện tượng xảy ra trong tự nhiên: mưa, gió, sấm sét, cây lớn lên...",
+    "📐 <b>Quy luật</b> — mọi hiện tượng tự nhiên đều xảy ra theo những quy luật nhất định",
+    "🔍 <b>KHTN</b> — nhánh của khoa học, nghiên cứu các hiện tượng tự nhiên, tìm ra tính chất, quy luật của chúng",
+    "🌍 <b>Ảnh hưởng</b> — KHTN còn tìm hiểu ảnh hưởng của tự nhiên đến con người và môi trường",
+    "🧪 <b>Cách nghiên cứu</b>: quan sát, thí nghiệm, đo đạc, tìm hiểu tự nhiên",
     "📚 <b>Ví dụ</b>: tìm hiểu vì sao có mưa, vì sao cây xanh cần ánh sáng"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Nhiệm vụ của KHTN",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "label": "Bước 1",
+      "from": "🌦️ Hiện tượng tự nhiên",
+      "to": "Quan sát, đặt câu hỏi"
+     },
+     {
+      "label": "Bước 2",
+      "from": "🧪 Thí nghiệm, đo đạc",
+      "to": "Thu thập kết quả"
+     },
+     {
+      "label": "Bước 3",
+      "from": "📐 Phân tích kết quả",
+      "to": "Tìm tính chất, quy luật"
+     },
+     {
+      "label": "Bước 4",
+      "from": "🏭 Ứng dụng",
+      "to": "Công nghệ, đời sống"
+     }
+    ]
+   }
   },
   {
    "type": "content",
    "title": "II. Vật sống và vật không sống",
    "bullets": [
-    "🌱 <b>Vật sống</b> — có trao đổi chất, lớn lên và sinh sản",
-    "🐶 <b>Ví dụ vật sống</b>: con chó, cây lúa, con người, vi khuẩn",
+    "🌱 <b>Vật sống</b> — có các biểu hiện sống: trao đổi chất, lớn lên, sinh sản (và cảm ứng, vận động)",
+    "🐶 <b>Ví dụ vật sống</b>: con chó, cây lúa, con người, vi khuẩn, cây nấm",
     "🪨 <b>Vật không sống</b> — không có các biểu hiện sống trên",
-    "🚗 <b>Ví dụ vật không sống</b>: hòn đá, ô tô, cái bàn, quyển sách"
+    "🚗 <b>Ví dụ vật không sống</b>: hòn đá, ô tô, cái bàn, quyển sách, ngọn nến",
+    "⚠️ <b>Lưu ý</b>: lửa cháy, xe chạy, nước chảy nhưng vẫn là vật không sống vì không trao đổi chất, không sinh sản",
+    "📝 <b>Câu hỏi SGK</b>: trong 6 hình, vật sống là (1), (4), (5); vật không sống là (2), (3), (6)"
    ]
   },
   {
@@ -61,14 +94,66 @@ registerLesson({
    }
   },
   {
+   "type": "diagram",
+   "title": "Bảng: Phân biệt vật sống – vật không sống",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Ví dụ",
+     "Trao đổi chất",
+     "Lớn lên",
+     "Sinh sản"
+    ],
+    "rows": [
+     [
+      "🐔 Con gà",
+      "Có",
+      "Có",
+      "Có"
+     ],
+     [
+      "🌾 Cây lúa",
+      "Có",
+      "Có",
+      "Có"
+     ],
+     [
+      "🦠 Vi khuẩn",
+      "Có",
+      "Có",
+      "Có"
+     ],
+     [
+      "🪨 Hòn đá",
+      "Không",
+      "Không",
+      "Không"
+     ],
+     [
+      "🚗 Ô tô",
+      "Không",
+      "Không",
+      "Không"
+     ],
+     [
+      "🕯️ Ngọn nến",
+      "Không",
+      "Không",
+      "Không"
+     ]
+    ]
+   }
+  },
+  {
    "type": "content",
    "title": "III. Các lĩnh vực chính của KHTN",
    "bullets": [
-    "⚡ <b>Vật lí học</b> — nghiên cứu vật chất, năng lượng, chuyển động",
+    "⚡ <b>Vật lí học</b> — nghiên cứu vật chất, năng lượng, chuyển động, lực, ánh sáng, âm thanh, điện, từ",
     "🧪 <b>Hoá học</b> — nghiên cứu chất và sự biến đổi của chất",
-    "🌿 <b>Sinh học</b> — nghiên cứu các vật sống",
+    "🌿 <b>Sinh học</b> — nghiên cứu các vật sống và mối quan hệ của chúng",
     "🌋 <b>Khoa học Trái Đất</b> — nghiên cứu Trái Đất và bầu khí quyển",
-    "🔭 <b>Thiên văn học</b> — nghiên cứu vũ trụ, các thiên thể"
+    "🔭 <b>Thiên văn học</b> — nghiên cứu vũ trụ, các thiên thể (học ở cuối chương trình KHTN 6)",
+    "➕ <b>Lưu ý</b>: KHTN không chỉ có 3 lĩnh vực Lí – Hoá – Sinh mà còn nhiều lĩnh vực khác"
    ]
   },
   {
@@ -108,6 +193,85 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Thí nghiệm Hình 1.1 – Hiện tượng thuộc lĩnh vực nào?",
+   "bullets": [
+    "🧲 <b>(a) Hai nam châm</b> — đầu khác tên hút nhau, cùng tên đẩy nhau → <b>Vật lí</b>",
+    "🧪 <b>(b) Phản ứng tạo chất mới</b> — có chất bị biến đổi thành chất khác → <b>Hoá học</b>",
+    "⚖️ <b>(c) HS tự làm thí nghiệm</b> về lực, chuyển động và nhận xét → <b>Vật lí</b>",
+    "🥀 <b>(d) Cây không được tưới nước</b> — cây sẽ héo tàn → <b>Sinh học</b>",
+    "💡 <b>Kết luận</b>: dựa vào đối tượng nghiên cứu để xếp hiện tượng vào đúng lĩnh vực"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng 1.1: Xếp hiện tượng vào lĩnh vực",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Hiện tượng",
+     "Sinh học",
+     "Hoá học",
+     "Vật lí"
+    ],
+    "rows": [
+     [
+      "(a) Nam châm hút/đẩy",
+      "",
+      "",
+      "✔"
+     ],
+     [
+      "(b) Chất biến đổi",
+      "",
+      "✔",
+      ""
+     ],
+     [
+      "(c) Thí nghiệm lực",
+      "",
+      "",
+      "✔"
+     ],
+     [
+      "(d) Cây héo",
+      "✔",
+      "",
+      ""
+     ]
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Đối tượng → Lĩnh vực",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "from": "🧲 Nam châm, ánh sáng, âm thanh",
+      "to": "⚡ Vật lí"
+     },
+     {
+      "from": "🔥 Gỗ cháy, sắt gỉ, trứng chín",
+      "to": "🧪 Hoá học"
+     },
+     {
+      "from": "🌱 Cây nảy mầm, cây héo",
+      "to": "🌿 Sinh học"
+     },
+     {
+      "from": "🌋 Núi lửa, động đất",
+      "to": "🌍 Khoa học Trái Đất"
+     },
+     {
+      "from": "🌗 Nhật thực, sao chổi",
+      "to": "🔭 Thiên văn học"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "IV. KHTN với công nghệ và đời sống",
    "intro": "Vai trò của khoa học tự nhiên:",
    "bullets": [
@@ -117,6 +281,100 @@ registerLesson({
     "🌳 <b>Bảo vệ môi trường</b>, phát triển bền vững",
     "📱 <b>Ứng dụng công nghệ</b>: điện thoại, máy tính, vắc xin, pin mặt trời"
    ]
+  },
+  {
+   "type": "content",
+   "title": "KHTN – Xưa và nay (Hình 1.2)",
+   "bullets": [
+    "📢 <b>Thông tin liên lạc xưa</b> — thô sơ: loa, người đưa tin, thư tay",
+    "📱 <b>Thông tin liên lạc nay</b> — điện thoại, Internet, đọc tin tức tức thì",
+    "🐎 <b>Giao thông xưa</b> — đi bộ, xe ngựa, thuyền chèo",
+    "✈️ <b>Giao thông nay</b> — ô tô, tàu hoả, máy bay hiện đại",
+    "🕯️ <b>Năng lượng xưa</b> — đèn dầu, củi, sức người và động vật",
+    "☀️ <b>Năng lượng nay</b> — điện, pin mặt trời, điện gió"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: So sánh xưa và nay",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Lĩnh vực",
+     "Xưa",
+     "Nay"
+    ],
+    "rows": [
+     [
+      "📡 Thông tin",
+      "Loa, người đưa tin",
+      "Điện thoại, Internet"
+     ],
+     [
+      "🚗 Giao thông",
+      "Xe ngựa, thuyền",
+      "Ô tô, máy bay"
+     ],
+     [
+      "💡 Năng lượng",
+      "Đèn dầu, củi",
+      "Điện, pin mặt trời"
+     ],
+     [
+      "🌾 Sản xuất",
+      "Thủ công",
+      "Máy móc"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Hai mặt của KHTN (Hình 1.3)",
+   "bullets": [
+    "✅ <b>Lợi ích</b> — công nghiệp phát triển, phương tiện giao thông hiện đại, đời sống tiện nghi",
+    "✅ <b>Lợi ích</b> — thuốc, vắc xin chữa bệnh; năng lượng sạch",
+    "❌ <b>Tác hại</b> — khí thải nhà máy, xe cộ gây ô nhiễm môi trường",
+    "❌ <b>Tác hại</b> — rác thải, hoá chất độc nếu sử dụng không đúng cách",
+    "🌳 <b>Kết luận</b> — cần ứng dụng KHTN có trách nhiệm để phát triển bền vững"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Lợi ích và tác hại",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "KHTN & ĐỜI SỐNG",
+    "branches": [
+     {
+      "icon": "✅",
+      "label": "Lợi ích",
+      "children": [
+       "Công nghiệp phát triển",
+       "Giao thông hiện đại",
+       "Thuốc, vắc xin"
+      ]
+     },
+     {
+      "icon": "❌",
+      "label": "Tác hại",
+      "children": [
+       "Khí thải",
+       "Ô nhiễm môi trường",
+       "Rác thải, hoá chất"
+      ]
+     },
+     {
+      "icon": "🌳",
+      "label": "Giải pháp",
+      "children": [
+       "Năng lượng sạch",
+       "Xử lí chất thải",
+       "Dùng có trách nhiệm"
+      ]
+     }
+    ]
+   }
   },
   {
    "type": "diagram",
@@ -156,7 +414,8 @@ registerLesson({
     "🍳 <b>Trứng chín khi rán</b> → biến đổi chất, thuộc Hoá học",
     "🌱 <b>Hạt nảy mầm</b> → hiện tượng thuộc Sinh học",
     "🌗 <b>Nhật thực, nguyệt thực</b> → thuộc Thiên văn học",
-    "🔋 <b>Pin mặt trời</b> → ứng dụng KHTN tạo ra điện sạch"
+    "🔋 <b>Pin mặt trời</b> → ứng dụng KHTN tạo ra điện sạch",
+    "📰 <b>Vận dụng</b>: sưu tầm tư liệu làm báo tường về một thành tựu KHTN hoặc kể chuyện về một nhà khoa học"
    ]
   }
  ],
@@ -226,28 +485,42 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 1",
-    "items": [
+    "branches": [
      {
       "icon": "🔍",
-      "label": "Khái niệm",
-      "sub": "Nghiên cứu tự nhiên"
+      "label": "Khái niệm KHTN",
+      "children": [
+       "Nghiên cứu hiện tượng tự nhiên",
+       "Tìm tính chất, quy luật"
+      ]
      },
      {
       "icon": "🌱",
-      "label": "Vật sống",
-      "sub": "Trao đổi chất, sinh sản"
+      "label": "Vật sống/không sống",
+      "children": [
+       "Trao đổi chất",
+       "Lớn lên",
+       "Sinh sản"
+      ]
      },
      {
       "icon": "📚",
       "label": "Lĩnh vực",
-      "sub": "Lí · Hoá · Sinh..."
+      "children": [
+       "Vật lí, Hoá học, Sinh học",
+       "Trái Đất, Thiên văn"
+      ]
      },
      {
       "icon": "🏭",
       "label": "Vai trò",
-      "sub": "Công nghệ, đời sống"
+      "children": [
+       "Hiểu biết, sản xuất",
+       "Sức khoẻ, môi trường",
+       "Lợi ích và tác hại"
+      ]
      }
     ]
    }

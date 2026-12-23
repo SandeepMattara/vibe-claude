@@ -12,6 +12,16 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Mở đầu: Năng lượng quanh ta",
+   "bullets": [
+    "🖼️ Quan sát tranh đầu bài: có <b>nhiều dạng năng lượng</b> quanh ta",
+    "☀️ <b>Ánh sáng Mặt Trời</b>, 🌬️ <b>gió</b>, 💧 <b>dòng nước</b>, 🔥 <b>lửa</b>, ⚡ <b>điện</b>",
+    "🏭 Năng lượng là nhân tố <b>không thể thiếu</b> trong đời sống và sản xuất",
+    "❓ Câu hỏi: <b>năng lượng là gì</b>, liên quan thế nào đến <b>lực</b>, truyền đi ra sao?"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Năng lượng",
    "bullets": [
     "⚡ Mọi hoạt động đều cần <b>năng lượng</b>",
@@ -43,6 +53,70 @@ registerLesson({
      {
       "from": "☀️ Mặt Trời",
       "to": "Cây xanh lớn lên"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "I. Năng lượng (tiếp) — Mọi biến đổi đều cần năng lượng",
+   "bullets": [
+    "🍚 Mọi hoạt động hằng ngày lấy năng lượng <b>dự trữ trong thức ăn</b>",
+    "🔦 Lắp pin, bật công tắc → đèn pin sáng nhờ <b>năng lượng dự trữ trong pin</b>",
+    "🌳 Cây cối lớn lên, ra hoa, kết trái nhờ hấp thụ <b>năng lượng ánh sáng Mặt Trời</b>",
+    "❓ Nếu không có năng lượng của thức ăn, pin, ánh sáng → các hiện tượng trên <b>không thể diễn ra</b>",
+    "✅ Kết luận: <b>mọi biến đổi trong tự nhiên đều cần năng lượng</b>",
+    "📏 Đơn vị năng lượng: <b>jun (J)</b>; bội số thường dùng: <b>kilôjun (kJ)</b>"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Mọi biến đổi đều cần năng lượng",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "CẦN NĂNG LƯỢNG",
+    "branches": [
+     {
+      "icon": "🧍",
+      "label": "Con người",
+      "children": [
+       "Thức ăn",
+       "Đi, chạy, học",
+       "Giữ ấm cơ thể"
+      ]
+     },
+     {
+      "icon": "🔦",
+      "label": "Đèn pin",
+      "children": [
+       "Năng lượng pin",
+       "Phát ánh sáng"
+      ]
+     },
+     {
+      "icon": "🌳",
+      "label": "Cây xanh",
+      "children": [
+       "Ánh sáng Mặt Trời",
+       "Lớn lên, ra hoa",
+       "Kết trái"
+      ]
+     },
+     {
+      "icon": "🚗",
+      "label": "Xe cộ",
+      "children": [
+       "Xăng, dầu",
+       "Chuyển động"
+      ]
+     },
+     {
+      "icon": "🏠",
+      "label": "Đồ điện",
+      "children": [
+       "Điện",
+       "Đèn, quạt, ti vi"
+      ]
      }
     ]
    }
@@ -95,6 +169,121 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "II. Năng lượng và tác dụng lực (tiếp) — Quan sát Hình 46.1",
+   "bullets": [
+    "🌬️ <b>Gió nhẹ</b> (năng lượng nhỏ) → chong chóng <b>quay yếu</b>",
+    "🌪️ <b>Gió mạnh, lốc xoáy</b> (năng lượng lớn) → quay tuabin gió, <b>phá huỷ công trình</b>",
+    "⏳ Gió còn kéo dài (năng lượng càng nhiều) → lực còn tác dụng, <b>thời gian tác dụng kéo dài</b>",
+    "💪 Năng lượng đặc trưng cho <b>khả năng tác dụng lực</b> của vật",
+    "🌱 Cây xanh cần <b>ánh sáng (năng lượng)</b> để <b>sống và phát triển</b>"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Năng lượng của gió và tác dụng lực",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Gió",
+     "Năng lượng",
+     "Tác dụng lực"
+    ],
+    "rows": [
+     [
+      "🍃 Gió nhẹ",
+      "Nhỏ",
+      "Chong chóng quay yếu"
+     ],
+     [
+      "🌬️ Gió mạnh",
+      "Lớn",
+      "Quay tuabin gió"
+     ],
+     [
+      "🌪️ Lốc xoáy",
+      "Rất lớn",
+      "Phá huỷ công trình"
+     ],
+     [
+      "⏳ Gió kéo dài",
+      "Nhiều hơn",
+      "Tác dụng lực lâu hơn"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Hoạt động: Đua xe đồ chơi (Hình 46.2)",
+   "bullets": [
+    "🧰 <b>Dụng cụ:</b> ô tô đồ chơi nhỏ, ống hút",
+    "😮‍💨 <b>Cách làm:</b> dùng ống hút <b>thổi</b> vào xe cho xe chạy, thi xem xe nào đi xa hơn",
+    "🏎️ Muốn xe chạy <b>nhanh và lâu hơn</b> → phải thổi <b>mạnh hơn và dài hơi hơn</b>",
+    "⚡ <b>Năng lượng càng lớn</b> → lực tác dụng <b>càng mạnh</b>",
+    "⏱️ <b>Năng lượng càng nhiều</b> → thời gian tác dụng lực <b>càng kéo dài</b>"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Các bước: Thí nghiệm đua xe đồ chơi",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🚗",
+      "title": "Đặt xe",
+      "text": "Đặt xe ở vạch xuất phát"
+     },
+     {
+      "icon": "😮‍💨",
+      "title": "Thổi nhẹ",
+      "text": "Thổi nhẹ qua ống hút, đo quãng đường"
+     },
+     {
+      "icon": "💨",
+      "title": "Thổi mạnh",
+      "text": "Thổi mạnh, dài hơi, đo quãng đường"
+     },
+     {
+      "icon": "📏",
+      "title": "So sánh",
+      "text": "Thổi mạnh, lâu → xe đi xa hơn"
+     },
+     {
+      "icon": "✅",
+      "title": "Kết luận",
+      "text": "Năng lượng lớn → lực mạnh, lâu"
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Năng lượng ↔ lực",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "from": "⚡ Năng lượng càng lớn",
+      "to": "Lực càng mạnh"
+     },
+     {
+      "from": "⏳ Năng lượng càng nhiều",
+      "to": "Tác dụng lực càng lâu"
+     },
+     {
+      "from": "😮‍💨 Thổi mạnh, dài hơi",
+      "to": "Xe chạy nhanh, xa"
+     },
+     {
+      "from": "🌪️ Lốc xoáy",
+      "to": "Phá huỷ công trình"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "III. Sự truyền năng lượng",
    "bullets": [
     "🔁 Năng lượng có thể <b>truyền từ vật này sang vật khác</b>",
@@ -136,6 +325,53 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "III. Sự truyền năng lượng (tiếp) — Hai cách truyền",
+   "bullets": [
+    "🔁 Năng lượng truyền từ vật này sang vật khác, nơi này đến nơi khác <b>bằng nhiều cách</b>",
+    "💪 <b>Qua tác dụng lực:</b> gió truyền năng lượng cho <b>cánh quạt</b> (Hình 46.1)",
+    "⚽ <b>Qua tác dụng lực:</b> chân đá bóng, vợt đánh quả cầu",
+    "🔥 <b>Qua truyền nhiệt:</b> bếp lửa truyền nhiệt cho <b>nồi đun</b> → nấu chín thức ăn",
+    "🍲 Nồi nhận được <b>càng nhiều nhiệt</b> → thức ăn <b>càng nhanh chín</b>"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Các cách truyền năng lượng",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "TRUYỀN NĂNG LƯỢNG",
+    "branches": [
+     {
+      "icon": "💪",
+      "label": "Tác dụng lực",
+      "children": [
+       "Gió → cánh quạt",
+       "Chân → bóng",
+       "Vợt → quả cầu"
+      ]
+     },
+     {
+      "icon": "🔥",
+      "label": "Truyền nhiệt",
+      "children": [
+       "Lửa → nồi",
+       "Nồi → thức ăn",
+       "Nhiều nhiệt → chín nhanh"
+      ]
+     },
+     {
+      "icon": "📍",
+      "label": "Nơi → nơi",
+      "children": [
+       "Điện theo dây dẫn",
+       "Ánh sáng Mặt Trời"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "Luyện tập / Vận dụng",
    "bullets": [
     "📋 Sắp xếp nhu cầu năng lượng: <b>ngủ < đi bộ < chạy bộ</b>",
@@ -143,6 +379,30 @@ registerLesson({
     "📍 Ví dụ truyền năng lượng <b>từ nơi này đến nơi khác</b>: dòng điện qua dây dẫn",
     "🏠 Hằng ngày em dùng năng lượng để <b>học tập, nấu ăn, thắp sáng, đi lại</b>"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Năng lượng cần dùng tăng dần",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "😴",
+      "title": "Ngủ",
+      "text": "Cần ít năng lượng nhất"
+     },
+     {
+      "icon": "🚶",
+      "title": "Đi bộ",
+      "text": "Cần nhiều hơn"
+     },
+     {
+      "icon": "🏃",
+      "title": "Chạy bộ",
+      "text": "Cần nhiều năng lượng nhất"
+     }
+    ]
+   }
   }
  ],
  "summary_pages": [
@@ -206,23 +466,35 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 46",
-    "items": [
+    "branches": [
      {
       "icon": "⚡",
       "label": "I. Năng lượng",
-      "sub": "Cần cho hoạt động"
+      "children": [
+       "Mọi biến đổi cần NL",
+       "Thức ăn, pin, ánh sáng",
+       "Đơn vị jun (J)"
+      ]
      },
      {
       "icon": "💪",
-      "label": "II. Tác dụng lực",
-      "sub": "Cần năng lượng"
+      "label": "II. NL và lực",
+      "children": [
+       "NL lớn → lực mạnh",
+       "NL nhiều → lực lâu",
+       "Gió, dòng nước"
+      ]
      },
      {
       "icon": "🔁",
-      "label": "III. Truyền năng lượng",
-      "sub": "Vật, nơi khác"
+      "label": "III. Truyền NL",
+      "children": [
+       "Vật → vật",
+       "Nơi → nơi",
+       "Lực hoặc truyền nhiệt"
+      ]
      }
     ]
    }

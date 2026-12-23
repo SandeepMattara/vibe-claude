@@ -12,6 +12,18 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Mục tiêu bài thực hành",
+   "intro": "Kiểm chứng trực quan lí thuyết về tế bào đã học",
+   "bullets": [
+    "👀 <b>Quan sát</b> tế bào lớn bằng <b>mắt thường</b>, tế bào nhỏ bằng <b>kính hiển vi</b>",
+    "🧪 <b>Làm được</b> tiêu bản tế bào biểu bì thực vật (vảy hành)",
+    "🔎 <b>Nhận biết</b> các thành phần cơ bản của tế bào",
+    "✏️ <b>Vẽ hình</b> và <b>so sánh</b> sự khác nhau giữa các tế bào quan sát được",
+    "📷 <b>Chụp ảnh</b> tế bào qua thị kính, lưu vào thư mục báo cáo"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Chuẩn bị",
    "bullets": [
     "🔬 <b>Kính hiển vi</b> có vật kính 40x và <b>kính lúp</b>",
@@ -20,6 +32,84 @@ registerLesson({
     "🧅 <b>Mẫu vật 1:</b> củ hành tây",
     "🐟 <b>Mẫu vật 2:</b> trứng cá"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Chuẩn bị thực hành",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "CHUẨN BỊ",
+    "branches": [
+     {
+      "icon": "🔬",
+      "label": "Thiết bị",
+      "children": [
+       "Kính hiển vi (vật kính 40x)",
+       "Kính lúp"
+      ]
+     },
+     {
+      "icon": "🧪",
+      "label": "Dụng cụ",
+      "children": [
+       "Lam kính, lamen",
+       "Dao mổ, panh, kim mũi mác",
+       "Giấy thấm, thìa, đĩa petri"
+      ]
+     },
+     {
+      "icon": "💧",
+      "label": "Hoá chất",
+      "children": [
+       "Nước cất trong cốc thuỷ tinh"
+      ]
+     },
+     {
+      "icon": "🧅",
+      "label": "Mẫu vật",
+      "children": [
+       "Củ hành tây",
+       "Trứng cá"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Tổ chức thực hành",
+   "bullets": [
+    "👥 <b>Chia nhóm</b> nhỏ, mỗi nhóm <b>không quá 5 HS</b>",
+    "⏱️ <b>Hành tây:</b> làm tiêu bản và quan sát trong <b>10–15 phút</b>",
+    "⏱️ <b>Trứng cá:</b> quan sát trong <b>5–7 phút</b>",
+    "🔁 <b>Quan sát ngay</b> sau khi làm xong tiêu bản",
+    "🤝 <b>Trao đổi</b> ảnh tiêu bản giữa các nhóm, rút kinh nghiệm để có tiêu bản đẹp",
+    "🏅 Nhóm làm nhanh, tiêu bản đẹp được <b>điểm thưởng</b>"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Nội dung – thời gian – yêu cầu",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Nội dung",
+     "Thời gian",
+     "Yêu cầu cần đạt"
+    ],
+    "rows": [
+     [
+      "🧅 Tiêu bản hành tây",
+      "10–15 phút",
+      "Lột được lớp biểu bì mỏng, thấy rõ tế bào"
+     ],
+     [
+      "🐟 Trứng cá",
+      "5–7 phút",
+      "Thấy hình dạng từng trứng; xác định thành phần"
+     ]
+    ]
+   }
   },
   {
    "type": "content",
@@ -59,6 +149,17 @@ registerLesson({
      }
     ]
    }
+  },
+  {
+   "type": "content",
+   "title": "Mẹo để có tiêu bản đẹp",
+   "bullets": [
+    "🧅 <b>Lột mỏng</b> chỉ 1 lớp tế bào trên cùng (lớp biểu bì) ở <b>mặt trong</b> vảy hành",
+    "📏 Lớp biểu bì phải <b>phẳng</b>, không gấp nếp, không chồng nhiều lớp",
+    "🫧 <b>Trượt lamen</b> từ một cạnh để <b>tránh bọt khí</b>",
+    "🧻 Dùng <b>giấy thấm</b> hút nước thừa tràn ra mép lamen",
+    "🔍 Luôn tìm mẫu ở <b>vật kính 10x</b> trước, rồi mới chuyển sang <b>40x</b>"
+   ]
   },
   {
    "type": "content",
@@ -102,6 +203,51 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Chụp ảnh và lưu kết quả (kĩ thuật số)",
+   "bullets": [
+    "📷 Dùng <b>máy ảnh / điện thoại</b> chụp tế bào biểu bì vảy hành qua <b>thị kính</b>",
+    "🌫️ Ảnh <b>mờ</b> → do chưa chỉnh <b>tiêu cự</b> hoặc <b>ánh sáng</b>; điều chỉnh lại rồi chụp",
+    "📁 <b>Chọn lọc, đặt tên</b> và sắp xếp ảnh vào <b>thư mục báo cáo</b> của nhóm",
+    "☁️ Có thể lưu trên <b>Google Drive/OneDrive</b> để cả nhóm dùng chung",
+    "🌐 Tham khảo thêm <b>bộ sưu tập ảnh</b> tế bào trên trang giáo dục uy tín để so sánh"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Xử lí ảnh tế bào",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "📷",
+      "title": "Chụp ảnh",
+      "text": "Qua thị kính kính hiển vi"
+     },
+     {
+      "icon": "🔎",
+      "title": "Kiểm tra",
+      "text": "Ảnh mờ hay rõ nét?"
+     },
+     {
+      "icon": "🎛️",
+      "title": "Điều chỉnh",
+      "text": "Chỉnh tiêu cự, ánh sáng"
+     },
+     {
+      "icon": "🏷️",
+      "title": "Đặt tên",
+      "text": "Chọn ảnh đẹp, đặt tên rõ"
+     },
+     {
+      "icon": "📁",
+      "title": "Lưu thư mục",
+      "text": "Dùng để vẽ, làm thu hoạch"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "III. Kết quả quan sát",
    "bullets": [
     "🧅 <b>Hành tây:</b> thấy thành tế bào, nhân; tế bào nhiều cạnh, xếp sát nhau",
@@ -110,6 +256,80 @@ registerLesson({
     "🐟 <b>Không thấy rõ:</b> nhân, các bào quan",
     "🔎 <b>Phân biệt:</b> kích thước (trứng cá lớn hơn) và sự có mặt của thành tế bào"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Kết quả quan sát",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Thành phần",
+     "🧅 TB hành tây",
+     "🐟 TB trứng cá"
+    ],
+    "rows": [
+     [
+      "Quan sát được",
+      "Thành tế bào, nhân",
+      "Màng tế bào, tế bào chất"
+     ],
+     [
+      "Không quan sát được",
+      "Màng tế bào, các bào quan",
+      "Nhân, các bào quan"
+     ],
+     [
+      "Hình dạng",
+      "Nhiều cạnh, xếp sát nhau",
+      "Hình cầu, tách rời"
+     ],
+     [
+      "Cách quan sát",
+      "Kính hiển vi",
+      "Mắt thường / kính lúp"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Thu hoạch (SGK trang 74)",
+   "bullets": [
+    "✏️ <b>Vẽ hình</b> tế bào biểu bì hành tây và tế bào trứng cá",
+    "🏷️ Hình vẽ có <b>chú thích</b> cụ thể các thành phần quan sát được",
+    "📋 Hoàn thành <b>bảng mô tả</b> hình dạng và thành phần tế bào",
+    "🔎 Nêu <b>đặc điểm phân biệt</b>: kích thước và sự có mặt của <b>thành tế bào</b>",
+    "📝 Kết quả có thể khác nhau tuỳ <b>quan sát thực tế</b> của mỗi nhóm"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Phân biệt hai loại tế bào",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "label": "Kích thước",
+      "from": "🐟 Trứng cá: lớn",
+      "to": "🧅 Hành tây: nhỏ"
+     },
+     {
+      "label": "Thành tế bào",
+      "from": "🧅 Hành tây: có",
+      "to": "🐟 Trứng cá: không"
+     },
+     {
+      "label": "Quan sát",
+      "from": "🐟 Mắt thường, kính lúp",
+      "to": "🧅 Kính hiển vi"
+     },
+     {
+      "label": "Nhóm",
+      "from": "🧅 Tế bào thực vật",
+      "to": "🐟 Tế bào động vật"
+     }
+    ]
+   }
   },
   {
    "type": "content",
@@ -130,6 +350,80 @@ registerLesson({
     "🦠 <b>Không thấy màng nhân</b> ở tế bào vi khuẩn (nhân sơ)",
     "🥚 <b>Trứng gà</b> là 1 tế bào: lòng đỏ, lòng trắng thuộc tế bào chất",
     "🐣 <b>Phôi</b> ở lòng đỏ phát triển thành gà con nhờ dinh dưỡng từ lòng đỏ (protein) và lòng trắng (nước, muối khoáng)"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Tế bào thực vật và động vật",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Đặc điểm",
+     "🌿 Thực vật",
+     "🐾 Động vật"
+    ],
+    "rows": [
+     [
+      "Thành tế bào",
+      "Có",
+      "Không"
+     ],
+     [
+      "Hình dạng",
+      "Đa giác, chữ nhật",
+      "Tròn / không định hình"
+     ],
+     [
+      "Lục lạp",
+      "Có",
+      "Không"
+     ],
+     [
+      "Không bào trung tâm",
+      "Lớn",
+      "Không có / nhỏ"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Trứng gà – một tế bào lớn",
+   "diagram": {
+    "kind": "tree",
+    "center": "TRỨNG GÀ",
+    "items": [
+     {
+      "icon": "🥚",
+      "label": "Một tế bào",
+      "sub": "Kích thước lớn"
+     },
+     {
+      "icon": "🟡",
+      "label": "Lòng đỏ",
+      "sub": "Tế bào chất, chủ yếu protein"
+     },
+     {
+      "icon": "⚪",
+      "label": "Lòng trắng",
+      "sub": "Tế bào chất, nước, muối khoáng"
+     },
+     {
+      "icon": "🐣",
+      "label": "Phôi",
+      "sub": "Ở lòng đỏ → gà con"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Vận dụng mở rộng",
+   "bullets": [
+    "🧬 <b>Phân biệt</b> cơ thể sống và vật không sống dựa vào cấu tạo từ tế bào",
+    "🌱 Dựa vào các <b>quá trình sống</b> của sinh vật để có hành động <b>chăm sóc, bảo vệ</b> phù hợp",
+    "🦠 <b>Vi khuẩn</b> không có màng nhân → không thấy màng nhân dưới kính",
+    "🔬 Tế bào nhỏ phải dùng <b>kính hiển vi</b>; tế bào lớn (trứng cá, trứng gà) thấy bằng <b>mắt thường</b>"
    ]
   }
  ],
@@ -185,28 +479,51 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 21",
-    "items": [
+    "branches": [
      {
       "icon": "🧰",
       "label": "Chuẩn bị",
-      "sub": "Kính hiển vi, mẫu"
+      "children": [
+       "Kính hiển vi, kính lúp",
+       "Dụng cụ, nước cất",
+       "Hành tây, trứng cá"
+      ]
      },
      {
       "icon": "🧅",
       "label": "Hành tây",
-      "sub": "Kính hiển vi"
+      "children": [
+       "Lột biểu bì → lamen",
+       "Quan sát 10x → 40x",
+       "Thấy thành TB, nhân"
+      ]
      },
      {
       "icon": "🐟",
       "label": "Trứng cá",
-      "sub": "Mắt thường, kính lúp"
+      "children": [
+       "Đĩa petri + nước",
+       "Mắt thường / kính lúp",
+       "Thấy màng, tế bào chất"
+      ]
      },
      {
       "icon": "🔎",
       "label": "Phân biệt",
-      "sub": "Kích thước, thành tế bào"
+      "children": [
+       "Kích thước",
+       "Thành tế bào"
+      ]
+     },
+     {
+      "icon": "📝",
+      "label": "Thu hoạch",
+      "children": [
+       "Vẽ hình, chú thích",
+       "Chụp ảnh, lưu thư mục"
+      ]
      }
     ]
    }

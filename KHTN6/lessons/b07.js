@@ -12,13 +12,59 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Mở đầu: Ưu điểm và hạn chế của các loại đồng hồ",
+   "bullets": [
+    "🕰️ <b>Đồng hồ treo tường</b> — dễ xem, dùng chung cả lớp; không bấm đo được khoảng ngắn",
+    "⌚ <b>Đồng hồ đeo tay</b> — gọn, mang theo người; độ chính xác thường chỉ đến giây",
+    "⏱️ <b>Đồng hồ bấm giây</b> — đo chính xác, có Start/Stop; không dùng để xem giờ hằng ngày",
+    "🏁 <b>Đồng hồ bấm giây số</b> — chính xác đến phần trăm giây, cần cho thí nghiệm, thể thao",
+    "🎯 <b>Kết luận</b> — mỗi loại đồng hồ hợp với một mục đích đo khác nhau"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: So sánh các loại đồng hồ",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Loại",
+     "Ưu điểm",
+     "Hạn chế"
+    ],
+    "rows": [
+     [
+      "🕰️ Treo tường",
+      "Dễ xem, cả lớp dùng",
+      "Không bấm đo khoảng ngắn"
+     ],
+     [
+      "⌚ Đeo tay",
+      "Gọn, mang theo",
+      "Kém chính xác khi đo ngắn"
+     ],
+     [
+      "⏱️ Bấm giây",
+      "Chính xác, Start/Stop",
+      "Không xem giờ hằng ngày"
+     ],
+     [
+      "⏳ Đồng hồ cát",
+      "Đơn giản, không cần pin",
+      "Chỉ đo khoảng cố định"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "I. Đơn vị đo thời gian",
    "bullets": [
-    "⏱️ <b>Đơn vị chuẩn</b> — giây (s)",
-    "⏲️ <b>Phút (min)</b> — 1 phút = 60 s",
-    "🕐 <b>Giờ (h)</b> — 1 giờ = 60 phút = 3600 s",
-    "📅 <b>Đơn vị lớn hơn</b> — ngày, tuần, tháng, năm",
-    "🌍 <b>1 ngày</b> = 24 giờ; 1 tuần = 7 ngày"
+    "⏱️ <b>Đơn vị cơ bản</b> — giây, kí hiệu <b>s</b> (hệ đo lường hợp pháp Việt Nam)",
+    "⏲️ <b>Phút (min)</b> — 1 min = 60 s",
+    "🕐 <b>Giờ (h)</b> — 1 h = 60 min = 3600 s",
+    "🌍 <b>Ngày</b> — 1 ngày = 24 h; <b>tuần</b> — 7 ngày",
+    "📅 <b>Tháng, năm</b> — 1 năm có 12 tháng",
+    "🏛️ <b>Thế kỉ</b> — 1 thế kỉ = 100 năm"
    ]
   },
   {
@@ -54,11 +100,13 @@ registerLesson({
    "type": "content",
    "title": "II. Dụng cụ đo thời gian",
    "bullets": [
-    "🕰️ <b>Đồng hồ treo tường</b> — xem giờ trong sinh hoạt hằng ngày",
+    "⏰ <b>Đồng hồ</b> — là dụng cụ đo thời gian",
+    "🕰️ <b>Đồng hồ treo tường, quả lắc</b> — xem giờ trong sinh hoạt hằng ngày",
     "⌚ <b>Đồng hồ đeo tay</b> (kim hoặc điện tử) — gọn, mang theo người",
-    "⏳ <b>Đồng hồ cát</b> — đo khoảng thời gian ngắn cố định",
+    "⏳ <b>Đồng hồ cát</b> — đo khoảng thời gian không cần chính xác cao",
     "⏱️ <b>Đồng hồ bấm giây</b> (cơ, điện tử) — đo chính xác trong thí nghiệm, thể thao",
-    "🔢 <b>Đồng hồ đo thời gian hiện số</b> — dùng cổng quang điện trong phòng thí nghiệm"
+    "🔢 <b>Đồng hồ đo thời gian hiện số</b> — dùng cổng quang điện trong phòng thí nghiệm",
+    "📱 <b>Ứng dụng bấm giờ</b> trên điện thoại — cũng là đồng hồ bấm giây điện tử"
    ]
   },
   {
@@ -74,6 +122,11 @@ registerLesson({
       "sub": "Xem giờ hằng ngày"
      },
      {
+      "icon": "🔔",
+      "label": "Quả lắc",
+      "sub": "Xem giờ trong nhà"
+     },
+     {
       "icon": "⌚",
       "label": "Đeo tay",
       "sub": "Mang theo người"
@@ -81,7 +134,7 @@ registerLesson({
      {
       "icon": "⏳",
       "label": "Đồng hồ cát",
-      "sub": "Thời gian ngắn"
+      "sub": "Không cần chính xác"
      },
      {
       "icon": "⏱️",
@@ -98,6 +151,17 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "II. Trả lời câu hỏi SGK",
+   "bullets": [
+    "🏃 <b>Câu 1</b> — đo thời gian thí nghiệm, sự kiện thể thao: dùng <b>đồng hồ bấm giây</b>",
+    "⚡ <b>Vì sao?</b> — cho kết quả nhanh, chính xác",
+    "🔢 <b>Câu 2</b> — cả ba thao tác đều cần thiết khi dùng đồng hồ bấm giây",
+    "🔁 <b>Thứ tự đúng</b> — c → a → b (Reset về 0 → Start → Stop)",
+    "⚠️ <b>Quên Reset</b> — kết quả bị cộng dồn lần đo trước → sai"
+   ]
+  },
+  {
+   "type": "content",
    "title": "III. Cách đo thời gian",
    "bullets": [
     "👀 <b>Bước 1: Ước lượng</b> khoảng thời gian cần đo",
@@ -107,6 +171,40 @@ registerLesson({
     "📝 <b>Bước 5: Đọc, ghi</b> kết quả mỗi lần đo",
     "🔘 <b>Đồng hồ bấm giây</b> — nhấn Reset về 0 → Start bắt đầu → Stop kết thúc"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Các bước: Đo thời gian",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "👀",
+      "title": "Ước lượng",
+      "text": "Khoảng thời gian cần đo"
+     },
+     {
+      "icon": "⏱️",
+      "title": "Chọn đồng hồ",
+      "text": "Phù hợp với mục đích đo"
+     },
+     {
+      "icon": "0️⃣",
+      "title": "Hiệu chỉnh",
+      "text": "Đưa đồng hồ về số 0"
+     },
+     {
+      "icon": "▶️",
+      "title": "Đo",
+      "text": "Bấm bắt đầu và kết thúc đúng lúc"
+     },
+     {
+      "icon": "📝",
+      "title": "Đọc, ghi",
+      "text": "Ghi kết quả mỗi lần đo"
+     }
+    ]
+   }
   },
   {
    "type": "diagram",
@@ -139,7 +237,62 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "IV. Luyện tập – Vận dụng",
+   "title": "Luyện tập – Câu 1: Đúng hay sai?",
+   "bullets": [
+    "❌ <b>1 giờ 20 phút = 3 800 s</b> — Sai; đúng là 80 × 60 = <b>4 800 s</b>",
+    "✅ <b>Reset → Start → Stop</b> — Đúng thứ tự dùng đồng hồ bấm giây",
+    "❌ <b>Đo buổi học chỉ nên dùng đồng hồ bấm giây</b> — Sai",
+    "🕰️ <b>Sửa lại</b> — buổi học dài, không cần chính xác cao → đồng hồ treo tường là đủ"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Luyện tập – Câu 2: Ghép đồng hồ với công dụng",
+   "bullets": [
+    "🕰️ <b>1 – c</b> — Đồng hồ treo tường: đo thời gian hằng ngày",
+    "⏳ <b>2 – b</b> — Đồng hồ cát: sự kiện không cần chính xác cao",
+    "⏱️ <b>3 – a</b> — Đồng hồ bấm giây: thi đấu thể thao, thí nghiệm"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Đồng hồ → Công dụng",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "from": "🕰️ Treo tường",
+      "to": "Thời gian hằng ngày"
+     },
+     {
+      "from": "⏳ Đồng hồ cát",
+      "to": "Không cần chính xác cao"
+     },
+     {
+      "from": "⏱️ Bấm giây",
+      "to": "Thể thao, thí nghiệm"
+     },
+     {
+      "from": "🔢 Hiện số",
+      "to": "Thí nghiệm rất chính xác"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Vận dụng: Thực hành đo thời gian",
+   "bullets": [
+    "👥 <b>Làm theo nhóm</b> — đo thời gian một số hoạt động trong lớp",
+    "🎯 <b>Chọn đồng hồ</b> phù hợp với từng hoạt động",
+    "🔘 <b>Thao tác</b> — bấm Start khi bắt đầu, Stop đúng lúc kết thúc",
+    "📊 <b>Ghi kết quả</b> vào bảng (có thể dùng bảng tính) để so sánh giữa các nhóm",
+    "🔁 <b>Đo nhiều lần</b> — giúp kết quả tin cậy hơn"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Vận dụng thực tế",
    "bullets": [
     "🏃 <b>Đo thời gian chạy 100 m</b> → dùng đồng hồ bấm giây",
     "🧪 <b>Thí nghiệm trong phòng thực hành</b> → đồng hồ bấm giây hoặc hiện số",
@@ -210,28 +363,43 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 7",
-    "items": [
+    "branches": [
      {
       "icon": "⏱️",
       "label": "Đơn vị",
-      "sub": "Giây (s)"
+      "children": [
+       "Giây (s) – cơ bản",
+       "min, h, ngày",
+       "tháng, năm, thế kỉ"
+      ]
      },
      {
-      "icon": "🕰️",
+      "icon": "⏰",
       "label": "Dụng cụ",
-      "sub": "Các loại đồng hồ"
+      "children": [
+       "Treo tường, đeo tay",
+       "Đồng hồ cát",
+       "Bấm giây, hiện số"
+      ]
      },
      {
       "icon": "👀",
       "label": "Cách đo",
-      "sub": "5 bước"
+      "children": [
+       "Ước lượng, chọn đồng hồ",
+       "Hiệu chỉnh về 0",
+       "Đo, đọc, ghi"
+      ]
      },
      {
       "icon": "🔘",
       "label": "Bấm giây",
-      "sub": "Reset·Start·Stop"
+      "children": [
+       "Reset → Start → Stop",
+       "Chính xác phần trăm giây"
+      ]
      }
     ]
    }
@@ -305,15 +473,15 @@ registerLesson({
    "explain": "Đồng hồ cát đo một khoảng thời gian ngắn định sẵn."
   },
   {
-   "text": "Bước đầu tiên khi đo thời gian là:",
+   "text": "1 giờ 20 phút bằng bao nhiêu giây?",
    "options": [
-    "Đọc kết quả",
-    "Nhấn Stop",
-    "Ước lượng khoảng thời gian cần đo",
-    "Ghi kết quả"
+    "3 800 s",
+    "1 200 s",
+    "4 800 s",
+    "8 000 s"
    ],
    "answer": 2,
-   "explain": "Ước lượng giúp chọn đồng hồ phù hợp."
+   "explain": "1 giờ 20 phút = 80 phút = 80 × 60 = 4 800 s."
   },
   {
    "text": "1 ngày có bao nhiêu giờ?",

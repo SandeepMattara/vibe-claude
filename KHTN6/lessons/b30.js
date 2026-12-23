@@ -12,6 +12,16 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Mở đầu: Lớp váng trên mặt ao",
+   "bullets": [
+    "🌊 <b>Mặt ao, hồ</b> thường có lớp váng màu xanh, vàng hoặc đỏ",
+    "🦠 <b>Lớp váng</b> có chứa rất nhiều nguyên sinh vật",
+    "👁️ <b>Kích thước rất nhỏ</b> — hầu như không nhìn thấy bằng mắt thường",
+    "❓ <b>Câu hỏi:</b> nguyên sinh vật là gì? đặc điểm, vai trò, tác hại ra sao?"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Sự đa dạng của nguyên sinh vật",
    "bullets": [
     "🔬 <b>Nguyên sinh vật</b> — nhóm sinh vật nhân thực, có kích thước hiển vi",
@@ -64,6 +74,121 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Di chuyển, nơi sống và dinh dưỡng",
+   "bullets": [
+    "🟢 <b>Trùng roi</b> — di chuyển bằng roi",
+    "👟 <b>Trùng giày</b> — di chuyển bằng lông bơi phủ quanh cơ thể",
+    "🫧 <b>Trùng biến hình</b> — di chuyển bằng chân giả, cơ thể không có hình dạng cố định",
+    "🩸 <b>Trùng sốt rét</b> — kí sinh trong máu người (truyền qua muỗi)",
+    "☀️ <b>Lục lạp, sắc tố quang hợp</b> — giúp tảo, trùng roi xanh quang hợp, tự tạo chất hữu cơ và thải oxygen",
+    "🧩 <b>Bổ sung:</b> nguyên sinh vật đơn bào chỉ là 1 tế bào nhưng hoạt động như một cơ thể"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Một số đại diện nguyên sinh vật",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Đại diện",
+     "Hình dạng",
+     "Di chuyển",
+     "Nơi sống"
+    ],
+    "rows": [
+     [
+      "Trùng roi xanh",
+      "Hình thoi",
+      "Roi",
+      "Nước"
+     ],
+     [
+      "Trùng giày",
+      "Hình giày",
+      "Lông bơi",
+      "Nước"
+     ],
+     [
+      "Trùng biến hình",
+      "Không cố định",
+      "Chân giả",
+      "Nước, đất ẩm"
+     ],
+     [
+      "Tảo silic",
+      "Hình cầu, đa dạng",
+      "—",
+      "Nước"
+     ],
+     [
+      "Trùng sốt rét",
+      "Nhỏ",
+      "—",
+      "Máu người"
+     ],
+     [
+      "Trùng kiết lị",
+      "Không cố định",
+      "Chân giả",
+      "Ruột người"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ tư duy: Đặc điểm nguyên sinh vật",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "NGUYÊN SINH VẬT",
+    "branches": [
+     {
+      "icon": "🧬",
+      "label": "Cấu tạo",
+      "children": [
+       "Nhân thực",
+       "Đa số đơn bào",
+       "Một số đa bào"
+      ]
+     },
+     {
+      "icon": "🔬",
+      "label": "Kích thước",
+      "children": [
+       "Đa số hiển vi",
+       "Một số thấy bằng mắt"
+      ]
+     },
+     {
+      "icon": "🔷",
+      "label": "Hình dạng",
+      "children": [
+       "Cầu, thoi, giày",
+       "Không cố định"
+      ]
+     },
+     {
+      "icon": "🌊",
+      "label": "Nơi sống",
+      "children": [
+       "Nước",
+       "Đất",
+       "Cơ thể sinh vật"
+      ]
+     },
+     {
+      "icon": "🍽️",
+      "label": "Dinh dưỡng",
+      "children": [
+       "Tự dưỡng (lục lạp)",
+       "Dị dưỡng"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "II. Vai trò của nguyên sinh vật",
    "bullets": [
     "💨 <b>Trong tự nhiên:</b> tảo quang hợp cung cấp oxygen cho động vật dưới nước",
@@ -75,6 +200,68 @@ registerLesson({
    ]
   },
   {
+   "type": "diagram",
+   "title": "Sơ đồ tư duy: Vai trò của nguyên sinh vật",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "VAI TRÒ",
+    "branches": [
+     {
+      "icon": "🌍",
+      "label": "Tự nhiên",
+      "children": [
+       "Tảo cung cấp oxygen",
+       "Thức ăn cho động vật",
+       "Cộng sinh"
+      ]
+     },
+     {
+      "icon": "🍮",
+      "label": "Thực phẩm",
+      "children": [
+       "Tảo xoắn Spirulina",
+       "Chất tạo thạch"
+      ]
+     },
+     {
+      "icon": "🏭",
+      "label": "Sản xuất",
+      "children": [
+       "Chất dẻo, sơn",
+       "Chất khử mùi",
+       "Cách điện, cách nhiệt"
+      ]
+     },
+     {
+      "icon": "🚰",
+      "label": "Môi trường",
+      "children": [
+       "Xử lí nước thải",
+       "Chỉ thị nước sạch"
+      ]
+     },
+     {
+      "icon": "⚠️",
+      "label": "Có hại",
+      "children": [
+       "Sốt rét",
+       "Kiết lị"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Hỏi – đáp về vai trò",
+   "bullets": [
+    "❓ <b>Vì sao tảo cung cấp được oxygen?</b> — tảo có lục lạp, quang hợp và thải ra oxygen",
+    "🐟 <b>Tảo, nguyên sinh động vật làm thức ăn cho ai?</b> — cho các động vật lớn hơn sống trong nước (cá, tôm, ...)",
+    "🍮 <b>Món thạch, thực phẩm chức năng</b> có nguyên liệu từ tảo (nguyên sinh vật)",
+    "🔎 <b>Tìm hiểu thêm:</b> tra cứu các sản phẩm đời sống có ứng dụng từ nguyên sinh vật"
+   ]
+  },
+  {
    "type": "content",
    "title": "III. Một số bệnh do nguyên sinh vật gây nên",
    "bullets": [
@@ -83,6 +270,40 @@ registerLesson({
     "🚽 <b>Bệnh kiết lị</b> — do trùng kiết lị (amip lị Entamoeba), lây qua đường tiêu hoá",
     "🤕 <b>Biểu hiện kiết lị:</b> đau bụng, đi ngoài, phân lẫn máu và chất nhầy, mệt mỏi vì mất nước"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: So sánh bệnh sốt rét và kiết lị",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Tiêu chí",
+     "Sốt rét",
+     "Kiết lị"
+    ],
+    "rows": [
+     [
+      "Tác nhân",
+      "Trùng sốt rét Plasmodium",
+      "Amip lị Entamoeba"
+     ],
+     [
+      "Đường lây",
+      "Máu, qua muỗi",
+      "Tiêu hoá"
+     ],
+     [
+      "Biểu hiện",
+      "Sốt, rét, mệt, đau đầu",
+      "Đau bụng, phân máu, nhầy"
+     ],
+     [
+      "Phòng tránh",
+      "Diệt muỗi, ngủ màn",
+      "Vệ sinh, ăn uống sạch"
+     ]
+    ]
+   }
   },
   {
    "type": "diagram",
@@ -115,9 +336,50 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Em có biết? Sốt rét sốt theo chu kì",
+   "bullets": [
+    "⏱️ <b>Cơn sốt</b> lặp lại theo chu kì, tuỳ loại trùng sốt rét",
+    "🔴 <b>P. falciparum</b> — sốt hằng ngày, nặng, hay gây sốt rét ác tính, có thể tử vong nếu không chữa kịp",
+    "🟠 <b>P. vivax</b> — thường sốt cách nhật (cách 1 ngày sốt 1 cơn)",
+    "🟡 <b>P. malariae, P. ovale</b> — sốt cách nhật hoặc 3 ngày 1 cơn",
+    "🗺️ <b>Tìm hiểu:</b> video vòng đời trùng sốt rét; bản đồ số vùng có sốt rét ở Việt Nam"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Chu kì sốt của các loại trùng sốt rét",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Loài Plasmodium",
+     "Chu kì sốt",
+     "Mức độ"
+    ],
+    "rows": [
+     [
+      "P. falciparum",
+      "Hằng ngày",
+      "Nặng, có thể ác tính"
+     ],
+     [
+      "P. vivax",
+      "Cách nhật",
+      "—"
+     ],
+     [
+      "P. malariae, P. ovale",
+      "Cách nhật / 3 ngày 1 cơn",
+      "—"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "Biện pháp phòng bệnh",
    "bullets": [
     "🛏️ <b>Sốt rét:</b> mắc màn khi ngủ, diệt muỗi; hạn chế muỗi sinh sản bằng làm sạch môi trường sống",
+    "🧹 <b>Không chỉ tránh muỗi đốt</b> — phải hạn chế muỗi xuất hiện, phát triển: phát quang bụi rậm, khơi thông cống rãnh, đậy kín nơi chứa nước",
     "🍲 <b>Ăn chín uống sôi</b>, rửa tay trước khi ăn (kiết lị)",
     "🥗 <b>Vệ sinh</b> thực phẩm, nguồn nước sạch",
     "🏥 <b>Khi mắc bệnh</b> cần đi khám và điều trị theo chỉ định bác sĩ"
@@ -211,28 +473,53 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 30",
-    "items": [
+    "branches": [
      {
       "icon": "🔬",
       "label": "Đa dạng",
-      "sub": "Hình dạng, dinh dưỡng"
+      "children": [
+       "Nhân thực, đa số đơn bào",
+       "Hình dạng đa dạng",
+       "Nước, đất, cơ thể"
+      ]
      },
      {
       "icon": "🐟",
       "label": "Vai trò",
-      "sub": "Thức ăn, oxygen"
+      "children": [
+       "Oxygen, thức ăn",
+       "Spirulina, thạch",
+       "Xử lí nước thải"
+      ]
      },
      {
       "icon": "🦟",
-      "label": "Bệnh",
-      "sub": "Sốt rét, kiết lị"
+      "label": "Sốt rét",
+      "children": [
+       "Plasmodium",
+       "Lây qua muỗi",
+       "Sốt theo chu kì"
+      ]
+     },
+     {
+      "icon": "🚽",
+      "label": "Kiết lị",
+      "children": [
+       "Amip lị",
+       "Lây qua tiêu hoá",
+       "Phân máu, nhầy"
+      ]
      },
      {
       "icon": "🛡️",
       "label": "Phòng bệnh",
-      "sub": "Màn, vệ sinh"
+      "children": [
+       "Ngủ màn, diệt muỗi",
+       "Ăn chín uống sôi",
+       "Vệ sinh môi trường"
+      ]
      }
     ]
    }

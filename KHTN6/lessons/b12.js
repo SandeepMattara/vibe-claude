@@ -12,13 +12,62 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Khởi động: Thời đại của vật liệu",
+   "bullets": [
+    "🪨 <b>Thời đại đồ đá</b> — con người dùng đá làm công cụ",
+    "🥉 <b>Thời đại đồ đồng</b> — biết luyện đồng làm công cụ, vũ khí",
+    "⚔️ <b>Thời đại đồ sắt</b> — sắt cứng, bền hơn đồng",
+    "❓ <b>Ngày nay</b> có thể gọi là thời đại của nhựa, vật liệu nano, vật liệu thông minh…",
+    "🧱 <b>Vật liệu</b> gắn liền với sự phát triển của loài người"
+   ]
+  },
+  {
+   "type": "content",
    "title": "I. Vật liệu",
    "bullets": [
-    "🧱 <b>Vật liệu</b> — chất hoặc hỗn hợp chất dùng để chế tạo sản phẩm",
-    "🔩 <b>Vật liệu thông dụng:</b> kim loại, nhựa, thuỷ tinh, gốm, gỗ, cao su, xi măng",
-    "🍽️ <b>Một vật dụng – nhiều vật liệu:</b> bát đĩa làm từ sứ, thuỷ tinh, nhựa, inox",
-    "🔌 <b>Một vật liệu – nhiều vật dụng:</b> kim loại làm dây điện, xoong nồi, khung cửa"
+    "🧱 <b>Vật liệu</b> — chất hoặc hỗn hợp chất dùng để chế tạo đồ vật, sản phẩm",
+    "🔩 <b>Vật liệu thông dụng:</b> kim loại, nhựa, thuỷ tinh, gốm sứ, gỗ, cao su, xi măng, thép",
+    "🍽️ <b>Một vật dụng – nhiều vật liệu:</b> bát đĩa làm từ sứ, thuỷ tinh, nhựa, inox, đồng; nồi làm từ inox, nhôm, đất",
+    "🔌 <b>Một vật liệu – nhiều vật dụng:</b> kim loại làm dây điện, xoong chảo, khung cửa",
+    "🧴 <b>Nhựa</b> làm xô, chậu, bình nước, bát đĩa, đồ chơi…"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Đồ vật làm từ vật liệu gì? (Hình 12.1)",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Đồ vật",
+     "Vật liệu"
+    ],
+    "rows": [
+     [
+      "Bát",
+      "Sứ"
+     ],
+     [
+      "Lốp xe",
+      "Cao su"
+     ],
+     [
+      "Bàn",
+      "Gỗ"
+     ],
+     [
+      "Thìa, dĩa",
+      "Kim loại (inox)"
+     ],
+     [
+      "Chậu",
+      "Nhựa"
+     ],
+     [
+      "Cốc",
+      "Thuỷ tinh"
+     ]
+    ]
+   }
   },
   {
    "type": "diagram",
@@ -50,7 +99,7 @@ registerLesson({
      {
       "icon": "🪵",
       "label": "Gỗ",
-      "sub": "Bàn ghế"
+      "sub": "Bàn ghế, cửa"
      },
      {
       "icon": "🛞",
@@ -59,45 +108,148 @@ registerLesson({
      },
      {
       "icon": "🏗️",
-      "label": "Xi măng",
-      "sub": "Xây dựng"
+      "label": "Xi măng, thép",
+      "sub": "Xây nhà, cầu"
      }
     ]
    }
   },
   {
    "type": "content",
-   "title": "II. Tính chất và ứng dụng của vật liệu",
-   "intro": "Thí nghiệm khả năng dẫn điện, dẫn nhiệt:",
+   "title": "II.1. Thí nghiệm: Khả năng dẫn điện",
    "bullets": [
-    "⚡ <b>Dẫn điện:</b> kim loại dẫn điện tốt; nhựa, gỗ, thuỷ tinh, cao su không dẫn điện",
-    "🔥 <b>Dẫn nhiệt:</b> kim loại dẫn nhiệt tốt; nhựa, gỗ, sứ dẫn nhiệt kém",
-    "🔌 <b>Ứng dụng:</b> lõi dây điện bằng đồng, vỏ bọc bằng nhựa",
-    "🫖 <b>Ấm điện:</b> thân inox (bền, chịu nhiệt), tay cầm nhựa (cách nhiệt)",
-    "🧤 <b>Chống bỏng:</b> dùng găng tay, lót tay khi cầm đồ nóng"
+    "🔋 <b>Dụng cụ:</b> pin, bóng đèn, dây nối có 2 đầu hở; mẫu kim loại, nhựa, gỗ, cao su, thuỷ tinh, gốm",
+    "🔗 <b>Cách làm:</b> nối 2 đầu dây hở vào từng mẫu vật liệu",
+    "💡 <b>Đèn sáng</b> → vật liệu dẫn điện",
+    "⚫ <b>Đèn không sáng</b> → vật liệu không dẫn điện (cách điện)",
+    "✅ <b>Kết luận:</b> kim loại dẫn điện; nhựa, gỗ, cao su, thuỷ tinh, gốm không dẫn điện"
    ]
   },
   {
    "type": "diagram",
-   "title": "Sơ đồ: Thí nghiệm dẫn điện",
+   "title": "Các bước thử tính dẫn điện",
    "diagram": {
-    "kind": "flow",
-    "rows": [
+    "kind": "steps",
+    "steps": [
      {
-      "label": "Bước 1",
-      "from": "🔋 Lắp pin, bóng đèn, dây",
-      "to": "Mạch hở 2 đầu"
+      "icon": "🔋",
+      "title": "Lắp mạch",
+      "text": "Pin, bóng đèn, dây"
      },
      {
-      "label": "Bước 2",
-      "from": "🔩 Nối bằng kim loại",
-      "to": "Đèn sáng → dẫn điện"
+      "icon": "✂️",
+      "title": "Hở 2 đầu",
+      "text": "Để trống chỗ nối"
      },
      {
-      "label": "Bước 3",
-      "from": "🧴 Nối bằng nhựa, gỗ",
-      "to": "Đèn tắt → cách điện"
+      "icon": "🔩",
+      "title": "Nối mẫu",
+      "text": "Kẹp vật liệu vào"
+     },
+     {
+      "icon": "💡",
+      "title": "Quan sát",
+      "text": "Đèn sáng hay không"
+     },
+     {
+      "icon": "✅",
+      "title": "Kết luận",
+      "text": "Dẫn điện hay không"
      }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng kết quả: Dẫn điện",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Vật liệu",
+     "Bóng đèn",
+     "Kết luận"
+    ],
+    "rows": [
+     [
+      "Kim loại",
+      "Sáng",
+      "Dẫn điện"
+     ],
+     [
+      "Nhựa",
+      "Không sáng",
+      "Không dẫn điện"
+     ],
+     [
+      "Gỗ",
+      "Không sáng",
+      "Không dẫn điện"
+     ],
+     [
+      "Cao su",
+      "Không sáng",
+      "Không dẫn điện"
+     ],
+     [
+      "Thuỷ tinh",
+      "Không sáng",
+      "Không dẫn điện"
+     ],
+     [
+      "Gốm",
+      "Không sáng",
+      "Không dẫn điện"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "II.2. Thí nghiệm: Khả năng dẫn nhiệt",
+   "bullets": [
+    "🥣 <b>Dụng cụ:</b> 2 bát sứ (nước nóng, nước đá), 4 thìa: kim loại, sứ, nhựa, gỗ",
+    "♨️ <b>Nhúng thìa vào nước nóng</b> rồi sờ cán thìa",
+    "🧊 <b>Nhúng thìa vào nước đá</b> rồi sờ cán thìa",
+    "🔥 <b>Thìa kim loại</b> nóng hơn / lạnh hơn → dẫn nhiệt tốt",
+    "🪵 <b>Thìa sứ, nhựa, gỗ</b> không thay đổi → dẫn nhiệt kém"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng kết quả: Dẫn nhiệt",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Thìa",
+     "Nước nóng",
+     "Nước đá",
+     "Kết luận"
+    ],
+    "rows": [
+     [
+      "Kim loại",
+      "Nóng hơn",
+      "Lạnh hơn",
+      "Dẫn nhiệt tốt"
+     ],
+     [
+      "Sứ",
+      "Không đổi",
+      "Không đổi",
+      "Dẫn nhiệt kém"
+     ],
+     [
+      "Nhựa",
+      "Không đổi",
+      "Không đổi",
+      "Dẫn nhiệt kém"
+     ],
+     [
+      "Gỗ",
+      "Không đổi",
+      "Không đổi",
+      "Dẫn nhiệt kém"
+     ]
     ]
    }
   },
@@ -105,61 +257,221 @@ registerLesson({
    "type": "content",
    "title": "Tính chất từng vật liệu",
    "bullets": [
-    "🔩 <b>Kim loại:</b> dẫn điện, dẫn nhiệt tốt, bền, dễ bị gỉ (sắt)",
-    "🧴 <b>Nhựa:</b> nhẹ, bền, cách điện, cách nhiệt, khó phân huỷ",
+    "🔩 <b>Kim loại:</b> dẫn điện, dẫn nhiệt tốt, cứng, bền, dễ bị gỉ (sắt)",
+    "🧴 <b>Nhựa:</b> nhẹ, bền, dễ tạo hình, cách điện, cách nhiệt, khó phân huỷ",
     "🥛 <b>Thuỷ tinh:</b> trong suốt, không gỉ, cách điện, giòn dễ vỡ",
-    "🏺 <b>Gốm:</b> cứng, cách điện, cách nhiệt, chịu nhiệt, giòn",
+    "🏺 <b>Gốm sứ:</b> cứng, cách điện, cách nhiệt, chịu nhiệt, giòn",
     "🪵 <b>Gỗ:</b> cách điện, cách nhiệt, dễ bị mối mọt, ẩm mục",
-    "🛞 <b>Cao su:</b> đàn hồi, cách điện, không thấm nước"
+    "🛞 <b>Cao su:</b> đàn hồi, cách điện, không thấm nước",
+    "🏗️ <b>Xi măng, thép:</b> cứng, chịu lực → xây dựng"
    ]
   },
   {
    "type": "diagram",
-   "title": "Sơ đồ: Vật liệu → Tính chất",
+   "title": "Bảng so sánh: Nhựa – Kim loại – Thuỷ tinh",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Tính chất",
+     "Nhựa",
+     "Kim loại",
+     "Thuỷ tinh"
+    ],
+    "rows": [
+     [
+      "Dẫn điện",
+      "Không",
+      "Có",
+      "Không"
+     ],
+     [
+      "Dẫn nhiệt",
+      "Kém",
+      "Tốt",
+      "Kém"
+     ],
+     [
+      "Độ bền",
+      "Bền, nhẹ",
+      "Cứng, bền",
+      "Giòn, dễ vỡ"
+     ],
+     [
+      "Trong suốt",
+      "Có loại",
+      "Không",
+      "Có"
+     ],
+     [
+      "Nhược điểm",
+      "Khó phân huỷ",
+      "Dễ gỉ (sắt)",
+      "Dễ vỡ"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Tính chất → Ứng dụng: Chiếc ấm điện",
+   "bullets": [
+    "🫖 <b>Thân ấm:</b> inox — bền, chắc, chịu nhiệt",
+    "✋ <b>Nắp, tay cầm:</b> nhựa — cách nhiệt, cách điện",
+    "♨️ <b>Thanh cấp nhiệt:</b> thép — dẫn điện, dẫn nhiệt, làm nóng nước",
+    "🔌 <b>Dây điện:</b> lõi đồng (dẫn điện), vỏ nhựa (cách điện, cách nhiệt)",
+    "🎯 <b>Nguyên tắc:</b> chọn vật liệu theo tính chất phù hợp mục đích sử dụng"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Bộ phận ấm điện → Vật liệu",
    "diagram": {
     "kind": "flow",
     "rows": [
      {
-      "from": "🔩 Kim loại",
-      "to": "Dẫn điện, dẫn nhiệt"
+      "from": "🫖 Thân ấm",
+      "to": "Inox: bền, chịu nhiệt"
      },
      {
-      "from": "🧴 Nhựa",
-      "to": "Nhẹ, cách điện"
+      "from": "✋ Tay cầm, nắp",
+      "to": "Nhựa: cách nhiệt"
      },
      {
-      "from": "🥛 Thuỷ tinh",
-      "to": "Trong suốt, dễ vỡ"
+      "from": "♨️ Thanh cấp nhiệt",
+      "to": "Thép: dẫn nhiệt"
      },
      {
-      "from": "🏺 Gốm",
-      "to": "Cứng, chịu nhiệt"
+      "from": "🔌 Lõi dây điện",
+      "to": "Đồng: dẫn điện"
      },
      {
-      "from": "🛞 Cao su",
-      "to": "Đàn hồi, không thấm"
+      "from": "🧵 Vỏ dây điện",
+      "to": "Nhựa: cách điện"
      }
     ]
    }
   },
   {
    "type": "content",
-   "title": "III. Thu gom rác thải và tái sử dụng",
+   "title": "An toàn khi dùng đồ vật",
    "bullets": [
-    "♻️ <b>Tái sử dụng</b> — dùng lại đồ cũ: chai nhựa làm chậu cây, hộp bút",
-    "💰 <b>Lợi ích kinh tế:</b> tiết kiệm tiền, tiết kiệm nguyên liệu",
-    "🌍 <b>Lợi ích môi trường:</b> giảm rác thải, giảm ô nhiễm",
-    "🗑️ <b>Phân loại rác:</b> rác hữu cơ dễ phân huỷ → ủ làm phân bón",
-    "⚠️ <b>Rác không xử lí</b> → ô nhiễm đất, nước, không khí, gây bệnh"
+    "🧤 <b>Tránh bỏng:</b> dùng găng tay, vải lót tay khi cầm đồ nóng (nồi kim loại)",
+    "⚡ <b>Tránh điện giật:</b> không chạm nguồn điện, dùng đồ vật cách điện",
+    "🔌 <b>Dây điện hở vỏ</b> phải thay ngay",
+    "🥛 <b>Thuỷ tinh, sứ</b> dễ vỡ — cầm cẩn thận"
    ]
   },
   {
    "type": "content",
-   "title": "Vận dụng / Luyện tập",
+   "title": "III. Thu gom rác thải, tái sử dụng",
    "bullets": [
-    "🍳 <b>Xoong nồi</b> bằng kim loại (dẫn nhiệt), quai bằng nhựa/gỗ (cách nhiệt)",
+    "♻️ <b>Tái sử dụng</b> — dùng lại đồ cũ: chai nhựa làm chậu cây, hộp bút",
+    "💰 <b>Lợi ích kinh tế:</b> tiết kiệm tiền, tiết kiệm nguyên liệu, vật liệu",
+    "🌍 <b>Lợi ích môi trường:</b> giảm rác thải, giảm ô nhiễm",
+    "⚠️ <b>Rác không xử lí</b> → ô nhiễm đất, nước, không khí, gây bệnh",
+    "🐢 <b>Rác thải nhựa:</b> khó phân huỷ, hại sinh vật biển, ô nhiễm lâu dài",
+    "🗂️ <b>Phân loại rác</b> trước khi đem đi; hạn chế thải rác"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Xử lí đồ dùng bỏ đi trong gia đình",
+   "bullets": [
+    "🍾 <b>Chai nhựa, chai thuỷ tinh, túi nylon:</b> làm sạch, dùng lại nhiều lần",
+    "👕 <b>Quần áo cũ:</b> tặng bạn vùng khó khăn, may thành khăn, vỏ gối, búp bê vải",
+    "📺 <b>Đồ điện hỏng:</b> gửi nhà sản xuất hoặc trung tâm thu gom đồ điện tử",
+    "🔋 <b>Pin hỏng:</b> KHÔNG vứt thùng rác (chất độc ngấm vào đất, nước) → mang đến điểm thu gom pin",
+    "🪑 <b>Đồ gỗ cũ:</b> tặng người nghèo, đóng đồ mới, làm củi nếu đã mục",
+    "📰 <b>Giấy vụn:</b> làm giấy gói, kế hoạch nhỏ, bán đồng nát để tái chế",
+    "🍌 <b>Rác thức ăn:</b> phân loại, ủ làm phân bón cho cây"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Đồ bỏ đi → Cách xử lí",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "from": "🍾 Chai lọ, túi nylon",
+      "to": "Rửa sạch, dùng lại"
+     },
+     {
+      "from": "👕 Quần áo cũ",
+      "to": "Tặng, may đồ mới"
+     },
+     {
+      "from": "📺 Đồ điện hỏng",
+      "to": "Trung tâm thu gom"
+     },
+     {
+      "from": "🔋 Pin hỏng",
+      "to": "Điểm thu gom pin"
+     },
+     {
+      "from": "📰 Giấy vụn",
+      "to": "Bán tái chế"
+     },
+     {
+      "from": "🍌 Rác thức ăn",
+      "to": "Ủ phân bón"
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Nguyên tắc 3R",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "3R",
+    "branches": [
+     {
+      "icon": "📉",
+      "label": "Reduce – Giảm",
+      "children": [
+       "Hạn chế đồ nhựa 1 lần",
+       "Mua vừa đủ"
+      ]
+     },
+     {
+      "icon": "🔁",
+      "label": "Reuse – Dùng lại",
+      "children": [
+       "Chai lọ, túi",
+       "Quần áo cũ"
+      ]
+     },
+     {
+      "icon": "♻️",
+      "label": "Recycle – Tái chế",
+      "children": [
+       "Giấy, lon nhôm",
+       "Nhựa, thuỷ tinh"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Luyện tập",
+   "bullets": [
+    "🔍 <b>Câu 1:</b> bàn — gỗ; sách — giấy (từ gỗ); kính lúp — thuỷ tinh và nhựa/kim loại",
+    "📋 <b>Câu 2:</b> nhựa — thước kẻ; thuỷ tinh — cửa sổ; gỗ — cửa ra vào; kim loại — tay nắm cửa…",
+    "🧱 <b>Câu 3:</b> lego bằng nhựa vì nhẹ, dễ tạo hình; chìa khoá bằng kim loại vì cứng, bền",
+    "🧦 <b>Tất</b> bằng vải sợi mềm, thấm hút; <b>kính mắt</b> bằng thuỷ tinh/nhựa trong suốt",
+    "🍳 <b>Xoong nồi</b> kim loại (dẫn nhiệt), quai nhựa/gỗ (cách nhiệt)"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Vận dụng",
+   "bullets": [
+    "🗂️ <b>Ở nhà:</b> phân loại rác thải gia đình theo 3R",
+    "🎨 <b>Làm sản phẩm tái chế</b> từ rác đã thu gom (chai nhựa → chậu cây, hộp bút)",
     "🔌 <b>Phích cắm điện:</b> chân đồng dẫn điện, vỏ nhựa cách điện",
-    "🏠 <b>Cửa sổ kính</b> để lấy ánh sáng vì thuỷ tinh trong suốt",
+    "🏠 <b>Cửa sổ kính</b> lấy ánh sáng vì thuỷ tinh trong suốt",
     "🥤 <b>Hạn chế đồ nhựa dùng một lần</b> vì khó phân huỷ"
    ]
   }
@@ -220,23 +532,50 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 12",
-    "items": [
+    "branches": [
      {
       "icon": "🧱",
       "label": "Vật liệu",
-      "sub": "Chế tạo sản phẩm"
+      "children": [
+       "Kim loại, nhựa, gỗ",
+       "Thuỷ tinh, gốm, cao su",
+       "1 vật – nhiều vật liệu"
+      ]
      },
      {
       "icon": "⚡",
-      "label": "Tính chất",
-      "sub": "Dẫn điện, nhiệt"
+      "label": "Dẫn điện",
+      "children": [
+       "Kim loại: dẫn",
+       "Nhựa, gỗ, gốm: không"
+      ]
+     },
+     {
+      "icon": "🔥",
+      "label": "Dẫn nhiệt",
+      "children": [
+       "Kim loại: tốt",
+       "Sứ, nhựa, gỗ: kém"
+      ]
+     },
+     {
+      "icon": "🎯",
+      "label": "Chọn vật liệu",
+      "children": [
+       "Theo tính chất",
+       "Ấm điện, dây điện"
+      ]
      },
      {
       "icon": "♻️",
-      "label": "Tái sử dụng",
-      "sub": "Thu gom rác"
+      "label": "Rác & tái sử dụng",
+      "children": [
+       "Phân loại rác",
+       "Pin: điểm thu gom",
+       "3R"
+      ]
      }
     ]
    }

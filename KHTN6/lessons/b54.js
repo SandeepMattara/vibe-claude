@@ -14,12 +14,66 @@ registerLesson({
    "type": "content",
    "title": "I. Cấu trúc của Hệ Mặt Trời",
    "bullets": [
+    "🌌 <b>Hệ Mặt Trời</b> — gồm Mặt Trời và các thiên thể chuyển động xung quanh Mặt Trời",
     "☀️ <b>Mặt Trời</b> là ngôi sao ở trung tâm của Hệ Mặt Trời",
     "🪐 <b>Tám hành tinh</b> chuyển động quanh Mặt Trời",
     "🔄 <b>Các hành tinh</b> vừa quay quanh Mặt Trời, vừa tự quay quanh trục của nó",
     "🌕 <b>Ngoài ra</b> còn có các vệ tinh, tiểu hành tinh, sao chổi...",
-    "🔭 <b>Ta nhìn thấy các hành tinh</b> vì chúng phản xạ ánh sáng Mặt Trời"
+    "🔭 <b>Ta nhìn thấy các hành tinh</b> vì chúng phản xạ ánh sáng Mặt Trời",
+    "⚠️ <b>Không nhìn trực tiếp Mặt Trời</b> — ánh sáng rất mạnh, có thể làm hỏng mắt, gây mù"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Mindmap: Thành phần Hệ Mặt Trời",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "HỆ MẶT TRỜI",
+    "branches": [
+     {
+      "icon": "☀️",
+      "label": "Mặt Trời",
+      "children": [
+       "Ngôi sao",
+       "Ở trung tâm",
+       "Tự phát sáng"
+      ]
+     },
+     {
+      "icon": "🪨",
+      "label": "Hành tinh đất đá",
+      "children": [
+       "Thuỷ, Kim",
+       "Trái Đất, Hoả"
+      ]
+     },
+     {
+      "icon": "🌫️",
+      "label": "Hành tinh khí khổng lồ",
+      "children": [
+       "Mộc, Thổ",
+       "Thiên Vương, Hải Vương"
+      ]
+     },
+     {
+      "icon": "🌕",
+      "label": "Thiên thể khác",
+      "children": [
+       "Vệ tinh",
+       "Tiểu hành tinh",
+       "Sao chổi"
+      ]
+     },
+     {
+      "icon": "🔄",
+      "label": "Chuyển động",
+      "children": [
+       "Quay quanh Mặt Trời",
+       "Tự quay quanh trục"
+      ]
+     }
+    ]
+   }
   },
   {
    "type": "content",
@@ -122,6 +176,49 @@ registerLesson({
    }
   },
   {
+   "type": "diagram",
+   "title": "Biểu đồ: Khoảng cách từ hành tinh đến Mặt Trời",
+   "diagram": {
+    "kind": "chart",
+    "title": "Khoảng cách trung bình đến Mặt Trời",
+    "unit": "AU",
+    "bars": [
+     {
+      "label": "Thuỷ",
+      "value": 0.39
+     },
+     {
+      "label": "Kim",
+      "value": 0.72
+     },
+     {
+      "label": "Trái Đất",
+      "value": 1
+     },
+     {
+      "label": "Hoả",
+      "value": 1.52
+     },
+     {
+      "label": "Mộc",
+      "value": 5.2
+     },
+     {
+      "label": "Thổ",
+      "value": 9.54
+     },
+     {
+      "label": "Thiên Vương",
+      "value": 19.2
+     },
+     {
+      "label": "Hải Vương",
+      "value": 30.1
+     }
+    ]
+   }
+  },
+  {
    "type": "content",
    "title": "IV. Chu kì quay quanh Mặt Trời",
    "bullets": [
@@ -157,6 +254,49 @@ registerLesson({
    }
   },
   {
+   "type": "diagram",
+   "title": "Biểu đồ: Chu kì quay quanh Mặt Trời",
+   "diagram": {
+    "kind": "chart",
+    "title": "Thời gian quay 1 vòng quanh Mặt Trời",
+    "unit": "năm Trái Đất",
+    "bars": [
+     {
+      "label": "Thuỷ",
+      "value": 0.24
+     },
+     {
+      "label": "Kim",
+      "value": 0.62
+     },
+     {
+      "label": "Trái Đất",
+      "value": 1
+     },
+     {
+      "label": "Hoả",
+      "value": 1.88
+     },
+     {
+      "label": "Mộc",
+      "value": 11.9
+     },
+     {
+      "label": "Thổ",
+      "value": 29.5
+     },
+     {
+      "label": "Thiên Vương",
+      "value": 84
+     },
+     {
+      "label": "Hải Vương",
+      "value": 165
+     }
+    ]
+   }
+  },
+  {
    "type": "content",
    "title": "V. Luyện tập và vận dụng",
    "bullets": [
@@ -164,6 +304,105 @@ registerLesson({
     "🔭 <b>Vì sao nhìn thấy hành tinh?</b> Vì chúng phản xạ ánh sáng Mặt Trời",
     "🕶️ <b>Quan sát Mặt Trời</b>: KHÔNG nhìn trực tiếp bằng mắt thường, dùng dụng cụ chiếu ảnh lên màn"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Vẽ Hệ Mặt Trời theo tỉ lệ 1 cm = 1 AU",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Hành tinh",
+     "Khoảng cách (AU)",
+     "Trên giấy"
+    ],
+    "rows": [
+     [
+      "Thuỷ tinh",
+      "0,39",
+      "≈ 0,4 cm"
+     ],
+     [
+      "Kim tinh",
+      "0,72",
+      "≈ 0,7 cm"
+     ],
+     [
+      "Trái Đất",
+      "1",
+      "1 cm"
+     ],
+     [
+      "Hoả tinh",
+      "1,52",
+      "≈ 1,5 cm"
+     ],
+     [
+      "Mộc tinh",
+      "5,2",
+      "≈ 5,2 cm"
+     ],
+     [
+      "Thổ tinh",
+      "9,54",
+      "≈ 9,5 cm"
+     ],
+     [
+      "Thiên Vương tinh",
+      "19,2",
+      "≈ 19,2 cm"
+     ],
+     [
+      "Hải Vương tinh",
+      "30,1",
+      "≈ 30 cm"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Vận dụng — Dụng cụ quan sát vết đen Mặt Trời",
+   "bullets": [
+    "📦 <b>Dụng cụ:</b> hộp các-tông khoảng 30 cm × 30 cm × 20 cm, băng dính, giấy nến, đinh ghim",
+    "📍 <b>Nguyên tắc:</b> ánh sáng Mặt Trời đi qua lỗ nhỏ, tạo ảnh Mặt Trời trên màn giấy nến",
+    "👀 <b>Quan sát ảnh</b> trên màn, không nhìn thẳng vào Mặt Trời",
+    "🌑 <b>Vết đen</b> — những vùng tối hơn trên bề mặt Mặt Trời",
+    "🛡️ <b>An toàn:</b> tuyệt đối không nhìn Mặt Trời bằng mắt thường, kính râm hay ống nhòm"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Các bước làm hộp quan sát Mặt Trời",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "📦",
+      "title": "Chuẩn bị hộp",
+      "text": "Hộp các-tông kín ánh sáng"
+     },
+     {
+      "icon": "📍",
+      "title": "Đục lỗ",
+      "text": "Dùng đinh ghim đục lỗ nhỏ"
+     },
+     {
+      "icon": "📄",
+      "title": "Gắn màn",
+      "text": "Dán giấy nến ở mặt đối diện"
+     },
+     {
+      "icon": "☀️",
+      "title": "Hướng lỗ",
+      "text": "Quay lỗ về phía Mặt Trời"
+     },
+     {
+      "icon": "👀",
+      "title": "Quan sát",
+      "text": "Xem ảnh Mặt Trời trên giấy nến"
+     }
+    ]
+   }
   }
  ],
  "summary_pages": [
@@ -221,28 +460,48 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 54",
-    "items": [
+    "branches": [
      {
       "icon": "☀️",
       "label": "Cấu trúc",
-      "sub": "Mặt Trời + 8 hành tinh"
+      "children": [
+       "Mặt Trời ở trung tâm",
+       "8 hành tinh và thiên thể khác"
+      ]
      },
      {
       "icon": "🪐",
       "label": "Thứ tự",
-      "sub": "Thuỷ → Hải Vương"
+      "children": [
+       "Thuỷ, Kim, Trái Đất, Hoả",
+       "Mộc, Thổ, Thiên Vương, Hải Vương"
+      ]
      },
      {
       "icon": "🪨",
       "label": "Hai nhóm",
-      "sub": "Đất đá · khí"
+      "children": [
+       "Vòng trong: đất đá",
+       "Vòng ngoài: khí khổng lồ"
+      ]
      },
      {
-      "icon": "⏩",
-      "label": "Chu kì",
-      "sub": "Gần ngắn, xa dài"
+      "icon": "📏",
+      "label": "Khoảng cách – chu kì",
+      "children": [
+       "1 AU ≈ 150 triệu km",
+       "Càng xa, chu kì càng dài"
+      ]
+     },
+     {
+      "icon": "🛡️",
+      "label": "Quan sát",
+      "children": [
+       "Không nhìn trực tiếp",
+       "Hộp quan sát vết đen"
+      ]
      }
     ]
    }

@@ -12,6 +12,62 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Khởi động: Ếch và trùng biến hình",
+   "bullets": [
+    "🐸 <b>Con ếch</b> nhìn thấy dễ dàng bằng <b>mắt thường</b>",
+    "🔬 <b>Trùng biến hình (amip)</b> chỉ thấy được dưới <b>kính hiển vi</b>",
+    "❓ Điều này có liên quan đến <b>số lượng tế bào</b> cấu tạo nên cơ thể không?",
+    "🎯 Bài học: <b>cơ thể sống</b>, <b>cơ thể đơn bào</b>, <b>cơ thể đa bào</b>"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Cơ thể là gì? (Hình 22.1)",
+   "bullets": [
+    "🐘 <b>Quan sát</b> sự lớn lên của con voi: voi con → voi trưởng thành",
+    "📈 Thay đổi về <b>kích thước, khối lượng</b> → quá trình <b>sinh trưởng</b>",
+    "🐣 Để có <b>voi con</b> → quá trình <b>sinh sản</b>",
+    "🍽️ Muốn lớn lên cần <b>dinh dưỡng, hô hấp, bài tiết</b>…",
+    "🧬 <b>Cơ thể</b> là một <b>vật sống</b>, thực hiện đủ các <b>quá trình sống cơ bản</b>",
+    "👧 <b>Ví dụ:</b> bé gái, con khỉ, cây xanh, con voi"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Vòng đời lớn lên của con vật",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🍽️",
+      "title": "Dinh dưỡng",
+      "text": "Lấy thức ăn, nước"
+     },
+     {
+      "icon": "💨",
+      "title": "Hô hấp",
+      "text": "Tạo năng lượng sống"
+     },
+     {
+      "icon": "📈",
+      "title": "Sinh trưởng",
+      "text": "Tăng kích thước, khối lượng"
+     },
+     {
+      "icon": "🐘",
+      "title": "Trưởng thành",
+      "text": "Cơ thể hoàn chỉnh"
+     },
+     {
+      "icon": "🐣",
+      "title": "Sinh sản",
+      "text": "Tạo ra con non"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "I. Cơ thể sống",
    "intro": "Cơ thể sống (vật sống) thực hiện các quá trình sống cơ bản:",
    "bullets": [
@@ -71,6 +127,62 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "Quá trình sống ở động vật và thực vật",
+   "bullets": [
+    "🐶 <b>Cảm ứng ở động vật:</b> chó thấy người quen thì <b>vẫy đuôi</b>",
+    "🌻 <b>Cảm ứng ở thực vật:</b> cây <b>hướng sáng</b>",
+    "🏃 <b>Vận động ở động vật:</b> chạy, bay, bơi",
+    "🌿 <b>Vận động ở thực vật:</b> lá, ngọn cây hướng về ánh sáng; hoa nở",
+    "🍃 <b>Dinh dưỡng ở thực vật:</b> rễ hút nước, lá quang hợp",
+    "🐄 <b>Dinh dưỡng ở động vật:</b> ăn thực vật hoặc động vật khác"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Biểu hiện quá trình sống",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Quá trình",
+     "🐾 Động vật",
+     "🌿 Thực vật"
+    ],
+    "rows": [
+     [
+      "Cảm ứng",
+      "Chó vẫy đuôi",
+      "Cây hướng sáng"
+     ],
+     [
+      "Dinh dưỡng",
+      "Ăn thức ăn",
+      "Hút nước, quang hợp"
+     ],
+     [
+      "Hô hấp",
+      "Lấy O₂, thải CO₂",
+      "Lấy O₂, thải CO₂"
+     ],
+     [
+      "Sinh trưởng",
+      "Voi con lớn lên",
+      "Cây cao, to ra"
+     ],
+     [
+      "Sinh sản",
+      "Đẻ con, đẻ trứng",
+      "Ra hoa, tạo quả, hạt"
+     ],
+     [
+      "Bài tiết",
+      "Thải mồ hôi, nước tiểu",
+      "Thải khí, rụng lá"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "Vật sống và vật không sống",
    "bullets": [
     "🌱 <b>Vật sống:</b> bé gái, con khỉ, cây xanh",
@@ -78,6 +190,45 @@ registerLesson({
     "🚗 <b>Ô tô, xe máy</b> cũng lấy O₂ và thải CO₂ nhưng KHÔNG phải cơ thể sống",
     "❌ <b>Vì sao?</b> Không có đủ các quá trình sống cơ bản (không lớn lên, không sinh sản…)"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Vật sống và vật không sống",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Tiêu chí",
+     "🌱 Vật sống",
+     "🧱 Vật không sống"
+    ],
+    "rows": [
+     [
+      "Ví dụ",
+      "Bé gái, khỉ, cây xanh",
+      "Viên gạch, thanh sắt, lưới"
+     ],
+     [
+      "Lớn lên",
+      "Có",
+      "Không"
+     ],
+     [
+      "Sinh sản",
+      "Có",
+      "Không"
+     ],
+     [
+      "Cảm ứng",
+      "Có",
+      "Không"
+     ],
+     [
+      "Đủ 7 quá trình sống",
+      "Có",
+      "Không (ô tô chỉ đốt O₂)"
+     ]
+    ]
+   }
   },
   {
    "type": "content",
@@ -88,6 +239,17 @@ registerLesson({
     "🌳 <b>Cơ thể đa bào</b> — gồm nhiều tế bào, mỗi tế bào làm chức năng riêng nhưng phối hợp với nhau",
     "🦋 <b>Ví dụ đa bào:</b> em bé, con bướm, cây hoa mai, con ếch",
     "👀 <b>Con ếch</b> thấy bằng mắt thường; <b>amip</b> chỉ thấy dưới kính hiển vi"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Mở rộng: Sinh vật đơn bào",
+   "bullets": [
+    "🦠 Dù chỉ có <b>1 tế bào</b>, cơ thể đơn bào vẫn thực hiện <b>đầy đủ</b> các quá trình sống",
+    "🔬 Thường <b>rất nhỏ</b>, phải dùng <b>kính hiển vi</b> mới thấy",
+    "🎥 Tìm <b>video</b> trên Internet về sự di chuyển của <b>trùng amip, trùng giày</b> dưới kính hiển vi",
+    "🧩 Ở cơ thể đa bào, các tế bào <b>phân công</b> chức năng và <b>phối hợp</b> với nhau",
+    "📊 Lập <b>bảng phân loại</b> đơn bào / đa bào bằng phần mềm soạn thảo hoặc trình chiếu"
    ]
   },
   {
@@ -110,6 +272,44 @@ registerLesson({
       "label": "Ví dụ",
       "from": "🦠 Amip, tảo lục",
       "to": "🌳 Ếch, cây mai"
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Phân loại ví dụ",
+   "diagram": {
+    "kind": "mindmap",
+    "center": "CƠ THỂ SINH VẬT",
+    "branches": [
+     {
+      "icon": "🦠",
+      "label": "Đơn bào",
+      "children": [
+       "Trùng biến hình (amip)",
+       "Trùng giày",
+       "Tảo lục",
+       "Vi khuẩn uốn ván"
+      ]
+     },
+     {
+      "icon": "🌳",
+      "label": "Đa bào – động vật",
+      "children": [
+       "Em bé",
+       "Con bướm",
+       "Con ếch",
+       "Con voi"
+      ]
+     },
+     {
+      "icon": "🌸",
+      "label": "Đa bào – thực vật",
+      "children": [
+       "Cây hoa mai",
+       "Cây xanh"
+      ]
      }
     ]
    }
@@ -212,28 +412,51 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 22",
-    "items": [
+    "branches": [
      {
       "icon": "🌱",
       "label": "Cơ thể sống",
-      "sub": "7 quá trình"
+      "children": [
+       "Vật sống",
+       "7 quá trình sống",
+       "Bé gái, khỉ, cây"
+      ]
      },
      {
       "icon": "🧱",
       "label": "Vật không sống",
-      "sub": "Thiếu quá trình sống"
+      "children": [
+       "Thiếu quá trình sống",
+       "Gạch, sắt, ô tô"
+      ]
      },
      {
       "icon": "🦠",
       "label": "Đơn bào",
-      "sub": "1 tế bào"
+      "children": [
+       "1 tế bào",
+       "Làm mọi quá trình",
+       "Amip, tảo lục"
+      ]
      },
      {
       "icon": "🌳",
       "label": "Đa bào",
-      "sub": "Nhiều tế bào"
+      "children": [
+       "Nhiều tế bào",
+       "Phân công, phối hợp",
+       "Ếch, bướm, cây mai"
+      ]
+     },
+     {
+      "icon": "🤲",
+      "label": "Vận dụng",
+      "children": [
+       "Chăm sóc cây, vật nuôi",
+       "Bảo vệ sinh vật"
+      ]
      }
     ]
    }

@@ -193,6 +193,33 @@ function renderDiagram(d) {
       `${hasLabel ? `<div class="dg-rlabel">${r.label || ''}</div>` : ''}<div class="dg-from">${r.from}</div><div class="dg-arrow">➜</div><div class="dg-to">${r.to}</div>`
     ).join('')}</div>`;
   }
+  if (d.kind === 'mindmap') {
+    return `<div class="dg-tree">
+      <div class="dg-center">${d.center}</div>
+      <div class="dg-mm">${d.branches.map(b =>
+        `<div class="dg-branch"><div class="dg-branch-head">${b.icon || ''} ${b.label}</div>
+          <ul>${(b.children || []).map(c => `<li>${c}</li>`).join('')}</ul></div>`
+      ).join('')}</div>
+    </div>`;
+  }
+  if (d.kind === 'table') {
+    return `<table class="dg-table"><thead><tr>${d.headers.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+      <tbody>${d.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+  if (d.kind === 'steps') {
+    return `<div class="dg-steps">${d.steps.map((st, i) =>
+      `<div class="dg-step"><div class="dg-step-num">${i + 1}</div><div class="dg-icon">${st.icon || ''}</div>
+        <div class="dg-label">${st.title}</div>${st.text ? `<div class="dg-sub">${st.text}</div>` : ''}</div>`
+    ).join('')}</div>`;
+  }
+  if (d.kind === 'chart') {
+    const max = Math.max(...d.bars.map(b => b.value));
+    return `<div class="dg-chart">${d.title ? `<div class="dg-chart-title">${d.title}</div>` : ''}${d.bars.map(b =>
+      `<div class="dg-bar-row"><div class="dg-bar-label">${b.label}</div>
+        <div class="dg-bar-track"><div class="dg-bar" style="width:${max ? (b.value / max * 100) : 0}%"></div></div>
+        <div class="dg-bar-val">${b.value}${d.unit ? ' ' + d.unit : ''}</div></div>`
+    ).join('')}</div>`;
+  }
   return '';
 }
 

@@ -15,6 +15,7 @@ registerLesson({
    "title": "I. Hiện tượng biến dạng của lò xo",
    "bullets": [
     "🌀 <b>Lò xo</b> bị kéo dãn hoặc nén lại khi có lực tác dụng",
+    "✋ Kéo hai đầu lò xo → lò xo <b>dãn ra</b>; thôi tác dụng → lò xo <b>co lại</b>, trở về hình dạng ban đầu",
     "↔️ <b>Biến dạng</b> — là sự thay đổi hình dạng của vật",
     "🔙 <b>Biến dạng đàn hồi</b> — khi thôi tác dụng lực, lò xo trở lại hình dạng ban đầu",
     "🧽 Vật có tính đàn hồi: <b>lò xo, dây cao su, quả bóng cao su</b>, đệm mút",
@@ -52,6 +53,46 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "I. Vật nào biến dạng giống lò xo?",
+   "bullets": [
+    "❓ <b>Câu hỏi:</b> trong các vật sau, vật nào biến dạng giống lò xo?",
+    "✅ <b>Giống lò xo (đàn hồi):</b> quả bóng cao su, dây cao su, cây tre, cái tẩy",
+    "❌ <b>Khó/không biến dạng đàn hồi:</b> hòn đá, miếng kính",
+    "🖊️ <b>Đồ vật dùng biến dạng của lò xo:</b> bút bi, đệm lò xo, lực kế…",
+    "🎥 Có thể xem video so sánh cao su, thép, đất sét để phân biệt <b>đàn hồi</b> và <b>không đàn hồi</b>"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Phân loại vật theo biến dạng",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Đàn hồi (giống lò xo)",
+     "Không đàn hồi / khó biến dạng"
+    ],
+    "rows": [
+     [
+      "⚽ Quả bóng cao su",
+      "🪨 Hòn đá"
+     ],
+     [
+      "🎈 Dây cao su",
+      "🪟 Miếng kính"
+     ],
+     [
+      "🎋 Cây tre",
+      "🍪 Đất nặn"
+     ],
+     [
+      "🧽 Cái tẩy",
+      "🥖 Cục bột"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "II. Đặc điểm biến dạng của lò xo",
    "bullets": [
     "📏 <b>Chiều dài tự nhiên l₀</b> — chiều dài khi lò xo chưa bị biến dạng",
@@ -63,33 +104,144 @@ registerLesson({
    ]
   },
   {
+   "type": "content",
+   "title": "II. Thí nghiệm: Tìm hiểu biến dạng của lò xo",
+   "bullets": [
+    "🎯 <b>Mục đích:</b> tìm mối quan hệ giữa độ dãn Δl của lò xo treo thẳng đứng và khối lượng m vật treo",
+    "🤔 <b>Dự đoán:</b> vật treo càng nặng thì lò xo dãn càng nhiều?",
+    "🧰 <b>Dụng cụ:</b> lò xo, giá treo, các quả nặng, thước đo",
+    "🔧 <b>Tiến hành:</b> lắp dụng cụ, đo l₀, treo lần lượt 1, 2, 3, 4 quả nặng, đo l",
+    "📝 <b>Ghi kết quả</b> vào bảng (khối lượng, l₀, l, Δl) rồi rút ra kết luận",
+    "💻 Có thể ghi số liệu bằng <b>Excel/Google Sheets</b>"
+   ]
+  },
+  {
    "type": "diagram",
-   "title": "Sơ đồ: Thí nghiệm biến dạng của lò xo",
+   "title": "Sơ đồ: Các bước thí nghiệm",
    "diagram": {
-    "kind": "flow",
-    "rows": [
+    "kind": "steps",
+    "steps": [
      {
-      "label": "Bước 1",
-      "from": "📏 Đo l₀",
-      "to": "Lò xo chưa treo vật"
+      "icon": "🎯",
+      "title": "Mục đích",
+      "text": "Quan hệ Δl và khối lượng m"
      },
      {
-      "label": "Bước 2",
-      "from": "⚖️ Treo quả nặng 50 g",
-      "to": "Đo chiều dài l"
+      "icon": "🤔",
+      "title": "Dự đoán",
+      "text": "Nêu dự đoán của nhóm"
      },
      {
-      "label": "Bước 3",
-      "from": "➕ Treo thêm quả nặng",
-      "to": "Đo lại l"
+      "icon": "🔧",
+      "title": "Lắp, đo l₀",
+      "text": "Lò xo chưa treo vật"
      },
      {
-      "label": "Bước 4",
-      "from": "➖ Tính Δl = l − l₀",
-      "to": "So sánh, kết luận"
+      "icon": "⚖️",
+      "title": "Treo quả nặng",
+      "text": "Lần lượt 1–4 quả, đo l"
+     },
+     {
+      "icon": "➖",
+      "title": "Tính Δl",
+      "text": "Δl = l − l₀"
+     },
+     {
+      "icon": "📝",
+      "title": "Kết luận",
+      "text": "Ghi bảng, rút ra quy luật"
      }
     ]
    }
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Số liệu Hoạt động 1 (l₀ = 25 cm)",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "m (g)",
+     "l (cm)",
+     "Δl = l − l₀ (cm)"
+    ],
+    "rows": [
+     [
+      "10",
+      "25,5",
+      "0,5"
+     ],
+     [
+      "20",
+      "26",
+      "1"
+     ],
+     [
+      "30",
+      "26,5",
+      "1,5"
+     ],
+     [
+      "40",
+      "27",
+      "2"
+     ],
+     [
+      "50",
+      "27,5",
+      "2,5"
+     ],
+     [
+      "60",
+      "28",
+      "3"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Biểu đồ: Độ dãn lò xo theo khối lượng vật treo",
+   "diagram": {
+    "kind": "chart",
+    "title": "Độ dãn Δl (cm) khi treo vật m (g)",
+    "unit": "cm",
+    "bars": [
+     {
+      "label": "10 g",
+      "value": 0.5
+     },
+     {
+      "label": "20 g",
+      "value": 1
+     },
+     {
+      "label": "30 g",
+      "value": 1.5
+     },
+     {
+      "label": "40 g",
+      "value": 2
+     },
+     {
+      "label": "50 g",
+      "value": 2.5
+     },
+     {
+      "label": "60 g",
+      "value": 3
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "II. Nhận xét kết quả",
+   "bullets": [
+    "📈 Khối lượng tăng <b>10 g</b> → độ dãn tăng thêm <b>0,5 cm</b>",
+    "✖️ Khối lượng tăng <b>2, 3 lần</b> → độ dãn tăng <b>2, 3 lần</b>",
+    "📊 <b>Kết luận:</b> độ dãn của lò xo treo thẳng đứng <b>tỉ lệ thuận</b> với khối lượng vật treo",
+    "⚠️ Chỉ đúng khi lò xo còn trong <b>giới hạn đàn hồi</b>"
+   ]
   },
   {
    "type": "diagram",
@@ -123,12 +275,50 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "II. Hoạt động 2: Cân lò xo hoạt động thế nào?",
+   "bullets": [
+    "🍎 Đặt vật lên đĩa cân → vật <b>đẩy đĩa cân xuống</b>",
+    "🌀 Đĩa cân kéo <b>lò xo dãn ra</b>",
+    "🧭 Lò xo dãn làm <b>kim quay</b>",
+    "📈 Độ dãn càng lớn → kim quay <b>càng nhiều</b>",
+    "⚖️ Dựa vào độ quay của kim → biết <b>khối lượng vật</b>"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Nguyên lý cân lò xo",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "from": "🍎 Đặt vật lên đĩa",
+      "to": "Đĩa bị đẩy xuống"
+     },
+     {
+      "from": "⬇️ Đĩa đi xuống",
+      "to": "Lò xo dãn ra"
+     },
+     {
+      "from": "🌀 Lò xo dãn",
+      "to": "Kim quay"
+     },
+     {
+      "from": "🧭 Kim quay nhiều",
+      "to": "Vật càng nặng"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
    "title": "Luyện tập / Vận dụng",
    "bullets": [
     "⚖️ <b>Cân lò xo, lực kế</b> hoạt động dựa vào biến dạng của lò xo",
     "🛏️ <b>Đệm lò xo, giảm xóc xe máy</b> dùng tính đàn hồi của lò xo",
     "🖊️ <b>Bút bi bấm</b> có lò xo nhỏ đẩy ruột bút trở lại",
-    "🛠️ Thử tự chế tạo <b>một chiếc cân nhỏ</b> từ dây cao su, lò xo, kẹp giấy, gỗ"
+    "🛠️ Thử tự chế tạo <b>một chiếc cân nhỏ</b> từ dây cao su, lò xo, kẹp giấy, gỗ",
+    "❓ <b>Làm cân nhỏ thành lực kế:</b> chia lại vạch theo đơn vị niutơn (N)",
+    "🎥 Tham khảo video <b>\"DIY spring scale\"</b> để lấy ý tưởng thiết kế"
    ]
   }
  ],
@@ -193,23 +383,44 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 42",
-    "items": [
+    "branches": [
      {
       "icon": "🌀",
       "label": "I. Hiện tượng",
-      "sub": "Biến dạng đàn hồi"
+      "children": [
+       "Kéo dãn, thôi kéo co lại",
+       "Biến dạng đàn hồi",
+       "Bóng, dây cao su, tre"
+      ]
+     },
+     {
+      "icon": "🔬",
+      "label": "Thí nghiệm",
+      "children": [
+       "Đo l₀ rồi treo vật",
+       "Đo l, tính Δl",
+       "Ghi bảng kết quả"
+      ]
      },
      {
       "icon": "📏",
       "label": "II. Đặc điểm",
-      "sub": "Δl tỉ lệ khối lượng"
+      "children": [
+       "Δl = l − l₀",
+       "Δl tỉ lệ khối lượng",
+       "Giới hạn đàn hồi"
+      ]
      },
      {
       "icon": "⚖️",
       "label": "Ứng dụng",
-      "sub": "Lực kế, cân lò xo"
+      "children": [
+       "Cân lò xo, lực kế",
+       "Đệm, bút bi",
+       "Tự chế cân nhỏ"
+      ]
      }
     ]
    }

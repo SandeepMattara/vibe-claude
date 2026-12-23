@@ -12,13 +12,90 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "I. Đơn vị và dụng cụ đo lực",
+   "title": "I.1. Độ lớn của lực",
+   "bullets": [
+    "💪 <b>Độ lớn của lực</b> — độ mạnh, yếu của một lực",
+    "🔔 Ví dụ yếu nhất: <b>em bé ấn nút chuông điện</b>",
+    "🚗 Ví dụ mạnh nhất: <b>người đẩy xe ô tô chết máy</b>",
+    "🪢 <b>Kéo co:</b> đội thắng (bên phải) có lực kéo lớn hơn đội bên trái",
+    "🏋️ <b>Hai lực bằng nhau:</b> lực sĩ giữ tạ đứng yên — lực đẩy của tay bằng trọng lực của tạ"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Sắp xếp lực theo độ lớn tăng dần",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "🔔",
+      "title": "Yếu nhất",
+      "text": "Em bé ấn nút chuông điện"
+     },
+     {
+      "icon": "🚪",
+      "title": "Mạnh hơn",
+      "text": "Mẹ kéo cửa phòng"
+     },
+     {
+      "icon": "🏰",
+      "title": "Mạnh hơn nữa",
+      "text": "Bảo vệ đẩy cửa sắt công viên"
+     },
+     {
+      "icon": "🚗",
+      "title": "Mạnh nhất",
+      "text": "Người đẩy xe ô tô chết máy"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "I.2. Đơn vị và dụng cụ đo lực",
    "bullets": [
     "📏 <b>Đơn vị đo lực</b> — niutơn, kí hiệu <b>N</b>",
     "⚖️ <b>Lực kế</b> — dụng cụ dùng để đo lực",
     "🌀 <b>Lực kế lò xo</b> — loại lực kế thường dùng ở trường học",
-    "🔢 Mỗi lực kế có <b>giới hạn đo (GHĐ)</b> và <b>độ chia nhỏ nhất (ĐCNN)</b>"
+    "🔢 Mỗi lực kế có <b>giới hạn đo (GHĐ)</b> và <b>độ chia nhỏ nhất (ĐCNN)</b>",
+    "🌀 <b>Cấu tạo lực kế lò xo:</b> lò xo, kim chỉ thị, bảng chia độ, móc treo vật, vỏ (thân) lực kế",
+    "🔢 Lực kế ghi chữ <b>N</b> trên bảng chia độ — đọc số chỉ theo niutơn"
    ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Cấu tạo lực kế lò xo",
+   "diagram": {
+    "kind": "tree",
+    "center": "LỰC KẾ LÒ XO",
+    "items": [
+     {
+      "icon": "🌀",
+      "label": "Lò xo",
+      "sub": "Dãn ra khi bị kéo"
+     },
+     {
+      "icon": "📍",
+      "label": "Kim chỉ thị",
+      "sub": "Chỉ số đo"
+     },
+     {
+      "icon": "📏",
+      "label": "Bảng chia độ",
+      "sub": "Ghi vạch, đơn vị N"
+     },
+     {
+      "icon": "🪝",
+      "label": "Móc treo",
+      "sub": "Móc vật cần đo"
+     },
+     {
+      "icon": "🧰",
+      "label": "Vỏ lực kế",
+      "sub": "Cầm khi đo"
+     }
+    ]
+   }
   },
   {
    "type": "content",
@@ -34,34 +111,74 @@ registerLesson({
    "type": "diagram",
    "title": "Sơ đồ: Các bước đo lực",
    "diagram": {
-    "kind": "flow",
-    "rows": [
+    "kind": "steps",
+    "steps": [
      {
-      "label": "Bước 1",
-      "from": "🔍 Ước lượng lực",
-      "to": "Chọn lực kế phù hợp"
+      "icon": "🔍",
+      "title": "Ước lượng",
+      "text": "Chọn lực kế GHĐ, ĐCNN phù hợp"
      },
      {
-      "label": "Bước 2",
-      "from": "🎯 Hiệu chỉnh",
-      "to": "Kim chỉ vạch 0"
+      "icon": "🎯",
+      "title": "Hiệu chỉnh",
+      "text": "Đưa kim về vạch số 0"
      },
      {
-      "label": "Bước 3",
-      "from": "🪝 Móc vật",
-      "to": "Lực kế dọc phương lực"
+      "icon": "🪝",
+      "title": "Móc vật",
+      "text": "Lực kế dọc theo phương lực"
      },
      {
-      "label": "Bước 4",
-      "from": "👀 Kim đứng yên",
-      "to": "Đọc, ghi kết quả"
+      "icon": "👀",
+      "title": "Đọc kết quả",
+      "text": "Kim đứng yên, đọc vạch gần nhất"
      }
     ]
    }
   },
   {
    "type": "content",
-   "title": "II. Các đặc trưng của lực",
+   "title": "I.3. Phương và chiều của lực",
+   "bullets": [
+    "🧭 Mỗi lực đều có <b>phương và chiều xác định</b>",
+    "🎣 <b>Dây câu kéo cá:</b> phương thẳng đứng, chiều từ dưới lên trên",
+    "🏹 <b>Tay kéo dây cung:</b> phương nằm ngang, chiều từ phải sang trái",
+    "🤸 <b>VĐV đạp ván nhảy:</b> phương thẳng đứng, chiều từ trên xuống dưới",
+    "↔️ <b>Phương</b> có thể nằm ngang, thẳng đứng hoặc xiên; mỗi phương có 2 chiều"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Phương và chiều của một số lực",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Lực",
+     "Phương",
+     "Chiều"
+    ],
+    "rows": [
+     [
+      "🎣 Dây câu lên cá",
+      "Thẳng đứng",
+      "Dưới lên trên"
+     ],
+     [
+      "🏹 Tay kéo dây cung",
+      "Nằm ngang",
+      "Phải sang trái"
+     ],
+     [
+      "🤸 VĐV lên ván nhảy",
+      "Thẳng đứng",
+      "Trên xuống dưới"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Tổng hợp: Các đặc trưng của lực",
    "intro": "Mỗi lực có các đặc trưng:",
    "bullets": [
     "➡️ <b>Phương</b> — phương nằm ngang, thẳng đứng hoặc xiên",
@@ -102,7 +219,7 @@ registerLesson({
   },
   {
    "type": "content",
-   "title": "III. Biểu diễn lực",
+   "title": "II. Biểu diễn lực",
    "bullets": [
     "🏹 Lực được biểu diễn bằng <b>một mũi tên</b>",
     "📍 <b>Gốc mũi tên</b> — điểm đặt của lực",
@@ -137,12 +254,103 @@ registerLesson({
   },
   {
    "type": "content",
+   "title": "II. Ví dụ: Biểu diễn lực đẩy xe nôi",
+   "bullets": [
+    "👩 Mẹ đẩy xe nôi với lực <b>30 N</b>, phương nằm ngang, chiều từ trái sang phải",
+    "📍 <b>Gốc mũi tên:</b> trên xe, tại chỗ tay đặt vào xe để đẩy",
+    "➡️ <b>Hướng:</b> nằm ngang, từ trái sang phải",
+    "📐 <b>Tỉ xích:</b> 1 cm ứng với 10 N",
+    "📏 <b>Độ dài mũi tên:</b> 30 : 10 = <b>3 cm</b>"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Các bước vẽ mũi tên lực",
+   "diagram": {
+    "kind": "steps",
+    "steps": [
+     {
+      "icon": "📍",
+      "title": "Chọn gốc",
+      "text": "Điểm đặt trên vật chịu lực"
+     },
+     {
+      "icon": "🧭",
+      "title": "Xác định hướng",
+      "text": "Theo phương, chiều của lực"
+     },
+     {
+      "icon": "📐",
+      "title": "Chọn tỉ xích",
+      "text": "Vd: 1 cm ứng với 10 N"
+     },
+     {
+      "icon": "📏",
+      "title": "Tính độ dài",
+      "text": "Độ lớn : tỉ xích"
+     },
+     {
+      "icon": "✏️",
+      "title": "Vẽ, ghi kí hiệu",
+      "text": "Mũi tên kèm kí hiệu F"
+     }
+    ]
+   }
+  },
+  {
+   "type": "diagram",
+   "title": "Bảng: Mô tả lực từ mũi tên (Hoạt động 1)",
+   "diagram": {
+    "kind": "table",
+    "headers": [
+     "Hình",
+     "Phương",
+     "Chiều",
+     "Độ lớn"
+    ],
+    "rows": [
+     [
+      "a",
+      "Nằm ngang",
+      "Trái sang phải",
+      "2 N"
+     ],
+     [
+      "b",
+      "Thẳng đứng",
+      "Trên xuống dưới",
+      "2 N"
+     ],
+     [
+      "c",
+      "Xiên 45° so với phương ngang",
+      "Dưới lên, hướng sang phải",
+      "1,5 N"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "II. Đọc và xác định tỉ xích",
+   "bullets": [
+    "🔎 <b>Đọc mũi tên:</b> gốc → điểm đặt; hướng → phương, chiều; độ dài × tỉ xích → độ lớn",
+    "📌 Gốc mũi tên luôn là <b>điểm vật chịu lực tác dụng</b>",
+    "📐 <b>Hoạt động 2 – tỉ xích:</b> a) 1 cm ứng với 2,5 N; b) 1 cm ứng với 10 N; c) 1 cm ứng với 2 N",
+    "⚠️ Cùng một lực, tỉ xích khác nhau thì <b>độ dài mũi tên khác nhau</b>",
+    "💻 Có thể dùng <b>PowerPoint, Paint</b> để vẽ mũi tên lực đúng tỉ xích"
+   ]
+  },
+  {
+   "type": "content",
    "title": "Luyện tập / Vận dụng",
    "bullets": [
     "🛒 <b>Kéo xe 30 N</b> sang phải: chọn 1 cm ứng với 10 N → mũi tên dài 3 cm, nằm ngang, hướng sang phải",
     "🍎 <b>Quả táo treo trên cây</b> chịu lực kéo của cuống hướng lên trên",
     "🧭 Muốn biểu diễn lực cần biết: <b>điểm đặt, phương, chiều, độ lớn</b>",
-    "⚖️ Đo lực kéo bằng lực kế lò xo theo đúng 4 bước"
+    "⚖️ Đo lực kéo bằng lực kế lò xo theo đúng 4 bước",
+    "❓ <b>Câu 1:</b> Biểu diễn vectơ lực cần biết các yếu tố → đáp án <b>D</b> (điểm đặt, phương, chiều, độ lớn)",
+    "✋ <b>Hộp bút đặt trên tay:</b> tay đẩy hộp bút lên — phương thẳng đứng, chiều dưới lên"
    ]
   }
  ],
@@ -202,23 +410,44 @@ registerLesson({
     }
    ],
    "diagram": {
-    "kind": "tree",
+    "kind": "mindmap",
     "center": "BÀI 41",
-    "items": [
-     {
-      "icon": "📏",
-      "label": "I. Đo lực",
-      "sub": "Niutơn, lực kế"
-     },
+    "branches": [
      {
       "icon": "💪",
-      "label": "II. Đặc trưng",
-      "sub": "Phương, chiều, độ lớn"
+      "label": "I. Đặc trưng",
+      "children": [
+       "Độ lớn: mạnh, yếu",
+       "Đơn vị N, lực kế",
+       "Phương và chiều"
+      ]
+     },
+     {
+      "icon": "⚖️",
+      "label": "Đo lực",
+      "children": [
+       "Ước lượng, chọn lực kế",
+       "Hiệu chỉnh vạch 0",
+       "Đọc vạch gần nhất"
+      ]
      },
      {
       "icon": "🏹",
-      "label": "III. Biểu diễn",
-      "sub": "Bằng mũi tên"
+      "label": "II. Biểu diễn",
+      "children": [
+       "Gốc: điểm đặt",
+       "Hướng: phương, chiều",
+       "Độ dài: theo tỉ xích"
+      ]
+     },
+     {
+      "icon": "👩",
+      "label": "Ví dụ",
+      "children": [
+       "Xe nôi 30 N",
+       "1 cm ứng 10 N",
+       "Mũi tên 3 cm"
+      ]
      }
     ]
    }
