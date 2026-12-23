@@ -513,3 +513,14 @@ body {
   .pr-opts.two { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 24px; }
   .pr-foot { border-top: 3px solid #4472c4; margin-top: 18px; padding-top: 4px; color: #888; font-size: 10pt; display: flex; justify-content: space-between; }
 }
+
+.pv-q { padding: 14px 0; border-bottom: 1px solid var(--surface2); }
+.pv-q:last-child { border-bottom: none; }
+.pv-head { font-size: 1.1rem; font-weight: 600; line-height: 1.6; }
+.pv-tags { margin: 6px 0 8px; } .pv-tags .bd-tag { margin: 0 6px 0 0; }
+.pv-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 8px; }
+.pv-opt { padding: 10px 14px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); font-size: 1.05rem; }
+.pv-opt b { color: var(--text2); margin-right: 6px; }
+.pv-key { border-color: var(--green); background: var(--green-bg); }
+.pv-key b { color: #86efac; }
+.pv-ans { padding: 10px 14px; border-radius: 10px; background: #0c1a2e; border-left: 4px solid var(--green); font-size: 1.05rem; }

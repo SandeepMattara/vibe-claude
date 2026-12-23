@@ -170,10 +170,30 @@ function renderBuilderResult() {
       <button class="btn-secondary" onclick="downloadPackage()">⬇️ Tải gói đề (package.json)</button>
       <button class="btn-secondary" onclick="downloadKey()">⬇️ Tải đáp án (key.json)</button>
     </div>
-    ${s.exams.map((e, i) => `<div class="builder-exam">
-      <h4>Đề ${i + 1}</h4>
-      <ol>${e.questions.map(q => `<li>${q.text}<span class="bd-tag">B${q.lessonNum} · ${q.type}</span>${q.level === 3 ? '<span class="bd-tag bd-hard">khó</span>' : ''}</li>`).join('')}</ol>
-    </div>`).join('')}`;
+    ${s.exams.map((e, i) => `<details class="bd-sec" ${i === 0 ? 'open' : ''}>
+      <summary>Đề ${i + 1} · ${e.questions.length} câu</summary>
+      <div class="bd-body">${e.questions.map((q, qi) => previewQuestion(q, qi)).join('')}</div>
+    </details>`).join('')}`;
+}
+
+const TYPE_SHORT = { single: '1 đáp án', multi: 'Nhiều đáp án', fill: 'Điền chỗ trống', essay: 'Tự luận' };
+
+function previewQuestion(q, qi) {
+  let body = '';
+  if (q.options) {
+    const isKey = oi => q.type === 'single' ? oi === q.answer : q.answer.includes(oi);
+    body = `<div class="pv-opts">${q.options.map((o, oi) =>
+      `<div class="pv-opt ${isKey(oi) ? 'pv-key' : ''}"><b>${LETTERS[oi]}.</b> ${o}${isKey(oi) ? ' ✓' : ''}</div>`).join('')}</div>`;
+  } else if (q.type === 'fill') {
+    body = `<div class="pv-ans">Đáp án: <b>${q.answer.join(' / ')}</b></div>`;
+  } else {
+    body = `<div class="pv-ans"><b>Đáp án mẫu:</b> ${q.answer}${q.rubric ? `<br><b>Biểu điểm:</b> ${q.rubric}` : ''}</div>`;
+  }
+  return `<div class="pv-q">
+    <div class="pv-head">Câu ${qi + 1}: ${q.text}</div>
+    <div class="pv-tags"><span class="bd-tag">Bài ${q.lessonNum}</span><span class="bd-tag">${TYPE_SHORT[q.type]}</span><span class="bd-tag">${q.points} điểm</span>${q.level === 3 ? '<span class="bd-tag bd-hard">khó</span>' : ''}</div>
+    ${body}
+  </div>`;
 }
 
 function formatAnswer(q) {
