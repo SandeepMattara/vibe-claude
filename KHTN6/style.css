@@ -530,3 +530,122 @@ body {
 .btn-danger { color: #fca5a5; border-color: var(--red); }
 .btn-danger:hover { background: var(--red-bg); color: #fca5a5; border-color: var(--red); }
 .official-card .btn-secondary { flex-shrink: 0; }
+
+/* ===== Mobile (điện thoại) — thu nhỏ chữ/khoảng đệm, desktop & in không đổi ===== */
+@media screen and (max-width: 600px) {
+  body { font-size: 16px; line-height: 1.6; }
+
+  /* Thanh trên / điều hướng */
+  .topbar { padding: 8px 10px; min-height: 52px; gap: 6px; }
+  .topbar h2 { font-size: 1.02rem; line-height: 1.3; }
+  .btn-icon { font-size: 1.3rem; padding: 4px 6px; min-width: 40px; min-height: 40px; }
+  .timer { padding: 4px 10px; font-size: 0.95rem; }
+  .user-badge { padding: 3px 10px; font-size: 0.78rem; }
+
+  /* Đăng nhập */
+  .login-container { padding: 20px 16px; }
+  .app-logo { font-size: 3.2rem; margin-bottom: 6px; }
+  .login-container h1 { font-size: 1.5rem; }
+  .app-subtitle { margin-bottom: 20px; font-size: 0.95rem; }
+  .tab-btn { padding: 10px 18px; font-size: 0.95rem; }
+  .login-form input { padding: 13px 14px; font-size: 1rem; }
+  .btn-quick { padding: 11px 14px; font-size: 0.95rem; }
+  .app-version { margin-top: 16px; }
+
+  /* Nút chung */
+  .btn-primary { padding: 13px 18px; font-size: 1rem; min-height: 48px; }
+  .btn-secondary { padding: 10px 16px; font-size: 0.95rem; min-height: 44px; }
+
+  /* Trang chủ / môn / bài */
+  .home-content, .summary-content, .review-content, .exam-content, .result-content { padding: 12px; }
+  .subject-grid { gap: 12px; }
+  .subject-card { padding: 22px 14px; }
+  .subject-icon { font-size: 2.4rem; }
+  .subject-name { font-size: 1.25rem; }
+  .subject-count { font-size: 0.9rem; }
+  .lesson-card { padding: 14px; gap: 12px; margin-bottom: 12px; }
+  .lesson-card-icon { font-size: 1.9rem; }
+  .lesson-card-title { font-size: 1.02rem; }
+  .lesson-card-sub { font-size: 0.85rem; }
+  .arrow { font-size: 1.4rem; }
+  .home-actions { gap: 10px; }
+  .action-card { padding: 18px 8px; font-size: 0.95rem; gap: 6px; text-align: center; }
+  .action-card span { font-size: 1.9rem; }
+  .teacher-tool { padding: 16px; font-size: 1.05rem; margin-top: 14px; }
+  .teacher-row { grid-template-columns: 1fr; gap: 10px; }
+  .official-card { flex-wrap: wrap; gap: 10px; padding: 14px; }
+  .official-card .t { font-size: 1rem; }
+
+  /* Slide bài giảng */
+  .slide-container { padding: 6px; }
+  .slide { padding: 14px 12px; }
+  .slide-type-title { min-height: 40vh; }
+  .slide-type-title h2 { font-size: 1.9rem; }
+  .slide-type-title p { font-size: 1.1rem; }
+  .slide h3 { font-size: 1.25rem; margin-bottom: 12px; line-height: 1.35; }
+  .slide ul li { padding: 10px 12px; margin-bottom: 8px; font-size: 1.02rem; line-height: 1.55; border-left-width: 4px; }
+  .slide-diagram { padding: 4px; overflow-x: auto; align-items: flex-start; }
+  .slide-nav { padding: 8px 10px; gap: 8px; }
+  .slide-dots { display: none; }            /* 20–28 chấm sẽ tràn nhiều dòng; đã có số trang */
+
+  /* Sơ đồ */
+  .dg-tree { gap: 16px; padding: 6px; }
+  .dg-center { padding: 10px 18px; font-size: 1.1rem; }
+  .dg-items { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+  .dg-item { padding: 12px 8px; }
+  .dg-icon { font-size: 1.6rem; }
+  .dg-label { font-size: 0.98rem; }
+  .dg-sub { font-size: 0.85rem; }
+  .dg-flow { gap: 8px; padding: 6px; }
+  .dg-from, .dg-to { padding: 10px 10px; font-size: 0.95rem; }
+  .dg-rlabel { font-size: 0.9rem; }
+  .dg-arrow { font-size: 1.2rem; }
+  .dg-mm { grid-template-columns: 1fr; gap: 10px; }
+  .dg-branch { padding: 12px 14px; }
+  .dg-branch-head { font-size: 1rem; }
+  .dg-branch li, .slide .dg-branch li { font-size: 0.92rem; padding: 5px 10px 5px 18px; margin-bottom: 0; line-height: 1.45; }
+  .dg-table { font-size: 0.88rem; }
+  .dg-table th, .dg-table td { padding: 8px 8px; }
+  .dg-steps { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px 10px; padding: 14px 4px 6px; }
+  .dg-step { padding: 22px 10px 12px; }
+  .dg-chart-title { font-size: 1rem; }
+  .dg-bar-row { grid-template-columns: minmax(70px, 32%) 1fr auto; gap: 8px; font-size: 0.9rem; }
+  .dg-bar-track { height: 22px; }
+
+  /* Tóm tắt */
+  .summary-item { padding: 12px; gap: 10px; margin-bottom: 10px; }
+  .summary-num { min-width: 32px; height: 32px; font-size: 0.95rem; }
+  .summary-text { font-size: 1rem; line-height: 1.6; }
+  .summary-diagram { padding: 10px; overflow-x: auto; }
+
+  /* Ôn tập / kiểm tra */
+  .question-card { padding: 14px; }
+  .question-num { font-size: 0.92rem; margin-bottom: 6px; }
+  .question-text { font-size: 1.02rem; margin-bottom: 12px; line-height: 1.6; }
+  .options { gap: 8px; }
+  .option-btn { padding: 10px 12px; font-size: 0.98rem; min-height: 48px; gap: 10px; }
+  .option-letter { min-width: 30px; height: 30px; font-size: 0.9rem; }
+  .fill-input, .essay-textarea { padding: 12px 14px; font-size: 1rem; }
+  .explain-box { padding: 12px 14px; font-size: 0.95rem; }
+  .review-footer, .exam-footer { padding: 10px 12px; gap: 8px; flex-wrap: wrap; }
+  .exam-warning { padding: 10px 12px; font-size: 0.95rem; }
+  .result-header { padding: 26px 14px; }
+  .result-score { font-size: 3.2rem; }
+  .locked-icon { font-size: 3.5rem; }
+  .locked-container { padding: 24px 16px; }
+  .modal-overlay { padding: 14px; }
+  .modal-box { padding: 20px 16px; }
+  .modal-box p { font-size: 1rem; margin-bottom: 18px; }
+  .modal-actions { flex-wrap: wrap; }
+
+  /* Giáo viên: tạo đề / chấm */
+  .bd-sec summary { padding: 13px 14px; font-size: 1.02rem; }
+  .bd-body { padding: 4px 14px 14px; }
+  .bd-row input, .bd-row select, .builder-form select { padding: 11px 12px; font-size: 1rem; min-height: 46px; }
+  .builder-exam, .builder-stats { padding: 14px; }
+  .pv-opts { grid-template-columns: 1fr; }
+  .pv-head { font-size: 1rem; }
+  .pv-opt, .pv-ans { font-size: 0.95rem; padding: 8px 10px; }
+  .gr-table { display: block; overflow-x: auto; font-size: 0.9rem; }
+  .gr-table td { padding: 10px 8px; white-space: nowrap; }
+}
