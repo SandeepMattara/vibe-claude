@@ -171,6 +171,6 @@ Nếu app hiện đủ 50 repo và số repo từng nhóm khớp với bảng tr
 | | Source | Build |
 |---|---|---|
 | macOS | `vibe-claude/PullAllRepos/PullAllRepos.swift` | `./build.sh`, ra `~/Desktop/Pull All Repos.app` |
-| Windows | `Desktop/PullAllRepos/windows/PullAllRepos.cs` | `powershell -ExecutionPolicy Bypass -File build.ps1`, ra `Desktop/PullAllRepos/Pull All Repos.exe` |
+| Windows | `vibe-claude/PullAllRepos/windows/PullAllRepos.cs` | `powershell -ExecutionPolicy Bypass -File windows\build.ps1`, ra `vibe-claude/PullAllRepos/Pull All Repos.exe` (file exe không commit) |
 
 Hai bản dùng chung các quy tắc trong file này. Sửa quy tắc ở bản nào thì sửa luôn bản kia và cập nhật file này.
