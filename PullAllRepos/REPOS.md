@@ -16,7 +16,7 @@ Cập nhật: 2026-12-23. Tổng **50 repo** = Backend 17 + Frontend 18 + Mobile
 - Nhiều thư mục cùng remote `origin` thì chỉ giữ 1, chọn thư mục có đường dẫn đứng trước theo thứ tự chữ cái. Khi so remote, app bỏ đuôi `.git` và `/`, không phân biệt hoa thường. Ví dụ: `blazeup-mobile-app-conflicts` và `blazeup-mobile-app-conflicts2` bị bỏ vì trùng remote với `blazeup-mobile-app`.
 - Danh sách loại trừ (`Excluded`): `blazeup-mobile-expense-lib-old`.
 
-### 2. Chia nhóm (theo tên thư mục)
+### 2. Chia nhóm (theo remote và tên thư mục)
 Xét lần lượt từ trên xuống, gặp điều kiện nào đúng trước thì vào nhóm đó:
 
 | Nhóm | Điều kiện |
@@ -26,7 +26,7 @@ Xét lần lượt từ trên xuống, gặp điều kiện nào đúng trước
 | **Backend** | tên chứa `microservice` hoặc bắt đầu bằng `BE_` |
 | **Frontend** | tất cả repo blazeupai còn lại (subapp, hostapp, harness, product, …) |
 
-Thứ tự nhóm trong app: Backend → Frontend → Mobile → Khác. Tiêu đề mỗi nhóm bấm vào để mở / thu gọn. Bên cạnh tên nhóm là số repo, bên phải là tổng commit chờ pull hoặc số commit đã pull.
+Thứ tự nhóm trong app: **Group 1. Backend → Group 2. Frontend → Group 3. Mobile → Group 4. Khác**. Tiêu đề mỗi nhóm bấm vào để mở / thu gọn. Bên cạnh tên nhóm là số repo, bên phải là tổng commit chờ pull hoặc số commit đã pull.
 
 ### 3. Sắp xếp
 - **Backend, Frontend:** theo tên, A → Z, không phân biệt hoa thường.
@@ -48,7 +48,7 @@ Thứ tự nhóm trong app: Backend → Frontend → Mobile → Khác. Tiêu đ�
 
 Thứ tự nhóm và thứ tự repo trong từng nhóm dưới đây giống hệt app Windows ngày 2026-12-23. Bản macOS phải hiện đúng y như vậy, từ trên xuống dưới.
 
-### 1. Backend (17), sắp theo tên A → Z
+### Group 1. Backend (17): sắp theo tên A → Z
 | # | Thư mục | Remote |
 |---|---|---|
 | 1 | blazeup-microservice-admin | https://github.com/blazeupai/blazeup-microservice-admin |
@@ -69,7 +69,7 @@ Thứ tự nhóm và thứ tự repo trong từng nhóm dưới đây giống h�
 | 16 | blazeup-microservice-vms | https://github.com/blazeupai/blazeup-microservice-vms |
 | 17 | blazeup-microservice-workspace | https://github.com/blazeupai/blazeup-microservice-workspace |
 
-### 2. Frontend (18), sắp theo tên A → Z
+### Group 2. Frontend (18): sắp theo tên A → Z
 | # | Thư mục | Remote |
 |---|---|---|
 | 1 | blazeup-harness | https://github.com/blazeupai/blazeup-harness |
@@ -93,18 +93,9 @@ Thứ tự nhóm và thứ tự repo trong từng nhóm dưới đây giống h�
 
 Ghi chú:
 - `product` nằm **bên trong** `blazeup-harness` (`Terralogic/blazeup-harness/product`), không nằm ngay trong `Terralogic`.
-- `vibe-claude`: xem nhóm Khác bên dưới.
+- `vibe-claude` không thuộc blazeupai nên nằm ở Group 4. Khác.
 
-### 4. Khác (1), sắp theo tên A → Z
-Repo không thuộc org `blazeupai`.
-
-| # | Thư mục | Remote |
-|---|---|---|
-| 1 | vibe-claude | git@github-sandeep:SandeepMattara/vibe-claude (GitHub báo đã chuyển sang `git@github.com:hungdaica02/vibe-claude.git`) |
-
-- `vibe-claude` nằm ở `~/Desktop/vibe-claude`, **ngoài** `Terralogic`. Windows thấy repo này nhờ bookmark SourceTree, macOS thấy nhờ `extraRepos`. Nếu máy khác để repo này ở chỗ khác thì tổng sẽ là 49; muốn có thì thêm bookmark (Windows) hoặc sửa `extraRepos` (macOS).
-
-### 3. Mobile (14): app, blazey-lib, common-widgets trước, sau đó từng cặp module / lib
+### Group 3. Mobile (14): app, blazey-lib, common-widgets trước, sau đó từng cặp module / lib
 | # | Thư mục | Remote |
 |---|---|---|
 | 1 | blazeup-mobile-app | https://github.com/blazeupai/blazeup-mobile-app |
@@ -121,6 +112,15 @@ Repo không thuộc org `blazeupai`.
 | 12 | blazeup-mobile-support-lib | https://github.com/blazeupai/blazeup-mobile-support-lib |
 | 13 | blazeup-mobile-vms-attendance-lib | https://github.com/blazeupai/blazeup-mobile-vms-attendance-lib |
 | 14 | blazeup-mobile-vms-kiosk | https://github.com/blazeupai/blazeup-mobile-vms-kiosk |
+
+### Group 4. Khác (1): sắp theo tên A → Z
+Repo không thuộc org `blazeupai`.
+
+| # | Thư mục | Remote |
+|---|---|---|
+| 1 | vibe-claude | git@github-sandeep:SandeepMattara/vibe-claude (GitHub báo đã chuyển sang `git@github.com:hungdaica02/vibe-claude.git`) |
+
+- `vibe-claude` nằm ở `~/Desktop/vibe-claude`, **ngoài** `Terralogic`. Windows thấy repo này nhờ bookmark SourceTree, macOS thấy nhờ `extraRepos`. Nếu máy khác để repo này ở chỗ khác thì tổng sẽ là 49; muốn có thì thêm bookmark (Windows) hoặc sửa `extraRepos` (macOS).
 
 ## Bổ sung repo thiếu trên máy khác
 
