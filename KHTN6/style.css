@@ -524,3 +524,9 @@ body {
 .pv-key { border-color: var(--green); background: var(--green-bg); }
 .pv-key b { color: #86efac; }
 .pv-ans { padding: 10px 14px; border-radius: 10px; background: #0c1a2e; border-left: 4px solid var(--green); font-size: 1.05rem; }
+
+.teacher-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+.teacher-row .teacher-tool { margin-top: 0; }
+.btn-danger { color: #fca5a5; border-color: var(--red); }
+.btn-danger:hover { background: var(--red-bg); color: #fca5a5; border-color: var(--red); }
+.official-card .btn-secondary { flex-shrink: 0; }

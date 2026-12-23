@@ -3,7 +3,7 @@
 const API_URL = '';
 const SUBMIT_SECRET = 'khtn6-nop-bai';
 
-const SET_ID_RE = /^[a-z0-9]+_(ly|hoa|sinh)_b\d{2}-b\d{2}_\d{8}$/;
+const SET_ID_RE = /^[a-z0-9]+_(ly|hoa|sinh)_b\d{2}-b\d{2}_\d{8}(-v\d+)?$/;
 const FILE_RE = /^[a-z0-9]+_(ly|hoa|sinh)_\d{9,11}\.json$/;
 
 async function api(action, data = {}) {

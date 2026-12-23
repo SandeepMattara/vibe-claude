@@ -45,6 +45,7 @@ function goTo(screenId) {
   if (screenId === 'screen-summary') { summaryPage = 0; renderSummary(); }
   if (screenId === 'screen-review') renderReview();
   if (screenId === 'screen-builder') initBuilder();
+  if (screenId === 'screen-saved') renderSavedSets();
   if (screenId === 'screen-official') renderOfficialList();
   if (screenId === 'screen-grading') initGrading();
 }

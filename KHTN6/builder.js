@@ -139,16 +139,28 @@ function buildExams() {
   const d = new Date();
   const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
   const subjName = SUBJECTS.find(x => x.id === c.subject).name;
+  const baseId = `${c.cls}_${c.subject}_${pad(c.from)}-${pad(c.to)}_${ymd}`;
   builtSet = {
-    examSetId: `${c.cls}_${c.subject}_${pad(c.from)}-${pad(c.to)}_${ymd}`,
+    examSetId: uniqueSetId(baseId),
+    createdAt: new Date().toISOString(),
     cls: c.cls, subject: c.subject, from: c.from, to: c.to, durationMin: c.duration, hard: c.hard,
     title: `Kiểm tra ${subjName} — Bài ${c.from} đến Bài ${c.to}`,
     exams
   };
+  saveSetLocally(builtSet);
   renderBuilderResult();
 }
 
-function renderBuilderResult() {
+function uniqueSetId(baseId) {
+  const draft = builtSet && !builtSet.publishedAt && builtSet.examSetId.split('-v')[0] === baseId;
+  if (draft && localStorage.getItem('fullset_' + builtSet.examSetId)) return builtSet.examSetId;
+  if (!localStorage.getItem('fullset_' + baseId)) return baseId;
+  let n = 2;
+  while (localStorage.getItem(`fullset_${baseId}-v${n}`)) n++;
+  return `${baseId}-v${n}`;
+}
+
+function renderBuilderResult(targetId = 'builder-result') {
   const s = builtSet;
   const allIds = s.exams.flatMap(e => e.questions.map(q => q.id));
   const uniq = new Set(allIds).size;
@@ -156,7 +168,7 @@ function renderBuilderResult() {
   allIds.forEach(id => { const n = parseInt(id.slice(1, 3)); perLesson[n] = (perLesson[n] || 0) + 1; });
   const pts = s.exams[0].questions.reduce((t, q) => t + q.points, 0);
 
-  document.getElementById('builder-result').innerHTML = `
+  document.getElementById(targetId).innerHTML = `
     <div class="builder-stats">
       <b>Mã bộ đề:</b> ${s.examSetId}<br>
       <b>${s.exams.length} đề</b> · ${s.exams[0].questions.length} câu/đề · ${pts} điểm/đề (quy về thang 10 khi chấm) · ${s.durationMin} phút<br>
@@ -289,6 +301,8 @@ async function publishSet() {
     try {
       saveSetLocally(s);
       await api('publish', { package: packageOf(s) });
+      s.publishedAt = new Date().toISOString();
+      saveSetLocally(s);
       showModal(`Đã phát đề cho lớp ${s.cls.toUpperCase()}.\nMã bộ đề: ${s.examSetId}\n\nNên bấm "Tải đáp án (key.json)" để giữ một bản dự phòng.`, null);
     } catch (err) {
       showModal(apiErrorText(err), null);
@@ -302,4 +316,49 @@ function downloadKey() {
   const keys = {};
   s.exams.forEach(e => e.questions.forEach(q => { keys[q.id] = q.answer; }));
   downloadJSON({ examSetId: s.examSetId, keys }, `${s.examSetId}_key.json`);
+}
+
+// ======== Saved sets ========
+function savedSets() {
+  return Object.keys(localStorage).filter(k => k.startsWith('fullset_'))
+    .map(k => JSON.parse(localStorage.getItem(k)))
+    .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+}
+
+function renderSavedSets() {
+  const el = document.getElementById('saved-list');
+  const sets = savedSets();
+  if (!sets.length) {
+    el.innerHTML = '<div class="muted-box">Chưa có đề nào. Bấm "Tạo đề" để tạo bộ đề đầu tiên.</div>';
+    return;
+  }
+  el.innerHTML = sets.map(s => `<div class="official-card">
+    <div class="info" onclick="openSavedSet('${s.examSetId}')" style="cursor:pointer">
+      <div class="t">${s.title}</div>
+      <div class="s">Lớp ${s.cls.toUpperCase()} · ${s.exams.length} đề · ${s.exams[0].questions.length} câu/đề · ${s.durationMin} phút
+        · tạo lúc ${s.createdAt ? new Date(s.createdAt).toLocaleString('vi-VN') : '-'}</div>
+      <div class="s">${s.examSetId} ${s.publishedAt ? '<span class="gr-badge gr-ok">Đã phát</span>' : '<span class="gr-badge gr-wait">Chưa phát</span>'}</div>
+    </div>
+    <button class="btn-secondary" onclick="openSavedSet('${s.examSetId}')">Xem</button>
+    <button class="btn-secondary btn-danger" onclick="deleteSavedSet('${s.examSetId}')">Xoá</button>
+  </div>`).join('');
+}
+
+function openSavedSet(id) {
+  builtSet = JSON.parse(localStorage.getItem('fullset_' + id));
+  document.getElementById('saved-title').textContent = builtSet.title;
+  goTo('screen-saved-detail');
+  renderBuilderResult('saved-result');
+}
+
+function deleteSavedSet(id) {
+  const s = JSON.parse(localStorage.getItem('fullset_' + id));
+  const warn = s.publishedAt
+    ? '\n\n⚠️ Bộ đề này đã phát cho học sinh. Xoá đi thì máy này mất đáp án để chấm, hãy chắc chắn đã tải key.json. Học sinh vẫn thấy đề cho tới khi phát đề mới cùng môn.'
+    : '';
+  showModal(`Xoá bộ đề "${s.title}" (${id})?${warn}`, () => {
+    localStorage.removeItem('fullset_' + id);
+    if (builtSet?.examSetId === id) builtSet = null;
+    goTo('screen-saved');
+  });
 }

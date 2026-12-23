@@ -40,7 +40,7 @@
       <button class="btn-quick" onclick="quickLoginStudent()">🎒 Vào nhanh — Học sinh demo</button>
       <button class="btn-quick" onclick="quickLoginTeacher()">👨‍🏫 Vào nhanh — Giáo viên demo</button>
     </div>
-    <div class="app-version">Phiên bản 2026.12.23.4</div>
+    <div class="app-version">Phiên bản 2026.12.23.5</div>
   </div>
 </div>
 
@@ -55,7 +55,10 @@
   </header>
   <div class="home-content">
     <div class="subject-grid" id="subject-grid"></div>
-    <button class="teacher-tool hidden" id="btn-builder" onclick="goTo('screen-builder')">📝 Tạo đề kiểm tra</button>
+    <div class="teacher-row hidden" id="btn-builder">
+      <button class="teacher-tool" onclick="goTo('screen-builder')">📝 Tạo đề</button>
+      <button class="teacher-tool" onclick="goTo('screen-saved')">📚 Đề đã tạo</button>
+    </div>
     <button class="teacher-tool hidden" id="btn-grading" onclick="goTo('screen-grading')">✅ Chấm bài</button>
     <button class="teacher-tool hidden" id="btn-official" onclick="goTo('screen-official')">✍️ Bài kiểm tra của lớp</button>
     <div class="demo-note hidden" id="demo-note">Chế độ demo: chưa kết nối Google Drive, đề và bài nộp lưu tạm trong trình duyệt này.</div>
@@ -257,6 +260,25 @@
     <p>Bạn đã chuyển tab 2 lần. Bài làm đã được tự động nộp.</p>
     <button class="btn-primary" id="btn-locked-next" onclick="goTo('screen-result')">Xem kết quả</button>
   </div>
+</div>
+
+<!-- ============ SCREEN: SAVED SETS ============ -->
+<div id="screen-saved" class="screen">
+  <header class="topbar">
+    <button class="btn-icon" onclick="goTo('screen-subjects')">←</button>
+    <h2>Đề đã tạo</h2>
+    <span></span>
+  </header>
+  <div class="home-content"><div id="saved-list"></div></div>
+</div>
+
+<div id="screen-saved-detail" class="screen">
+  <header class="topbar">
+    <button class="btn-icon" onclick="goTo('screen-saved')">←</button>
+    <h2 id="saved-title">Bộ đề</h2>
+    <button class="btn-secondary btn-danger" onclick="deleteSavedSet(builtSet.examSetId)">Xoá</button>
+  </header>
+  <div class="home-content"><div id="saved-result"></div></div>
 </div>
 
 <!-- ============ SCREEN: OFFICIAL EXAMS (STUDENT) ============ -->

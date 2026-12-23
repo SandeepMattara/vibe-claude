@@ -2,7 +2,7 @@
 // Script Properties cần có: SUBMIT_SECRET, TEACHER_CODE. ROOT_FOLDER_ID tự tạo lần đầu.
 
 const PROPS = PropertiesService.getScriptProperties();
-const SET_ID_RE = /^[a-z0-9]+_(ly|hoa|sinh)_b\d{2}-b\d{2}_\d{8}$/;
+const SET_ID_RE = /^[a-z0-9]+_(ly|hoa|sinh)_b\d{2}-b\d{2}_\d{8}(-v\d+)?$/;
 const FILE_RE = /^[a-z0-9]+_(ly|hoa|sinh)_\d{9,11}\.json$/;
 const MAX_BODY = 300000;
 const TEACHER_ONLY = ['publish', 'listSets', 'listSubmissions', 'saveGrading'];
