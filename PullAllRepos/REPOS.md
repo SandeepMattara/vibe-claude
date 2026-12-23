@@ -41,9 +41,11 @@ Thứ tự nhóm: Backend → Frontend → Mobile. Tiêu đề mỗi nhóm bấm
 
   Nhánh có commit chưa push và worktree còn thay đổi thì giữ lại.
 
-## Danh sách repo
+## Danh sách repo (đúng thứ tự hiển thị, 1:1 với bản Windows)
 
-### Backend (17)
+Thứ tự nhóm và thứ tự repo trong từng nhóm dưới đây giống hệt app Windows ngày 2026-12-23. Bản macOS phải hiện đúng y như vậy, từ trên xuống dưới.
+
+### 1. Backend (17), sắp theo tên A → Z
 | # | Thư mục | Remote |
 |---|---|---|
 | 1 | blazeup-microservice-admin | https://github.com/blazeupai/blazeup-microservice-admin |
@@ -64,7 +66,7 @@ Thứ tự nhóm: Backend → Frontend → Mobile. Tiêu đề mỗi nhóm bấm
 | 16 | blazeup-microservice-vms | https://github.com/blazeupai/blazeup-microservice-vms |
 | 17 | blazeup-microservice-workspace | https://github.com/blazeupai/blazeup-microservice-workspace |
 
-### Frontend (19)
+### 2. Frontend (19), sắp theo tên A → Z
 | # | Thư mục | Remote |
 |---|---|---|
 | 1 | blazeup-harness | https://github.com/blazeupai/blazeup-harness |
@@ -91,7 +93,7 @@ Ghi chú:
 - `product` nằm **bên trong** `blazeup-harness` (`Terralogic/blazeup-harness/product`), không nằm ngay trong `Terralogic`.
 - `vibe-claude` nằm ở `~/Desktop/vibe-claude`, **ngoài** `Terralogic`. Windows thấy repo này nhờ bookmark SourceTree, macOS thấy nhờ `extraRepos`. Nếu máy khác để repo này ở chỗ khác thì tổng sẽ là 49; muốn có thì thêm bookmark (Windows) hoặc sửa `extraRepos` (macOS).
 
-### Mobile (14), đúng thứ tự hiển thị
+### 3. Mobile (14): app, blazey-lib, common-widgets trước, sau đó từng cặp module / lib
 | # | Thư mục | Remote |
 |---|---|---|
 | 1 | blazeup-mobile-app | https://github.com/blazeupai/blazeup-mobile-app |
