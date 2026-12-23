@@ -2,9 +2,13 @@ import SwiftUI
 
 // Giao diện fetch/pull toàn bộ git repo trong ~/Desktop/Terralogic.
 // Pull chỉ fast-forward; repo có thay đổi chưa commit thì bỏ qua.
+// Quy tắc lấy repo, chia nhóm, sắp xếp và danh sách repo: xem REPOS.md (giống bản Windows).
 
 let root = NSHomeDirectory() + "/Desktop/Terralogic"
-let excluded: Set<String> = []
+// Repo ngoài root vẫn muốn hiện (bản Windows lấy từ bookmark SourceTree).
+let extraRepos = [NSHomeDirectory() + "/Desktop/vibe-claude"]
+// Repo không còn trên GitHub, bỏ khỏi danh sách.
+let excluded: Set<String> = ["blazeup-mobile-expense-lib-old"]
 // Nút 1:1: repo nhóm mobile và các nhánh chính được giữ lại.
 let mobilePrefix = "blazeup-mobile-"
 let mainBranches = ["dev", "dev_new", "production"]
@@ -63,9 +67,29 @@ enum RepoState: Equatable {
     }
 }
 
+// BE: microservice; Mobile: blazeup-mobile-*; còn lại (subapp, hostapp, khác) vào FE.
+enum RepoGroup: Int, CaseIterable, Comparable {
+    case be, fe, mobile
+
+    var title: String {
+        switch self {
+        case .be: return "Backend"
+        case .fe: return "Frontend"
+        case .mobile: return "Mobile"
+        }
+    }
+    static func of(_ name: String) -> RepoGroup {
+        if name.hasPrefix(mobilePrefix) { return .mobile }
+        if name.contains("microservice") || name.hasPrefix("BE_") { return .be }
+        return .fe
+    }
+    static func < (a: RepoGroup, b: RepoGroup) -> Bool { a.rawValue < b.rawValue }
+}
+
 struct Repo: Identifiable {
     let id: String
     var name: String { (id as NSString).lastPathComponent }
+    var group: RepoGroup { RepoGroup.of(name) }
     var branch = ""
     var state: RepoState = .idle
 }
@@ -75,9 +99,24 @@ final class Model: ObservableObject {
     @Published var repos: [Repo] = []
     @Published var busy = false
 
-    init() { scan() }
+    @Published var collapsed: Set<RepoGroup> = []
 
-    func scan() {
+    func toggle(_ g: RepoGroup) {
+        if collapsed.contains(g) { collapsed.remove(g) } else { collapsed.insert(g) }
+    }
+
+    // Quét lại (repo clone mới tự xuất hiện), giữ trạng thái cũ, rồi chạy tiếp.
+    func rescan(then next: @escaping () -> Void) {
+        busy = true
+        Task {
+            let found = await Task.detached { Model.findRepos() }.value
+            let old = Dictionary(repos.map { ($0.id, $0.state) }, uniquingKeysWith: { a, _ in a })
+            repos = found.map { var r = $0; r.state = old[r.id] ?? .idle; return r }
+            next()
+        }
+    }
+
+    nonisolated static func findRepos() -> [Repo] {
         // Dùng find để tìm tất cả .git directory đến depth 3, nhanh hơn FileManager
         let p = Process()
         p.executableURL = URL(fileURLWithPath: "/usr/bin/find")
@@ -85,71 +124,45 @@ final class Model: ObservableObject {
         let pipe = Pipe()
         p.standardOutput = pipe
         p.standardError = FileHandle.nullDevice
-        do { try p.run() } catch { repos = []; return }
-        let data = pipe.fileHandleForReading.readDataToEndOfFile()
-        p.waitUntilExit()
-        let lines = String(decoding: data, as: UTF8.self)
-            .split(separator: "\n").map { String($0.dropLast(5)) } // bỏ "/.git"
-            .filter { $0 != root } // bỏ root repo
-            .sorted()
+        var lines: [String] = []
+        if (try? p.run()) != nil {
+            let data = pipe.fileHandleForReading.readDataToEndOfFile()
+            p.waitUntilExit()
+            lines = String(decoding: data, as: UTF8.self)
+                .split(separator: "\n").map { String($0.dropLast(5)) } // bỏ "/.git"
+                .filter { $0 != root } // bỏ root repo
+        }
+        lines += extraRepos.filter { FileManager.default.fileExists(atPath: $0 + "/.git") }
+        lines = Array(Set(lines)).sorted()
 
+        // Bỏ repo trùng remote (vd. bản clone thứ 2 của cùng repo): giữ path đứng trước.
         var seenRemotes: Set<String> = []
-        repos = lines.filter { path in
+        return lines.filter { path in
             let name = (path as NSString).lastPathComponent
             if excluded.contains(name) { return false }
-            let remote = git(path, ["remote", "get-url", "origin"]).1
-                .replacingOccurrences(of: ".git", with: "")
+            var remote = git(path, ["remote", "get-url", "origin"]).1
+            while remote.hasSuffix("/") { remote.removeLast() }
+            if remote.hasSuffix(".git") { remote.removeLast(4) }
             if remote.isEmpty { return true }
-            return seenRemotes.insert(remote).inserted
+            return seenRemotes.insert(remote.lowercased()).inserted
         }
         .map { Repo(id: $0, branch: git($0, ["branch", "--show-current"]).1) }
-        .sorted { Model.sortKey($0.id) < Model.sortKey($1.id) }
+        // Theo nhóm BE → FE → Mobile; Mobile sort theo cặp module/lib, BE/FE theo tên.
+        .sorted { a, b in
+            if a.group != b.group { return a.group < b.group }
+            if a.group == .mobile { return mobileKey(a.name) < mobileKey(b.name) }
+            return a.name.lowercased() < b.name.lowercased()
+        }
     }
 
-    // Đơn lẻ (0) → cặp BE/FE (1) → mobile (2), trong mỗi nhóm sort theo cặp liên quan
-    nonisolated static func sortKey(_ path: String) -> String {
-        let name = (path as NSString).lastPathComponent
-        let rel = String(path.dropFirst(root.count + 1))
-
-        // Mobile repos → nhóm 2, sort theo cặp liên quan
-        if name.hasPrefix("blazeup-mobile-") {
-            let base = name.replacingOccurrences(of: "blazeup-mobile-", with: "")
-            // app luôn đầu tiên
-            if base == "app" { return "2-00-app" }
-            if base == "blazey-lib" { return "2-01-blazey-lib" }
-            if base == "common-widgets" { return "2-02-common-widgets" }
-            // Các cặp module-lib: expense, messaging, support, clockin, vms
-            let pairs: [(String, String)] = [
-                ("expense", "2-03"), ("messaging", "2-04"), ("support", "2-05"),
-                ("clockin-clockout-lib", "2-06"), ("vms-attendance-lib", "2-07")
-            ]
-            for (key, order) in pairs {
-                if base.hasPrefix(key) {
-                    let suffix = base.hasSuffix("-lib") ? "b" : "a"
-                    return "\(order)\(suffix)-\(base)"
-                }
-            }
-            return "2-99-\(base)"
-        }
-
-        // Cặp BE/FE → nhóm 1
-        let beFePrefixes = ["BE_", "FE_", "TICKET_MODULE", "HOME_MODULE", "[Expense]"]
-        let isBeFe = beFePrefixes.contains { rel.hasPrefix($0) }
-            || name.contains("microservice-expense") || name.contains("subapp-expense")
-            || name.contains("microservice-pulse") || name.contains("subapp-ticket")
-            || name.contains("microservice-ticket") || name.contains("subapp-time")
-            || name.contains("microservice-time")
-        if isBeFe {
-            // Group by module: time, home, ticket, expense
-            if rel.contains("TIME") || name.contains("-time") { return "1-00-time-\(name)" }
-            if rel.contains("HOME") || name.contains("-pulse") { return "1-01-home-\(name)" }
-            if rel.contains("TICKET") || name.contains("-ticket") { return "1-02-ticket-\(name)" }
-            if rel.contains("Expense") || name.contains("expense") { return "1-03-expense-\(name)" }
-            return "1-99-\(name)"
-        }
-
-        // Đơn lẻ → nhóm 0
-        return "0-\(name)"
+    // app, blazey-lib, common-widgets đứng đầu; còn lại gom theo tên gốc (bỏ "-lib")
+    // để module và lib của nó đứng cạnh nhau: expense, expense-lib, sales, sales-lib…
+    nonisolated static func mobileKey(_ name: String) -> String {
+        let b = name.hasPrefix(mobilePrefix) ? String(name.dropFirst(mobilePrefix.count)) : name
+        if let pin = ["app", "blazey-lib", "common-widgets"].firstIndex(of: b) { return "0-\(pin)" }
+        let isLib = b.hasSuffix("-lib")
+        let stem = isLib ? String(b.dropLast(4)) : b
+        return "1-" + stem + (isLib ? "\u{1}lib" : "\u{0}")
     }
 
     var behindTotal: Int {
@@ -186,6 +199,11 @@ final class Model: ObservableObject {
     }
 
     func fetch() {
+        guard !busy else { return }
+        rescan { self.fetchAll() }
+    }
+
+    private func fetchAll() {
         run { d in
             let (rc, out) = git(d, ["fetch", "--all", "--prune", "-q"])
             if rc != 0 {
@@ -196,6 +214,11 @@ final class Model: ObservableObject {
     }
 
     func pull() {
+        guard !busy else { return }
+        rescan { self.pullAll() }
+    }
+
+    private func pullAll() {
         run { d in
             let (rc, out) = git(d, ["fetch", "--all", "--prune", "-q"])
             if rc != 0 {
@@ -299,21 +322,84 @@ struct ContentView: View {
             }
             .padding()
             Divider()
-            List(m.repos) { r in
-                HStack {
-                    Image(systemName: r.state.icon).foregroundStyle(r.state.color)
-                    VStack(alignment: .leading) {
-                        Text(r.name).font(.body.weight(.medium))
-                        Text(r.branch).font(.caption).foregroundStyle(.secondary)
+            List {
+                ForEach(RepoGroup.allCases, id: \.self) { g in
+                    let items = m.repos.filter { $0.group == g }
+                    if !items.isEmpty {
+                        Section {
+                            if !m.collapsed.contains(g) {
+                                ForEach(items) { r in RepoRow(r: r) }
+                            }
+                        } header: {
+                            GroupHeader(group: g, items: items, expanded: !m.collapsed.contains(g)) {
+                                withAnimation(.easeInOut(duration: 0.15)) { m.toggle(g) }
+                            }
+                        }
                     }
-                    Spacer()
-                    Text(r.state.label).foregroundStyle(r.state.color).font(.callout)
                 }
-                .padding(.vertical, 2)
             }
         }
-        .frame(minWidth: 520, minHeight: 480)
+        .frame(minWidth: 560, idealWidth: 600, minHeight: 560, idealHeight: 720)
         .onAppear { m.fetch() }
+    }
+}
+
+struct RepoRow: View {
+    let r: Repo
+    var body: some View {
+        HStack {
+            Image(systemName: r.state.icon).foregroundStyle(r.state.color)
+            VStack(alignment: .leading) {
+                Text(r.name).font(.body.weight(.medium))
+                Text(r.branch).font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            Text(r.state.label).foregroundStyle(r.state.color).font(.callout)
+        }
+        .padding(.vertical, 2)
+    }
+}
+
+// Tiêu đề nhóm: chevron mở/thu gọn, tên, số repo, tổng commit chờ pull / đã pull.
+struct GroupHeader: View {
+    let group: RepoGroup
+    let items: [Repo]
+    let expanded: Bool
+    let toggle: () -> Void
+
+    var summary: (String, Color) {
+        var behind = 0, pulled = 0, working = 0
+        for r in items {
+            switch r.state {
+            case .behind(let n), .dirty(let n): behind += n
+            case .pulled(let n): pulled += n
+            case .working: working += 1
+            default: break
+            }
+        }
+        if working > 0 { return ("Đang chạy \(working)…", .secondary) }
+        if behind > 0 { return ("\(behind) commit chờ pull" + (pulled > 0 ? " · đã pull \(pulled)" : ""), .blue) }
+        if pulled > 0 { return ("Đã pull \(pulled) commit", .green) }
+        return ("0 chờ pull", .secondary)
+    }
+
+    var body: some View {
+        Button(action: toggle) {
+            HStack(spacing: 8) {
+                Image(systemName: "chevron.right")
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .rotationEffect(.degrees(expanded ? 90 : 0))
+                    .frame(width: 12)
+                Text(group.title).font(.headline).foregroundStyle(.primary)
+                Text("\(items.count) repo").font(.caption).foregroundStyle(.secondary)
+                Spacer()
+                Text(summary.0).font(.callout).foregroundStyle(summary.1)
+            }
+            .padding(.vertical, 4)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 }
 
