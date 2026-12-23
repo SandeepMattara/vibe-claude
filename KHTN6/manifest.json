@@ -1,0 +1,9 @@
+{
+  "name": "KHTN Lớp 6",
+  "short_name": "KHTN6",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "description": "App dạy học Khoa học tự nhiên lớp 6"
+}

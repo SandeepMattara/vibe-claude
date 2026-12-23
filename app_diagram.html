@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sơ đồ App Dạy Học KHTN Lớp 6</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; line-height: 1.5; padding: 24px; }
+h1 { text-align: center; font-size: 1.6rem; margin-bottom: 8px; color: #f8fafc; }
+.subtitle { text-align: center; color: #94a3b8; margin-bottom: 32px; font-size: 0.95rem; }
+.section { margin-bottom: 36px; }
+.section-title { font-size: 1.15rem; font-weight: 700; margin-bottom: 16px; padding-left: 12px; border-left: 4px solid #3b82f6; color: #93c5fd; }
+.flow { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; align-items: flex-start; }
+.flow-col { display: flex; flex-direction: column; gap: 12px; min-width: 260px; max-width: 320px; flex: 1; }
+.card { background: #1e293b; border-radius: 12px; padding: 16px; border: 1px solid #334155; }
+.card.teacher { border-left: 4px solid #22c55e; }
+.card.student { border-left: 4px solid #f59e0b; }
+.card.shared { border-left: 4px solid #8b5cf6; }
+.card-icon { font-size: 1.3rem; margin-bottom: 6px; }
+.card-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 6px; }
+.card-desc { font-size: 0.82rem; color: #94a3b8; }
+.card-desc li { margin-left: 16px; margin-top: 2px; }
+.legend { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin-bottom: 24px; }
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; color: #94a3b8; }
+.legend-dot { width: 12px; height: 12px; border-radius: 3px; }
+.data-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.data-card { background: #1e293b; border-radius: 10px; padding: 14px; border: 1px solid #334155; }
+.data-card h4 { font-size: 0.9rem; color: #7dd3fc; margin-bottom: 6px; }
+.data-card code { font-size: 0.75rem; color: #cbd5e1; background: #0f172a; padding: 8px; border-radius: 6px; display: block; white-space: pre; overflow-x: auto; line-height: 1.4; }
+.big-flow { background: #1e293b; border-radius: 14px; padding: 24px; border: 1px solid #334155; overflow-x: auto; }
+.big-flow svg { display: block; margin: 0 auto; }
+.phases { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.phase { background: #1e293b; border-radius: 10px; padding: 14px 18px; border: 1px solid #334155; text-align: center; min-width: 160px; flex: 1; max-width: 220px; }
+.phase-num { font-size: 2rem; font-weight: 800; color: #3b82f6; }
+.phase-title { font-weight: 600; font-size: 0.9rem; margin: 4px 0; }
+.phase-desc { font-size: 0.78rem; color: #94a3b8; }
+@media (max-width: 700px) {
+  .flow { flex-direction: column; align-items: center; }
+  body { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<h1>App Day Hoc KHTN Lop 6</h1>
+<p class="subtitle">Flutter - iOS / Android / macOS / Windows - Mot app, hai vai tro</p>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div> Giao vien</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div> Hoc sinh</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#8b5cf6"></div> Dung chung</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div> Server (Apps Script + Drive)</div>
+</div>
+
+<!-- 5 PHAN CHINH -->
+<div class="section">
+  <div class="section-title">Tong quan 5 phan chinh</div>
+  <div class="flow">
+    <div class="flow-col">
+      <div class="card shared">
+        <div class="card-icon">📖</div>
+        <div class="card-title">Phan 1 — Bai giang</div>
+        <div class="card-desc">
+          <li>GV soan giao an → chuyen thanh slide trong app</li>
+          <li>Moi slide = 1 man hinh (tieu de, y chinh, hinh anh)</li>
+          <li>Cuoi bai: tom tat + ~10 cau on tap co dap an</li>
+          <li>HS xem slide, hoc bai, on tap thoai mai</li>
+        </div>
+      </div>
+      <div class="card teacher">
+        <div class="card-icon">🏦</div>
+        <div class="card-title">Phan 2 — Tao de thi</div>
+        <div class="card-desc">
+          <li>Ngan hang cau hoi (AI sinh san, GV duyet)</li>
+          <li>4 loai: trac nghiem 1 dap an, nhieu dap an, dien cho trong, tu luan</li>
+          <li>3 muc kho: de, vua, kho (HS gioi)</li>
+          <li>GV chon bai, so cau, so de → app random tu dong</li>
+          <li>Xuat PDF: de trang + de co dap an</li>
+        </div>
+      </div>
+    </div>
+    <div class="flow-col">
+      <div class="card student">
+        <div class="card-icon">✍️</div>
+        <div class="card-title">Phan 3 — Lam bai thi</div>
+        <div class="card-desc">
+          <li>HS nhap ten, lop, SDT → tao ma duy nhat</li>
+          <li>App random 1 de tu goi de</li>
+          <li>Tinh gio lam bai</li>
+          <li>Khoa focus: canh bao 1 lan, lan 2 tu nop</li>
+          <li>Moi ma chi lam 1 lan</li>
+        </div>
+      </div>
+      <div class="card student">
+        <div class="card-icon">📤</div>
+        <div class="card-title">Phan 4 — Nop bai</div>
+        <div class="card-desc">
+          <li>HS bam nop → gui qua Apps Script</li>
+          <li>Script ghi gio nhan (server time)</li>
+          <li>Tu tao folder tren Drive cua GV</li>
+          <li>Chan nop trung (giu bai dau tien)</li>
+        </div>
+      </div>
+      <div class="card teacher">
+        <div class="card-icon">✅</div>
+        <div class="card-title">Phan 5 — Cham bai</div>
+        <div class="card-desc">
+          <li>Trac nghiem + dien cho trong: cham tu dong</li>
+          <li>Tu luan: GV cham tay, co nut "AI goi y diem"</li>
+          <li>Diem luu ngay trong file bai lam</li>
+          <li>Xuat PDF bai da cham</li>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LUONG HOAT DONG -->
+<div class="section">
+  <div class="section-title">Luong hoat dong chinh</div>
+  <div class="big-flow">
+    <svg viewBox="0 0 900 520" width="100%" style="max-width:900px">
+      <defs>
+        <marker id="ah" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#64748b"/></marker>
+        <marker id="ah-g" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#22c55e"/></marker>
+        <marker id="ah-y" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#f59e0b"/></marker>
+        <marker id="ah-r" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#ef4444"/></marker>
+      </defs>
+
+      <!-- GV column -->
+      <rect x="20" y="10" width="200" height="50" rx="10" fill="#166534" stroke="#22c55e"/>
+      <text x="120" y="40" text-anchor="middle" fill="#fff" font-size="14" font-weight="600">Giao vien</text>
+
+      <rect x="20" y="80" width="200" height="40" rx="8" fill="#1e293b" stroke="#334155"/>
+      <text x="120" y="105" text-anchor="middle" fill="#93c5fd" font-size="12">Soan giao an → JSON</text>
+
+      <rect x="20" y="140" width="200" height="40" rx="8" fill="#1e293b" stroke="#334155"/>
+      <text x="120" y="165" text-anchor="middle" fill="#93c5fd" font-size="12">Duyet ngan hang cau hoi</text>
+
+      <rect x="20" y="200" width="200" height="40" rx="8" fill="#1e293b" stroke="#334155"/>
+      <text x="120" y="225" text-anchor="middle" fill="#93c5fd" font-size="12">Tao de random → PDF</text>
+
+      <rect x="20" y="380" width="200" height="40" rx="8" fill="#1e293b" stroke="#334155"/>
+      <text x="120" y="405" text-anchor="middle" fill="#93c5fd" font-size="12">Tai bai ve &amp; cham</text>
+
+      <rect x="20" y="450" width="200" height="50" rx="8" fill="#1e293b" stroke="#22c55e"/>
+      <text x="120" y="472" text-anchor="middle" fill="#86efac" font-size="11">Diem luu vao file bai</text>
+      <text x="120" y="488" text-anchor="middle" fill="#86efac" font-size="11">Xuat PDF da cham</text>
+
+      <!-- Arrows GV -->
+      <line x1="120" y1="60" x2="120" y2="80" stroke="#22c55e" stroke-width="2" marker-end="url(#ah-g)"/>
+      <line x1="120" y1="120" x2="120" y2="140" stroke="#22c55e" stroke-width="2" marker-end="url(#ah-g)"/>
+      <line x1="120" y1="180" x2="120" y2="200" stroke="#22c55e" stroke-width="2" marker-end="url(#ah-g)"/>
+
+      <!-- GV gui goi de → Server -->
+      <line x1="220" y1="220" x2="350" y2="220" stroke="#22c55e" stroke-width="2" marker-end="url(#ah-g)" stroke-dasharray="6,4"/>
+      <text x="285" y="212" text-anchor="middle" fill="#6b7280" font-size="10">upload</text>
+
+      <!-- Center: Apps Script + Drive -->
+      <rect x="340" y="150" width="220" height="180" rx="14" fill="#1e1b2e" stroke="#ef4444" stroke-width="2"/>
+      <text x="450" y="178" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="700">Google Apps Script</text>
+      <text x="450" y="200" text-anchor="middle" fill="#94a3b8" font-size="11">+ Google Drive GV</text>
+      <line x1="360" y1="212" x2="540" y2="212" stroke="#334155"/>
+      <text x="450" y="232" text-anchor="middle" fill="#cbd5e1" font-size="10.5">doPost: nhan bai HS</text>
+      <text x="450" y="248" text-anchor="middle" fill="#cbd5e1" font-size="10.5">Tu tao folder theo lop/mon/bai</text>
+      <text x="450" y="264" text-anchor="middle" fill="#cbd5e1" font-size="10.5">Chan trung (giu bai dau)</text>
+      <text x="450" y="280" text-anchor="middle" fill="#cbd5e1" font-size="10.5">Ghi receivedAt (gio server)</text>
+      <text x="450" y="296" text-anchor="middle" fill="#cbd5e1" font-size="10.5">doGet: GV lay bai, luu diem</text>
+      <text x="450" y="312" text-anchor="middle" fill="#cbd5e1" font-size="10.5">Phat bai giang + goi de</text>
+
+      <!-- HS column -->
+      <rect x="680" y="10" width="200" height="50" rx="10" fill="#78350f" stroke="#f59e0b"/>
+      <text x="780" y="40" text-anchor="middle" fill="#fff" font-size="14" font-weight="600">Hoc sinh</text>
+
+      <rect x="680" y="80" width="200" height="40" rx="8" fill="#1e293b" stroke="#334155"/>
+      <text x="780" y="105" text-anchor="middle" fill="#fde68a" font-size="12">Xem bai giang (slide)</text>
+
+      <rect x="680" y="140" width="200" height="40" rx="8" fill="#1e293b" stroke="#334155"/>
+      <text x="780" y="165" text-anchor="middle" fill="#fde68a" font-size="12">On tap (~10 cau co dap an)</text>
+
+      <rect x="680" y="200" width="200" height="40" rx="8" fill="#1e293b" stroke="#334155"/>
+      <text x="780" y="225" text-anchor="middle" fill="#fde68a" font-size="12">Nhap ten + SDT → ma HS</text>
+
+      <rect x="680" y="260" width="200" height="40" rx="8" fill="#1e293b" stroke="#334155"/>
+      <text x="780" y="285" text-anchor="middle" fill="#fde68a" font-size="12">Lam bai (gio + khoa focus)</text>
+
+      <rect x="680" y="320" width="200" height="40" rx="8" fill="#1e293b" stroke="#334155"/>
+      <text x="780" y="345" text-anchor="middle" fill="#fde68a" font-size="12">Bam nop bai</text>
+
+      <!-- Arrows HS -->
+      <line x1="780" y1="60" x2="780" y2="80" stroke="#f59e0b" stroke-width="2" marker-end="url(#ah-y)"/>
+      <line x1="780" y1="120" x2="780" y2="140" stroke="#f59e0b" stroke-width="2" marker-end="url(#ah-y)"/>
+      <line x1="780" y1="180" x2="780" y2="200" stroke="#f59e0b" stroke-width="2" marker-end="url(#ah-y)"/>
+      <line x1="780" y1="240" x2="780" y2="260" stroke="#f59e0b" stroke-width="2" marker-end="url(#ah-y)"/>
+      <line x1="780" y1="300" x2="780" y2="320" stroke="#f59e0b" stroke-width="2" marker-end="url(#ah-y)"/>
+
+      <!-- HS nop bai → Server -->
+      <line x1="680" y1="340" x2="560" y2="280" stroke="#f59e0b" stroke-width="2" marker-end="url(#ah-y)"/>
+      <text x="635" y="300" text-anchor="middle" fill="#6b7280" font-size="10">nop bai</text>
+
+      <!-- Server → GV lay bai -->
+      <line x1="340" y1="300" x2="220" y2="380" stroke="#ef4444" stroke-width="2" marker-end="url(#ah-r)"/>
+      <text x="265" y="345" text-anchor="middle" fill="#6b7280" font-size="10">tai bai</text>
+
+      <!-- GV cham -->
+      <line x1="120" y1="420" x2="120" y2="450" stroke="#22c55e" stroke-width="2" marker-end="url(#ah-g)"/>
+
+      <!-- Bai giang: GV → Server → HS -->
+      <path d="M220,100 Q290,100 350,170" stroke="#8b5cf6" stroke-width="1.5" fill="none" marker-end="url(#ah)" stroke-dasharray="4,3"/>
+      <path d="M560,170 Q620,100 680,100" stroke="#8b5cf6" stroke-width="1.5" fill="none" marker-end="url(#ah)" stroke-dasharray="4,3"/>
+      <text x="450" y="142" text-anchor="middle" fill="#a78bfa" font-size="10">bai giang + goi de</text>
+
+      <!-- Folder name -->
+      <rect x="300" y="370" width="300" height="60" rx="8" fill="#1e293b" stroke="#475569"/>
+      <text x="450" y="392" text-anchor="middle" fill="#94a3b8" font-size="11">Folder tren Drive:</text>
+      <text x="450" y="412" text-anchor="middle" fill="#7dd3fc" font-size="11" font-family="monospace">6a1_khtn_b01-b05_20261120/</text>
+      <text x="450" y="425" text-anchor="middle" fill="#64748b" font-size="9">{lop}_{mon}_{bai-tu}-{bai-den}_{ngay}</text>
+
+      <!-- File name -->
+      <rect x="300" y="445" width="300" height="50" rx="8" fill="#1e293b" stroke="#475569"/>
+      <text x="450" y="465" text-anchor="middle" fill="#94a3b8" font-size="11">File bai nop:</text>
+      <text x="450" y="483" text-anchor="middle" fill="#7dd3fc" font-size="11" font-family="monospace">6a1_khtn_0901234567.json</text>
+    </svg>
+  </div>
+</div>
+
+<!-- DU LIEU -->
+<div class="section">
+  <div class="section-title">Cau truc du lieu (tat ca JSON)</div>
+  <div class="data-grid">
+    <div class="data-card">
+      <h4>lessons/b47.json — Bai giang</h4>
+      <code>{
+  "id": "b47",
+  "title": "Mot so dang nang luong",
+  "chapter": "Chuong 10",
+  "slides": [
+    { "type": "title", "title": "Bai 47" },
+    { "type": "bullets", "title": "Nhan biet NL",
+      "bullets": ["Y chinh..."] }
+  ],
+  "summary": ["Tom tat..."],
+  "review": [
+    { "text": "Cau on?",
+      "options": ["A","B","C","D"],
+      "answer": 0 }
+  ]
+}</code>
+    </div>
+    <div class="data-card">
+      <h4>bank/b47.json — Ngan hang cau hoi</h4>
+      <code>[
+  { "id": "b47-q001",
+    "type": "single",
+    "level": 1,
+    "text": "Cau hoi?",
+    "options": ["A","B","C","D"],
+    "answer": 2,
+    "points": 1 }
+]</code>
+    </div>
+    <div class="data-card">
+      <h4>Goi de — package.json (khong dap an)</h4>
+      <code>{ "examSetId": "6a1_khtn_b01-b05_...",
+  "durationMin": 45,
+  "exams": [
+    { "examId": "d1",
+      "questions": [...] }
+  ]
+}</code>
+      <h4 style="margin-top:10px">key.json (dap an, chi GV)</h4>
+      <code>{ "keys": { "b01-q001": 2 } }</code>
+    </div>
+    <div class="data-card">
+      <h4>Bai nop — 6a1_khtn_0901234567.json</h4>
+      <code>{ "student": { "name": "...",
+    "class": "6a1", "phone": "..." },
+  "examId": "d2",
+  "focusLosses": 1,
+  "answers": { "b47-q001": 2 },
+  "grading": {
+    "total": 7.5,
+    "by": "auto+teacher"
+  }
+}</code>
+    </div>
+  </div>
+</div>
+
+<!-- VI DU BAI 47 -->
+<div class="section">
+  <div class="section-title">Vi du: Bai 47 — Mot so dang nang luong</div>
+  <div class="data-grid">
+    <div class="data-card" style="border-color:#8b5cf6">
+      <h4>Slide trong app (tu giao an)</h4>
+      <code>Slide 1: Tieu de "Bai 47 - Mot so dang NL"
+Slide 2: Nhan biet nang luong
+  - Hoa nang → co the am, di bo, chay
+  - Nang luong am → rung mang loa
+  - Dien nang → den, ti vi, quat
+Slide 3: Cac dang nang luong
+  - Dong nang, The nang hap dan
+  - Dien, Anh sang, Am, Nhiet
+Slide 4: Tom tat bai hoc
+Slide 5-14: 10 cau on tap</code>
+    </div>
+    <div class="data-card" style="border-color:#8b5cf6">
+      <h4>Ngan hang cau hoi (AI sinh, GV duyet)</h4>
+      <code>single: "Thuyen buom dung dang NL nao?"
+  → Dong nang (level 1)
+
+multi: "Chon cac dang NL trong den pin?"
+  → [Dien nang, Anh sang] (level 2)
+
+fill: "Nang luong do thuc an cung cap
+       goi la ___"
+  → ["hoa nang"] (level 1)
+
+essay: "Phan tich cac dang NL khi
+        dun nuoc bang bep gas"
+  → rubric + dap an mau (level 3)</code>
+    </div>
+  </div>
+</div>
+
+<!-- GIAI DOAN -->
+<div class="section">
+  <div class="section-title">Thu tu trien khai</div>
+  <div class="phases">
+    <div class="phase" style="border: 1px solid #22c55e">
+      <div class="phase-num">1</div>
+      <div class="phase-title">Bai giang &amp; On tap</div>
+      <div class="phase-desc">JSON bai giang, slide viewer, tom tat, 10 cau on, ngan hang cau hoi. Chua can server.</div>
+    </div>
+    <div class="phase" style="border: 1px solid #3b82f6">
+      <div class="phase-num">2</div>
+      <div class="phase-title">Tao de &amp; PDF</div>
+      <div class="phase-desc">Random de tu ngan hang, chia deu bai, du cau kho, xuat PDF de trang + dap an.</div>
+    </div>
+    <div class="phase" style="border: 1px solid #f59e0b">
+      <div class="phase-num">3</div>
+      <div class="phase-title">Thi &amp; Nop &amp; Cham</div>
+      <div class="phase-desc">Lam bai tinh gio, khoa focus, nop qua Apps Script, cham tu dong + tay.</div>
+    </div>
+    <div class="phase" style="border: 1px solid #ef4444">
+      <div class="phase-num">4</div>
+      <div class="phase-title">Hoan thien</div>
+      <div class="phase-desc">Ma giao vien bi mat, AI goi y diem tu luan, App Store neu can.</div>
+    </div>
+  </div>
+</div>
+
+<!-- CAU TRUC PROJECT -->
+<div class="section">
+  <div class="section-title">Cau truc project Flutter</div>
+  <div class="data-card" style="max-width:500px">
+    <code>lib/
+├── core/
+│   ├── models/        # Data classes
+│   ├── storage/       # Local JSON read/write
+│   ├── api/           # Goi Apps Script
+│   └── auth/          # Phan quyen GV / HS
+├── features/
+│   ├── lessons/       # Xem slide, tom tat
+│   ├── review/        # Cau on tap
+│   ├── bank/          # Ngan hang (GV)
+│   ├── exam_builder/  # Tao de, PDF (GV)
+│   ├── exam_taker/    # Lam bai, gio, focus
+│   ├── submission/    # Nop bai
+│   └── grading/       # Cham bai (GV)
+└── main.dart
+
+assets/
+├── lessons/           # b01.json, b47.json...
+└── bank/              # b01.json, b47.json...
+
+apps_script/
+└── Code.gs            # doPost + doGet</code>
+  </div>
+</div>
+
+<div style="text-align:center; margin-top:24px; padding:16px; background:#1e293b; border-radius:10px; border:1px solid #334155">
+  <div style="font-size:0.9rem; color:#94a3b8">Bat dau tu <b style="color:#22c55e">Giai doan 1</b>: chuyen bai giao an mau (Bai 47) thanh JSON → dung slide viewer</div>
+</div>
+
+</body>
+</html>

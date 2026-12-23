@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>KHTN Lớp 6 — Bài 47</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ SCREEN: LOGIN ============ -->
+<div id="screen-login" class="screen active">
+  <div class="login-container">
+    <div class="app-logo">🔬</div>
+    <h1>KHTN Lớp 6</h1>
+    <p class="app-subtitle">Khoa học tự nhiên — Bài 47</p>
+
+    <div class="login-tabs">
+      <button class="tab-btn active" onclick="switchLoginTab('student')">Học sinh</button>
+      <button class="tab-btn" onclick="switchLoginTab('teacher')">Giáo viên</button>
+    </div>
+
+    <form id="form-student" class="login-form" onsubmit="return loginStudent(event)">
+      <input type="text" id="inp-name" placeholder="Họ và tên" required>
+      <input type="text" id="inp-class" placeholder="Lớp (vd: 6a1)" required>
+      <input type="tel" id="inp-phone" placeholder="Số điện thoại" required pattern="[0-9]{10}">
+      <button type="submit" class="btn-primary">Vào học</button>
+    </form>
+
+    <form id="form-teacher" class="login-form hidden" onsubmit="return loginTeacher(event)">
+      <input type="password" id="inp-teacher-code" placeholder="Mã giáo viên" required>
+      <button type="submit" class="btn-primary">Đăng nhập</button>
+    </form>
+  </div>
+</div>
+
+<!-- ============ SCREEN: HOME ============ -->
+<div id="screen-home" class="screen">
+  <header class="topbar">
+    <div class="topbar-left">
+      <span class="user-badge" id="user-badge"></span>
+    </div>
+    <h2>KHTN Lớp 6</h2>
+    <button class="btn-icon" onclick="logout()">↩</button>
+  </header>
+
+  <div class="home-content">
+    <div class="lesson-card" onclick="goTo('screen-lesson')">
+      <div class="lesson-card-icon">📖</div>
+      <div>
+        <div class="lesson-card-title">Bài 47: Một số dạng năng lượng</div>
+        <div class="lesson-card-sub">Chương 10 — Năng lượng</div>
+      </div>
+      <span class="arrow">›</span>
+    </div>
+
+    <div class="home-actions">
+      <button class="action-card" onclick="goTo('screen-lesson')">
+        <span>📖</span> Xem bài giảng
+      </button>
+      <button class="action-card" onclick="goTo('screen-summary')">
+        <span>📝</span> Tóm tắt
+      </button>
+      <button class="action-card" onclick="goTo('screen-review')">
+        <span>❓</span> Ôn tập
+      </button>
+      <button class="action-card exam-card" onclick="startExam()" id="btn-exam">
+        <span>✍️</span> Làm bài kiểm tra
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SCREEN: LESSON (SLIDES) ============ -->
+<div id="screen-lesson" class="screen">
+  <header class="topbar">
+    <button class="btn-icon" onclick="goTo('screen-home')">←</button>
+    <h2 id="slide-title">Bài giảng</h2>
+    <span class="slide-counter" id="slide-counter">1/6</span>
+  </header>
+
+  <div class="slide-container" id="slide-container"></div>
+
+  <div class="slide-nav">
+    <button class="btn-secondary" id="btn-prev" onclick="prevSlide()">← Trước</button>
+    <div class="slide-dots" id="slide-dots"></div>
+    <button class="btn-secondary" id="btn-next" onclick="nextSlide()">Tiếp →</button>
+  </div>
+</div>
+
+<!-- ============ SCREEN: SUMMARY ============ -->
+<div id="screen-summary" class="screen">
+  <header class="topbar">
+    <button class="btn-icon" onclick="goTo('screen-home')">←</button>
+    <h2>Tóm tắt bài 47</h2>
+    <span></span>
+  </header>
+
+  <div class="summary-content" id="summary-content"></div>
+</div>
+
+<!-- ============ SCREEN: REVIEW ============ -->
+<div id="screen-review" class="screen">
+  <header class="topbar">
+    <button class="btn-icon" onclick="goTo('screen-home')">←</button>
+    <h2>Ôn tập</h2>
+    <span class="review-score" id="review-score"></span>
+  </header>
+
+  <div class="review-content" id="review-content"></div>
+  <div class="review-footer">
+    <button class="btn-primary" id="btn-check-review" onclick="checkReview()">Kiểm tra đáp án</button>
+  </div>
+</div>
+
+<!-- ============ SCREEN: EXAM ============ -->
+<div id="screen-exam" class="screen">
+  <header class="topbar topbar-exam">
+    <button class="btn-icon" onclick="confirmExitExam()">←</button>
+    <h2>Kiểm tra</h2>
+    <div class="timer" id="exam-timer">45:00</div>
+  </header>
+
+  <div class="exam-warning hidden" id="exam-warning">
+    ⚠️ Cảnh báo: Không được chuyển tab! Lần tiếp theo bài sẽ bị khoá và tự nộp.
+  </div>
+
+  <div class="exam-content" id="exam-content"></div>
+
+  <div class="exam-footer">
+    <div class="exam-progress" id="exam-progress">0/10 câu đã trả lời</div>
+    <button class="btn-primary btn-submit" onclick="confirmSubmitExam()">Nộp bài</button>
+  </div>
+</div>
+
+<!-- ============ SCREEN: RESULT ============ -->
+<div id="screen-result" class="screen">
+  <header class="topbar">
+    <button class="btn-icon" onclick="goTo('screen-home')">←</button>
+    <h2>Kết quả</h2>
+    <span></span>
+  </header>
+
+  <div class="result-content" id="result-content"></div>
+</div>
+
+<!-- ============ SCREEN: EXAM LOCKED ============ -->
+<div id="screen-locked" class="screen">
+  <div class="locked-container">
+    <div class="locked-icon">🔒</div>
+    <h2>Bài kiểm tra đã bị khoá</h2>
+    <p>Bạn đã chuyển tab 2 lần. Bài làm đã được tự động nộp.</p>
+    <button class="btn-primary" onclick="goTo('screen-result')">Xem kết quả</button>
+  </div>
+</div>
+
+<!-- ============ MODAL ============ -->
+<div class="modal-overlay hidden" id="modal">
+  <div class="modal-box">
+    <p id="modal-msg"></p>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="modal-cancel" onclick="closeModal()">Huỷ</button>
+      <button class="btn-primary" id="modal-ok">OK</button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
