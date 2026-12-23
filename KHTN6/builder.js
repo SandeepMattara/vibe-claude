@@ -14,7 +14,7 @@ function initBuilder() {
   if (!subj.options.length) {
     subj.innerHTML = SUBJECTS.map(s => `<option value="${s.id}">${s.icon} ${s.name}</option>`).join('');
     subj.addEventListener('change', fillLessonRange);
-    document.querySelectorAll('#screen-builder .builder-form input, #screen-builder .builder-form select').forEach(el => el.addEventListener('input', updateBuilderTotal));
+    document.querySelectorAll('#screen-builder input, #screen-builder select').forEach(el => el.addEventListener('input', updateBuilderTotal));
     fillLessonRange();
   }
   updateBuilderTotal();
@@ -183,30 +183,48 @@ function formatAnswer(q) {
   return q.answer;
 }
 
+function printOptions(q) {
+  const short = q.options.every(o => o.replace(/<[^>]+>/g, '').length <= 28);
+  return `<div class="pr-opts ${short ? 'two' : ''}">${q.options.map((o, i) => `<div><b>${LETTERS[i]}.</b><span>${o}</span></div>`).join('')}</div>`;
+}
+
+const SECTION_INTRO = {
+  single: 'Em hãy chọn phương án trả lời đúng nhất cho mỗi câu hỏi sau:',
+  multi: 'Em hãy chọn TẤT CẢ các phương án đúng cho mỗi câu hỏi sau:',
+  fill: 'Em hãy điền từ hoặc cụm từ thích hợp vào chỗ trống:',
+  essay: 'Em hãy trả lời các câu hỏi sau:'
+};
+
 function printExams(withKey) {
   const s = builtSet;
+  const subjName = SUBJECTS.find(x => x.id === s.subject).name;
   const html = s.exams.map((e, ei) => {
     let n = 0;
     const sections = TYPE_ORDER.map((t, ti) => {
       const qs = e.questions.filter(q => q.type === t);
       if (!qs.length) return '';
-      return `<div class="pr-sec">${['I', 'II', 'III', 'IV'][ti]}. ${TYPE_LABEL[t]}</div>` + qs.map(q => {
+      return `<div class="pr-sec">PHẦN ${['I', 'II', 'III', 'IV'][ti]}. ${TYPE_LABEL[t].toUpperCase()}</div>
+        <div class="pr-intro"><i>${SECTION_INTRO[t]}</i></div>` + qs.map(q => {
         n++;
         let body = '';
-        if (q.options) body = `<div class="pr-opts">${q.options.map((o, i) => `<div>${LETTERS[i]}. ${o}</div>`).join('')}</div>`;
-        if (q.type === 'fill' && !withKey) body = '';
+        if (q.options) body = printOptions(q);
         if (q.type === 'essay' && !withKey) body = '<div class="pr-lines"></div>'.repeat(6);
         const key = withKey
-          ? `<div class="pr-key">→ Đáp án: ${formatAnswer(q)}${q.rubric ? `<br>→ Biểu điểm: ${q.rubric}` : ''}</div>`
+          ? `<div class="pr-key">→ Đáp án: <b>${formatAnswer(q)}</b>${q.rubric ? `<br>→ Biểu điểm: ${q.rubric}` : ''}</div>`
           : '';
-        return `<div class="pr-q"><b>Câu ${n}</b> (${q.points} điểm). ${q.text}${body}${key}</div>`;
+        return `<div class="pr-q">Câu ${n}: ${q.text.replace(/_{2,}/g, "……………………")} <i>(${q.points} điểm)</i>${body}${key}</div>`;
       }).join('');
     }).join('');
     return `<div class="pr-exam">
-      <div class="pr-head"><div>Lớp: ${s.cls.toUpperCase()}<br>Môn: KHTN 6 — ${SUBJECTS.find(x => x.id === s.subject).name}</div><div style="text-align:right">Thời gian: ${s.durationMin} phút<br>Mã đề: ${e.examId.toUpperCase()}</div></div>
-      <div class="pr-title">ĐỀ KIỂM TRA — BÀI ${s.from} ĐẾN BÀI ${s.to}${withKey ? ' (KÈM ĐÁP ÁN)' : ''}</div>
+      <div class="pr-head">
+        <div class="pr-left">TRƯỜNG ............................<br>LỚP ${s.cls.toUpperCase()}</div>
+        <div class="pr-right">ĐỀ KIỂM TRA KHTN 6 — ${subjName.toUpperCase()}<br>Thời gian làm bài: ${s.durationMin} phút</div>
+      </div>
+      <div class="pr-title">Đề kiểm tra Bài ${s.from} đến Bài ${s.to}</div>
+      <div class="pr-code">ĐỀ ${ei + 1}${withKey ? ' — ĐÁP ÁN' : ''}</div>
       ${withKey ? '' : '<div class="pr-student">Họ và tên: ........................................................ Lớp: ............ Điểm: ............</div>'}
       ${sections}
+      <div class="pr-foot"><span>${s.examSetId}</span><span>Mã đề ${e.examId.toUpperCase()}</span></div>
     </div>`;
   }).join('');
   document.getElementById('print-area').innerHTML = html;

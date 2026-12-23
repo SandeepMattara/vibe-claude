@@ -40,7 +40,7 @@
       <button class="btn-quick" onclick="quickLoginStudent()">🎒 Vào nhanh — Học sinh demo</button>
       <button class="btn-quick" onclick="quickLoginTeacher()">👨‍🏫 Vào nhanh — Giáo viên demo</button>
     </div>
-    <div class="app-version">Phiên bản 2026.12.23.2</div>
+    <div class="app-version">Phiên bản 2026.12.23.3</div>
   </div>
 </div>
 
@@ -70,22 +70,50 @@
     <span></span>
   </header>
   <div class="home-content">
-    <div class="builder-form">
-      <label>Môn<select id="bd-subject"></select></label>
-      <label>Lớp<input id="bd-class" value="6a1"></label>
-      <label>Thời gian (phút)<input id="bd-duration" type="number" min="5" value="45"></label>
-      <label>Từ bài<select id="bd-from"></select></label>
-      <label>Đến bài<select id="bd-to"></select></label>
-      <label>Số câu trắc nghiệm 1 đáp án<input id="bd-single" type="number" min="0" value="10"></label>
-      <label>Số lựa chọn mỗi câu (1 đáp án)<select id="bd-opt-single"><option>4</option><option>3</option><option>2</option></select></label>
-      <label>Số câu trắc nghiệm nhiều đáp án<input id="bd-multi" type="number" min="0" value="3"></label>
-      <label>Số lựa chọn mỗi câu (nhiều đáp án)<select id="bd-opt-multi"><option>4</option><option>3</option><option>2</option></select></label>
-      <label>Điền chỗ trống<input id="bd-fill" type="number" min="0" value="4"></label>
-      <label>Tự luận<input id="bd-essay" type="number" min="0" value="2"></label>
-      <label>Số câu khó (tối thiểu)<input id="bd-hard" type="number" min="0" value="3"></label>
-      <label>Số đề cần tạo<input id="bd-count" type="number" min="1" max="20" value="4"></label>
-      <div class="builder-total" id="bd-total"></div>
-    </div>
+    <details class="bd-sec" open>
+      <summary>📋 Thông tin chung</summary>
+      <div class="bd-body">
+        <label class="bd-row"><span>Môn</span><select id="bd-subject"></select></label>
+        <label class="bd-row"><span>Lớp</span><input id="bd-class" value="6a1"></label>
+        <label class="bd-row"><span>Thời gian (phút)</span><input id="bd-duration" type="number" min="5" value="45"></label>
+        <label class="bd-row"><span>Từ bài</span><select id="bd-from"></select></label>
+        <label class="bd-row"><span>Đến bài</span><select id="bd-to"></select></label>
+      </div>
+    </details>
+    <details class="bd-sec" open>
+      <summary>🔘 Trắc nghiệm 1 đáp án</summary>
+      <div class="bd-body">
+        <label class="bd-row"><span>Số câu</span><input id="bd-single" type="number" min="0" value="10"></label>
+        <label class="bd-row"><span>Số lựa chọn mỗi câu</span><select id="bd-opt-single"><option>4</option><option>3</option><option>2</option></select></label>
+      </div>
+    </details>
+    <details class="bd-sec" open>
+      <summary>☑️ Trắc nghiệm nhiều đáp án</summary>
+      <div class="bd-body">
+        <label class="bd-row"><span>Số câu</span><input id="bd-multi" type="number" min="0" value="3"></label>
+        <label class="bd-row"><span>Số lựa chọn mỗi câu</span><select id="bd-opt-multi"><option>4</option><option>3</option><option>2</option></select></label>
+      </div>
+    </details>
+    <details class="bd-sec" open>
+      <summary>✏️ Điền chỗ trống</summary>
+      <div class="bd-body">
+        <label class="bd-row"><span>Số câu</span><input id="bd-fill" type="number" min="0" value="4"></label>
+      </div>
+    </details>
+    <details class="bd-sec" open>
+      <summary>📝 Tự luận</summary>
+      <div class="bd-body">
+        <label class="bd-row"><span>Số câu</span><input id="bd-essay" type="number" min="0" value="2"></label>
+      </div>
+    </details>
+    <details class="bd-sec" open>
+      <summary>🎯 Độ khó và số đề</summary>
+      <div class="bd-body">
+        <label class="bd-row"><span>Số câu khó (tối thiểu)</span><input id="bd-hard" type="number" min="0" value="3"></label>
+        <label class="bd-row"><span>Số đề cần tạo</span><input id="bd-count" type="number" min="1" max="20" value="4"></label>
+      </div>
+    </details>
+    <div class="builder-total" id="bd-total"></div>
     <button class="btn-primary builder-go" onclick="buildExams()">🎲 Tạo đề</button>
     <div id="builder-result"></div>
   </div>
