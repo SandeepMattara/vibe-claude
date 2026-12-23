@@ -451,3 +451,5 @@ body {
   .pr-keytable { width: 100%; border-collapse: collapse; margin-top: 10px; }
   .pr-keytable td, .pr-keytable th { border: 1px solid #000; padding: 4px 8px; text-align: left; }
 }
+
+.app-version { margin-top: 28px; color: var(--text2); font-size: 0.9rem; font-variant-numeric: tabular-nums; }
