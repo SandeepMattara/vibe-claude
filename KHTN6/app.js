@@ -1,7 +1,6 @@
 let currentUser = null;
 let currentSlide = 0;
 let summaryPage = 0;
-let reviewChecked = false;
 
 let examActive = false;
 let examQuestions = [];
@@ -81,11 +80,24 @@ function loginTeacher(e) {
   return false;
 }
 
+function quickLoginStudent() {
+  currentUser = { role: 'student', name: 'Nguyen Van A', class: '6a1', phone: '0901234567', id: '6a1_khtn_0901234567' };
+  document.getElementById('user-badge').textContent = 'HS: Nguyen Van A';
+  updateExamButton();
+  goTo('screen-home');
+}
+
+function quickLoginTeacher() {
+  currentUser = { role: 'teacher', name: 'Giáo viên' };
+  document.getElementById('user-badge').textContent = 'GV';
+  updateExamButton();
+  goTo('screen-home');
+}
+
 function logout() {
   if (examActive) return;
   currentUser = null;
   currentSlide = 0;
-  reviewChecked = false;
   document.getElementById('form-student').reset();
   document.getElementById('form-teacher').reset();
   goTo('screen-login');
@@ -114,15 +126,17 @@ function renderSlides() {
       <h2>${slide.title}</h2>
       <p>${slide.subtitle}</p>
     </div>`;
-  } else {
-    const diagramHtml = slide.diagram && DIAGRAMS[slide.diagram]
-      ? `<div class="slide-diagram">${DIAGRAMS[slide.diagram]}</div>` : '';
-
+  } else if (slide.type === 'diagram') {
+    const diagramSvg = DIAGRAMS[slide.diagram] || '';
     html = `<div class="slide">
       <h3>${slide.title}</h3>
-      ${slide.intro ? `<p style="margin-bottom:16px;color:var(--text2);font-size:1.05rem">${slide.intro}</p>` : ''}
+      <div class="slide-diagram">${diagramSvg}</div>
+    </div>`;
+  } else {
+    html = `<div class="slide">
+      <h3>${slide.title}</h3>
+      ${slide.intro ? `<p style="margin-bottom:18px;color:var(--text2);font-size:1.1rem">${slide.intro}</p>` : ''}
       <ul>${slide.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-      ${diagramHtml}
     </div>`;
   }
 
@@ -147,7 +161,7 @@ function renderSummary() {
   const page = LESSON.summary_pages[summaryPage];
   const el = document.getElementById('summary-content');
 
-  let html = `<h3 style="font-size:1.2rem;color:#7dd3fc;margin-bottom:16px">${page.title}</h3>`;
+  let html = `<h3 style="font-size:1.3rem;color:#7dd3fc;margin-bottom:20px">${page.title}</h3>`;
   html += page.items.map(item =>
     `<div class="summary-item">
       <div class="summary-num">${item.icon}</div>
@@ -509,17 +523,17 @@ function renderResult(result, timeout) {
       }).join('');
     } else if (q.type === 'fill') {
       const correct = qScore > 0;
-      ansHtml = `<div style="padding:12px 16px;border-radius:10px;background:${correct ? 'var(--green-bg)' : 'var(--red-bg)'};border:2px solid ${correct ? 'var(--green)' : 'var(--red)'};font-size:1.05rem">
+      ansHtml = `<div style="padding:14px 18px;border-radius:12px;background:${correct ? 'var(--green-bg)' : 'var(--red-bg)'};border:2px solid ${correct ? 'var(--green)' : 'var(--red)'};font-size:1.1rem">
         Đáp án của bạn: <b>${userAns || '(chưa trả lời)'}</b>
         ${!correct ? `<br>Đáp án đúng: <b>${q.answer[0]}</b>` : ''}
       </div>`;
     } else if (q.type === 'essay') {
-      ansHtml = `<div style="padding:12px 16px;border-radius:10px;background:var(--bg);border:2px solid var(--border);font-size:1.05rem">
-        <div style="color:var(--text2);font-size:0.9rem;margin-bottom:6px">Bài làm:</div>
+      ansHtml = `<div style="padding:14px 18px;border-radius:12px;background:var(--bg);border:2px solid var(--border);font-size:1.1rem">
+        <div style="color:var(--text2);font-size:0.95rem;margin-bottom:8px">Bài làm:</div>
         ${userAns || '<i style="color:var(--text2)">(chưa trả lời)</i>'}
       </div>
-      <div style="margin-top:10px;padding:12px 16px;border-radius:10px;background:#0c1a2e;border-left:4px solid var(--primary);font-size:1rem">
-        <div style="color:var(--primary);font-weight:700;margin-bottom:6px">Đáp án mẫu:</div>
+      <div style="margin-top:12px;padding:14px 18px;border-radius:12px;background:#0c1a2e;border-left:4px solid var(--primary);font-size:1.05rem">
+        <div style="color:var(--primary);font-weight:700;margin-bottom:8px">Đáp án mẫu:</div>
         ${q.answer}
       </div>`;
     }
@@ -528,9 +542,9 @@ function renderResult(result, timeout) {
     const scoreText = isEssay ? 'Chấm tay' : `${qScore}/${q.points}`;
 
     detailHtml += `<div class="question-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
         <div class="question-num">Câu ${qi + 1}</div>
-        <span style="color:${scoreColor};font-weight:700;font-size:1rem">${scoreText}</span>
+        <span style="color:${scoreColor};font-weight:700;font-size:1.05rem">${scoreText}</span>
       </div>
       <div class="question-text">${q.text}</div>
       <div class="options" style="pointer-events:none">${ansHtml}</div>

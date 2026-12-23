@@ -15,17 +15,14 @@ const LESSON = {
       bullets: [
         "🔥 <b>Hoá năng</b> từ thức ăn → cơ thể ấm lên, đi bộ, chạy nhảy",
         "🔊 <b>Năng lượng âm</b> → rung nhẹ bàn tay áp vào màng loa",
-        "⚡ <b>Điện năng</b> → đèn pin sáng, ti vi, quạt hoạt động"
+        "⚡ <b>Điện năng</b> → đèn pin sáng, ti vi, quạt hoạt động",
+        "🌡️ <b>Nhiệt năng</b> → ấm đun nước nóng, xoong nấu ăn",
+        "💡 <b>Ánh sáng</b> → đèn dầu chiếu sáng, mặt trời"
       ]
     },
     {
-      type: "content",
-      title: "Nhận biết năng lượng (tiếp)",
-      bullets: [
-        "🌡️ <b>Nhiệt năng</b> → ấm đun nước nóng, xoong nấu ăn",
-        "💡 <b>Ánh sáng</b> → đèn dầu chiếu sáng, mặt trời",
-        "👁️ <b>Tóm lại:</b> nhận biết qua sự ấm lên, chuyển động, phát sáng, phát ra âm thanh"
-      ],
+      type: "diagram",
+      title: "Sơ đồ: Nhận biết năng lượng",
       diagram: "recognition"
     },
     {
@@ -46,63 +43,56 @@ const LESSON = {
         "🏃 <b>Động năng</b> — vật đang chuyển động (xe chạy, gió thổi)",
         "⬆️ <b>Thế năng hấp dẫn</b> — vật ở trên cao (nước trên đập)",
         "⚡ <b>Năng lượng điện</b> — do dòng điện cung cấp",
-        "💡 <b>Năng lượng ánh sáng</b> — do nguồn sáng phát ra"
-      ]
-    },
-    {
-      type: "content",
-      title: "Các dạng năng lượng (tiếp)",
-      bullets: [
+        "💡 <b>Năng lượng ánh sáng</b> — do nguồn sáng phát ra",
         "🔊 <b>Năng lượng âm</b> — do nguồn âm phát ra",
         "🌡️ <b>Năng lượng nhiệt</b> — làm cho vật nóng lên",
         "🧪 <b>Năng lượng hoá học</b> — dự trữ trong thức ăn, nhiên liệu"
-      ],
+      ]
+    },
+    {
+      type: "diagram",
+      title: "Sơ đồ: 7 dạng năng lượng",
       diagram: "energy_types"
     },
     {
       type: "content",
-      title: "Phân loại theo nguồn phát",
+      title: "III. Nguồn phát năng lượng",
       intro: "Mỗi dạng năng lượng có nguồn phát riêng:",
       bullets: [
         "☀️ <b>Mặt trời</b> → ánh sáng + nhiệt",
         "⚡ <b>Dòng điện</b> → năng lượng điện",
-        "⛽ <b>Nhiên liệu</b> (xăng, dầu, gas) → hoá năng → nhiệt"
-      ],
-      diagram: "sources_1"
-    },
-    {
-      type: "content",
-      title: "Phân loại theo nguồn phát (tiếp)",
-      bullets: [
+        "⛽ <b>Nhiên liệu</b> (xăng, dầu, gas) → hoá năng → nhiệt",
         "🏃 <b>Vật chuyển động</b> → động năng",
         "⬆️ <b>Vật ở trên cao</b> → thế năng hấp dẫn",
         "🔊 <b>Nguồn âm</b> (loa, chuông) → năng lượng âm"
-      ],
-      diagram: "sources_2"
+      ]
+    },
+    {
+      type: "diagram",
+      title: "Sơ đồ: Nguồn phát → Dạng năng lượng",
+      diagram: "sources"
     },
     {
       type: "content",
-      title: "Chuyển hoá năng lượng",
+      title: "IV. Chuyển hoá năng lượng",
       intro: "Năng lượng có thể chuyển từ dạng này sang dạng khác:",
       bullets: [
         "🕯️ <b>Nến cháy:</b> Hoá năng → Ánh sáng + Nhiệt",
         "💧 <b>Thuỷ điện:</b> Thế năng → Động năng → Điện năng",
-        "🏹 <b>Bắn cung:</b> Thế năng đàn hồi → Động năng mũi tên"
-      ]
-    },
-    {
-      type: "content",
-      title: "Chuyển hoá năng lượng (tiếp)",
-      bullets: [
+        "🏹 <b>Bắn cung:</b> Thế năng đàn hồi → Động năng mũi tên",
         "☀️ <b>Pin mặt trời:</b> Ánh sáng → Điện năng",
         "🚗 <b>Ô tô chạy:</b> Hoá năng (xăng) → Nhiệt → Động năng",
         "🍔 <b>Ăn rồi chạy:</b> Hoá năng (thức ăn) → Động năng + Nhiệt"
-      ],
+      ]
+    },
+    {
+      type: "diagram",
+      title: "Sơ đồ: Chuyển hoá năng lượng",
       diagram: "conversion"
     },
     {
       type: "content",
-      title: "Bài tập vận dụng (SGK)",
+      title: "V. Bài tập vận dụng (SGK)",
       bullets: [
         "⛵ <b>Thuyền buồm</b> trên biển → Động năng (gió)",
         "🏹 <b>Dây cao su</b> bị kéo dãn → Thế năng đàn hồi",
@@ -314,121 +304,114 @@ const TEACHER_CODE = "gv2024";
 const EXAM_DURATION_MIN = 15;
 const EXAM_QUESTION_COUNT = 10;
 
-// ======== SVG DIAGRAMS (compact, responsive) ========
+// ======== SVG DIAGRAMS ========
 const DIAGRAMS = {
-  recognition: `<svg viewBox="0 0 500 100" xmlns="http://www.w3.org/2000/svg">
-    <rect x="150" y="5" width="200" height="36" rx="18" fill="#3b82f6"/>
-    <text x="250" y="29" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">NĂNG LƯỢNG</text>
-    <line x1="60" y1="41" x2="440" y2="41" stroke="#475569" stroke-width="2"/>
-    <line x1="60" y1="41" x2="60" y2="55" stroke="#475569" stroke-width="2"/>
-    <line x1="155" y1="41" x2="155" y2="55" stroke="#475569" stroke-width="2"/>
-    <line x1="250" y1="41" x2="250" y2="55" stroke="#475569" stroke-width="2"/>
-    <line x1="345" y1="41" x2="345" y2="55" stroke="#475569" stroke-width="2"/>
-    <line x1="440" y1="41" x2="440" y2="55" stroke="#475569" stroke-width="2"/>
-    <rect x="10" y="55" width="100" height="36" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
-    <text x="60" y="78" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="600">🔥 Hoá năng</text>
-    <rect x="115" y="55" width="80" height="36" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
-    <text x="155" y="78" text-anchor="middle" fill="#86efac" font-size="11" font-weight="600">⚡ Điện</text>
-    <rect x="205" y="55" width="90" height="36" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>
-    <text x="250" y="78" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="600">🌡️ Nhiệt</text>
-    <rect x="305" y="55" width="80" height="36" rx="8" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5"/>
-    <text x="345" y="78" text-anchor="middle" fill="#c4b5fd" font-size="11" font-weight="600">🔊 Âm</text>
-    <rect x="395" y="55" width="90" height="36" rx="8" fill="#1e293b" stroke="#eab308" stroke-width="1.5"/>
-    <text x="440" y="78" text-anchor="middle" fill="#fde68a" font-size="11" font-weight="600">💡 Sáng</text>
-  </svg>`,
-
-  energy_types: `<svg viewBox="0 0 500 90" xmlns="http://www.w3.org/2000/svg">
-    <rect x="140" y="2" width="220" height="32" rx="16" fill="#3b82f6"/>
-    <text x="250" y="23" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">7 DẠNG NĂNG LƯỢNG</text>
-    <line x1="35" y1="34" x2="465" y2="34" stroke="#475569" stroke-width="1.5"/>
+  recognition: `<svg viewBox="0 0 400 180" xmlns="http://www.w3.org/2000/svg" style="font-family:system-ui,sans-serif">
+    <rect x="120" y="8" width="160" height="36" rx="18" fill="#3b82f6"/>
+    <text x="200" y="32" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">NĂNG LƯỢNG</text>
+    <line x1="200" y1="44" x2="200" y2="60" stroke="#475569" stroke-width="2"/>
+    <line x1="40" y1="60" x2="360" y2="60" stroke="#475569" stroke-width="2"/>
     ${[
-      {x:5, label:'Động', icon:'🏃', color:'#22c55e'},
-      {x:75, label:'Thế', icon:'⬆️', color:'#f59e0b'},
-      {x:145, label:'Điện', icon:'⚡', color:'#3b82f6'},
-      {x:215, label:'Sáng', icon:'💡', color:'#eab308'},
-      {x:285, label:'Âm', icon:'🔊', color:'#8b5cf6'},
-      {x:355, label:'Nhiệt', icon:'🌡️', color:'#ef4444'},
-      {x:425, label:'Hoá', icon:'🧪', color:'#f97316'}
+      {x:40, label:'Hoá năng', sub:'Thức ăn→Ấm', color:'#f59e0b', icon:'🔥'},
+      {x:120, label:'Điện năng', sub:'Đèn, quạt', color:'#22c55e', icon:'⚡'},
+      {x:200, label:'Nhiệt năng', sub:'Nước nóng', color:'#ef4444', icon:'🌡️'},
+      {x:280, label:'Âm thanh', sub:'Loa, chuông', color:'#8b5cf6', icon:'🔊'},
+      {x:360, label:'Ánh sáng', sub:'Đèn, MT', color:'#eab308', icon:'💡'}
     ].map(d => `
-      <line x1="${d.x+35}" y1="34" x2="${d.x+35}" y2="46" stroke="#475569" stroke-width="1.5"/>
-      <rect x="${d.x}" y="46" width="70" height="38" rx="8" fill="#1e293b" stroke="${d.color}" stroke-width="1.5"/>
-      <text x="${d.x+35}" y="64" text-anchor="middle" font-size="14">${d.icon}</text>
-      <text x="${d.x+35}" y="78" text-anchor="middle" fill="${d.color}" font-size="10" font-weight="600">${d.label}</text>
+      <line x1="${d.x}" y1="60" x2="${d.x}" y2="80" stroke="#475569" stroke-width="2"/>
+      <rect x="${d.x-38}" y="80" width="76" height="52" rx="10" fill="#1e293b" stroke="${d.color}" stroke-width="2"/>
+      <text x="${d.x}" y="102" text-anchor="middle" font-size="18">${d.icon}</text>
+      <text x="${d.x}" y="120" text-anchor="middle" fill="${d.color}" font-size="10" font-weight="700">${d.label}</text>
+      <text x="${d.x}" y="148" text-anchor="middle" fill="#94a3b8" font-size="9">${d.sub}</text>
     `).join('')}
   </svg>`,
 
-  sources_1: `<svg viewBox="0 0 460 140" xmlns="http://www.w3.org/2000/svg">
-    <defs><marker id="ar1" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><path d="M0,0 L7,2.5 L0,5" fill="#64748b"/></marker></defs>
+  energy_types: `<svg viewBox="0 0 400 170" xmlns="http://www.w3.org/2000/svg" style="font-family:system-ui,sans-serif">
+    <rect x="100" y="5" width="200" height="34" rx="17" fill="#3b82f6"/>
+    <text x="200" y="27" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">7 DẠNG NĂNG LƯỢNG</text>
+    <line x1="200" y1="39" x2="200" y2="55" stroke="#475569" stroke-width="2"/>
+    <line x1="30" y1="55" x2="370" y2="55" stroke="#475569" stroke-width="1.5"/>
     ${[
-      {y:10, src:'☀️ Mặt trời', out:'Ánh sáng + Nhiệt', color:'#eab308'},
-      {y:55, src:'⚡ Dòng điện', out:'Điện năng', color:'#3b82f6'},
-      {y:100, src:'⛽ Nhiên liệu', out:'Hoá năng → Nhiệt', color:'#f97316'}
+      {x:30, label:'Động', icon:'🏃', color:'#22c55e', sub:'Chuyển động'},
+      {x:87, label:'Thế', icon:'⬆️', color:'#f59e0b', sub:'Trên cao'},
+      {x:144, label:'Điện', icon:'⚡', color:'#3b82f6', sub:'Dòng điện'},
+      {x:201, label:'Sáng', icon:'💡', color:'#eab308', sub:'Nguồn sáng'},
+      {x:258, label:'Âm', icon:'🔊', color:'#8b5cf6', sub:'Nguồn âm'},
+      {x:315, label:'Nhiệt', icon:'🌡️', color:'#ef4444', sub:'Vật nóng'},
+      {x:372, label:'Hoá', icon:'🧪', color:'#f97316', sub:'Thức ăn'}
     ].map(d => `
-      <rect x="10" y="${d.y}" width="170" height="35" rx="8" fill="#1e293b" stroke="${d.color}" stroke-width="1.5"/>
-      <text x="95" y="${d.y+23}" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">${d.src}</text>
-      <line x1="185" y1="${d.y+17}" x2="240" y2="${d.y+17}" stroke="#64748b" stroke-width="2" marker-end="url(#ar1)"/>
-      <rect x="248" y="${d.y}" width="200" height="35" rx="8" fill="#0c1a2e" stroke="#334155"/>
-      <text x="348" y="${d.y+23}" text-anchor="middle" fill="${d.color}" font-size="13" font-weight="600">${d.out}</text>
+      <line x1="${d.x}" y1="55" x2="${d.x}" y2="70" stroke="#475569" stroke-width="1.5"/>
+      <rect x="${d.x-24}" y="70" width="48" height="56" rx="8" fill="#1e293b" stroke="${d.color}" stroke-width="1.5"/>
+      <text x="${d.x}" y="92" text-anchor="middle" font-size="18">${d.icon}</text>
+      <text x="${d.x}" y="116" text-anchor="middle" fill="${d.color}" font-size="10" font-weight="700">${d.label}</text>
+      <text x="${d.x}" y="145" text-anchor="middle" fill="#94a3b8" font-size="8">${d.sub}</text>
     `).join('')}
   </svg>`,
 
-  sources_2: `<svg viewBox="0 0 460 140" xmlns="http://www.w3.org/2000/svg">
-    <defs><marker id="ar2" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><path d="M0,0 L7,2.5 L0,5" fill="#64748b"/></marker></defs>
+  sources: `<svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg" style="font-family:system-ui,sans-serif">
+    <text x="200" y="20" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">NGUỒN PHÁT → DẠNG NĂNG LƯỢNG</text>
+    <defs><marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#64748b"/></marker></defs>
     ${[
-      {y:10, src:'🏃 Vật chuyển động', out:'Động năng', color:'#22c55e'},
-      {y:55, src:'⬆️ Vật trên cao', out:'Thế năng hấp dẫn', color:'#f59e0b'},
-      {y:100, src:'🔊 Nguồn âm', out:'Năng lượng âm', color:'#8b5cf6'}
+      {y:35, src:'☀️ Mặt trời', out:'Ánh sáng + Nhiệt', color:'#eab308'},
+      {y:80, src:'⚡ Dòng điện', out:'Điện năng', color:'#3b82f6'},
+      {y:125, src:'⛽ Nhiên liệu', out:'Hoá năng → Nhiệt', color:'#f97316'},
+      {y:170, src:'🏃 Vật chuyển động', out:'Động năng', color:'#22c55e'},
+      {y:215, src:'⬆️ Vật trên cao', out:'Thế năng hấp dẫn', color:'#f59e0b'},
+      {y:260, src:'🔊 Nguồn âm', out:'Năng lượng âm', color:'#8b5cf6'}
     ].map(d => `
-      <rect x="10" y="${d.y}" width="170" height="35" rx="8" fill="#1e293b" stroke="${d.color}" stroke-width="1.5"/>
-      <text x="95" y="${d.y+23}" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="600">${d.src}</text>
-      <line x1="185" y1="${d.y+17}" x2="240" y2="${d.y+17}" stroke="#64748b" stroke-width="2" marker-end="url(#ar2)"/>
-      <rect x="248" y="${d.y}" width="200" height="35" rx="8" fill="#0c1a2e" stroke="#334155"/>
-      <text x="348" y="${d.y+23}" text-anchor="middle" fill="${d.color}" font-size="13" font-weight="600">${d.out}</text>
+      <rect x="8" y="${d.y}" width="150" height="34" rx="8" fill="#1e293b" stroke="${d.color}" stroke-width="1.5"/>
+      <text x="83" y="${d.y+22}" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="600">${d.src}</text>
+      <line x1="162" y1="${d.y+17}" x2="210" y2="${d.y+17}" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+      <rect x="216" y="${d.y}" width="176" height="34" rx="8" fill="#0c1a2e" stroke="#334155"/>
+      <text x="304" y="${d.y+22}" text-anchor="middle" fill="${d.color}" font-size="12" font-weight="600">${d.out}</text>
     `).join('')}
   </svg>`,
 
-  conversion: `<svg viewBox="0 0 460 140" xmlns="http://www.w3.org/2000/svg">
-    <defs><marker id="ar3" markerWidth="7" markerHeight="5" refX="7" refY="2.5" orient="auto"><path d="M0,0 L7,2.5 L0,5" fill="#64748b"/></marker></defs>
+  conversion: `<svg viewBox="0 0 400 230" xmlns="http://www.w3.org/2000/svg" style="font-family:system-ui,sans-serif">
+    <text x="200" y="20" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">CHUYỂN HOÁ NĂNG LƯỢNG</text>
+    <defs><marker id="arr2" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#64748b"/></marker></defs>
     ${[
-      {y:10, from:'☀️ Ánh sáng', to:'⚡ Điện năng', label:'Pin mặt trời'},
-      {y:55, from:'🚗 Hoá năng', to:'🏃 Động năng', label:'Ô tô chạy'},
-      {y:100, from:'🍔 Hoá năng', to:'🏃 Động + 🌡️ Nhiệt', label:'Ăn rồi chạy'}
+      {y:35, label:'Nến cháy', from:'Hoá năng', to:'Sáng + Nhiệt'},
+      {y:75, label:'Thuỷ điện', from:'Thế năng', to:'Động → Điện'},
+      {y:115, label:'Bắn cung', from:'Thế năng ĐH', to:'Động năng'},
+      {y:155, label:'Pin mặt trời', from:'Ánh sáng', to:'Điện năng'},
+      {y:195, label:'Ô tô chạy', from:'Hoá năng', to:'Nhiệt → Động'}
     ].map(d => `
-      <text x="10" y="${d.y+22}" fill="#94a3b8" font-size="11" font-weight="600">${d.label}</text>
-      <rect x="110" y="${d.y}" width="120" height="35" rx="8" fill="#1e293b" stroke="#334155"/>
-      <text x="170" y="${d.y+23}" text-anchor="middle" fill="#e2e8f0" font-size="12">${d.from}</text>
-      <line x1="235" y1="${d.y+17}" x2="275" y2="${d.y+17}" stroke="#64748b" stroke-width="2" marker-end="url(#ar3)"/>
-      <rect x="282" y="${d.y}" width="165" height="35" rx="8" fill="#0c1a2e" stroke="#334155"/>
-      <text x="364" y="${d.y+23}" text-anchor="middle" fill="#7dd3fc" font-size="12">${d.to}</text>
+      <text x="8" y="${d.y+21}" fill="#94a3b8" font-size="11" font-weight="600">${d.label}</text>
+      <rect x="96" y="${d.y}" width="110" height="32" rx="8" fill="#1e293b" stroke="#334155"/>
+      <text x="151" y="${d.y+21}" text-anchor="middle" fill="#e2e8f0" font-size="12">${d.from}</text>
+      <line x1="210" y1="${d.y+16}" x2="246" y2="${d.y+16}" stroke="#64748b" stroke-width="2" marker-end="url(#arr2)"/>
+      <rect x="252" y="${d.y}" width="140" height="32" rx="8" fill="#0c1a2e" stroke="#334155"/>
+      <text x="322" y="${d.y+21}" text-anchor="middle" fill="#7dd3fc" font-size="12">${d.to}</text>
     `).join('')}
   </svg>`,
 
-  summary_mindmap: `<svg viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg">
-    <rect x="165" y="5" width="150" height="40" rx="20" fill="#3b82f6"/>
-    <text x="240" y="22" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">BÀI 47</text>
-    <text x="240" y="37" text-anchor="middle" fill="#dbeafe" font-size="9">Một số dạng năng lượng</text>
+  summary_mindmap: `<svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" style="font-family:system-ui,sans-serif">
+    <rect x="130" y="5" width="140" height="40" rx="20" fill="#3b82f6"/>
+    <text x="200" y="22" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">BÀI 47</text>
+    <text x="200" y="37" text-anchor="middle" fill="#dbeafe" font-size="9">Một số dạng năng lượng</text>
 
-    <line x1="165" y1="25" x2="80" y2="65" stroke="#22c55e" stroke-width="1.5"/>
-    <rect x="5" y="55" width="150" height="30" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
-    <text x="80" y="75" text-anchor="middle" fill="#86efac" font-size="10" font-weight="600">1. Nhận biết NL</text>
-    <text x="80" y="100" fill="#94a3b8" font-size="9">Ấm · Chuyển động · Sáng · Âm</text>
+    <line x1="130" y1="25" x2="70" y2="65" stroke="#22c55e" stroke-width="1.5"/>
+    <rect x="5" y="55" width="130" height="30" rx="8" fill="#1e293b" stroke="#22c55e" stroke-width="1.5"/>
+    <text x="70" y="75" text-anchor="middle" fill="#86efac" font-size="10" font-weight="600">1. Nhận biết NL</text>
+    <text x="70" y="100" fill="#94a3b8" font-size="9">Ấm · Chuyển động · Sáng · Âm</text>
 
-    <line x1="315" y1="25" x2="400" y2="65" stroke="#f59e0b" stroke-width="1.5"/>
-    <rect x="325" y="55" width="150" height="30" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
-    <text x="400" y="75" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="600">2. Bảy dạng NL</text>
-    <text x="400" y="100" fill="#94a3b8" font-size="9">Đ·T·Đ·S·Â·N·H</text>
+    <line x1="270" y1="25" x2="330" y2="65" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="265" y="55" width="130" height="30" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="330" y="75" text-anchor="middle" fill="#fde68a" font-size="10" font-weight="600">2. Bảy dạng NL</text>
+    <text x="330" y="100" fill="#94a3b8" font-size="9">Đ·T·Đ·S·Â·N·H</text>
 
-    <line x1="165" y1="40" x2="80" y2="135" stroke="#8b5cf6" stroke-width="1.5"/>
-    <rect x="5" y="125" width="150" height="30" rx="8" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5"/>
-    <text x="80" y="145" text-anchor="middle" fill="#c4b5fd" font-size="10" font-weight="600">3. Nguồn phát</text>
-    <text x="80" y="170" fill="#94a3b8" font-size="9">MT→Sáng · Điện→ĐN · NL→Hoá</text>
+    <line x1="130" y1="40" x2="70" y2="130" stroke="#8b5cf6" stroke-width="1.5"/>
+    <rect x="5" y="120" width="130" height="30" rx="8" fill="#1e293b" stroke="#8b5cf6" stroke-width="1.5"/>
+    <text x="70" y="140" text-anchor="middle" fill="#c4b5fd" font-size="10" font-weight="600">3. Nguồn phát</text>
+    <text x="70" y="162" fill="#94a3b8" font-size="9">MT→Sáng · Điện→ĐN · NL→Hoá</text>
 
-    <line x1="315" y1="40" x2="400" y2="135" stroke="#ef4444" stroke-width="1.5"/>
-    <rect x="325" y="125" width="150" height="30" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>
-    <text x="400" y="145" text-anchor="middle" fill="#fca5a5" font-size="10" font-weight="600">4. Chuyển hoá</text>
-    <text x="400" y="170" fill="#94a3b8" font-size="9">Nến: Hoá→Sáng+Nhiệt</text>
+    <line x1="270" y1="40" x2="330" y2="130" stroke="#ef4444" stroke-width="1.5"/>
+    <rect x="265" y="120" width="130" height="30" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>
+    <text x="330" y="140" text-anchor="middle" fill="#fca5a5" font-size="10" font-weight="600">4. Chuyển hoá</text>
+    <text x="330" y="162" fill="#94a3b8" font-size="9">Nến: Hoá→Sáng+Nhiệt</text>
 
-    <rect x="115" y="200" width="250" height="30" rx="8" fill="#0c1a2e" stroke="#3b82f6"/>
-    <text x="240" y="220" text-anchor="middle" fill="#93c5fd" font-size="10" font-weight="600">💡 "Đi Tìm Điểm Sáng Ấm Nhất Hà nội"</text>
+    <rect x="90" y="185" width="220" height="28" rx="8" fill="#0c1a2e" stroke="#3b82f6"/>
+    <text x="200" y="204" text-anchor="middle" fill="#93c5fd" font-size="10" font-weight="600">💡 "Đi Tìm Điểm Sáng Ấm Nhất Hà nội"</text>
   </svg>`
 };
