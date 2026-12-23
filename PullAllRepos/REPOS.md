@@ -122,6 +122,32 @@ Repo không thuộc org `blazeupai`.
 
 - `vibe-claude` nằm ở `~/Desktop/vibe-claude`, **ngoài** `Terralogic`. Windows thấy repo này nhờ bookmark SourceTree, macOS thấy nhờ `extraRepos`. Nếu máy khác để repo này ở chỗ khác thì tổng sẽ là 49; muốn có thì thêm bookmark (Windows) hoặc sửa `extraRepos` (macOS).
 
+## Checklist trên macOS
+
+1. Pull code mới nhất:
+   ```sh
+   cd ~/Desktop/vibe-claude && git pull
+   ```
+2. Đọc lại `PullAllRepos/PullAllRepos.swift`, đối chiếu với quy tắc ở đầu file này:
+   - `root` = `~/Desktop/Terralogic`;
+   - `extraRepos` = `~/Desktop/vibe-claude`;
+   - `excluded`;
+   - `RepoGroup.of` (thứ tự xét: Khác → Mobile → Backend → Frontend);
+   - `mobileKey`;
+   - đoạn `.sorted` trong `findRepos`.
+3. Build và mở app:
+   ```sh
+   cd PullAllRepos && ./build.sh
+   open ~/Desktop/"Pull All Repos.app"
+   ```
+4. So app với danh sách ở trên, từ trên xuống:
+   - thứ tự nhóm: Group 1. Backend → Group 2. Frontend → Group 3. Mobile → Group 4. Khác;
+   - số repo từng nhóm: 17 / 18 / 14 / 1;
+   - tên repo trong từng nhóm đúng thứ tự trong bảng.
+5. Thiếu repo nào thì clone theo mục bên dưới, rồi bấm Fetch để app quét lại.
+
+Nếu `./build.sh` báo lỗi compile: code Swift này viết trên máy Windows, chưa compile thử, nên cần sửa lỗi theo thông báo của `swiftc`.
+
 ## Bổ sung repo thiếu trên máy khác
 
 Clone repo thiếu vào `~/Desktop/Terralogic` (tên thư mục giữ đúng như bảng), rồi mở app hoặc bấm Fetch:

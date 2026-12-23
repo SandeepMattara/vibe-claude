@@ -137,7 +137,8 @@ final class Model: ObservableObject {
                 .filter { $0 != root } // bỏ root repo
         }
         lines += extraRepos.filter { FileManager.default.fileExists(atPath: $0 + "/.git") }
-        lines = Array(Set(lines)).sorted()
+        // Sort path không phân biệt hoa thường (giống bản Windows) để chọn đúng repo giữ lại khi trùng remote.
+        lines = Array(Set(lines)).sorted { $0.lowercased() < $1.lowercased() }
 
         // Bỏ repo trùng remote (vd. bản clone thứ 2 của cùng repo): giữ path đứng trước.
         var seenRemotes: Set<String> = []
