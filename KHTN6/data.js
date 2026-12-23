@@ -348,7 +348,7 @@ const DIAGRAMS = {
     `).join('')}
   </svg>`,
 
-  sources: `<svg viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg" style="font-family:system-ui,sans-serif">
+  sources: `<svg viewBox="0 0 400 302" xmlns="http://www.w3.org/2000/svg" style="font-family:system-ui,sans-serif">
     <text x="200" y="20" text-anchor="middle" fill="#7dd3fc" font-size="13" font-weight="700">NGUỒN PHÁT → DẠNG NĂNG LƯỢNG</text>
     <defs><marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6" fill="#64748b"/></marker></defs>
     ${[

@@ -103,7 +103,15 @@ function logout() {
   goTo('screen-login');
 }
 
+function resetDemoExam() {
+  showModal('Xoá kết quả bài làm để làm lại?', () => {
+    localStorage.removeItem('exam_done_' + currentUser.id);
+    updateExamButton();
+  });
+}
+
 function updateExamButton() {
+  document.getElementById('btn-reset-exam').classList.toggle('hidden', currentUser?.role !== 'student');
   const btn = document.getElementById('btn-exam');
   const done = localStorage.getItem('exam_done_' + (currentUser?.id || ''));
   if (done) {
