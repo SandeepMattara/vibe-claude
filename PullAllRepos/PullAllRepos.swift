@@ -67,18 +67,22 @@ enum RepoState: Equatable {
     }
 }
 
-// BE: microservice; Mobile: blazeup-mobile-*; còn lại (subapp, hostapp, khác) vào FE.
+// Khác: remote không thuộc org blazeupai; BE: microservice; Mobile: blazeup-mobile-*;
+// còn lại (subapp, hostapp, harness…) vào FE.
 enum RepoGroup: Int, CaseIterable, Comparable {
-    case be, fe, mobile
+    case be, fe, mobile, other
 
     var title: String {
         switch self {
         case .be: return "Backend"
         case .fe: return "Frontend"
         case .mobile: return "Mobile"
+        case .other: return "Khác"
         }
     }
-    static func of(_ name: String) -> RepoGroup {
+    static func of(_ name: String, remote: String) -> RepoGroup {
+        let r = remote.lowercased()
+        if !r.contains("/blazeupai/") && !r.contains(":blazeupai/") { return .other }
         if name.hasPrefix(mobilePrefix) { return .mobile }
         if name.contains("microservice") || name.hasPrefix("BE_") { return .be }
         return .fe
@@ -89,7 +93,7 @@ enum RepoGroup: Int, CaseIterable, Comparable {
 struct Repo: Identifiable {
     let id: String
     var name: String { (id as NSString).lastPathComponent }
-    var group: RepoGroup { RepoGroup.of(name) }
+    var group: RepoGroup = .fe
     var branch = ""
     var state: RepoState = .idle
 }
@@ -137,17 +141,23 @@ final class Model: ObservableObject {
 
         // Bỏ repo trùng remote (vd. bản clone thứ 2 của cùng repo): giữ path đứng trước.
         var seenRemotes: Set<String> = []
+        var remotes: [String: String] = [:]
         return lines.filter { path in
             let name = (path as NSString).lastPathComponent
             if excluded.contains(name) { return false }
             var remote = git(path, ["remote", "get-url", "origin"]).1
             while remote.hasSuffix("/") { remote.removeLast() }
             if remote.hasSuffix(".git") { remote.removeLast(4) }
+            remotes[path] = remote
             if remote.isEmpty { return true }
             return seenRemotes.insert(remote.lowercased()).inserted
         }
-        .map { Repo(id: $0, branch: git($0, ["branch", "--show-current"]).1) }
-        // Theo nhóm BE → FE → Mobile; Mobile sort theo cặp module/lib, BE/FE theo tên.
+        .map { path in
+            Repo(id: path,
+                 group: RepoGroup.of((path as NSString).lastPathComponent, remote: remotes[path] ?? ""),
+                 branch: git(path, ["branch", "--show-current"]).1)
+        }
+        // Theo nhóm BE → FE → Mobile → Khác; Mobile sort theo cặp module/lib, BE/FE theo tên.
         .sorted { a, b in
             if a.group != b.group { return a.group < b.group }
             if a.group == .mobile { return mobileKey(a.name) < mobileKey(b.name) }

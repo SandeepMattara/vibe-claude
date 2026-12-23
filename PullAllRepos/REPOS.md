@@ -2,7 +2,7 @@
 
 Dùng file này để đồng bộ máy khác: so danh sách repo trên app với danh sách bên dưới, thiếu repo nào thì clone thêm.
 
-Cập nhật: 2026-12-23. Tổng **50 repo** = Backend 17 + Frontend 19 + Mobile 14.
+Cập nhật: 2026-12-23. Tổng **50 repo** = Backend 17 + Frontend 18 + Mobile 14 + Khác 1.
 
 ## Quy tắc của app
 
@@ -17,13 +17,16 @@ Cập nhật: 2026-12-23. Tổng **50 repo** = Backend 17 + Frontend 19 + Mobile
 - Danh sách loại trừ (`Excluded`): `blazeup-mobile-expense-lib-old`.
 
 ### 2. Chia nhóm (theo tên thư mục)
+Xét lần lượt từ trên xuống, gặp điều kiện nào đúng trước thì vào nhóm đó:
+
 | Nhóm | Điều kiện |
 |---|---|
-| **Backend** | tên chứa `microservice` hoặc bắt đầu bằng `BE_` |
+| **Khác** | remote `origin` không thuộc org `blazeupai` (không chứa `/blazeupai/` hay `:blazeupai/`), hoặc không có remote |
 | **Mobile** | tên bắt đầu bằng `blazeup-mobile-` |
-| **Frontend** | tất cả repo còn lại (subapp, hostapp, harness, …) |
+| **Backend** | tên chứa `microservice` hoặc bắt đầu bằng `BE_` |
+| **Frontend** | tất cả repo blazeupai còn lại (subapp, hostapp, harness, product, …) |
 
-Thứ tự nhóm: Backend → Frontend → Mobile. Tiêu đề mỗi nhóm bấm vào để mở / thu gọn. Bên cạnh tên nhóm là số repo, bên phải là tổng commit chờ pull hoặc số commit đã pull.
+Thứ tự nhóm trong app: Backend → Frontend → Mobile → Khác. Tiêu đề mỗi nhóm bấm vào để mở / thu gọn. Bên cạnh tên nhóm là số repo, bên phải là tổng commit chờ pull hoặc số commit đã pull.
 
 ### 3. Sắp xếp
 - **Backend, Frontend:** theo tên, A → Z, không phân biệt hoa thường.
@@ -66,7 +69,7 @@ Thứ tự nhóm và thứ tự repo trong từng nhóm dưới đây giống h�
 | 16 | blazeup-microservice-vms | https://github.com/blazeupai/blazeup-microservice-vms |
 | 17 | blazeup-microservice-workspace | https://github.com/blazeupai/blazeup-microservice-workspace |
 
-### 2. Frontend (19), sắp theo tên A → Z
+### 2. Frontend (18), sắp theo tên A → Z
 | # | Thư mục | Remote |
 |---|---|---|
 | 1 | blazeup-harness | https://github.com/blazeupai/blazeup-harness |
@@ -87,10 +90,18 @@ Thứ tự nhóm và thứ tự repo trong từng nhóm dưới đây giống h�
 | 16 | blazeup-subapp-vms | https://github.com/blazeupai/blazeup-subapp-vms |
 | 17 | blazeup-subapp-workspace | https://github.com/blazeupai/blazeup-subapp-workspace |
 | 18 | product | https://github.com/blazeupai/blazeup-product |
-| 19 | vibe-claude | git@github-sandeep:SandeepMattara/vibe-claude |
 
 Ghi chú:
 - `product` nằm **bên trong** `blazeup-harness` (`Terralogic/blazeup-harness/product`), không nằm ngay trong `Terralogic`.
+- `vibe-claude`: xem nhóm Khác bên dưới.
+
+### 4. Khác (1), sắp theo tên A → Z
+Repo không thuộc org `blazeupai`.
+
+| # | Thư mục | Remote |
+|---|---|---|
+| 1 | vibe-claude | git@github-sandeep:SandeepMattara/vibe-claude (GitHub báo đã chuyển sang `git@github.com:hungdaica02/vibe-claude.git`) |
+
 - `vibe-claude` nằm ở `~/Desktop/vibe-claude`, **ngoài** `Terralogic`. Windows thấy repo này nhờ bookmark SourceTree, macOS thấy nhờ `extraRepos`. Nếu máy khác để repo này ở chỗ khác thì tổng sẽ là 49; muốn có thì thêm bookmark (Windows) hoặc sửa `extraRepos` (macOS).
 
 ### 3. Mobile (14): app, blazey-lib, common-widgets trước, sau đó từng cặp module / lib
@@ -127,7 +138,7 @@ cd ~/Desktop/Terralogic/blazeup-harness
 git clone https://github.com/blazeupai/blazeup-product.git product
 ```
 
-Nếu app hiện đủ 50 repo và số repo từng nhóm khớp với bảng trên (17 / 19 / 14) là đúng.
+Nếu app hiện đủ 50 repo và số repo từng nhóm khớp với bảng trên (Backend 17 / Frontend 18 / Mobile 14 / Khác 1) là đúng.
 
 ## Source và build
 
