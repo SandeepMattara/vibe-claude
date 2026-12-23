@@ -42,6 +42,7 @@ function goTo(screenId) {
   if (screenId === 'screen-lesson') renderSlides();
   if (screenId === 'screen-summary') { summaryPage = 0; renderSummary(); }
   if (screenId === 'screen-review') renderReview();
+  if (screenId === 'screen-builder') initBuilder();
 }
 
 // ======== LOGIN ========
@@ -134,6 +135,7 @@ function examKey() {
 }
 
 function renderSubjects() {
+  document.getElementById('btn-builder').classList.toggle('hidden', currentUser?.role !== 'teacher');
   document.getElementById('subject-grid').innerHTML = SUBJECTS.map(s => {
     const n = LESSONS.filter(l => l.subject === s.id).length;
     return `<button class="subject-card" style="border-color:${s.color}" onclick="openSubject('${s.id}')">

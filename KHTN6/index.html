@@ -54,6 +54,34 @@
   </header>
   <div class="home-content">
     <div class="subject-grid" id="subject-grid"></div>
+    <button class="teacher-tool hidden" id="btn-builder" onclick="goTo('screen-builder')">📝 Tạo đề kiểm tra</button>
+  </div>
+</div>
+
+<!-- ============ SCREEN: EXAM BUILDER ============ -->
+<div id="screen-builder" class="screen">
+  <header class="topbar">
+    <button class="btn-icon" onclick="goTo('screen-subjects')">←</button>
+    <h2>Tạo đề kiểm tra</h2>
+    <span></span>
+  </header>
+  <div class="home-content">
+    <div class="builder-form">
+      <label>Lớp<input id="bd-class" value="6a1"></label>
+      <label>Thời gian (phút)<input id="bd-duration" type="number" min="5" value="45"></label>
+      <label>Từ bài<select id="bd-from"></select></label>
+      <label>Đến bài<select id="bd-to"></select></label>
+      <label>Trắc nghiệm 1 đáp án<input id="bd-single" type="number" min="0" value="10"></label>
+      <label>Trắc nghiệm nhiều đáp án<input id="bd-multi" type="number" min="0" value="3"></label>
+      <label>Điền chỗ trống<input id="bd-fill" type="number" min="0" value="4"></label>
+      <label>Tự luận<input id="bd-essay" type="number" min="0" value="2"></label>
+      <label>Số câu khó (tối thiểu)<input id="bd-hard" type="number" min="0" value="3"></label>
+      <label>Số lựa chọn mỗi câu trắc nghiệm<select id="bd-options"><option>4</option><option>3</option><option>2</option></select></label>
+      <label>Số đề cần tạo<input id="bd-count" type="number" min="1" max="20" value="4"></label>
+      <div class="builder-total" id="bd-total"></div>
+    </div>
+    <button class="btn-primary builder-go" onclick="buildExams()">🎲 Tạo đề</button>
+    <div id="builder-result"></div>
   </div>
 </div>
 
@@ -265,5 +293,7 @@
 <script src="lessons/b54.js"></script>
 <script src="lessons/b55.js"></script>
 <script src="app.js"></script>
+<script src="builder.js"></script>
+<div id="print-area"></div>
 </body>
 </html>

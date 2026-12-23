@@ -408,3 +408,46 @@ body {
 .dg-bar-track { background: var(--surface); border-radius: 8px; height: 30px; overflow: hidden; }
 .dg-bar { height: 100%; background: linear-gradient(90deg, #3b82f6, #22c55e); border-radius: 8px; }
 .dg-bar-val { font-weight: 700; color: #7dd3fc; }
+
+/* Exam builder */
+.teacher-tool {
+  width: 100%; margin-top: 20px; padding: 24px; border-radius: var(--radius);
+  border: 2px solid var(--yellow); background: var(--yellow-bg); color: var(--yellow);
+  font-size: 1.3rem; font-weight: 800; cursor: pointer;
+}
+.builder-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.builder-form label { display: flex; flex-direction: column; gap: 6px; color: var(--text2); font-weight: 600; font-size: 1rem; }
+.builder-form input, .builder-form select {
+  padding: 14px 16px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 1.1rem; outline: none;
+}
+.builder-form input:focus, .builder-form select:focus { border-color: var(--primary); }
+.builder-total { grid-column: 1 / -1; font-size: 1.1rem; color: #7dd3fc; font-weight: 700; }
+.builder-go { width: 100%; margin: 20px 0; font-size: 1.2rem; }
+.builder-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.builder-stats { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 22px; margin-bottom: 16px; line-height: 1.9; }
+.builder-exam { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 14px; }
+.builder-exam h4 { color: #7dd3fc; font-size: 1.2rem; margin-bottom: 8px; }
+.builder-exam ol { padding-left: 24px; }
+.builder-exam li { margin-bottom: 4px; }
+.bd-tag { display: inline-block; font-size: 0.8rem; padding: 1px 8px; border-radius: 6px; background: var(--surface2); margin-left: 6px; }
+.bd-hard { background: var(--red-bg); color: #fca5a5; }
+.builder-error { background: var(--red-bg); border: 1px solid var(--red); color: #fca5a5; padding: 16px 20px; border-radius: var(--radius); white-space: pre-line; }
+
+#print-area { display: none; }
+@media print {
+  html, body { height: auto; overflow: visible; background: #fff; color: #000; font-size: 13pt; }
+  .screen, .modal-overlay { display: none !important; }
+  #print-area { display: block; font-family: 'Times New Roman', serif; line-height: 1.5; }
+  .pr-exam { page-break-after: always; }
+  .pr-head { display: flex; justify-content: space-between; border-bottom: 2px solid #000; padding-bottom: 8px; margin-bottom: 12px; }
+  .pr-title { text-align: center; font-weight: 700; font-size: 16pt; margin: 8px 0; }
+  .pr-student { margin: 8px 0 14px; }
+  .pr-sec { font-weight: 700; margin: 14px 0 6px; }
+  .pr-q { margin: 6px 0 8px; page-break-inside: avoid; }
+  .pr-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 24px; margin: 4px 0 0 20px; }
+  .pr-lines { border-bottom: 1px dotted #000; height: 26px; }
+  .pr-key { margin: 4px 0 0 20px; font-style: italic; color: #000; }
+  .pr-keytable { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .pr-keytable td, .pr-keytable th { border: 1px solid #000; padding: 4px 8px; text-align: left; }
+}
