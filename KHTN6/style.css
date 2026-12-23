@@ -162,7 +162,7 @@ body {
   padding: 8px; background: var(--bg);
   border-radius: 12px; border: 1px solid var(--border);
 }
-.slide-diagram svg { display: block; width: 100%; height: calc(100dvh - 320px); }
+
 
 .slide-nav {
   display: flex; align-items: center; justify-content: space-between;
@@ -333,3 +333,54 @@ body {
 .slide-counter { font-size: 0.95rem; color: var(--text2); font-weight: 600; min-width: 44px; text-align: right; }
 
 .action-card.reset-card { border-style: dashed; color: var(--text2); }
+
+/* Subject & lesson pickers */
+.subject-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+.subject-card {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 44px 20px; background: var(--surface); border: 2px solid; border-radius: var(--radius);
+  color: var(--text); cursor: pointer; transition: transform 0.2s;
+}
+.subject-card:hover { transform: translateY(-3px); }
+.subject-icon { font-size: 3.5rem; }
+.subject-name { font-size: 1.6rem; font-weight: 800; }
+.subject-count { color: var(--text2); font-size: 1rem; }
+#lesson-list .lesson-card { margin-bottom: 12px; }
+.lesson-num {
+  min-width: 52px; height: 52px; border-radius: 12px; color: #fff;
+  display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.3rem;
+}
+
+/* HTML diagrams */
+.dg-tree { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 12px; }
+.dg-center {
+  background: var(--primary); color: #fff; font-weight: 800; font-size: clamp(1.2rem, 2.4vw, 2rem);
+  padding: 14px 40px; border-radius: 999px; text-align: center;
+}
+.dg-items { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+.dg-item {
+  background: var(--surface); border: 2px solid var(--primary); border-radius: 14px;
+  padding: 20px 12px; text-align: center; display: flex; flex-direction: column; gap: 6px; justify-content: center;
+}
+.dg-item:nth-child(6n+1) { border-color: #22c55e; } .dg-item:nth-child(6n+2) { border-color: #f59e0b; }
+.dg-item:nth-child(6n+3) { border-color: #3b82f6; } .dg-item:nth-child(6n+4) { border-color: #8b5cf6; }
+.dg-item:nth-child(6n+5) { border-color: #ef4444; } .dg-item:nth-child(6n+6) { border-color: #f97316; }
+.dg-icon { font-size: clamp(2rem, 4vw, 3rem); }
+.dg-label { font-weight: 800; font-size: clamp(1.05rem, 1.8vw, 1.4rem); color: #7dd3fc; }
+.dg-sub { color: var(--text2); font-size: clamp(0.9rem, 1.3vw, 1.1rem); }
+.dg-flow {
+  width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; gap: 12px 16px; align-items: stretch; padding: 12px;
+}
+.dg-flow.with-label { grid-template-columns: auto 1fr auto 1fr; }
+.dg-rlabel { color: var(--text2); font-weight: 700; font-size: clamp(0.95rem, 1.5vw, 1.2rem); display: flex; align-items: center; }
+.dg-from, .dg-to {
+  padding: 14px 18px; border-radius: 12px; font-size: clamp(1rem, 1.6vw, 1.3rem); font-weight: 700;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+}
+.dg-from { background: var(--surface); border: 2px solid var(--border); }
+.dg-to { background: #0c1a2e; border: 2px solid var(--primary); color: #7dd3fc; }
+.dg-arrow { color: var(--text2); font-size: 1.6rem; display: flex; align-items: center; }
+@media (max-width: 600px) {
+  .dg-flow.with-label { grid-template-columns: 1fr auto 1fr; }
+  .dg-rlabel { grid-column: 1 / -1; margin-top: 6px; }
+}

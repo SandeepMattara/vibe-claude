@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>KHTN Lớp 6 — Bài 47</title>
+<title>KHTN Lớp 6</title>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0f172a">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
   <div class="login-container">
     <div class="app-logo">🔬</div>
     <h1>KHTN Lớp 6</h1>
-    <p class="app-subtitle">Khoa học tự nhiên — Bài 47</p>
+    <p class="app-subtitle">Khoa học tự nhiên lớp 6 — Lý · Hoá · Sinh</p>
 
     <div class="login-tabs">
       <button class="tab-btn active" onclick="switchLoginTab('student')">Học sinh</button>
@@ -43,22 +43,46 @@
   </div>
 </div>
 
-<!-- ============ SCREEN: HOME ============ -->
-<div id="screen-home" class="screen">
+<!-- ============ SCREEN: SUBJECTS ============ -->
+<div id="screen-subjects" class="screen">
   <header class="topbar">
     <div class="topbar-left">
       <span class="user-badge" id="user-badge"></span>
     </div>
-    <h2>KHTN Lớp 6</h2>
+    <h2>Chọn môn</h2>
     <button class="btn-icon" onclick="logout()">↩</button>
+  </header>
+  <div class="home-content">
+    <div class="subject-grid" id="subject-grid"></div>
+  </div>
+</div>
+
+<!-- ============ SCREEN: LESSON LIST ============ -->
+<div id="screen-lessons" class="screen">
+  <header class="topbar">
+    <button class="btn-icon" onclick="goTo('screen-subjects')">←</button>
+    <h2 id="lessons-title">Chọn bài</h2>
+    <span></span>
+  </header>
+  <div class="home-content">
+    <div id="lesson-list"></div>
+  </div>
+</div>
+
+<!-- ============ SCREEN: HOME (LESSON) ============ -->
+<div id="screen-home" class="screen">
+  <header class="topbar">
+    <button class="btn-icon" onclick="goTo('screen-lessons')">←</button>
+    <h2>KHTN Lớp 6</h2>
+    <span></span>
   </header>
 
   <div class="home-content">
     <div class="lesson-card" onclick="goTo('screen-lesson')">
       <div class="lesson-card-icon">📖</div>
       <div>
-        <div class="lesson-card-title">Bài 47: Một số dạng năng lượng</div>
-        <div class="lesson-card-sub">Chương 10 — Năng lượng</div>
+        <div class="lesson-card-title" id="home-lesson-title"></div>
+        <div class="lesson-card-sub" id="home-lesson-sub"></div>
       </div>
       <span class="arrow">›</span>
     </div>
@@ -104,7 +128,7 @@
 <div id="screen-summary" class="screen">
   <header class="topbar">
     <button class="btn-icon" onclick="goTo('screen-home')">←</button>
-    <h2>Tóm tắt bài 47</h2>
+    <h2>Tóm tắt</h2>
     <span class="slide-counter" id="sum-counter">1/2</span>
   </header>
 
@@ -185,6 +209,61 @@
 </div>
 
 <script src="data.js"></script>
+<script src="lessons/b01.js"></script>
+<script src="lessons/b02.js"></script>
+<script src="lessons/b03.js"></script>
+<script src="lessons/b04.js"></script>
+<script src="lessons/b05.js"></script>
+<script src="lessons/b06.js"></script>
+<script src="lessons/b07.js"></script>
+<script src="lessons/b08.js"></script>
+<script src="lessons/b09.js"></script>
+<script src="lessons/b10.js"></script>
+<script src="lessons/b11.js"></script>
+<script src="lessons/b12.js"></script>
+<script src="lessons/b13.js"></script>
+<script src="lessons/b14.js"></script>
+<script src="lessons/b15.js"></script>
+<script src="lessons/b16.js"></script>
+<script src="lessons/b17.js"></script>
+<script src="lessons/b18.js"></script>
+<script src="lessons/b19.js"></script>
+<script src="lessons/b20.js"></script>
+<script src="lessons/b21.js"></script>
+<script src="lessons/b22.js"></script>
+<script src="lessons/b23.js"></script>
+<script src="lessons/b24.js"></script>
+<script src="lessons/b25.js"></script>
+<script src="lessons/b26.js"></script>
+<script src="lessons/b27.js"></script>
+<script src="lessons/b28.js"></script>
+<script src="lessons/b29.js"></script>
+<script src="lessons/b30.js"></script>
+<script src="lessons/b31.js"></script>
+<script src="lessons/b32.js"></script>
+<script src="lessons/b33.js"></script>
+<script src="lessons/b34.js"></script>
+<script src="lessons/b35.js"></script>
+<script src="lessons/b36.js"></script>
+<script src="lessons/b37.js"></script>
+<script src="lessons/b38.js"></script>
+<script src="lessons/b39.js"></script>
+<script src="lessons/b40.js"></script>
+<script src="lessons/b41.js"></script>
+<script src="lessons/b42.js"></script>
+<script src="lessons/b43.js"></script>
+<script src="lessons/b44.js"></script>
+<script src="lessons/b45.js"></script>
+<script src="lessons/b46.js"></script>
+<script src="lessons/b47.js"></script>
+<script src="lessons/b48.js"></script>
+<script src="lessons/b49.js"></script>
+<script src="lessons/b50.js"></script>
+<script src="lessons/b51.js"></script>
+<script src="lessons/b52.js"></script>
+<script src="lessons/b53.js"></script>
+<script src="lessons/b54.js"></script>
+<script src="lessons/b55.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,592 @@
+registerLesson({
+ "id": "b32",
+ "num": 32,
+ "subject": "sinh",
+ "title": "Nấm",
+ "chapter": "Chương VII — Đa dạng thế giới sống",
+ "slides": [
+  {
+   "type": "title",
+   "title": "Bài 32",
+   "subtitle": "Nấm"
+  },
+  {
+   "type": "content",
+   "title": "I. Sự đa dạng của nấm",
+   "intro": "Nấm có mặt ở khắp nơi: trong đất, trên cây gỗ mục, thức ăn ôi thiu, trên cơ thể sinh vật.",
+   "bullets": [
+    "🍄 <b>Đa dạng hình dạng</b> — hình mũ, hình sợi, hình cầu, hình tai…",
+    "🔬 <b>Đa dạng kích thước</b> — có loại thấy bằng mắt thường, có loại phải dùng kính hiển vi",
+    "🌡️ <b>Nơi sống</b> — chủ yếu nơi nóng ẩm, giàu dinh dưỡng; một số sống được ở điều kiện khắc nghiệt",
+    "🧫 <b>Nấm</b> — sinh vật nhân thực, đơn bào hoặc đa bào",
+    "🚫 <b>Không có diệp lục</b> — sống dị dưỡng: hoại sinh, kí sinh hoặc cộng sinh",
+    "🌱 <b>Sinh sản</b> — chủ yếu bằng bào tử"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "Cấu tạo nấm đảm (nấm mũ)",
+   "bullets": [
+    "🎩 <b>Mũ nấm</b> — phía dưới có các phiến mỏng",
+    "📄 <b>Phiến nấm</b> — nơi chứa bào tử",
+    "🦯 <b>Cuống nấm</b> — nâng đỡ mũ nấm",
+    "🧵 <b>Sợi nấm</b> — nằm trong đất, hút chất dinh dưỡng"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Cấu tạo nấm mũ",
+   "diagram": {
+    "kind": "tree",
+    "center": "NẤM MŨ",
+    "items": [
+     {
+      "icon": "🎩",
+      "label": "Mũ nấm",
+      "sub": "Che phiến nấm"
+     },
+     {
+      "icon": "📄",
+      "label": "Phiến nấm",
+      "sub": "Chứa bào tử"
+     },
+     {
+      "icon": "🦯",
+      "label": "Cuống nấm",
+      "sub": "Nâng đỡ mũ"
+     },
+     {
+      "icon": "🧵",
+      "label": "Sợi nấm",
+      "sub": "Hút chất dinh dưỡng"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "Các nhóm nấm",
+   "intro": "Nấm gồm nấm đơn bào và nấm đa bào; đại diện các nhóm nấm:",
+   "bullets": [
+    "🍄 <b>Nấm đảm</b> — sinh sản bằng bào tử đảm: nấm rơm, nấm hương, nấm sò, nấm linh chi",
+    "🍞 <b>Nấm túi</b> — sinh sản bằng bào tử túi: nấm men rượu, một số nấm mốc",
+    "🦠 <b>Nấm tiếp hợp</b> — nấm mốc sinh trưởng nhanh, làm ôi thiu bánh mì, đào, dâu, khoai lang khi cất trữ",
+    "🧫 <b>Nấm đơn bào</b> — nấm men; <b>nấm đa bào</b> — nấm rơm, nấm mốc"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Các nhóm nấm",
+   "diagram": {
+    "kind": "tree",
+    "center": "CÁC NHÓM NẤM",
+    "items": [
+     {
+      "icon": "🍄",
+      "label": "Nấm đảm",
+      "sub": "Nấm rơm, linh chi"
+     },
+     {
+      "icon": "🍞",
+      "label": "Nấm túi",
+      "sub": "Nấm men rượu"
+     },
+     {
+      "icon": "🦠",
+      "label": "Nấm tiếp hợp",
+      "sub": "Mốc làm ôi thiu"
+     },
+     {
+      "icon": "🧫",
+      "label": "Đơn bào",
+      "sub": "Nấm men"
+     },
+     {
+      "icon": "🧵",
+      "label": "Đa bào",
+      "sub": "Nấm rơm, nấm mốc"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "II. Vai trò của nấm",
+   "bullets": [
+    "♻️ <b>Trong tự nhiên</b> — phân huỷ chất thải, xác động vật, thực vật thành chất đơn giản cho cây xanh, làm sạch môi trường",
+    "🍲 <b>Làm thực phẩm</b> — nấm kim châm, nấm rơm, nấm sò, nấm hương",
+    "🏭 <b>Công nghiệp chế biến thực phẩm</b> — nấm men, nấm mốc: sản xuất bánh mì, bia, rượu",
+    "💊 <b>Làm dược liệu</b> — nấm linh chi, đông trùng hạ thảo"
+   ]
+  },
+  {
+   "type": "content",
+   "title": "III. Một số bệnh do nấm",
+   "bullets": [
+    "🦶 <b>Bệnh ở người</b> — nấm lưỡi, lang ben, hắc lào",
+    "🍊 <b>Bệnh ở thực vật</b> — bệnh mốc cam; <b>ở động vật</b> — bệnh nấm da",
+    "☠️ <b>Ngộ độc</b> — do ăn nấm độc hoặc thực phẩm nhiễm nấm mốc",
+    "💊 <b>Phòng bệnh</b> — dùng thuốc kháng nấm; hạn chế tiếp xúc nguồn lây (vật nuôi, người bệnh)",
+    "🧼 <b>Vệ sinh</b> — vệ sinh cá nhân thường xuyên, môi trường sống sạch sẽ, thoáng mát",
+    "🏷️ <b>Khi mua thực phẩm</b> — chú ý màu sắc và hạn sử dụng"
+   ]
+  },
+  {
+   "type": "diagram",
+   "title": "Sơ đồ: Lợi ích và tác hại của nấm",
+   "diagram": {
+    "kind": "flow",
+    "rows": [
+     {
+      "label": "Lợi ích",
+      "from": "♻️ Phân huỷ xác",
+      "to": "Tạo chất khoáng cho đất"
+     },
+     {
+      "label": "Lợi ích",
+      "from": "🍲 Nấm rơm, nấm hương",
+      "to": "Làm thức ăn"
+     },
+     {
+      "label": "Lợi ích",
+      "from": "💊 Linh chi, đông trùng",
+      "to": "Làm dược liệu"
+     },
+     {
+      "label": "Tác hại",
+      "from": "☠️ Nấm độc",
+      "to": "Ngộ độc"
+     },
+     {
+      "label": "Tác hại",
+      "from": "🦶 Lang ben, hắc lào",
+      "to": "Bệnh ở người"
+     },
+     {
+      "label": "Tác hại",
+      "from": "🍊 Mốc cam",
+      "to": "Bệnh ở thực vật"
+     }
+    ]
+   }
+  },
+  {
+   "type": "content",
+   "title": "IV. Luyện tập – Vận dụng",
+   "bullets": [
+    "❌ <b>Phát biểu sai:</b> “Nấm có cấu tạo cơ thể giống vi khuẩn” — nấm là sinh vật nhân thực",
+    "👕 <b>Vì sao bệnh nấm ngoài da dễ lây?</b> — bào tử nấm tồn tại lâu trên quần áo, cơ thể người bệnh, lây qua tiếp xúc, dùng chung quần áo",
+    "💧 <b>Vì sao cần tưới nước cho nấm?</b> — nấm cần độ ẩm lớn; thiếu nước nấm khó phát triển",
+    "🚱 <b>Nước tưới bẩn</b> — vi sinh vật khác cạnh tranh dinh dưỡng, nấm phát triển kém",
+    "🚑 <b>Ngộ độc nấm</b> — gây nôn trong 1 giờ đầu, nhanh chóng đưa đến cơ sở y tế",
+    "🏡 <b>Ở nhà</b> — nhóm 3–4 bạn thử trồng/quan sát nấm và ghi lại kết quả"
+   ]
+  }
+ ],
+ "summary_pages": [
+  {
+   "title": "Tóm tắt (1/2)",
+   "items": [
+    {
+     "icon": "🍄",
+     "text": "<b>Nấm</b> là sinh vật nhân thực, đơn bào hoặc đa bào, sống dị dưỡng"
+    },
+    {
+     "icon": "🌡️",
+     "text": "<b>Đa dạng</b> về hình dạng, kích thước; sống chủ yếu nơi nóng ẩm, giàu dinh dưỡng"
+    },
+    {
+     "icon": "🗂️",
+     "text": "<b>Các nhóm:</b> nấm đảm (nấm rơm, linh chi) · nấm túi (nấm men) · nấm tiếp hợp (mốc gây ôi thiu)"
+    }
+   ],
+   "diagram": {
+    "kind": "tree",
+    "center": "CÁC NHÓM NẤM",
+    "items": [
+     {
+      "icon": "🍄",
+      "label": "Nấm đảm",
+      "sub": "Nấm rơm, linh chi"
+     },
+     {
+      "icon": "🍞",
+      "label": "Nấm túi",
+      "sub": "Nấm men rượu"
+     },
+     {
+      "icon": "🦠",
+      "label": "Nấm tiếp hợp",
+      "sub": "Mốc làm ôi thiu"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Tóm tắt (2/2)",
+   "items": [
+    {
+     "icon": "✅",
+     "text": "<b>Vai trò:</b> phân huỷ chất thải, xác sinh vật; làm thực phẩm, dược liệu; chế biến bánh mì, bia, rượu"
+    },
+    {
+     "icon": "⚠️",
+     "text": "<b>Bệnh do nấm:</b> nấm lưỡi, lang ben, hắc lào (người); mốc cam (thực vật); nấm da (động vật)"
+    },
+    {
+     "icon": "🧼",
+     "text": "<b>Phòng bệnh:</b> thuốc kháng nấm, hạn chế tiếp xúc nguồn lây, vệ sinh cá nhân và môi trường"
+    }
+   ],
+   "diagram": {
+    "kind": "tree",
+    "center": "BÀI 32",
+    "items": [
+     {
+      "icon": "🌈",
+      "label": "Đa dạng",
+      "sub": "Hình dạng, kích thước"
+     },
+     {
+      "icon": "🗂️",
+      "label": "Các nhóm",
+      "sub": "Đảm · túi · tiếp hợp"
+     },
+     {
+      "icon": "✅",
+      "label": "Vai trò",
+      "sub": "Thức ăn, thuốc, phân huỷ"
+     },
+     {
+      "icon": "⚠️",
+      "label": "Bệnh do nấm",
+      "sub": "Lang ben, hắc lào"
+     }
+    ]
+   }
+  }
+ ],
+ "review": [
+  {
+   "text": "Nấm sinh sản chủ yếu bằng hình thức nào?",
+   "options": [
+    "Bào tử",
+    "Hạt",
+    "Củ",
+    "Chồi lá"
+   ],
+   "answer": 0,
+   "explain": "Nấm sinh sản chủ yếu bằng bào tử."
+  },
+  {
+   "text": "Bộ phận nào của nấm mũ chứa bào tử?",
+   "options": [
+    "Cuống nấm",
+    "Phiến nấm",
+    "Sợi nấm",
+    "Gốc nấm"
+   ],
+   "answer": 1,
+   "explain": "Bào tử nằm ở các phiến mỏng dưới mũ nấm."
+  },
+  {
+   "text": "Vì sao nấm sống dị dưỡng?",
+   "options": [
+    "Vì có rễ",
+    "Vì có kích thước nhỏ",
+    "Vì không có diệp lục",
+    "Vì sống trong đất"
+   ],
+   "answer": 2,
+   "explain": "Nấm không có diệp lục nên không tự quang hợp được."
+  },
+  {
+   "text": "Loại nấm nào là nấm đơn bào?",
+   "options": [
+    "Nấm rơm",
+    "Nấm hương",
+    "Nấm linh chi",
+    "Nấm men"
+   ],
+   "answer": 3,
+   "explain": "Nấm men có cơ thể chỉ gồm một tế bào."
+  },
+  {
+   "text": "Nấm men được dùng để làm gì?",
+   "options": [
+    "Làm bánh mì, rượu, bia",
+    "Làm phân bón hoá học",
+    "Làm thuốc trừ sâu",
+    "Làm gỗ"
+   ],
+   "answer": 0,
+   "explain": "Nấm men lên men tinh bột, đường để làm bánh mì, rượu, bia."
+  },
+  {
+   "text": "Phát biểu nào KHÔNG đúng về nấm?",
+   "options": [
+    "Nấm thường sống ở nơi ẩm ướt",
+    "Nấm có cấu tạo cơ thể giống vi khuẩn",
+    "Nhiều loài nấm được dùng làm thức ăn",
+    "Một số loại nấm là cơ thể đơn bào"
+   ],
+   "answer": 1,
+   "explain": "Nấm là sinh vật nhân thực, khác vi khuẩn (nhân sơ)."
+  },
+  {
+   "text": "Bệnh nào sau đây do nấm gây ra ở người?",
+   "options": [
+    "Sốt xuất huyết",
+    "Cúm",
+    "Hắc lào",
+    "Sốt rét"
+   ],
+   "answer": 2,
+   "explain": "Hắc lào là bệnh nấm ngoài da."
+  },
+  {
+   "text": "Nấm rơm thuộc nhóm nấm nào?",
+   "options": [
+    "Nấm túi",
+    "Nấm tiếp hợp",
+    "Nấm men",
+    "Nấm đảm"
+   ],
+   "answer": 3,
+   "explain": "Nấm rơm có thể quả dạng mũ, thuộc nấm đảm."
+  },
+  {
+   "text": "Vì sao bệnh nấm ngoài da dễ lây khi dùng chung quần áo?",
+   "options": [
+    "Bào tử nấm tồn tại lâu trên quần áo, cơ thể",
+    "Quần áo có diệp lục",
+    "Nấm sống được trong nước sôi",
+    "Nấm bay theo ánh sáng"
+   ],
+   "answer": 0,
+   "explain": "Bào tử nấm tồn tại lâu trên quần áo, lây qua tiếp xúc."
+  },
+  {
+   "text": "Biện pháp nào giúp tránh ngộ độc nấm?",
+   "options": [
+    "Ăn nấm có màu sặc sỡ",
+    "Không ăn nấm lạ, không rõ nguồn gốc",
+    "Nấu nấm thật lâu là ăn được mọi loại",
+    "Ăn nấm mọc trên gỗ mục"
+   ],
+   "answer": 1,
+   "explain": "Nhiều nấm độc khó phân biệt, nên không ăn nấm lạ."
+  }
+ ],
+ "bank": [
+  {
+   "id": "b32-q001",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Nấm linh chi, đông trùng hạ thảo được dùng chủ yếu để:",
+   "options": [
+    "Làm vật liệu xây dựng",
+    "Làm dược liệu",
+    "Làm phân bón",
+    "Làm thức ăn chăn nuôi"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b32-q002",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Nấm có hình thức dinh dưỡng nào?",
+   "options": [
+    "Tự dưỡng",
+    "Quang hợp",
+    "Dị dưỡng",
+    "Hoá tổng hợp"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b32-q003",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Bộ phận nào của nấm mũ nằm trong đất?",
+   "options": [
+    "Mũ nấm",
+    "Phiến nấm",
+    "Cuống nấm",
+    "Sợi nấm"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b32-q004",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Loại nấm nào sau đây ăn được?",
+   "options": [
+    "Nấm hương",
+    "Nấm độc đỏ",
+    "Nấm tán trắng",
+    "Nấm mốc đen"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b32-q005",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Nếu nước tưới cho nấm không sạch thì điều gì xảy ra?",
+   "options": [
+    "Nấm lớn nhanh hơn",
+    "Vi sinh vật khác cạnh tranh dinh dưỡng, nấm phát triển kém",
+    "Nấm chuyển sang quang hợp",
+    "Không ảnh hưởng"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b32-q006",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Vì sao bánh mì để lâu ở nơi ẩm dễ bị mốc?",
+   "options": [
+    "Vì bánh mì có diệp lục",
+    "Vì nhiệt độ thấp",
+    "Vì độ ẩm, chất dinh dưỡng thuận lợi cho nấm mốc phát triển",
+    "Vì bánh mì có vi khuẩn lam"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b32-q007",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các đặc điểm đúng của nấm:",
+   "options": [
+    "Là sinh vật nhân thực",
+    "Có diệp lục",
+    "Sinh sản bằng bào tử",
+    "Sống dị dưỡng"
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "b32-q008",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các vai trò có lợi của nấm:",
+   "options": [
+    "Phân huỷ xác sinh vật",
+    "Làm thức ăn",
+    "Gây bệnh hắc lào",
+    "Sản xuất bánh mì, bia, rượu"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b32-q009",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Nấm sinh sản chủ yếu bằng ___.",
+   "answer": [
+    "bào tử",
+    "bao tu"
+   ]
+  },
+  {
+   "id": "b32-q010",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Nấm dùng làm bánh mì, rượu, bia là nấm ___.",
+   "answer": [
+    "men",
+    "nấm men",
+    "nam men"
+   ]
+  },
+  {
+   "id": "b32-q011",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Bệnh mốc cam là bệnh do nấm gây ra ở ___ vật.",
+   "answer": [
+    "thực",
+    "thuc"
+   ]
+  },
+  {
+   "id": "b32-q012",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Kể tên một số bệnh do nấm gây ra ở người, thực vật, động vật và nêu các biện pháp phòng bệnh.",
+   "answer": "Người: nấm lưỡi, lang ben, hắc lào; thực vật: bệnh mốc cam; động vật: bệnh nấm da. Phòng bệnh: dùng thuốc kháng nấm; hạn chế tiếp xúc nguồn lây (vật nuôi, người bệnh); vệ sinh cá nhân thường xuyên; vệ sinh môi trường sạch sẽ, thoáng mát; chú ý màu sắc, hạn sử dụng khi mua thực phẩm.",
+   "rubric": "Nêu đúng bệnh ở 3 đối tượng: 1,5đ (0,5đ/đối tượng). Nêu ít nhất 3 biện pháp: 1,5đ."
+  },
+  {
+   "id": "b32-q013",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Đặc điểm nào giúp phân biệt nấm với thực vật?",
+   "options": [
+    "Nấm có tế bào nhân thực",
+    "Nấm không có diệp lục, sống dị dưỡng",
+    "Nấm có thể là đa bào",
+    "Nấm sống ở nơi ẩm"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b32-q014",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Trong hệ sinh thái, nấm hoại sinh có vai trò chủ yếu là gì?",
+   "options": [
+    "Sản xuất chất hữu cơ",
+    "Thụ phấn cho hoa",
+    "Thải khí oxygen",
+    "Phân huỷ xác sinh vật thành chất khoáng"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b32-q015",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các bệnh do nấm gây ra:",
+   "options": [
+    "Hắc lào",
+    "Lang ben",
+    "Bệnh mốc cam",
+    "Bệnh lao"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  }
+ ]
+});

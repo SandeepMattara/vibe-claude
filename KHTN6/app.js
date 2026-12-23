@@ -1,4 +1,6 @@
 let currentUser = null;
+let LESSON = null;
+let currentSubject = null;
 let currentSlide = 0;
 let summaryPage = 0;
 
@@ -34,6 +36,9 @@ function goTo(screenId) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(screenId).classList.add('active');
 
+  if (screenId === 'screen-subjects') renderSubjects();
+  if (screenId === 'screen-lessons') renderLessonList();
+  if (screenId === 'screen-home') renderLessonHome();
   if (screenId === 'screen-lesson') renderSlides();
   if (screenId === 'screen-summary') { summaryPage = 0; renderSummary(); }
   if (screenId === 'screen-review') renderReview();
@@ -62,7 +67,7 @@ function loginStudent(e) {
   currentUser = { role: 'student', name, class: cls, phone, id: `${cls}_khtn_${phone}` };
   document.getElementById('user-badge').textContent = `HS: ${name}`;
   updateExamButton();
-  goTo('screen-home');
+  goTo('screen-subjects');
   return false;
 }
 
@@ -76,7 +81,7 @@ function loginTeacher(e) {
   currentUser = { role: 'teacher', name: 'Giáo viên' };
   document.getElementById('user-badge').textContent = 'GV';
   updateExamButton();
-  goTo('screen-home');
+  goTo('screen-subjects');
   return false;
 }
 
@@ -84,14 +89,14 @@ function quickLoginStudent() {
   currentUser = { role: 'student', name: 'Nguyen Van A', class: '6a1', phone: '0901234567', id: '6a1_khtn_0901234567' };
   document.getElementById('user-badge').textContent = 'HS: Nguyen Van A';
   updateExamButton();
-  goTo('screen-home');
+  goTo('screen-subjects');
 }
 
 function quickLoginTeacher() {
   currentUser = { role: 'teacher', name: 'Giáo viên' };
   document.getElementById('user-badge').textContent = 'GV';
   updateExamButton();
-  goTo('screen-home');
+  goTo('screen-subjects');
 }
 
 function logout() {
@@ -105,7 +110,7 @@ function logout() {
 
 function resetDemoExam() {
   showModal('Xoá kết quả bài làm để làm lại?', () => {
-    localStorage.removeItem('exam_done_' + currentUser.id);
+    localStorage.removeItem(examKey());
     updateExamButton();
   });
 }
@@ -113,7 +118,7 @@ function resetDemoExam() {
 function updateExamButton() {
   document.getElementById('btn-reset-exam').classList.toggle('hidden', currentUser?.role !== 'student');
   const btn = document.getElementById('btn-exam');
-  const done = localStorage.getItem('exam_done_' + (currentUser?.id || ''));
+  const done = localStorage.getItem(examKey());
   if (done) {
     btn.classList.add('exam-disabled');
     btn.innerHTML = '<span>✅</span> Đã làm bài';
@@ -121,6 +126,74 @@ function updateExamButton() {
     btn.classList.remove('exam-disabled');
     btn.innerHTML = '<span>✍️</span> Làm bài kiểm tra';
   }
+}
+
+// ======== SUBJECT / LESSON PICKER ========
+function examKey() {
+  return 'exam_done_' + (currentUser?.id || '') + '_' + (LESSON?.id || '');
+}
+
+function renderSubjects() {
+  document.getElementById('subject-grid').innerHTML = SUBJECTS.map(s => {
+    const n = LESSONS.filter(l => l.subject === s.id).length;
+    return `<button class="subject-card" style="border-color:${s.color}" onclick="openSubject('${s.id}')">
+      <span class="subject-icon">${s.icon}</span>
+      <span class="subject-name" style="color:${s.color}">${s.name}</span>
+      <span class="subject-count">${n} bài</span>
+    </button>`;
+  }).join('');
+}
+
+function openSubject(id) {
+  currentSubject = SUBJECTS.find(s => s.id === id);
+  goTo('screen-lessons');
+}
+
+function renderLessonList() {
+  document.getElementById('lessons-title').textContent = currentSubject.name;
+  const list = LESSONS.filter(l => l.subject === currentSubject.id).sort((a, b) => a.num - b.num);
+  document.getElementById('lesson-list').innerHTML = list.map(l =>
+    `<div class="lesson-card" onclick="openLesson('${l.id}')">
+      <div class="lesson-num" style="background:${currentSubject.color}">${l.num}</div>
+      <div>
+        <div class="lesson-card-title">Bài ${l.num}: ${l.title}</div>
+        <div class="lesson-card-sub">${l.chapter || ''}</div>
+      </div>
+      <span class="arrow">›</span>
+    </div>`
+  ).join('');
+}
+
+function openLesson(id) {
+  LESSON = LESSONS.find(l => l.id === id);
+  currentSlide = 0;
+  Object.keys(reviewAnswered).forEach(k => delete reviewAnswered[k]);
+  goTo('screen-home');
+}
+
+function renderLessonHome() {
+  document.getElementById('home-lesson-title').textContent = `Bài ${LESSON.num}: ${LESSON.title}`;
+  document.getElementById('home-lesson-sub').textContent = LESSON.chapter || '';
+  updateExamButton();
+}
+
+function renderDiagram(d) {
+  if (!d) return '';
+  if (d.kind === 'tree') {
+    return `<div class="dg-tree">
+      <div class="dg-center">${d.center}</div>
+      <div class="dg-items">${d.items.map(it =>
+        `<div class="dg-item"><div class="dg-icon">${it.icon || ''}</div><div class="dg-label">${it.label}</div>${it.sub ? `<div class="dg-sub">${it.sub}</div>` : ''}</div>`
+      ).join('')}</div>
+    </div>`;
+  }
+  if (d.kind === 'flow') {
+    const hasLabel = d.rows.some(r => r.label);
+    return `<div class="dg-flow ${hasLabel ? 'with-label' : ''}">${d.rows.map(r =>
+      `${hasLabel ? `<div class="dg-rlabel">${r.label || ''}</div>` : ''}<div class="dg-from">${r.from}</div><div class="dg-arrow">➜</div><div class="dg-to">${r.to}</div>`
+    ).join('')}</div>`;
+  }
+  return '';
 }
 
 // ======== SLIDES ========
@@ -135,7 +208,7 @@ function renderSlides() {
       <p>${slide.subtitle}</p>
     </div>`;
   } else if (slide.type === 'diagram') {
-    const diagramSvg = DIAGRAMS[slide.diagram] || '';
+    const diagramSvg = renderDiagram(slide.diagram);
     html = `<div class="slide">
       <h3>${slide.title}</h3>
       <div class="slide-diagram">${diagramSvg}</div>
@@ -177,8 +250,8 @@ function renderSummary() {
     </div>`
   ).join('');
 
-  if (page.diagram && DIAGRAMS[page.diagram]) {
-    html += `<div class="summary-diagram">${DIAGRAMS[page.diagram]}</div>`;
+  if (page.diagram) {
+    html += `<div class="summary-diagram">${renderDiagram(page.diagram)}</div>`;
   }
 
   el.innerHTML = html;
@@ -266,7 +339,7 @@ function startExam() {
     showModal('Chỉ học sinh mới có thể làm bài kiểm tra.', null);
     return;
   }
-  const done = localStorage.getItem('exam_done_' + currentUser.id);
+  const done = localStorage.getItem(examKey());
   if (done) {
     showModal('Bạn đã làm bài kiểm tra rồi. Mỗi mã chỉ được làm 1 lần.', null);
     return;
@@ -294,7 +367,7 @@ function beginExam() {
 }
 
 function pickExamQuestions(count) {
-  const shuffled = [...EXAM_BANK].sort(() => Math.random() - 0.5);
+  const shuffled = [...LESSON.bank].sort(() => Math.random() - 0.5);
   return shuffled.slice(0, Math.min(count, shuffled.length));
 }
 
@@ -485,7 +558,7 @@ function gradeExam() {
 }
 
 function saveResult(result) {
-  localStorage.setItem('exam_done_' + currentUser.id, JSON.stringify(result));
+  localStorage.setItem(examKey(), JSON.stringify(result));
   localStorage.setItem('last_result', JSON.stringify(result));
   updateExamButton();
 }
