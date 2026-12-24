@@ -1,6 +1,6 @@
 # KHTN 6 — Tiến độ và hướng dẫn làm tiếp
 
-Cập nhật: 2026-12-23 · Phiên bản app: **2026.12.23.6**
+Cập nhật: 2026-12-24 · Phiên bản app: **2026.12.24.30**
 
 File này để mở phiên làm việc mới (với Claude hoặc người khác) mà không phải giải thích lại. Đọc hết rồi làm tiếp từ mục **"Chưa làm"**.
 
@@ -18,9 +18,11 @@ Web app dạy **Khoa học tự nhiên lớp 6** (sách Kết nối tri thức).
 ### Quyết định đã chốt (đừng bàn lại)
 - **Làm web app, KHÔNG làm Flutter** (bản spec gốc là Flutter, đã đổi). Chấp nhận chống gian lận ở mức web.
 - Chống gian lận khi làm bài: chặn copy/paste/cắt, chặn chuột phải; chuyển tab **lần 1 cảnh báo, lần 2 khoá + tự nộp**; ghi `focusLosses` vào bài nộp.
-- Nộp bài theo **Cách A**: Google Apps Script web app chạy bằng tài khoản giáo viên, ai có link cũng gọi được, kèm mã bí mật chặn rác. Folder Drive riêng tư. Không dùng service account.
+- Nộp bài theo **Cách A**: Google Apps Script web app chạy bằng tài khoản giáo viên, ai có link cũng gọi được. **Đã bỏ mã bí mật và bỏ kiểm tra mã giáo viên ở Apps Script** (giáo viên chọn: chỉ một mình dùng). Folder Drive riêng tư (AppDayHoc đã chuyển riêng tư). Không dùng service account.
+- **Không làm AI gợi ý điểm** (giáo viên đã bỏ). Không cần thống kê theo lớp.
+- Link Apps Script dùng chung nằm trong `config.js`, giáo viên tự cập nhật bằng nút trong app (ghi lên GitHub bằng mã token của giáo viên).
 - Mỗi mã học sinh (lớp + môn + SĐT) chỉ nộp 1 lần; nộp sau bị từ chối, giữ bài đầu; dùng giờ máy chủ `receivedAt`.
-- Gói đề gửi học sinh **không có đáp án**; đáp án chỉ ở máy giáo viên (localStorage + file key.json).
+- Gói đề gửi học sinh **không có đáp án**; đáp án ở máy giáo viên (localStorage). Khi **Phát bài** (đã chấm xong hết), đáp án được gửi kèm để học sinh xem lại bài.
 - Câu ôn tập cuối bài có đáp án, học sinh xem thoải mái. Ngân hàng đề thi là bộ riêng.
 - Chấm: đưa về chữ thường rồi so khớp. Trắc nghiệm + điền chỗ trống chấm tự động; tự luận giáo viên chấm tay.
 - In ấn = xuất PDF qua hộp thoại in của trình duyệt.
@@ -45,18 +47,26 @@ KHTN6/
                     bài kiểm tra thử theo bài, bài kiểm tra chính thức (học sinh), nộp bài, vẽ sơ đồ
   builder.js        tạo đề (giáo viên): random, xem trước, in PDF, phát đề, tải package/key, "Đề đã tạo"
   grading.js        chấm bài (giáo viên): tải bài, chấm tự động, chấm tự luận, lưu điểm, in bài đã chấm
-  api.js            gọi Apps Script; API_URL trống = chế độ demo (giả lập server trong localStorage)
+  config.js         CONFIG_API_URL = link Apps Script dùng chung (app tự ghi qua GitHub API)
+  api.js            gọi Apps Script; API_URL = localStorage api_url || CONFIG_API_URL; trống = chế độ demo
+  classes.js        danh sách lớp (Excel/Drive, bảng sửa như Excel, lớp demo 7/1), màn hình Kết nối Google Drive
+  picker.js         Gọi tên (9 kiểu: slot, vòng quay, lật thẻ, chuyền bom, tên lửa, ống, micro, hệ mặt trời, nam châm)
+  bank.js           Ngân hàng câu hỏi: sửa/thêm/xoá câu, lưu thẳng lessons/bNN.js lên GitHub
+  results.js        học sinh: Bài kiểm tra đã làm, xem lại bài đã phát
+  pdf.js            lưu PDF (html2pdf), lưu cả thư mục (File System Access / zip dự phòng)
   apps-script/
     Code.gs         mã Apps Script (dán vào script.google.com)
+    code-gs.js      Code.gs bọc thành chuỗi APPS_SCRIPT_CODE (để nút chép chạy cả khi mở file://) — sửa Code.gs thì tạo lại file này
     HUONG_DAN.md    hướng dẫn triển khai Apps Script từng bước cho giáo viên
+  tools/check_bank.js  kiểm tra ngân hàng câu hỏi (node tools/check_bank.js [b01 ...])
   lessons/b01.js … b55.js   55 bài (mỗi file gọi registerLesson({...}))
-  Data/             giáo án gốc .docx của giáo viên (Lý / Hoá / Sinh)
+  Data/             giáo án gốc .docx (Lý / Hoá / Sinh) + file Excel danh sách lớp demo (dữ liệu giả)
   BAO_CAO_RA_SOAT.md        báo cáo rà soát nội dung 55 bài so với giáo án (đã bổ sung gì, cần GV xem gì)
   TIEN_DO.md        file này
   manifest.json     PWA
 ```
 
-Thứ tự nạp script trong `index.html`: `data.js` → `api.js` → `lessons/b01..b55.js` → `app.js` → `builder.js` → `grading.js`.
+Thứ tự nạp script trong `index.html`: `data.js` → `config.js` → `api.js` → `lessons/b01..b55.js` → `app.js` → `builder.js` → `grading.js` → … → `apps-script/code-gs.js` → `classes.js` → `bank.js` → `picker.js` → `results.js` → `pdf.js`.
 
 ---
 
@@ -115,7 +125,7 @@ AppDayHoc/ (ID 1wzHtt1kIRc3JnKNC-ndH5awv5dXZPQtY, chứa cả Danh Sach Lop)
   {examSetId}/                     mỗi bộ đề 1 thư mục
     {lop}_{mon}_{sdt}.json         bài nộp
 ```
-Script Properties: (không cần đặt tay; Apps Script không kiểm tra mã nào — chỉ giáo viên dùng) `BAINOP_FOLDER_ID` (tuỳ chọn, mặc định thư mục AppDayHoc), `ACTIVE` (map `{lop}_{mon}` → examSetId đang phát).
+ID thư mục bài nộp và thư mục Danh Sach Lop (`1g84rE-mby3j6A7nBxp58GfQWkIoMkziX`) được **gắn sẵn vào mã** khi bấm “Chép mã Code.gs” (bước 1 màn hình Kết nối Google Drive có 2 ô nhập ID/link). Script Properties chỉ còn `ACTIVE` (map `{lop}_{mon}` → examSetId đang phát), script tự ghi.
 
 API (đều là POST JSON, `Content-Type: text/plain`): `publish`*, `listActive`, `getPackage`, `status`, `submit`, `listSets`*, `listSubmissions`*, `saveGrading`*, `returnSet`* (phát bài: chỉ khi mọi bài đã chấm xong, lưu `_packages/<id>.return.json` gồm returnedAt + key), `listClassSets`, `getResult` (học sinh xem lại bài khi đã phát) (*dành cho giáo viên, không kiểm tra mã). `api.js` có bản giả lập `localApi` cùng hợp đồng.
 
@@ -156,12 +166,21 @@ API (đều là POST JSON, `Content-Type: text/plain`): `publish`*, `listActive`
 
 ---
 
+### Phần làm thêm ngày 2026-12-24 (xong, đã chạy thật với Drive)
+- **Danh sách lớp:** nhập Excel, chọn file từ Drive (thư mục Danh Sach Lop), bảng sửa như Excel (thêm/xoá/sửa dòng), lớp demo 7/1 có sẵn.
+- **Gọi tên** 9 kiểu mini game, không lặp lại, lịch sử đã gọi + điểm miệng, nút xoá lịch sử.
+- **Ngân hàng 62 câu/bài × 55 bài:** 25 trắc nghiệm 1 đáp án (5 khó), 10 nhiều đáp án (3 khó), 15 điền chỗ trống (5 khó), 12 tự luận (3 khó).
+- **Chấm bài:** nhớ bộ đề đang chấm (không tải lại khi quay ra), nút Tải lại; dấu ✓ xanh/khoanh đỏ trên bài đã chấm; **Báo cáo điểm** (Excel + PDF, chọn chỗ lưu); lưu PDF từng bài / tất cả vào thư mục tổng “KHTN6 - Bài đã chấm”.
+- **Phát bài:** chỉ khi mọi bài đã chấm xong; học sinh có mục **📚 Bài kiểm tra đã làm**, xem lại bài + điểm (chỉ xem), lưu PDF.
+- **Kết nối Google Drive** (nút ở menu giáo viên): hướng dẫn 5 bước; bước 1 nhập ID 2 thư mục (tự gắn vào mã); bước 4 dán link Apps Script + mã GitHub → **🌐 Lưu cho cả lớp** ghi `config.js` lên GitHub → mọi máy dùng Drive thật. Link hiện tại đã lưu.
+- **🗂️ Ngân hàng câu hỏi** (trang bài, chỉ giáo viên): lọc theo loại/mức, sửa/thêm/xoá câu, kiểm tra dữ liệu, **💾 Lưu lên GitHub** (loading + thông báo). Bản vừa lưu dùng ngay trên máy đó 15 phút (localStorage `bank_override_<id>`) trong lúc chờ GitHub Pages.
+- Mã GitHub lưu ở localStorage `gh_token` (chỉ máy giáo viên). Các commit “(tu app)” trên GitHub là do app tạo → trước khi push từ máy luôn `git pull`.
+
 ## 5. Chưa làm (làm tiếp từ đây)
 
 ### Việc tiếp theo ngay
-1. **Triển khai Apps Script thật** — giáo viên làm theo `apps-script/HUONG_DAN.md` (~10 phút), lấy URL web app → dán vào `const API_URL = '';` trong `api.js` → tăng phiên bản → push. Sau đó test thật: phát đề từ máy GV, HS làm trên điện thoại khác, chấm, kiểm tra file trên Drive.
-2. **Mã giáo viên bí mật** (spec để cuối): hiện `TEACHER_CODE = "gv2024"` lộ trong `data.js` và nút "Vào nhanh — Giáo viên demo" ai cũng bấm được. Cần: bỏ mã khỏi client, kiểm tra mã ở phía Apps Script (thêm action `checkTeacher`), bỏ/ẩn nút vào nhanh giáo viên ở bản thật, đổi `TEACHER_CODE` trong Script Properties.
-3. **Nút "AI gợi ý điểm"** cho câu tự luận ở màn hình chấm (giáo viên luôn duyệt lại). Cần quyết định gọi AI qua đâu (không nhúng khoá API vào web công khai — có thể gọi qua Apps Script giữ khoá trong Script Properties).
+1. **Mã giáo viên bí mật** (giáo viên hẹn làm sau): hiện `TEACHER_CODE = "gv2024"` lộ trong `data.js` và nút "Vào nhanh — Giáo viên demo" ai cũng bấm được. Cần: đổi mã / bỏ khỏi client, ẩn nút vào nhanh giáo viên ở bản thật.
+2. Không còn việc bắt buộc khác. Toàn luồng phát đề → nộp → chấm → phát bài đã được giáo viên chạy thật trên Drive.
 
 ### Nội dung cần giáo viên quyết định (chi tiết trong `BAO_CAO_RA_SOAT.md`)
 - Bài 52: giáo án ghi "sao chổi là tiểu hành tinh" — sai kiến thức, app đang giữ theo giáo án; đề xuất sửa thành "sao chổi và tiểu hành tinh là hai loại thiên thể khác nhau".
@@ -169,15 +188,16 @@ API (đều là POST JSON, `Content-Type: text/plain`): `publish`*, `listActive`
 - Bài 44: giáo án ghi ma sát trượt "thúc đẩy" chuyển động (nghi nhầm).
 - Bài 54: số liệu khoảng cách AU/chu kì các hành tinh lấy theo giá trị chuẩn, cần đối chiếu SGK. Bài 34: biểu đồ số loài thực vật mới có 2 cột.
 - Nhiều chỗ "nội dung bổ sung ngoài giáo án" và đáp án bài tập dựa trên hình SGK cần đối chiếu.
-- Toàn bộ câu hỏi ôn tập và ngân hàng đề do AI soạn — giáo viên nên duyệt trước khi dùng thật, nhất là đáp án.
+- Toàn bộ câu hỏi ôn tập và ngân hàng đề do AI soạn. Giáo viên đã chọn **không duyệt toàn bộ**; gặp câu sai thì sửa bằng 🗂️ Ngân hàng câu hỏi trong app.
 
 ### Hạn chế đã biết / có thể làm thêm
 - **Chưa có ảnh thật** (hình SGK: kính hiển vi, tế bào, nấm, thực vật, động vật, hình bài tập) — chỉ có sơ đồ chữ + emoji. Muốn thêm: cho mỗi slide trường `image` và thư mục ảnh; lưu ý bản quyền vì repo đang công khai.
 - **Repo công khai:** thư mục `Data/` (giáo án gốc) và `BAO_CAO_RA_SOAT.md` đang nằm trên GitHub công khai. Nếu không muốn công khai giáo án: xoá khỏi repo + thêm vào `.gitignore` (lịch sử git vẫn còn nếu không viết lại lịch sử).
 - Kiểm tra thử theo bài vẫn dùng localStorage để khoá "1 lần/mã" (chỉ trên máy đó) — là tính năng luyện tập, không phải bài chính thức.
-- Học sinh không thấy điểm bài chính thức sau khi nộp (đáp án không có ở máy HS). Có thể thêm: giáo viên "công bố điểm" để HS xem.
 - Bỏ bớt lựa chọn (3 hoặc 2) chỉ bỏ đáp án sai theo thứ tự cố định; câu nhiều đáp án có nhiều đáp án đúng hơn số lựa chọn thì giữ nguyên.
 - Đáp án/bộ đề chỉ ở máy tạo đề (localStorage). Đổi máy/xoá dữ liệu trình duyệt = mất → luôn tải `key.json` dự phòng.
+- Chrome không cho chọn thẳng thư mục Desktop/Home khi lưu cả thư mục PDF → chọn một thư mục con; huỷ chọn thì tải file zip.
+- Đổi tài khoản Google: làm lại 5 bước Kết nối Google Drive (link Apps Script mới) rồi bấm Lưu cho cả lớp; dữ liệu cũ phải tự chép sang Drive mới.
 - Chưa có chính sách quyền riêng tư (cần nếu lên App Store vì thu thập tên + SĐT học sinh). Spec gốc có ý lên App Store/TestFlight/APK — với web app thì chỉ là PWA; muốn lên store cần bọc native (Capacitor) hoặc viết lại.
 - Spec gốc có "nội dung bài giảng tải từ Apps Script/Drive rồi lưu offline" — hiện nội dung nằm sẵn trong app (55 file JS), chưa có cập nhật nội dung từ Drive và chưa có service worker offline.
 
