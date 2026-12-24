@@ -146,6 +146,7 @@ function renderGradingTable() {
       <button class="btn-primary" onclick="saveAllGrading()">💾 Lưu điểm tất cả</button>
       <button class="btn-secondary" onclick="printGraded(gradingState.items)">🖨️ In tất cả bài đã chấm</button>
       <button class="btn-secondary" onclick="saveAllGradedPdf()">⬇️ Lưu tất cả PDF</button>
+      <button class="btn-secondary" onclick="openGradeReport()">📊 Báo cáo điểm</button>
       ${g.source === 'drive' ? `<button class="btn-primary btn-return" onclick="returnGradedSet()">📤 ${g.returnedAt ? 'Phát bài lại' : 'Phát bài cho học sinh'}</button>` : ''}
     </div>
     ${g.returnedAt ? `<div class="builder-stats" style="border-color:#22c55e">✅ Đã phát bài lúc ${fmtTime(g.returnedAt)}: học sinh đã xem được bài và điểm. Sửa điểm xong bấm “Phát bài lại” để cập nhật đáp án.</div>` : ''}
@@ -301,10 +302,8 @@ function gradedHtml(i, set) {
       <div class="pr-title">BÀI KIỂM TRA ĐÃ CHẤM — ${escapeHtml(set.title || set.examSetId)}</div>
       ${exam.questions.map((q, qi) => {
         const s = g.perQuestion[q.id];
-        const key = q.type === 'fill' ? q.answer[0] : q.type === 'essay' ? q.answer : formatAnswer(q);
-        return `<div class="pr-q"><b>Câu ${qi + 1}</b> (${s ?? '?'}/${q.points} điểm). ${q.text}
-          ${q.options ? `<div class="pr-opts">${q.options.map((o, oi) => `<div>${LETTERS[oi]}. ${o}</div>`).join('')}</div>` : ''}
-          <div class="pr-key">Bài làm: ${formatStudentAnswer(q, i.data.answers[q.id])} &nbsp;|&nbsp; Đáp án: ${key}</div></div>`;
+        return `<div class="pr-q">${markIcon(q, s)} <b>Câu ${qi + 1}</b> (${s ?? '?'}/${q.points} điểm). ${q.text}
+          ${markedAnswerHtml(q, i.data.answers[q.id], q.answer, s)}</div>`;
       }).join('')}
       ${g.note ? `<div class="pr-sec">Nhận xét: <span style="font-weight:400">${escapeHtml(g.note)}</span></div>` : ''}
     </div>`;
@@ -355,4 +354,93 @@ async function returnGradedSet() {
       showModal(err.message === 'not_all_graded' && err.names ? `Máy chủ báo còn bài chưa chấm xong:\n• ${err.names.join('\n• ')}` : apiErrorText(err), null);
     }
   });
+}
+
+// ===== Báo cáo điểm: mỗi học sinh một dòng, lưu Excel =====
+function gradeReportRows() {
+  return [...gradingState.items].sort((a, b) => a.data.student.name.localeCompare(b.data.student.name, 'vi')).map((i, k) => ({
+    stt: k + 1, name: i.data.student.name, phone: i.data.student.phone, exam: (i.data.examId || '').toUpperCase(),
+    total: i.grading ? i.grading.total : null,
+    status: !i.grading ? 'Không khớp đề' : i.grading.pendingEssay ? `Chưa chấm ${i.grading.pendingEssay} câu tự luận` : i.data.grading ? 'Đã chấm' : 'Chưa lưu điểm',
+    focus: i.data.focusLosses || 0, locked: !!i.data.locked, at: fmtTime(i.data.receivedAt || i.data.submittedAt),
+  }));
+}
+
+function openGradeReport() {
+  const g = gradingState, rows = gradeReportRows(), scores = rows.map(r => r.total).filter(v => v !== null);
+  const avg = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2) : '-';
+  const band = (lo, hi) => scores.filter(v => v >= lo && v < hi).length;
+  const bands = [['Giỏi (8–10)', band(8, 10.01)], ['Khá (6.5–<8)', band(6.5, 8)], ['Trung bình (5–<6.5)', band(5, 6.5)], ['Yếu (<5)', band(0, 5)]];
+  document.getElementById('rp-title').textContent = 'Báo cáo điểm';
+  document.getElementById('rp-content').innerHTML = `
+    <div class="builder-stats"><b>${escapeHtml(g.set.title || g.setId)}</b> · lớp ${escapeHtml((g.set.cls || '').toUpperCase())} · ${rows.length} bài nộp<br>
+      Điểm trung bình <b>${avg}</b> · cao nhất <b>${scores.length ? Math.max(...scores) : '-'}</b> · thấp nhất <b>${scores.length ? Math.min(...scores) : '-'}</b>
+      ${rows.some(r => r.status !== 'Đã chấm') ? '<br><span style="color:#fbbf24">Còn bài chưa chấm xong: điểm các bài đó là điểm tạm tính.</span>' : ''}</div>
+    <div class="rp-bands">${bands.map(([l, n]) => `<div class="rp-band"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('')}</div>
+    <div class="builder-actions"><button class="btn-primary" onclick="exportGradeReport()">⬇️ Lưu Excel</button>
+      <button class="btn-primary" onclick="exportGradeReportPdf()">⬇️ Lưu PDF</button></div>
+    <table class="gr-table">
+      <tr><th>STT</th><th>Học sinh</th><th>SĐT</th><th>Đề</th><th>Điểm /10</th><th>Trạng thái</th><th>Mất focus</th><th>Nộp lúc</th></tr>
+      ${rows.map(r => `<tr><td>${r.stt}</td><td><b>${escapeHtml(r.name)}</b></td><td>${escapeHtml(r.phone)}</td><td>${r.exam}</td>
+        <td><b>${r.total ?? '-'}</b></td><td>${r.status}</td><td>${r.focus}${r.locked ? ' (khoá)' : ''}</td><td>${r.at}</td></tr>`).join('')}
+    </table>`;
+  goTo('screen-grade-report');
+}
+
+async function exportGradeReport() {
+  const g = gradingState, rows = gradeReportRows();
+  try {
+    await loadSheetJS();
+    const aoa = [
+      [`BÁO CÁO ĐIỂM — ${g.set.title || g.setId}`], [`Lớp: ${(g.set.cls || '').toUpperCase()} · Mã bộ đề: ${g.setId}`], [],
+      ['STT', 'Họ và tên', 'SĐT', 'Mã đề', 'Điểm /10', 'Trạng thái', 'Mất focus', 'Nộp lúc'],
+      ...rows.map(r => [r.stt, r.name, r.phone, r.exam, r.total ?? '', r.status, r.focus + (r.locked ? ' (khoá)' : ''), r.at]),
+    ];
+    const ws = XLSX.utils.aoa_to_sheet(aoa);
+    ws['!cols'] = [{ wch: 5 }, { wch: 28 }, { wch: 13 }, { wch: 7 }, { wch: 9 }, { wch: 26 }, { wch: 10 }, { wch: 20 }];
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'Điểm');
+    const blob = new Blob([XLSX.write(wb, { bookType: 'xlsx', type: 'array' })], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    await saveBlobAs(blob, reportFileName() + '.xlsx', 'xlsx', blob.type);
+  } catch (err) { showModal(err.message, null); }
+}
+
+// Đánh dấu bài đã chấm (in / PDF): đáp án đúng ✓ xanh lá, lựa chọn sai của học sinh khoanh tròn đỏ
+function markedAnswerHtml(q, a, key, pts) {
+  const empty = a === undefined || a === '' || (Array.isArray(a) && !a.length);
+  if (q.options) {
+    const isKey = oi => q.type === 'single' ? oi === key : (key || []).includes(oi);
+    const chosen = oi => q.type === 'single' ? a === oi : Array.isArray(a) && a.includes(oi);
+    return `<div class="pr-opts">${q.options.map((o, oi) => {
+      const k = isKey(oi), c = chosen(oi);
+      const letter = c && !k ? `<span class="mk-circle">${LETTERS[oi]}</span>` : c ? `<span class="mk-pick">${LETTERS[oi]}</span>` : LETTERS[oi];
+      return `<div class="${k ? 'mk-ok' : c ? 'mk-bad' : ''}">${letter}. ${escapeHtml(o)}${k ? ' <b class="mk-tick">✓</b>' : ''}</div>`;
+    }).join('')}</div>${empty ? '<div class="pr-key mk-bad">(Bỏ trống)</div>' : ''}`;
+  }
+  const right = pts >= q.points;
+  const ans = empty ? '(bỏ trống)' : escapeHtml(a);
+  if (q.type === 'fill') {
+    return `<div class="pr-key">${right ? `<span class="mk-ok">${ans} <b class="mk-tick">✓</b></span>`
+      : `<span class="mk-circle mk-wide">${ans}</span> &nbsp;→&nbsp; <span class="mk-ok">${escapeHtml([].concat(key)[0] ?? '')} <b class="mk-tick">✓</b></span>`}</div>`;
+  }
+  return `<div class="pr-key"><b>Bài làm:</b> ${ans}</div>${key ? `<div class="pr-key mk-ok"><b>Đáp án mẫu:</b> ${escapeHtml(key)}</div>` : ''}`;
+}
+
+function markIcon(q, pts) {
+  if (pts === null || pts === undefined) return '';
+  return pts >= q.points ? '<b class="mk-tick">✓</b>' : pts > 0 ? '<b class="mk-half">½</b>' : '<b class="mk-x">✗</b>';
+}
+
+const reportFileName = () => `Bao cao diem - ${gradingState.set.title || gradingState.setId} - lop ${(gradingState.set.cls || '').toUpperCase()}`;
+
+async function exportGradeReportPdf() {
+  const g = gradingState, rows = gradeReportRows(), scores = rows.map(r => r.total).filter(v => v !== null);
+  const avg = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(2) : '-';
+  const html = `<div class="pr-title">BÁO CÁO ĐIỂM — ${escapeHtml(g.set.title || g.setId)}</div>
+    <div style="text-align:center;margin-bottom:10px">Lớp ${escapeHtml((g.set.cls || '').toUpperCase())} · ${rows.length} bài nộp · TB ${avg}
+      · cao nhất ${scores.length ? Math.max(...scores) : '-'} · thấp nhất ${scores.length ? Math.min(...scores) : '-'}</div>
+    <table class="pr-keytable rp-pdf"><tr><th>STT</th><th>Họ và tên</th><th>SĐT</th><th>Đề</th><th>Điểm</th><th>Trạng thái</th><th>Mất focus</th></tr>
+      ${rows.map(r => `<tr><td>${r.stt}</td><td>${escapeHtml(r.name)}</td><td>${escapeHtml(r.phone)}</td><td>${r.exam}</td>
+        <td><b>${r.total ?? ''}</b></td><td>${r.status}</td><td>${r.focus}${r.locked ? ' (khoá)' : ''}</td></tr>`).join('')}</table>`;
+  try { await savePdf(html, reportFileName() + '.pdf'); } catch (err) { showModal(err.message, null); }
 }

@@ -79,17 +79,12 @@ async function saveResultPdf(examSetId, subject, btn) {
     const r = await api('getResult', { examSetId, fileName: studentFileName(subject) });
     if (!r.returned) throw new Error('Giáo viên chưa phát bài này.');
     const s = r.submission, g = s.grading, exam = r.package.exams.find(e => e.examId === s.examId);
-    const ans = (q, a) => (a === undefined || a === '' || (Array.isArray(a) && !a.length)) ? '(bỏ trống)'
-      : q.type === 'single' ? LETTERS[a] : q.type === 'multi' ? a.map(i => LETTERS[i]).join(', ') : escapeHtml(a);
-    const keyText = (q, k) => k === undefined ? '' : q.type === 'single' ? LETTERS[k] : q.type === 'multi' ? k.map(i => LETTERS[i]).join(', ')
-      : q.type === 'fill' ? escapeHtml([].concat(k)[0]) : escapeHtml(k);
     const html = `<div class="pr-exam">
       <div class="pr-head"><div>Họ tên: <b>${escapeHtml(s.student.name)}</b><br>Lớp: ${escapeHtml(s.student.class.toUpperCase())}</div>
         <div style="text-align:right">Mã đề: ${escapeHtml(s.examId.toUpperCase())}<br>Điểm: <b>${g.total}/10</b></div></div>
       <div class="pr-title">BÀI KIỂM TRA ĐÃ CHẤM — ${escapeHtml(r.package.title)}</div>
-      ${exam.questions.map((q, qi) => `<div class="pr-q"><b>Câu ${qi + 1}</b> (${g.perQuestion[q.id] ?? 0}/${q.points} điểm). ${escapeHtml(q.text)}
-        ${q.options ? `<div class="pr-opts">${q.options.map((o, oi) => `<div>${LETTERS[oi]}. ${escapeHtml(o)}</div>`).join('')}</div>` : ''}
-        <div class="pr-key">Bài làm: ${ans(q, s.answers[q.id])} &nbsp;|&nbsp; Đáp án: ${keyText(q, r.key[q.id])}</div></div>`).join('')}
+      ${exam.questions.map((q, qi) => `<div class="pr-q">${markIcon(q, g.perQuestion[q.id] ?? 0)} <b>Câu ${qi + 1}</b> (${g.perQuestion[q.id] ?? 0}/${q.points} điểm). ${escapeHtml(q.text)}
+        ${markedAnswerHtml(q, s.answers[q.id], r.key[q.id], g.perQuestion[q.id] ?? 0)}</div>`).join('')}
       ${g.note ? `<div class="pr-sec">Nhận xét: <span style="font-weight:400">${escapeHtml(g.note)}</span></div>` : ''}
     </div>`;
     await savePdf(html, `${r.package.title} - ${s.student.name}.pdf`);

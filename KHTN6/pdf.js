@@ -33,10 +33,34 @@ function downloadBlob(blob, name) {
   setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
 
-// Lưu một file PDF
+// Lưu file, cho chọn chỗ lưu (Chrome/Edge). Trình duyệt khác: tải về thư mục Tải về.
+async function saveBlobAs(blob, fileName, ext, mime) {
+  const name = safeName(fileName);
+  if (window.showSaveFilePicker) {
+    let h;
+    try { h = await window.showSaveFilePicker({ suggestedName: name, startIn: 'downloads', types: [{ description: ext.toUpperCase(), accept: { [mime]: ['.' + ext] } }] }); }
+    catch (e) { if (e.name === 'AbortError') return false; throw e; }
+    const w = await h.createWritable(); await w.write(blob); await w.close();
+    return true;
+  }
+  downloadBlob(blob, name);
+  return true;
+}
+
+// Lưu một file PDF (chọn chỗ lưu trước, rồi mới tạo PDF)
 async function savePdf(html, fileName) {
+  const name = safeName(fileName);
+  if (window.showSaveFilePicker) {
+    let h;
+    try { h = await window.showSaveFilePicker({ suggestedName: name, startIn: 'downloads', types: [{ description: 'PDF', accept: { 'application/pdf': ['.pdf'] } }] }); }
+    catch (e) { if (e.name === 'AbortError') return; throw e; }
+    showModal('Đang tạo PDF...', null);
+    try { const blob = await htmlToPdfBlob(html); const w = await h.createWritable(); await w.write(blob); await w.close(); closeModal(); }
+    catch (e) { closeModal(); throw e; }
+    return;
+  }
   showModal('Đang tạo PDF...', null);
-  try { downloadBlob(await htmlToPdfBlob(html), safeName(fileName)); closeModal(); }
+  try { downloadBlob(await htmlToPdfBlob(html), name); closeModal(); }
   catch (e) { closeModal(); throw e; }
 }
 
@@ -46,12 +70,17 @@ async function savePdfFolder(folderName, docs) {
   const folder = safeName(folderName);
   let dir = null;
   if (window.showDirectoryPicker) {
-    const parent = await window.showDirectoryPicker({ mode: 'readwrite' });
-    dir = await parent.getDirectoryHandle(folder, { create: true });
+    try {
+      const master = await getMasterFolder();
+      dir = await master.getDirectoryHandle(folder, { create: true });
+    } catch (e) {
+      if (e.name !== 'AbortError') throw e; // bấm Huỷ (hoặc Chrome chặn thư mục đó): tải file .zip thay thế
+    }
   }
   const msg = document.getElementById('modal-msg');
   showModal('Đang tạo PDF...', null);
-  const zip = dir ? null : (await loadScriptOnce(JSZIP_URL, 'JSZip'), new JSZip().folder(folder));
+  if (!dir) await loadScriptOnce(JSZIP_URL, 'JSZip');
+  const zipRoot = dir ? null : new JSZip(), zip = dir ? null : zipRoot.folder(MASTER_FOLDER).folder(folder);
   for (let k = 0; k < docs.length; k++) {
     msg.textContent = `Đang tạo PDF ${k + 1}/${docs.length}: ${docs[k].name}`;
     const blob = await htmlToPdfBlob(docs[k].html);
@@ -62,8 +91,16 @@ async function savePdfFolder(folderName, docs) {
   }
   if (!dir) {
     msg.textContent = 'Đang nén file...';
-    downloadBlob(await zip.generateAsync({ type: 'blob' }), folder + '.zip');
-    return `Đã lưu ${docs.length} bài vào file ${folder}.zip (giải nén ra sẽ có thư mục “${folder}”).`;
+    downloadBlob(await zipRoot.generateAsync({ type: 'blob' }), folder + '.zip');
+    return `Đã lưu ${docs.length} bài vào file ${folder}.zip trong thư mục Tải về (giải nén ra sẽ có “${MASTER_FOLDER}/${folder}”).`;
   }
-  return `Đã lưu ${docs.length} bài vào thư mục “${folder}”.`;
+  return `Đã lưu ${docs.length} bài vào thư mục “${MASTER_FOLDER}/${folder}”.`;
+}
+
+// ===== Thư mục tổng: mỗi lần lưu chọn chỗ, app tự tạo "KHTN6 - Bài đã chấm" trong đó =====
+const MASTER_FOLDER = 'KHTN6 - Bài đã chấm';
+
+async function getMasterFolder() {
+  const parent = await window.showDirectoryPicker({ id: 'khtn6', mode: 'readwrite', startIn: 'downloads' });
+  return parent.getDirectoryHandle(MASTER_FOLDER, { create: true });
 }
