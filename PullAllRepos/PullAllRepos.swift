@@ -6,7 +6,7 @@ import SwiftUI
 
 let root = NSHomeDirectory() + "/Desktop/Terralogic"
 // Repo ngoài root vẫn muốn hiện (bản Windows lấy từ bookmark SourceTree).
-let extraRepos = [NSHomeDirectory() + "/Desktop/vibe-claude"]
+let extraRepos = [NSHomeDirectory() + "/Desktop/Vibe Claude"]
 // Repo không còn trên GitHub, bỏ khỏi danh sách.
 let excluded: Set<String> = ["blazeup-mobile-expense-lib-old"]
 // Nút 1:1: repo nhóm mobile và các nhánh chính được giữ lại.
@@ -121,7 +121,6 @@ final class Model: ObservableObject {
     }
 
     nonisolated static func findRepos() -> [Repo] {
-        // Dùng find để tìm tất cả .git directory đến depth 3, nhanh hơn FileManager
         let p = Process()
         p.executableURL = URL(fileURLWithPath: "/usr/bin/find")
         p.arguments = [root, "-maxdepth", "3", "-name", ".git", "-type", "d"]
@@ -133,32 +132,49 @@ final class Model: ObservableObject {
             let data = pipe.fileHandleForReading.readDataToEndOfFile()
             p.waitUntilExit()
             lines = String(decoding: data, as: UTF8.self)
-                .split(separator: "\n").map { String($0.dropLast(5)) } // bỏ "/.git"
-                .filter { $0 != root } // bỏ root repo
+                .split(separator: "\n").map { String($0.dropLast(5)) }
+                .filter { $0 != root }
         }
         lines += extraRepos.filter { FileManager.default.fileExists(atPath: $0 + "/.git") }
-        // Sort path không phân biệt hoa thường (giống bản Windows) để chọn đúng repo giữ lại khi trùng remote.
         lines = Array(Set(lines)).sorted { $0.lowercased() < $1.lowercased() }
+            .filter { !excluded.contains(($0 as NSString).lastPathComponent) }
 
-        // Bỏ repo trùng remote (vd. bản clone thứ 2 của cùng repo): giữ path đứng trước.
-        var seenRemotes: Set<String> = []
-        var remotes: [String: String] = [:]
-        return lines.filter { path in
-            let name = (path as NSString).lastPathComponent
-            if excluded.contains(name) { return false }
+        // Lấy remote song song để nhanh hơn
+        let lock = NSLock()
+        var remoteMap: [String: String] = [:]
+        DispatchQueue.concurrentPerform(iterations: lines.count) { i in
+            let path = lines[i]
             var remote = git(path, ["remote", "get-url", "origin"]).1
             while remote.hasSuffix("/") { remote.removeLast() }
             if remote.hasSuffix(".git") { remote.removeLast(4) }
-            remotes[path] = remote
+            lock.lock()
+            remoteMap[path] = remote
+            lock.unlock()
+        }
+
+        // Dedup theo remote (giữ path đứng trước theo alphabet)
+        var seenRemotes: Set<String> = []
+        let unique = lines.filter { path in
+            let remote = remoteMap[path] ?? ""
             if remote.isEmpty { return true }
             return seenRemotes.insert(remote.lowercased()).inserted
         }
-        .map { path in
-            Repo(id: path,
-                 group: RepoGroup.of((path as NSString).lastPathComponent, remote: remotes[path] ?? ""),
-                 branch: git(path, ["branch", "--show-current"]).1)
+
+        // Lấy branch song song
+        var branchMap: [String: String] = [:]
+        DispatchQueue.concurrentPerform(iterations: unique.count) { i in
+            let path = unique[i]
+            let branch = git(path, ["branch", "--show-current"]).1
+            lock.lock()
+            branchMap[path] = branch
+            lock.unlock()
         }
-        // Theo nhóm BE → FE → Mobile → Khác; Mobile sort theo cặp module/lib, BE/FE theo tên.
+
+        return unique.map { path in
+            Repo(id: path,
+                 group: RepoGroup.of((path as NSString).lastPathComponent, remote: remoteMap[path] ?? ""),
+                 branch: branchMap[path] ?? "")
+        }
         .sorted { a, b in
             if a.group != b.group { return a.group < b.group }
             if a.group == .mobile { return mobileKey(a.name) < mobileKey(b.name) }
@@ -337,14 +353,12 @@ struct ContentView: View {
                 ForEach(RepoGroup.allCases, id: \.self) { g in
                     let items = m.repos.filter { $0.group == g }
                     if !items.isEmpty {
-                        Section {
-                            if !m.collapsed.contains(g) {
-                                ForEach(items) { r in RepoRow(r: r) }
-                            }
-                        } header: {
-                            GroupHeader(group: g, items: items, expanded: !m.collapsed.contains(g)) {
-                                withAnimation(.easeInOut(duration: 0.15)) { m.toggle(g) }
-                            }
+                        GroupHeader(group: g, items: items, expanded: !m.collapsed.contains(g)) {
+                            withAnimation(.easeInOut(duration: 0.15)) { m.toggle(g) }
+                        }
+                        .listRowSeparator(.hidden)
+                        if !m.collapsed.contains(g) {
+                            ForEach(items) { r in RepoRow(r: r) }
                         }
                     }
                 }
