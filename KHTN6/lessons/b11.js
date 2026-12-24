@@ -784,6 +784,272 @@ registerLesson({
   },
   {
    "id": "b11-q007",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Úp cốc lên nến cháy đặt trong đĩa nước, nước dâng lên khoảng 1/5 cốc. Điều này cho thấy",
+   "options": [
+    "Nitrogen chiếm 1/5 không khí",
+    "Oxygen chiếm khoảng 1/5 thể tích không khí",
+    "Nước bị nến hút lên",
+    "Không khí chỉ có oxygen"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b11-q008",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Vì sao thợ lặn phải mang theo bình oxygen?",
+   "options": [
+    "Để bơi nhanh hơn",
+    "Để giữ ấm",
+    "Vì dưới nước không đủ oxygen cho người hô hấp",
+    "Để nổi lên"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b11-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Oxygen chiếm khoảng bao nhiêu phần trăm thể tích không khí?",
+   "options": [
+    "78%",
+    "21%",
+    "1%",
+    "50%"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b11-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Ở điều kiện thường, oxygen tồn tại ở thể nào?",
+   "options": [
+    "Thể lỏng",
+    "Thể rắn",
+    "Thể khí",
+    "Thể lỏng và rắn"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b11-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Khí nào trong không khí cần cho sự hô hấp của người và động vật?",
+   "options": [
+    "Hơi nước",
+    "Nitrogen",
+    "Carbon dioxide",
+    "Oxygen"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b11-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Thành phần nào chiếm tỉ lệ thể tích lớn nhất trong không khí?",
+   "options": [
+    "Nitrogen",
+    "Oxygen",
+    "Carbon dioxide",
+    "Hơi nước"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b11-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Khí nào là nguyên liệu cho cây xanh quang hợp?",
+   "options": [
+    "Oxygen",
+    "Carbon dioxide",
+    "Nitrogen",
+    "Khí hiếm"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b11-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Biện pháp nào góp phần bảo vệ môi trường không khí?",
+   "options": [
+    "Chặt phá rừng",
+    "Đốt rác thải sinh hoạt",
+    "Trồng nhiều cây xanh",
+    "Sử dụng nhiều xe máy cá nhân"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b11-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Khi trời lạnh, hơi thở ra tạo thành làn \"khói\" trắng. Điều đó chứng tỏ trong hơi thở có",
+   "options": [
+    "Khí hiếm",
+    "Oxygen",
+    "Nitrogen",
+    "Hơi nước"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b11-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Cá sống được trong nước là nhờ",
+   "options": [
+    "Một lượng nhỏ oxygen hoà tan trong nước",
+    "Nước có chứa nhiều nitrogen",
+    "Cá không cần oxygen",
+    "Oxygen tan rất nhiều trong nước"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b11-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Để bếp than cháy mạnh hơn, người ta thường quạt vào bếp. Mục đích là",
+   "options": [
+    "Làm giảm nhiệt độ của than",
+    "Cung cấp thêm oxygen cho sự cháy",
+    "Thổi bớt khí oxygen đi",
+    "Cung cấp thêm nitrogen cho sự cháy"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b11-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Hiện tượng nào sau đây là hậu quả của ô nhiễm không khí?",
+   "options": [
+    "Không khí trong lành hơn",
+    "Cây xanh phát triển tốt hơn",
+    "Mưa acid, hiệu ứng nhà kính tăng",
+    "Lượng oxygen tăng mạnh"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b11-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Để chứng minh trong không khí có hơi nước, có thể làm thí nghiệm nào?",
+   "options": [
+    "Đun sôi nước trong ấm",
+    "Đốt nến trong cốc úp ngược",
+    "Thổi hơi vào nước vôi trong",
+    "Cho nước đá vào cốc thuỷ tinh khô, thấy thành ngoài cốc có giọt nước"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b11-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Ứng dụng nào sau đây dựa vào khả năng duy trì sự cháy của oxygen?",
+   "options": [
+    "Dùng đèn xì oxygen – acetylene để hàn, cắt kim loại",
+    "Dùng bình oxygen cho bệnh nhân khó thở",
+    "Bơm khí vào bể nuôi cá",
+    "Bảo quản thực phẩm bằng khí nitrogen"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b11-q021",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Khí nào trong không khí là thành phần chủ yếu gây hiệu ứng nhà kính?",
+   "options": [
+    "Oxygen",
+    "Carbon dioxide",
+    "Nitrogen",
+    "Khí hiếm"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b11-q022",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Trong không khí, ngoài nitrogen và oxygen còn khoảng 1% là",
+   "options": [
+    "Chỉ có bụi",
+    "Chỉ có hơi nước",
+    "Carbon dioxide, hơi nước và các khí khác",
+    "Khí hydrogen"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b11-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một phòng kín có nhiều người ngồi lâu, mọi người thấy ngột ngạt, khó thở. Nguyên nhân chủ yếu là",
+   "options": [
+    "Hơi nước trong phòng biến mất",
+    "Lượng nitrogen tăng mạnh",
+    "Lượng oxygen tăng quá nhiều",
+    "Lượng oxygen giảm, lượng carbon dioxide tăng"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b11-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Vì sao không nên để nhiều cây xanh trong phòng ngủ đóng kín cửa vào ban đêm?",
+   "options": [
+    "Ban đêm cây chỉ hô hấp, lấy oxygen và thải carbon dioxide",
+    "Ban đêm cây quang hợp mạnh, thải nhiều oxygen",
+    "Cây hút hết hơi nước trong phòng",
+    "Cây thải ra nhiều khí nitrogen"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b11-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Bể cá cảnh thường được lắp máy sục khí. Tác dụng chính của máy sục khí là",
+   "options": [
+    "Làm nước ấm hơn",
+    "Tăng lượng oxygen hoà tan trong nước cho cá",
+    "Lọc sạch thức ăn thừa",
+    "Giảm lượng oxygen trong nước"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b11-q026",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -801,7 +1067,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b11-q008",
+   "id": "b11-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -819,78 +1085,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b11-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Khí ___ duy trì sự cháy và sự hô hấp.",
-   "answer": [
-    "oxygen",
-    "oxi",
-    "ôxi"
-   ]
-  },
-  {
-   "id": "b11-q010",
-   "type": "fill",
-   "level": 2,
-   "points": 1,
-   "text": "Khí carbon dioxide là nguyên liệu cho quá trình ___ của cây xanh.",
-   "answer": [
-    "quang hợp",
-    "quang hop"
-   ]
-  },
-  {
-   "id": "b11-q011",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Không khí là một ___ gồm nhiều chất khí.",
-   "answer": [
-    "hỗn hợp",
-    "hon hop"
-   ]
-  },
-  {
-   "id": "b11-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Nêu 3 nguồn gây ô nhiễm không khí ở địa phương em và đề xuất biện pháp khắc phục cho mỗi nguồn.",
-   "answer": "Ví dụ: khói xe cộ → đi xe đạp, phương tiện công cộng; đốt rác, rơm rạ → thu gom, phân loại, không đốt; khói bụi nhà máy/công trình → xử lí khí thải, che chắn, trồng cây xanh.",
-   "rubric": "Mỗi nguồn đúng kèm biện pháp phù hợp: 1đ (tối đa 3đ)."
-  },
-  {
-   "id": "b11-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Úp cốc lên nến cháy đặt trong đĩa nước, nước dâng lên khoảng 1/5 cốc. Điều này cho thấy",
-   "options": [
-    "Nitrogen chiếm 1/5 không khí",
-    "Oxygen chiếm khoảng 1/5 thể tích không khí",
-    "Nước bị nến hút lên",
-    "Không khí chỉ có oxygen"
-   ],
-   "answer": 1
-  },
-  {
-   "id": "b11-q014",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Vì sao thợ lặn phải mang theo bình oxygen?",
-   "options": [
-    "Để bơi nhanh hơn",
-    "Để giữ ấm",
-    "Vì dưới nước không đủ oxygen cho người hô hấp",
-    "Để nổi lên"
-   ],
-   "answer": 2
-  },
-  {
-   "id": "b11-q015",
+   "id": "b11-q028",
    "type": "multi",
    "level": 3,
    "points": 2,
@@ -906,6 +1101,416 @@ registerLesson({
     1,
     3
    ]
+  },
+  {
+   "id": "b11-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các thành phần có trong không khí:",
+   "options": [
+    "Nitrogen",
+    "Oxygen",
+    "Carbon dioxide",
+    "Muối ăn"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b11-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các quá trình cần oxygen:",
+   "options": [
+    "Sự hô hấp",
+    "Sự cháy",
+    "Sự đông đặc của nước",
+    "Sự gỉ sắt"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b11-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các việc làm giúp giảm ô nhiễm không khí:",
+   "options": [
+    "Trồng cây xanh",
+    "Đi xe đạp, đi bộ khi có thể",
+    "Đốt rơm rạ sau thu hoạch",
+    "Sử dụng năng lượng mặt trời"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b11-q032",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các ứng dụng của oxygen:",
+   "options": [
+    "Cung cấp cho bệnh nhân khó thở",
+    "Cung cấp cho thợ lặn",
+    "Dập tắt đám cháy",
+    "Dùng trong đèn xì để hàn, cắt kim loại"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b11-q033",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các tác hại của ô nhiễm không khí:",
+   "options": [
+    "Gây bệnh về đường hô hấp",
+    "Gây mưa acid",
+    "Làm tăng hiệu ứng nhà kính",
+    "Làm cây quang hợp tốt hơn"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b11-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các biện pháp dập tắt đám cháy nhỏ dựa trên việc ngăn oxygen tiếp xúc với chất cháy:",
+   "options": [
+    "Phủ cát lên đám cháy",
+    "Trùm chăn ướt lên đám cháy",
+    "Quạt mạnh vào đám cháy",
+    "Dùng bình chữa cháy khí CO₂"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b11-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Một nhóm học sinh úp cốc thuỷ tinh lên cây nến đang cháy. Chọn TẤT CẢ các nhận xét ĐÚNG:",
+   "options": [
+    "Nến cháy một lúc rồi tắt",
+    "Nến tắt vì hết oxygen trong cốc",
+    "Nến cháy mãi không tắt",
+    "Thí nghiệm chứng tỏ oxygen duy trì sự cháy"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b11-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Khí ___ duy trì sự cháy và sự hô hấp.",
+   "answer": [
+    "oxygen",
+    "oxi",
+    "ôxi"
+   ]
+  },
+  {
+   "id": "b11-q037",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Khí carbon dioxide là nguyên liệu cho quá trình ___ của cây xanh.",
+   "answer": [
+    "quang hợp",
+    "quang hop"
+   ]
+  },
+  {
+   "id": "b11-q038",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Không khí là một ___ gồm nhiều chất khí.",
+   "answer": [
+    "hỗn hợp",
+    "hon hop"
+   ]
+  },
+  {
+   "id": "b11-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Khí carbon dioxide làm vẩn đục nước ___.",
+   "answer": [
+    "vôi trong",
+    "voi trong",
+    "vôi"
+   ]
+  },
+  {
+   "id": "b11-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Oxygen là chất khí không màu, không mùi, không vị và ___ tan trong nước.",
+   "answer": [
+    "ít"
+   ]
+  },
+  {
+   "id": "b11-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Các chất cháy trong oxygen nguyên chất ___ hơn khi cháy trong không khí.",
+   "answer": [
+    "mạnh",
+    "mạnh mẽ",
+    "manh"
+   ]
+  },
+  {
+   "id": "b11-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Ở -183 °C, oxygen hoá ___ có màu xanh nhạt.",
+   "answer": [
+    "lỏng"
+   ]
+  },
+  {
+   "id": "b11-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Không khí bị ô nhiễm khi có thêm chất lạ hoặc thay đổi lớn về ___ các thành phần.",
+   "answer": [
+    "tỉ lệ",
+    "ti le",
+    "tỷ lệ"
+   ]
+  },
+  {
+   "id": "b11-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Khi cây xanh quang hợp, cây hấp thụ khí carbon dioxide và thải ra khí ___.",
+   "answer": [
+    "oxygen",
+    "oxi",
+    "ôxi"
+   ]
+  },
+  {
+   "id": "b11-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Khí thải của các phương tiện giao thông chứa khí độc ___ gây ngộ độc khi hít nhiều.",
+   "answer": [
+    "carbon monoxide",
+    "co",
+    "carbon monoxit",
+    "cacbon monoxit"
+   ]
+  },
+  {
+   "id": "b11-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Úp cốc lên nến cháy trong đĩa nước, nước dâng lên khoảng 1/5 thể tích cốc vì oxygen chiếm khoảng ___ thể tích không khí.",
+   "answer": [
+    "1/5",
+    "21%",
+    "một phần năm"
+   ]
+  },
+  {
+   "id": "b11-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Mưa ___ là hiện tượng mưa có lẫn các khí thải ô nhiễm, làm hại cây cối và công trình.",
+   "answer": [
+    "acid",
+    "axit",
+    "a xít"
+   ]
+  },
+  {
+   "id": "b11-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Phủ cát lên đám cháy xăng dầu nhỏ giúp dập lửa vì cát ngăn không cho chất cháy tiếp xúc với khí ___.",
+   "answer": [
+    "oxygen",
+    "oxi",
+    "ôxi"
+   ]
+  },
+  {
+   "id": "b11-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Lượng khí carbon dioxide trong khí quyển tăng cao làm tăng hiệu ứng ___, khiến Trái Đất nóng lên.",
+   "answer": [
+    "nhà kính",
+    "nha kinh"
+   ]
+  },
+  {
+   "id": "b11-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Nitrogen trong không khí là nguồn cung cấp đạm tự nhiên cho ___ phát triển.",
+   "answer": [
+    "cây",
+    "cây trồng",
+    "thực vật",
+    "cay",
+    "cay trong"
+   ]
+  },
+  {
+   "id": "b11-q051",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Nêu 3 nguồn gây ô nhiễm không khí ở địa phương em và đề xuất biện pháp khắc phục cho mỗi nguồn.",
+   "answer": "Ví dụ: khói xe cộ → đi xe đạp, phương tiện công cộng; đốt rác, rơm rạ → thu gom, phân loại, không đốt; khói bụi nhà máy/công trình → xử lí khí thải, che chắn, trồng cây xanh.",
+   "rubric": "Mỗi nguồn đúng kèm biện pháp phù hợp: 1đ (tối đa 3đ)."
+  },
+  {
+   "id": "b11-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu thành phần phần trăm theo thể tích của không khí.",
+   "answer": "Không khí gồm khoảng 78% nitrogen, 21% oxygen, 1% còn lại là carbon dioxide, hơi nước và các khí khác.",
+   "rubric": "Nêu đúng đủ 3 thành phần và tỉ lệ: 1đ; thiếu một ý: 0,5đ."
+  },
+  {
+   "id": "b11-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu các tính chất vật lí của oxygen.",
+   "answer": "Ở điều kiện thường oxygen là chất khí không màu, không mùi, không vị, ít tan trong nước, nặng hơn không khí một chút; hoá lỏng ở -183 °C và có màu xanh nhạt khi ở thể lỏng.",
+   "rubric": "Nêu được thể khí, không màu không mùi, ít tan: 1đ; thiếu một ý: 0,5đ."
+  },
+  {
+   "id": "b11-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu vai trò của oxygen đối với sự sống và sự cháy.",
+   "answer": "Oxygen cần cho sự hô hấp của người, động vật, thực vật; oxygen duy trì sự cháy, giúp đốt cháy nhiên liệu tạo nhiệt và năng lượng.",
+   "rubric": "Nêu vai trò với sự sống: 0,5đ; vai trò với sự cháy: 0,5đ."
+  },
+  {
+   "id": "b11-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 4 nguồn gây ô nhiễm không khí.",
+   "answer": "Khí thải phương tiện giao thông; khí thải, khói bụi nhà máy; đốt rác, đốt rơm rạ; cháy rừng; bụi từ công trình xây dựng; núi lửa phun trào.",
+   "rubric": "Mỗi nguồn đúng: 0,25đ (tối đa 1đ)."
+  },
+  {
+   "id": "b11-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu vai trò của không khí đối với tự nhiên.",
+   "answer": "Không khí cung cấp oxygen cho hô hấp và sự cháy, carbon dioxide cho quang hợp, nitrogen cung cấp đạm cho cây; không khí điều hoà khí hậu, bảo vệ Trái Đất.",
+   "rubric": "Nêu được ít nhất 2 vai trò đúng: 1đ; 1 vai trò: 0,5đ."
+  },
+  {
+   "id": "b11-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Mô tả thí nghiệm đơn giản chứng minh oxygen chiếm khoảng 1/5 thể tích không khí.",
+   "answer": "Đặt cây nến đang cháy vào đĩa nước, úp cốc thuỷ tinh lên. Nến cháy một lúc rồi tắt, nước dâng lên khoảng 1/5 cốc. Nến tắt vì đã dùng hết oxygen; phần nước dâng lên thay chỗ lượng oxygen đã mất, chứng tỏ oxygen chiếm khoảng 1/5 thể tích không khí.",
+   "rubric": "Mô tả cách làm: 1đ; nêu hiện tượng và giải thích: 1đ."
+  },
+  {
+   "id": "b11-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Ô nhiễm không khí gây ra những tác hại gì?",
+   "answer": "Gây bệnh về đường hô hấp, mắt, da cho con người; gây mưa acid làm hại cây trồng, công trình; làm tăng hiệu ứng nhà kính, biến đổi khí hậu; giảm tầm nhìn, ảnh hưởng giao thông.",
+   "rubric": "Mỗi tác hại đúng: 0,5đ (tối đa 2đ)."
+  },
+  {
+   "id": "b11-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao khi bị bỏng hoặc cháy quần áo, người ta khuyên không nên chạy mà phải nằm lăn trên đất hoặc trùm chăn ướt?",
+   "answer": "Chạy làm không khí lưu thông mạnh, cung cấp thêm oxygen khiến lửa cháy to hơn. Lăn trên đất hoặc trùm chăn ướt giúp ngăn oxygen tiếp xúc với chỗ cháy (chăn ướt còn làm giảm nhiệt độ), lửa sẽ tắt.",
+   "rubric": "Giải thích vì sao không chạy: 1đ; giải thích tác dụng lăn/trùm chăn: 1đ."
+  },
+  {
+   "id": "b11-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu 4 biện pháp bảo vệ môi trường không khí mà học sinh có thể thực hiện.",
+   "answer": "Trồng và chăm sóc cây xanh; đi bộ, đi xe đạp, dùng phương tiện công cộng; không đốt rác, phân loại rác; tiết kiệm điện; tuyên truyền mọi người cùng bảo vệ môi trường.",
+   "rubric": "Mỗi biện pháp phù hợp: 0,5đ (tối đa 2đ)."
+  },
+  {
+   "id": "b11-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Vì sao những ngày có nhiều sương mù kết hợp khói bụi ở thành phố, người già và trẻ em được khuyên hạn chế ra ngoài? Em sẽ làm gì để bảo vệ bản thân trong những ngày đó?",
+   "answer": "Khói bụi, khí độc bị giữ lại gần mặt đất, nồng độ ô nhiễm cao; người già, trẻ em có sức đề kháng yếu dễ mắc bệnh hô hấp. Biện pháp: hạn chế ra ngoài, đeo khẩu trang đạt chuẩn khi ra đường, đóng cửa, dùng máy lọc không khí, uống nhiều nước, theo dõi chỉ số chất lượng không khí.",
+   "rubric": "Giải thích nguyên nhân: 1đ; vì sao người già, trẻ em dễ bị ảnh hưởng: 1đ; nêu ít nhất 2 biện pháp: 1đ."
+  },
+  {
+   "id": "b11-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Rừng được gọi là \"lá phổi xanh\" của Trái Đất. Hãy giải thích và nêu hậu quả của việc chặt phá rừng đối với không khí.",
+   "answer": "Cây xanh quang hợp hấp thụ carbon dioxide và thải oxygen, giúp điều hoà thành phần không khí, cây còn giữ bụi, làm sạch không khí – giống như lá phổi. Chặt phá rừng làm lượng carbon dioxide tăng, oxygen giảm, tăng hiệu ứng nhà kính, không khí ô nhiễm hơn, khí hậu biến đổi.",
+   "rubric": "Giải thích vai trò quang hợp: 1đ; vai trò giữ bụi, điều hoà: 0,5đ; nêu hậu quả chặt phá rừng: 1,5đ."
   }
  ]
 });

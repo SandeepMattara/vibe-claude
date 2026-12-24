@@ -677,6 +677,272 @@ registerLesson({
   },
   {
    "id": "b14-q007",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Gia đình chăn nuôi lợn nên dùng nhiên liệu nào vừa tiết kiệm vừa giảm ô nhiễm?",
+   "options": [
+    "Than đá",
+    "Dầu hoả",
+    "Biogas",
+    "Củi rừng"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b14-q008",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "An ninh năng lượng là",
+   "options": [
+    "Cấm dùng điện",
+    "Đảm bảo đủ năng lượng, giá hợp lí, ít ô nhiễm",
+    "Chỉ dùng than đá",
+    "Khai thác dầu tối đa"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b14-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Nhiên liệu nào sau đây ở thể lỏng?",
+   "options": [
+    "Than đá",
+    "Xăng",
+    "Củi",
+    "Khí biogas"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b14-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Nhiên liệu được phân loại theo",
+   "options": [
+    "Mùi vị",
+    "Màu sắc",
+    "Thể: rắn, lỏng, khí",
+    "Khối lượng"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b14-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Củi, gỗ thuộc loại nhiên liệu nào?",
+   "options": [
+    "Nhiên liệu hạt nhân",
+    "Nhiên liệu lỏng",
+    "Nhiên liệu khí",
+    "Nhiên liệu rắn"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b14-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Dầu mỏ được khai thác chủ yếu từ",
+   "options": [
+    "Lòng đất, dưới đáy biển",
+    "Cây xanh",
+    "Nước sông",
+    "Không khí"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b14-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Nguồn năng lượng nào sau đây là năng lượng tái tạo?",
+   "options": [
+    "Than đá",
+    "Năng lượng mặt trời",
+    "Dầu mỏ",
+    "Khí thiên nhiên"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b14-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Khi đốt nhiên liệu, năng lượng chủ yếu được giải phóng dưới dạng",
+   "options": [
+    "Điện năng trực tiếp",
+    "Âm thanh",
+    "Nhiệt và ánh sáng",
+    "Nước"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b14-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Để than tổ ong cháy tốt, viên than được làm có nhiều lỗ nhằm",
+   "options": [
+    "Giữ nhiệt không thoát ra",
+    "Giảm lượng oxygen",
+    "Làm than nặng hơn",
+    "Tăng diện tích tiếp xúc với không khí"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b14-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Khi đun bếp củi, muốn lửa cháy to hơn nên",
+   "options": [
+    "Chẻ nhỏ củi và xếp thưa để thoáng khí",
+    "Xếp củi thật khít",
+    "Đậy kín bếp",
+    "Dùng củi ướt"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b14-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Đốt nhiên liệu thiếu oxygen sẽ",
+   "options": [
+    "Cháy mạnh hơn",
+    "Cháy không hoàn toàn, sinh khói đen và khí độc",
+    "Toả nhiều nhiệt hơn",
+    "Không sinh ra chất thải"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b14-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Ưu điểm của nhiên liệu khí so với nhiên liệu rắn là",
+   "options": [
+    "Không bao giờ gây cháy nổ",
+    "Dễ vận chuyển trong bao tải",
+    "Dễ cháy hoàn toàn, ít khói bụi, dễ điều chỉnh ngọn lửa",
+    "Rẻ hơn mọi loại nhiên liệu"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b14-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Đốt nhiều nhiên liệu hoá thạch làm tăng lượng khí nào trong khí quyển, gây hiệu ứng nhà kính?",
+   "options": [
+    "Hơi nước tinh khiết",
+    "Oxygen",
+    "Nitrogen",
+    "Carbon dioxide"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b14-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Khí gas dùng đun nấu trong gia đình thường được chứa trong",
+   "options": [
+    "Bình thép chịu áp lực",
+    "Túi nilon",
+    "Chai thuỷ tinh mỏng",
+    "Thùng gỗ"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b14-q021",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Ngọn lửa bếp gas có màu vàng và nhiều muội than chứng tỏ",
+   "options": [
+    "Nhiên liệu cháy hoàn toàn",
+    "Nhiên liệu cháy không hoàn toàn do thiếu không khí",
+    "Bếp đang tiết kiệm gas",
+    "Gas có chất lượng tốt"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b14-q022",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Than đá được hình thành từ",
+   "options": [
+    "Nước biển bay hơi",
+    "Đá vôi bị nung nóng",
+    "Xác thực vật bị vùi lấp trong lòng đất hàng triệu năm",
+    "Cát kết dính lại"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b14-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một nhà máy nhiệt điện chuyển từ đốt than sang dùng năng lượng mặt trời. Lợi ích lớn nhất về môi trường là",
+   "options": [
+    "Không có thay đổi gì",
+    "Tăng lượng than tiêu thụ",
+    "Tăng khí carbon dioxide",
+    "Giảm khí thải và khói bụi gây ô nhiễm"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b14-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Vì sao ở trạm xăng có biển cấm hút thuốc, cấm dùng lửa?",
+   "options": [
+    "Hơi xăng rất dễ bắt cháy, có thể gây cháy nổ",
+    "Xăng có mùi khó chịu",
+    "Khói thuốc làm hỏng xăng",
+    "Để giữ trạm xăng sạch sẽ"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b14-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Gia đình em dùng bếp gas thấy ngọn lửa đỏ, nhiều khói. Cách xử lí hợp lí là",
+   "options": [
+    "Mở van gas to hơn nữa",
+    "Điều chỉnh hoặc vệ sinh lỗ thông khí của bếp để đủ không khí",
+    "Bịt kín các lỗ thông khí",
+    "Tiếp tục dùng, không cần xử lí"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b14-q026",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -694,7 +960,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b14-q008",
+   "id": "b14-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -712,79 +978,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b14-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Nhiên liệu là những chất cháy được và khi cháy toả nhiều ___.",
-   "answer": [
-    "nhiệt",
-    "nhiet"
-   ]
-  },
-  {
-   "id": "b14-q010",
-   "type": "fill",
-   "level": 2,
-   "points": 1,
-   "text": "Than đá, dầu mỏ, khí thiên nhiên được gọi là nhiên liệu ___.",
-   "answer": [
-    "hoá thạch",
-    "hóa thạch",
-    "hoa thach"
-   ]
-  },
-  {
-   "id": "b14-q011",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Muốn nhiên liệu cháy tốt cần cung cấp đủ khí ___.",
-   "answer": [
-    "oxygen",
-    "oxi",
-    "ôxi"
-   ]
-  },
-  {
-   "id": "b14-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Vì sao cần tìm nguồn năng lượng thay thế nhiên liệu hoá thạch? Kể tên 3 nguồn năng lượng thay thế.",
-   "answer": "Nhiên liệu hoá thạch hình thành qua hàng triệu năm, không tái tạo, đang cạn kiệt; khi đốt thải khí gây ô nhiễm, hiệu ứng nhà kính. Nguồn thay thế: năng lượng mặt trời, gió, thuỷ triều, địa nhiệt, sinh khối.",
-   "rubric": "Nêu cạn kiệt/không tái tạo: 1đ; nêu gây ô nhiễm: 1đ; kể đúng 3 nguồn: 1đ."
-  },
-  {
-   "id": "b14-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Gia đình chăn nuôi lợn nên dùng nhiên liệu nào vừa tiết kiệm vừa giảm ô nhiễm?",
-   "options": [
-    "Than đá",
-    "Dầu hoả",
-    "Biogas",
-    "Củi rừng"
-   ],
-   "answer": 2
-  },
-  {
-   "id": "b14-q014",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "An ninh năng lượng là",
-   "options": [
-    "Cấm dùng điện",
-    "Đảm bảo đủ năng lượng, giá hợp lí, ít ô nhiễm",
-    "Chỉ dùng than đá",
-    "Khai thác dầu tối đa"
-   ],
-   "answer": 1
-  },
-  {
-   "id": "b14-q015",
+   "id": "b14-q028",
    "type": "multi",
    "level": 3,
    "points": 2,
@@ -800,6 +994,419 @@ registerLesson({
     1,
     3
    ]
+  },
+  {
+   "id": "b14-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các nhiên liệu rắn:",
+   "options": [
+    "Than đá",
+    "Củi",
+    "Xăng",
+    "Than củi"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b14-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các nhiên liệu lỏng:",
+   "options": [
+    "Xăng",
+    "Dầu hoả",
+    "Khí gas",
+    "Dầu diesel"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b14-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các nguồn năng lượng tái tạo:",
+   "options": [
+    "Năng lượng gió",
+    "Năng lượng mặt trời",
+    "Than đá",
+    "Năng lượng nước"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b14-q032",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các ứng dụng của nhiên liệu:",
+   "options": [
+    "Đun nấu",
+    "Chạy động cơ xe",
+    "Sản xuất điện",
+    "Làm thức ăn cho người"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b14-q033",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các tác hại khi đốt nhiên liệu không hoàn toàn:",
+   "options": [
+    "Lãng phí nhiên liệu",
+    "Sinh khí độc carbon monoxide",
+    "Toả nhiều nhiệt hơn",
+    "Gây ô nhiễm không khí"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b14-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các biện pháp giúp than tổ ong trong bếp cháy tốt, tiết kiệm:",
+   "options": [
+    "Mở cửa lò cho đủ không khí",
+    "Dùng viên than có lỗ thông khí",
+    "Đậy kín cửa lò khi đang đun",
+    "Đóng bớt cửa lò khi không cần đun lửa to"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b14-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các phát biểu ĐÚNG về nhiên liệu hoá thạch:",
+   "options": [
+    "Được hình thành từ xác sinh vật qua hàng triệu năm",
+    "Là nguồn năng lượng không tái tạo",
+    "Sẽ không bao giờ cạn kiệt",
+    "Khi đốt thải ra khí carbon dioxide"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b14-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Nhiên liệu là những chất cháy được và khi cháy toả nhiều ___.",
+   "answer": [
+    "nhiệt",
+    "nhiet"
+   ]
+  },
+  {
+   "id": "b14-q037",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Than đá, dầu mỏ, khí thiên nhiên được gọi là nhiên liệu ___.",
+   "answer": [
+    "hoá thạch",
+    "hóa thạch",
+    "hoa thach"
+   ]
+  },
+  {
+   "id": "b14-q038",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Muốn nhiên liệu cháy tốt cần cung cấp đủ khí ___.",
+   "answer": [
+    "oxygen",
+    "oxi",
+    "ôxi"
+   ]
+  },
+  {
+   "id": "b14-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Xăng, dầu là nhiên liệu ở thể ___.",
+   "answer": [
+    "lỏng",
+    "long"
+   ]
+  },
+  {
+   "id": "b14-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Than củi được tạo ra bằng cách nung ___ trong điều kiện thiếu không khí.",
+   "answer": [
+    "gỗ",
+    "củi",
+    "go",
+    "cui"
+   ]
+  },
+  {
+   "id": "b14-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Khí gas, khí biogas là nhiên liệu ở thể ___.",
+   "answer": [
+    "khí",
+    "khi"
+   ]
+  },
+  {
+   "id": "b14-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Dầu mỏ được chế biến thành xăng, dầu hoả và dầu ___ dùng cho xe tải, máy cày.",
+   "answer": [
+    "diesel",
+    "điêzen",
+    "dizen",
+    "diezen",
+    "đi-ê-zen"
+   ]
+  },
+  {
+   "id": "b14-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Năng lượng mặt trời, gió, nước là các nguồn năng lượng ___.",
+   "answer": [
+    "tái tạo",
+    "tai tao"
+   ]
+  },
+  {
+   "id": "b14-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Nhiên liệu hoá thạch được hình thành từ xác ___ bị vùi lấp qua hàng triệu năm.",
+   "answer": [
+    "sinh vật",
+    "sinh vat",
+    "động thực vật",
+    "động vật và thực vật"
+   ]
+  },
+  {
+   "id": "b14-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Khí ___ được tạo ra từ phân, rác thải hữu cơ trong hầm ủ, dùng để đun nấu.",
+   "answer": [
+    "biogas",
+    "sinh học",
+    "bioga"
+   ]
+  },
+  {
+   "id": "b14-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Viên than tổ ong có nhiều lỗ để tăng diện tích tiếp xúc của than với ___.",
+   "answer": [
+    "không khí",
+    "khong khi",
+    "oxygen",
+    "oxi"
+   ]
+  },
+  {
+   "id": "b14-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Chẻ nhỏ củi giúp củi cháy nhanh hơn vì tăng diện tích ___ với không khí.",
+   "answer": [
+    "tiếp xúc",
+    "tiep xuc"
+   ]
+  },
+  {
+   "id": "b14-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Đốt nhiên liệu thiếu không khí làm nhiên liệu cháy không ___, gây lãng phí và ô nhiễm.",
+   "answer": [
+    "hoàn toàn",
+    "hoan toan"
+   ]
+  },
+  {
+   "id": "b14-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Điều chỉnh lượng nhiên liệu vừa phải với nhu cầu sử dụng giúp ___ nhiên liệu.",
+   "answer": [
+    "tiết kiệm",
+    "tiet kiem"
+   ]
+  },
+  {
+   "id": "b14-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Thay xe chạy xăng bằng xe ___ giúp giảm khí thải ra môi trường.",
+   "answer": [
+    "điện",
+    "dien",
+    "đạp",
+    "xe đạp"
+   ]
+  },
+  {
+   "id": "b14-q051",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Vì sao cần tìm nguồn năng lượng thay thế nhiên liệu hoá thạch? Kể tên 3 nguồn năng lượng thay thế.",
+   "answer": "Nhiên liệu hoá thạch hình thành qua hàng triệu năm, không tái tạo, đang cạn kiệt; khi đốt thải khí gây ô nhiễm, hiệu ứng nhà kính. Nguồn thay thế: năng lượng mặt trời, gió, thuỷ triều, địa nhiệt, sinh khối.",
+   "rubric": "Nêu cạn kiệt/không tái tạo: 1đ; nêu gây ô nhiễm: 1đ; kể đúng 3 nguồn: 1đ."
+  },
+  {
+   "id": "b14-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nhiên liệu là gì? Kể tên 3 nhiên liệu thường dùng.",
+   "answer": "Nhiên liệu là những chất cháy được và khi cháy toả nhiều nhiệt, dùng để cung cấp năng lượng. Ví dụ: than, củi, xăng, dầu, khí gas.",
+   "rubric": "Khái niệm: 0,5đ; 3 ví dụ đúng: 0,5đ."
+  },
+  {
+   "id": "b14-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên các loại nhiên liệu theo thể (rắn, lỏng, khí), mỗi loại 1 ví dụ.",
+   "answer": "Nhiên liệu rắn: than, củi; nhiên liệu lỏng: xăng, dầu; nhiên liệu khí: khí gas, khí biogas, khí thiên nhiên.",
+   "rubric": "Mỗi loại đúng kèm ví dụ: 1/3đ (đủ 3 loại: 1đ)."
+  },
+  {
+   "id": "b14-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu 2 ứng dụng của nhiên liệu trong đời sống và sản xuất.",
+   "answer": "Đun nấu, sưởi ấm; chạy động cơ xe, máy móc; sản xuất điện ở nhà máy nhiệt điện.",
+   "rubric": "Mỗi ứng dụng đúng: 0,5đ."
+  },
+  {
+   "id": "b14-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu 2 tác hại của việc đốt nhiên liệu đối với môi trường.",
+   "answer": "Thải khí carbon dioxide làm tăng hiệu ứng nhà kính; sinh khói bụi, khí độc gây ô nhiễm không khí, bệnh hô hấp; gây mưa acid.",
+   "rubric": "Mỗi tác hại đúng: 0,5đ."
+  },
+  {
+   "id": "b14-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 3 nhiên liệu hoá thạch.",
+   "answer": "Than đá, dầu mỏ, khí thiên nhiên.",
+   "rubric": "Mỗi nhiên liệu đúng: 1/3đ (đủ 3: 1đ)."
+  },
+  {
+   "id": "b14-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu các biện pháp sử dụng nhiên liệu an toàn, hiệu quả.",
+   "answer": "Cung cấp đủ không khí để nhiên liệu cháy hoàn toàn; tăng diện tích tiếp xúc (chẻ nhỏ củi, than có lỗ); điều chỉnh lượng nhiên liệu phù hợp nhu cầu; bảo quản nhiên liệu xa nguồn lửa, kiểm tra van, ống dẫn gas; không đốt than trong phòng kín.",
+   "rubric": "Mỗi biện pháp đúng: 0,5đ (tối đa 2đ)."
+  },
+  {
+   "id": "b14-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao khi nhóm bếp than, người ta thường phải quạt mạnh lúc đầu, còn khi than đã cháy đều thì đậy bớt cửa lò?",
+   "answer": "Lúc đầu quạt để cung cấp nhiều oxygen giúp than bắt cháy nhanh. Khi than đã cháy đều, đậy bớt cửa lò để giảm lượng không khí, than cháy chậm lại, tiết kiệm than khi không cần lửa to.",
+   "rubric": "Giải thích việc quạt: 1đ; giải thích việc đậy bớt cửa lò: 1đ."
+  },
+  {
+   "id": "b14-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Trình bày ưu điểm và nhược điểm của nhiên liệu khí (khí gas).",
+   "answer": "Ưu điểm: dễ cháy hoàn toàn, toả nhiều nhiệt, ít khói bụi, dễ điều chỉnh ngọn lửa, tiện lợi. Nhược điểm: dễ gây cháy nổ khi rò rỉ, phải chứa trong bình chịu áp lực, là nhiên liệu không tái tạo.",
+   "rubric": "Ưu điểm: 1đ; nhược điểm: 1đ."
+  },
+  {
+   "id": "b14-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Khí biogas là gì? Nêu lợi ích của việc sử dụng hầm biogas ở nông thôn.",
+   "answer": "Biogas là khí sinh học tạo ra khi ủ phân, rác thải hữu cơ trong hầm kín. Lợi ích: cung cấp nhiên liệu đun nấu, thắp sáng; tận dụng chất thải chăn nuôi; giảm ô nhiễm môi trường, giảm mùi hôi; bã thải làm phân bón.",
+   "rubric": "Khái niệm: 0,5đ; mỗi lợi ích đúng: 0,5đ (tối đa 1,5đ)."
+  },
+  {
+   "id": "b14-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Một gia đình dùng bếp than tổ ong để sưởi ấm trong phòng ngủ đóng kín cửa vào mùa đông. Em hãy phân tích nguy hiểm và đưa ra lời khuyên.",
+   "answer": "Trong phòng kín, than cháy thiếu oxygen sinh ra khí carbon monoxide (CO) không màu, không mùi, rất độc; đồng thời lượng oxygen giảm, carbon dioxide tăng, người ngủ có thể bị ngạt, ngộ độc, tử vong. Lời khuyên: tuyệt đối không đốt than trong phòng kín; dùng thiết bị sưởi an toàn (máy sưởi điện, chăn ấm); nếu dùng bếp than phải để nơi thoáng khí, xa chỗ ngủ.",
+   "rubric": "Nêu được khí độc CO và tác hại: 1,5đ; thiếu oxygen: 0,5đ; lời khuyên phù hợp: 1đ."
+  },
+  {
+   "id": "b14-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Hiện nay nhiều nước khuyến khích dùng xe điện và điện mặt trời. Hãy giải thích lí do dựa trên kiến thức về nhiên liệu.",
+   "answer": "Nhiên liệu hoá thạch (xăng, dầu, than) là tài nguyên không tái tạo, đang cạn kiệt; khi đốt thải nhiều khí carbon dioxide, khí độc, khói bụi gây ô nhiễm và biến đổi khí hậu. Xe điện không thải khí trực tiếp; điện mặt trời là năng lượng tái tạo, sạch, vô tận. Dùng chúng giúp tiết kiệm nhiên liệu hoá thạch, bảo vệ môi trường, bảo đảm an ninh năng lượng.",
+   "rubric": "Nêu hạn chế nhiên liệu hoá thạch (cạn kiệt, ô nhiễm): 1,5đ; nêu ưu điểm xe điện/điện mặt trời: 1,5đ."
   }
  ]
 });

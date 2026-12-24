@@ -659,6 +659,272 @@ registerLesson({
   },
   {
    "id": "b50-q007",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Vì sao dầu mỏ được xếp vào năng lượng không tái tạo?",
+   "options": [
+    "Vì gây tiếng ồn",
+    "Vì cần hàng triệu năm để hình thành",
+    "Vì không cháy được",
+    "Vì chỉ có ở biển"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b50-q008",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Vùng nào phù hợp nhất để xây nhà máy điện gió?",
+   "options": [
+    "Trong hang động",
+    "Thung lũng kín gió",
+    "Ven biển, nơi có gió mạnh thường xuyên",
+    "Trong thành phố đông nhà"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b50-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Năng lượng tái tạo là năng lượng:",
+   "options": [
+    "Chỉ có ở một số nơi và sẽ cạn kiệt",
+    "Từ những nguồn có sẵn trong tự nhiên, có thể tái tạo, sử dụng lâu dài",
+    "Lấy từ than đá, dầu mỏ",
+    "Luôn gây ô nhiễm môi trường"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b50-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Nhà máy thuỷ điện sử dụng năng lượng của:",
+   "options": [
+    "Gió",
+    "Than đá",
+    "Ánh sáng Mặt Trời",
+    "Dòng nước"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b50-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Tấm pin mặt trời trên mái nhà sử dụng năng lượng:",
+   "options": [
+    "Ánh sáng Mặt Trời",
+    "Gió",
+    "Địa nhiệt",
+    "Dầu mỏ"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b50-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Nguồn năng lượng nào sau đây là năng lượng tái tạo?",
+   "options": [
+    "Khí tự nhiên",
+    "Than đá",
+    "Thuỷ triều",
+    "Dầu mỏ"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b50-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Đốt nhiên liệu hoá thạch thải ra nhiều khí nào gây hiệu ứng nhà kính?",
+   "options": [
+    "Khí oxygen",
+    "Khí nitrogen",
+    "Hơi nước sạch",
+    "Khí carbon dioxide"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b50-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Bình nước nóng năng lượng mặt trời dùng ánh sáng Mặt Trời để:",
+   "options": [
+    "Làm nóng nước",
+    "Làm lạnh nước",
+    "Phát ra âm thanh",
+    "Tạo gió"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b50-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Vì sao gió được gọi là nguồn năng lượng tái tạo?",
+   "options": [
+    "Vì gió chỉ có vào mùa đông",
+    "Vì gió có sẵn trong tự nhiên, liên tục được tạo ra và không cạn kiệt",
+    "Vì gió tạo ra khói bụi",
+    "Vì gió được sản xuất trong nhà máy"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b50-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Nhược điểm của điện gió là:",
+   "options": [
+    "Gây ô nhiễm không khí nặng",
+    "Dùng nhiều than đá",
+    "Phụ thuộc vào thời tiết, gió không ổn định",
+    "Thải ra nhiều khí độc"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b50-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Ưu điểm nổi bật của năng lượng tái tạo so với năng lượng hoá thạch là:",
+   "options": [
+    "Ít gây ô nhiễm môi trường",
+    "Giá thiết bị ban đầu luôn rẻ hơn",
+    "Luôn ổn định suốt ngày đêm",
+    "Dễ vận chuyển bằng xe bồn"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b50-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Nhiên liệu hoá thạch được hình thành từ:",
+   "options": [
+    "Ánh sáng Mặt Trời trong vài ngày",
+    "Nước biển bốc hơi",
+    "Gió thổi qua núi",
+    "Xác sinh vật bị chôn vùi qua hàng triệu năm"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b50-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Việt Nam có bờ biển dài, nhiều nắng và gió nên thuận lợi phát triển:",
+   "options": [
+    "Nhà máy nhiệt điện than",
+    "Điện mặt trời và điện gió",
+    "Khai thác dầu mỏ trên đất liền",
+    "Đốt rác thải nhựa"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b50-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Năng lượng sinh khối lấy từ:",
+   "options": [
+    "Than đá và dầu mỏ",
+    "Gió và sóng biển",
+    "Chất hữu cơ như rơm rạ, gỗ, phân động vật",
+    "Nhiệt trong lòng đất"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b50-q021",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Hầm biogas ở nông thôn mang lại lợi ích gì?",
+   "options": [
+    "Tạo khí đốt để nấu ăn, giảm ô nhiễm do chất thải chăn nuôi",
+    "Làm tăng khí thải độc hại",
+    "Làm cạn kiệt nước ngầm",
+    "Tạo ra dầu mỏ"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b50-q022",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Năng lượng không tái tạo có đặc điểm:",
+   "options": [
+    "Có sẵn vô hạn",
+    "Không bao giờ hết",
+    "Không gây ô nhiễm",
+    "Cần hàng triệu năm để hình thành, sẽ cạn kiệt nếu khai thác quá mức"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b50-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một gia đình ở vùng nắng nhiều muốn giảm tiền điện đun nước nóng. Giải pháp phù hợp nhất là:",
+   "options": [
+    "Lắp bình nước nóng năng lượng mặt trời",
+    "Dùng bếp than",
+    "Đun nước bằng bếp điện lâu hơn",
+    "Mua thêm máy phát điện chạy dầu"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b50-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Vì sao các nhà máy điện mặt trời thường cần kết hợp với hệ thống lưu trữ (pin) hoặc nguồn điện khác?",
+   "options": [
+    "Vì pin mặt trời làm ô nhiễm",
+    "Vì ban đêm và ngày mây không có hoặc ít ánh sáng Mặt Trời",
+    "Vì ánh sáng Mặt Trời sẽ cạn kiệt",
+    "Vì pin mặt trời cần đốt than để hoạt động"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b50-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Nếu tiếp tục khai thác và đốt nhiều than đá, dầu mỏ, hậu quả lâu dài là:",
+   "options": [
+    "Không khí trong lành hơn",
+    "Năng lượng hoá thạch tăng lên",
+    "Cạn kiệt nguồn nhiên liệu và gia tăng ô nhiễm, biến đổi khí hậu",
+    "Trái Đất lạnh đi"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b50-q026",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -676,7 +942,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b50-q008",
+   "id": "b50-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -694,78 +960,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b50-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Than đá, dầu mỏ, khí tự nhiên là nhiên liệu ___.",
-   "answer": [
-    "hoá thạch",
-    "hóa thạch",
-    "hoa thach"
-   ]
-  },
-  {
-   "id": "b50-q010",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Năng lượng từ gỗ, rơm rạ, phân động vật gọi là năng lượng ___.",
-   "answer": [
-    "sinh khối",
-    "sinh khoi"
-   ]
-  },
-  {
-   "id": "b50-q011",
-   "type": "fill",
-   "level": 2,
-   "points": 1,
-   "text": "Nhiệt từ lòng Trái Đất gọi là năng lượng ___.",
-   "answer": [
-    "địa nhiệt",
-    "dia nhiet"
-   ]
-  },
-  {
-   "id": "b50-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Kể tên 3 thiết bị trong gia đình em có thể chuyển sang dùng năng lượng tái tạo thay cho năng lượng hoá thạch. Nêu lợi ích của việc làm đó.",
-   "answer": "Ví dụ: bình nước nóng năng lượng mặt trời thay bình dùng điện; đèn sân vườn năng lượng mặt trời; bếp biogas thay bếp gas; xe đạp thay xe máy khi đi gần. Lợi ích: giảm ô nhiễm môi trường, tiết kiệm chi phí lâu dài, giảm sử dụng nguồn năng lượng hoá thạch có hạn.",
-   "rubric": "Nêu đúng 3 thiết bị: 2đ (mỗi thiết bị ~0,67đ). Nêu được lợi ích: 1đ."
-  },
-  {
-   "id": "b50-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Vì sao dầu mỏ được xếp vào năng lượng không tái tạo?",
-   "options": [
-    "Vì gây tiếng ồn",
-    "Vì cần hàng triệu năm để hình thành",
-    "Vì không cháy được",
-    "Vì chỉ có ở biển"
-   ],
-   "answer": 1
-  },
-  {
-   "id": "b50-q014",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Vùng nào phù hợp nhất để xây nhà máy điện gió?",
-   "options": [
-    "Trong hang động",
-    "Thung lũng kín gió",
-    "Ven biển, nơi có gió mạnh thường xuyên",
-    "Trong thành phố đông nhà"
-   ],
-   "answer": 2
-  },
-  {
-   "id": "b50-q015",
+   "id": "b50-q028",
    "type": "multi",
    "level": 3,
    "points": 2,
@@ -781,6 +976,410 @@ registerLesson({
     1,
     3
    ]
+  },
+  {
+   "id": "b50-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các nguồn năng lượng KHÔNG tái tạo:",
+   "options": [
+    "Than đá",
+    "Dầu mỏ",
+    "Ánh sáng Mặt Trời",
+    "Khí tự nhiên"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b50-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các thiết bị sử dụng năng lượng tái tạo:",
+   "options": [
+    "Tấm pin mặt trời",
+    "Tuabin gió",
+    "Máy phát điện chạy dầu diesel",
+    "Bình nước nóng năng lượng mặt trời"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b50-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các nguồn tạo ra năng lượng sinh khối:",
+   "options": [
+    "Rơm rạ",
+    "Gỗ, củi",
+    "Phân động vật",
+    "Than đá"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b50-q032",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các nguồn năng lượng tái tạo có liên quan đến nước:",
+   "options": [
+    "Thuỷ điện",
+    "Năng lượng thuỷ triều",
+    "Năng lượng sóng biển",
+    "Dầu mỏ dưới đáy biển"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b50-q033",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các hạn chế của năng lượng tái tạo hiện nay:",
+   "options": [
+    "Phụ thuộc thời tiết, thời gian trong ngày",
+    "Chi phí đầu tư thiết bị ban đầu cao",
+    "Thải ra nhiều khói bụi độc hại",
+    "Cần diện tích lớn để lắp đặt"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b50-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các phát biểu ĐÚNG:",
+   "options": [
+    "Năng lượng mặt trời là nguồn năng lượng gần như vô tận",
+    "Nhiên liệu hoá thạch có thể hình thành lại trong vài năm",
+    "Sử dụng năng lượng tái tạo góp phần giảm phát thải khí nhà kính",
+    "Gió, nước, Mặt Trời đều là nguồn năng lượng tái tạo"
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "b50-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Một xã ven biển có nhiều nắng, gió mạnh và trang trại chăn nuôi lớn. Chọn TẤT CẢ các nguồn năng lượng tái tạo phù hợp để phát triển:",
+   "options": [
+    "Điện gió",
+    "Điện mặt trời",
+    "Khai thác than đá",
+    "Biogas từ chất thải chăn nuôi"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b50-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Than đá, dầu mỏ, khí tự nhiên là nhiên liệu ___.",
+   "answer": [
+    "hoá thạch",
+    "hóa thạch",
+    "hoa thach"
+   ]
+  },
+  {
+   "id": "b50-q037",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Năng lượng từ gỗ, rơm rạ, phân động vật gọi là năng lượng ___.",
+   "answer": [
+    "sinh khối",
+    "sinh khoi"
+   ]
+  },
+  {
+   "id": "b50-q038",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Nhiệt từ lòng Trái Đất gọi là năng lượng ___.",
+   "answer": [
+    "địa nhiệt",
+    "dia nhiet"
+   ]
+  },
+  {
+   "id": "b50-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Năng lượng từ ánh sáng Mặt Trời gọi là năng lượng ___.",
+   "answer": [
+    "mặt trời",
+    "mat troi"
+   ]
+  },
+  {
+   "id": "b50-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Nhà máy ___ điện sử dụng năng lượng của dòng nước.",
+   "answer": [
+    "thuỷ",
+    "thủy",
+    "thuy"
+   ]
+  },
+  {
+   "id": "b50-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Năng lượng có thể tái tạo, sử dụng lâu dài gọi là năng lượng ___.",
+   "answer": [
+    "tái tạo",
+    "tai tao"
+   ]
+  },
+  {
+   "id": "b50-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Nguồn năng lượng sẽ cạn kiệt nếu khai thác quá mức gọi là năng lượng không ___.",
+   "answer": [
+    "tái tạo",
+    "tai tao"
+   ]
+  },
+  {
+   "id": "b50-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Khí biogas được tạo ra từ sự phân huỷ chất thải ___ như phân động vật.",
+   "answer": [
+    "hữu cơ",
+    "huu co"
+   ]
+  },
+  {
+   "id": "b50-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Năng lượng do sự lên xuống của nước biển tạo ra gọi là năng lượng ___.",
+   "answer": [
+    "thuỷ triều",
+    "thủy triều",
+    "thuy trieu"
+   ]
+  },
+  {
+   "id": "b50-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Tuabin gió chuyển động năng của gió thành năng lượng ___.",
+   "answer": [
+    "điện",
+    "dien"
+   ]
+  },
+  {
+   "id": "b50-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Đốt nhiên liệu hoá thạch thải ra khí carbon ___ gây hiệu ứng nhà kính.",
+   "answer": [
+    "dioxide",
+    "đioxit",
+    "dioxit",
+    "điôxít"
+   ]
+  },
+  {
+   "id": "b50-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Điện mặt trời không hoạt động được vào ban ___ nếu không có pin lưu trữ.",
+   "answer": [
+    "đêm",
+    "dem"
+   ]
+  },
+  {
+   "id": "b50-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Than đá, dầu mỏ cần hàng ___ năm để hình thành.",
+   "answer": [
+    "triệu",
+    "trieu"
+   ]
+  },
+  {
+   "id": "b50-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Sử dụng năng lượng tái tạo góp phần bảo vệ ___ và giảm biến đổi khí hậu.",
+   "answer": [
+    "môi trường",
+    "moi truong"
+   ]
+  },
+  {
+   "id": "b50-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Nhà máy điện gió nên đặt ở nơi có ___ mạnh và ổn định như ven biển, đồi cao.",
+   "answer": [
+    "gió",
+    "gio"
+   ]
+  },
+  {
+   "id": "b50-q051",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Kể tên 3 thiết bị trong gia đình em có thể chuyển sang dùng năng lượng tái tạo thay cho năng lượng hoá thạch. Nêu lợi ích của việc làm đó.",
+   "answer": "Ví dụ: bình nước nóng năng lượng mặt trời thay bình dùng điện; đèn sân vườn năng lượng mặt trời; bếp biogas thay bếp gas; xe đạp thay xe máy khi đi gần. Lợi ích: giảm ô nhiễm môi trường, tiết kiệm chi phí lâu dài, giảm sử dụng nguồn năng lượng hoá thạch có hạn.",
+   "rubric": "Nêu đúng 3 thiết bị: 2đ (mỗi thiết bị ~0,67đ). Nêu được lợi ích: 1đ."
+  },
+  {
+   "id": "b50-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Năng lượng tái tạo là gì? Kể tên 3 nguồn năng lượng tái tạo.",
+   "answer": "Năng lượng tái tạo là năng lượng từ những nguồn có sẵn trong tự nhiên, liên tục được bổ sung, có thể sử dụng lâu dài. Ví dụ: năng lượng mặt trời, gió, nước (thuỷ điện), sinh khối, địa nhiệt, thuỷ triều.",
+   "rubric": "0,4 điểm: khái niệm đúng; 0,6 điểm: kể đúng 3 nguồn (0,2 điểm/nguồn)."
+  },
+  {
+   "id": "b50-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 3 nguồn năng lượng không tái tạo.",
+   "answer": "Than đá, dầu mỏ, khí tự nhiên (nhiên liệu hoá thạch).",
+   "rubric": "Mỗi nguồn đúng khoảng 0,33 điểm (đủ 3 nguồn: 1 điểm)."
+  },
+  {
+   "id": "b50-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu 2 ưu điểm của năng lượng tái tạo.",
+   "answer": "Có sẵn trong tự nhiên, không cạn kiệt, sử dụng lâu dài; ít gây ô nhiễm môi trường, giảm phát thải khí nhà kính.",
+   "rubric": "Mỗi ưu điểm đúng 0,5 điểm."
+  },
+  {
+   "id": "b50-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu 2 nhược điểm của năng lượng tái tạo.",
+   "answer": "Phụ thuộc vào thời tiết, thời gian (ban đêm không có nắng, lúc lặng gió); chi phí đầu tư ban đầu cao; cần diện tích lắp đặt lớn.",
+   "rubric": "Mỗi nhược điểm đúng 0,5 điểm."
+  },
+  {
+   "id": "b50-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nhà máy thuỷ điện và nhà máy điện gió lần lượt sử dụng nguồn năng lượng nào?",
+   "answer": "Nhà máy thuỷ điện dùng năng lượng của dòng nước (thế năng của nước trên cao). Nhà máy điện gió dùng năng lượng gió (động năng của gió).",
+   "rubric": "0,5 điểm mỗi nhà máy."
+  },
+  {
+   "id": "b50-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao cần hạn chế sử dụng nhiên liệu hoá thạch?",
+   "answer": "Vì nhiên liệu hoá thạch cần hàng triệu năm để hình thành, trữ lượng có hạn, sẽ cạn kiệt; khi đốt thải ra khí carbon dioxide, khói bụi gây ô nhiễm không khí, hiệu ứng nhà kính, biến đổi khí hậu.",
+   "rubric": "1 điểm: nêu nguy cơ cạn kiệt; 1 điểm: nêu gây ô nhiễm, biến đổi khí hậu."
+  },
+  {
+   "id": "b50-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "So sánh năng lượng tái tạo và năng lượng không tái tạo về nguồn gốc và ảnh hưởng đến môi trường.",
+   "answer": "Nguồn gốc: năng lượng tái tạo từ tự nhiên được bổ sung liên tục (Mặt Trời, gió, nước...); năng lượng không tái tạo từ nguồn có hạn, hình thành qua hàng triệu năm (than, dầu, khí). Môi trường: năng lượng tái tạo ít gây ô nhiễm; năng lượng không tái tạo khi đốt gây ô nhiễm, phát thải khí nhà kính.",
+   "rubric": "1 điểm: so sánh nguồn gốc; 1 điểm: so sánh ảnh hưởng môi trường."
+  },
+  {
+   "id": "b50-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu lợi ích của việc xây hầm biogas ở các gia đình chăn nuôi.",
+   "answer": "Tận dụng chất thải chăn nuôi tạo khí đốt để nấu ăn, thắp sáng, giảm chi phí chất đốt; giảm mùi hôi, ô nhiễm môi trường; giảm chặt cây lấy củi; bã thải dùng làm phân bón.",
+   "rubric": "Mỗi lợi ích đúng 0,5 điểm (tối đa 2 điểm)."
+  },
+  {
+   "id": "b50-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu 4 việc học sinh có thể làm để góp phần giảm sử dụng năng lượng hoá thạch.",
+   "answer": "Ví dụ: đi bộ, đi xe đạp hoặc đi xe buýt đến trường; tắt điện khi không dùng; dùng thiết bị tiết kiệm điện; phơi quần áo bằng nắng thay máy sấy; tuyên truyền gia đình dùng năng lượng mặt trời; trồng cây xanh.",
+   "rubric": "Mỗi việc đúng 0,5 điểm."
+  },
+  {
+   "id": "b50-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Một hòn đảo xa đất liền đang dùng máy phát điện chạy dầu diesel. Em hãy đề xuất phương án cung cấp điện bằng năng lượng tái tạo cho đảo, nêu ưu điểm và một khó khăn cần khắc phục.",
+   "answer": "Đề xuất: lắp điện mặt trời (đảo nhiều nắng) kết hợp tuabin gió (gió biển mạnh), có hệ thống pin lưu trữ. Ưu điểm: không phải vận chuyển dầu từ đất liền, giảm chi phí lâu dài, giảm ô nhiễm. Khó khăn: phụ thuộc thời tiết (đêm, lặng gió) → cần pin lưu trữ hoặc giữ máy diesel dự phòng; chi phí đầu tư ban đầu cao.",
+   "rubric": "1 điểm: đề xuất nguồn phù hợp; 1 điểm: nêu ưu điểm; 1 điểm: nêu khó khăn và cách khắc phục."
+  },
+  {
+   "id": "b50-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Có ý kiến cho rằng: \"Năng lượng tái tạo không gây ô nhiễm nên có thể dùng thoải mái, không cần tiết kiệm.\" Em có đồng ý không? Vì sao?",
+   "answer": "Không đồng ý hoàn toàn. Năng lượng tái tạo ít ô nhiễm nhưng việc sản xuất, lắp đặt thiết bị (pin mặt trời, tuabin, đập thuỷ điện) vẫn tốn tài nguyên, chiếm đất, có thể ảnh hưởng môi trường (thuỷ điện làm ngập rừng, pin hỏng cần xử lí); chi phí đầu tư cao và nguồn điện không ổn định. Vì vậy vẫn cần sử dụng tiết kiệm, hiệu quả.",
+   "rubric": "1 điểm: nêu không đồng ý; 1 điểm: nêu tác động/hạn chế của năng lượng tái tạo; 1 điểm: kết luận cần tiết kiệm."
   }
  ]
 });

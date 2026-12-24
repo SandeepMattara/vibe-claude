@@ -772,6 +772,272 @@ registerLesson({
   },
   {
    "id": "b24-q007",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một cây có rễ cọc, thân hoá gỗ phân nhánh, hoa trắng ở kẽ lá, quả thuôn nhọn màu đỏ. Đó có thể là:",
+   "options": [
+    "Cây hành",
+    "Cây lúa",
+    "Cây ớt",
+    "Cây rêu"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b24-q008",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Vì sao không được uống hay để nước ao dính vào miệng?",
+   "options": [
+    "Vì nước ao có màu xanh",
+    "Vì nước ao lạnh",
+    "Vì nước ao mặn",
+    "Vì có thể chứa vi sinh vật gây bệnh"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b24-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Dụng cụ dùng để lấy một giọt nước ao nhỏ lên lam kính là:",
+   "options": [
+    "Ống nhỏ giọt (pipet)",
+    "Kéo",
+    "Thước kẻ",
+    "Nhiệt kế"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b24-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Cây hành có kiểu rễ nào?",
+   "options": [
+    "Rễ cọc",
+    "Rễ chùm",
+    "Rễ củ",
+    "Rễ móc"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b24-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Cây ớt có kiểu rễ nào?",
+   "options": [
+    "Rễ chùm",
+    "Rễ thở",
+    "Rễ cọc",
+    "Rễ móc"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b24-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Trùng roi xanh di chuyển nhờ:",
+   "options": [
+    "Lông bơi khắp cơ thể",
+    "Chân giả",
+    "Vây",
+    "Roi"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b24-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Để quan sát các hệ cơ quan ở người trong bài thực hành, ta dùng:",
+   "options": [
+    "Mô hình (tranh) cơ thể người",
+    "Kính hiển vi",
+    "Nước ao",
+    "Lam kính"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b24-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Trùng giày có hình dạng giống:",
+   "options": [
+    "Ngôi sao",
+    "Chiếc giày (đế giày)",
+    "Hình cầu",
+    "Hình lò xo"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b24-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Trùng roi xanh có màu xanh lục là do có:",
+   "options": [
+    "Nhân lớn",
+    "Không bào",
+    "Lục lạp",
+    "Roi"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b24-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Trùng biến hình (amip) di chuyển bằng:",
+   "options": [
+    "Roi",
+    "Lông bơi",
+    "Vây",
+    "Chân giả"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b24-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Nên lấy giọt nước ao ở vị trí nào để dễ tìm thấy sinh vật đơn bào?",
+   "options": [
+    "Lớp váng xanh hoặc gần rễ bèo, cây thuỷ sinh",
+    "Nước trong ở giữa ao",
+    "Nước máy",
+    "Nước cất"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b24-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Lá cây ớt và hoa ớt thuộc hệ cơ quan nào?",
+   "options": [
+    "Hệ rễ",
+    "Hệ chồi",
+    "Hệ tuần hoàn",
+    "Hệ tiêu hoá"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b24-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Hệ hô hấp ở người gồm các cơ quan:",
+   "options": [
+    "Tim, mạch máu",
+    "Thận, bóng đái",
+    "Mũi, khí quản, phổi",
+    "Não, tuỷ sống"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b24-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Hệ bài tiết nước tiểu nằm chủ yếu ở:",
+   "options": [
+    "Phần đầu",
+    "Khoang ngực",
+    "Cánh tay",
+    "Khoang bụng"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b24-q021",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Khi quan sát cây hành, phần thân của cây là:",
+   "options": [
+    "Đĩa thân nhỏ ở gốc, phía trên rễ",
+    "Lá hành màu xanh",
+    "Rễ chùm",
+    "Hoa hành"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b24-q022",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Trên mô hình cơ thể người, cơ quan nằm trong khoang ngực, ngay phía trên cơ hoành, có hai lá lớn xốp. Đó là:",
+   "options": [
+    "Gan",
+    "Dạ dày",
+    "Phổi",
+    "Thận"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b24-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Soi giọt nước ao thấy một sinh vật có roi, màu xanh, bơi về phía có ánh sáng. Đó là:",
+   "options": [
+    "Trùng giày",
+    "Trùng roi xanh",
+    "Trùng biến hình",
+    "Vi khuẩn lam dạng sợi"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b24-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Sinh vật trong giọt nước bơi quá nhanh, khó quan sát. Cách khắc phục hợp lí là:",
+   "options": [
+    "Thêm thật nhiều nước",
+    "Đổi sang vật kính lớn nhất ngay",
+    "Đặt vài sợi bông mỏng vào giọt nước để cản bớt",
+    "Nhỏ cồn vào giọt nước"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b24-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một cây có rễ chùm, lá hình ống, thân dạng đĩa nhỏ. Đó có thể là:",
+   "options": [
+    "Cây ớt",
+    "Cây cam",
+    "Cây bưởi",
+    "Cây hành"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b24-q026",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -789,7 +1055,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b24-q008",
+   "id": "b24-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -807,77 +1073,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b24-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Cây hành có rễ ___, gồm nhiều rễ nhỏ màu trắng.",
-   "answer": [
-    "chùm",
-    "chum"
-   ]
-  },
-  {
-   "id": "b24-q010",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Để quan sát sinh vật đơn bào cần dùng kính ___.",
-   "answer": [
-    "hiển vi",
-    "hien vi"
-   ]
-  },
-  {
-   "id": "b24-q011",
-   "type": "fill",
-   "level": 2,
-   "points": 1,
-   "text": "Hệ ___ có chức năng trao đổi khí O₂ và CO₂ giữa cơ thể và môi trường.",
-   "answer": [
-    "hô hấp",
-    "ho hap"
-   ]
-  },
-  {
-   "id": "b24-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Trình bày các bước làm tiêu bản quan sát sinh vật đơn bào trong nước ao. Khi không tìm thấy sinh vật, em xử lí thế nào?",
-   "answer": "(1) Dùng thìa khuấy đều nước ao trong cốc. (2) Dùng ống nhỏ giọt lấy 1 giọt nhỏ lên lam kính, đậy lamen. (3) Dùng giấy thấm hút nước tràn ra ngoài. (4) Quan sát ở vật kính 10x rồi 40x. Nếu không thấy sinh vật: lấy lại mẫu ở chỗ có nhiều sinh vật (váng, gần rêu), khuấy đều trước khi hút, điều chỉnh ánh sáng và tiêu cự.",
-   "rubric": "Đủ 4 bước đúng thứ tự: 2đ (đúng 2–3 bước: 1đ). Nêu cách xử lí hợp lí: 1đ."
-  },
-  {
-   "id": "b24-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Một cây có rễ cọc, thân hoá gỗ phân nhánh, hoa trắng ở kẽ lá, quả thuôn nhọn màu đỏ. Đó có thể là:",
-   "options": [
-    "Cây hành",
-    "Cây lúa",
-    "Cây ớt",
-    "Cây rêu"
-   ],
-   "answer": 2
-  },
-  {
-   "id": "b24-q014",
-   "type": "single",
-   "level": 2,
-   "points": 1,
-   "text": "Vì sao không được uống hay để nước ao dính vào miệng?",
-   "options": [
-    "Vì nước ao có màu xanh",
-    "Vì nước ao lạnh",
-    "Vì nước ao mặn",
-    "Vì có thể chứa vi sinh vật gây bệnh"
-   ],
-   "answer": 3
-  },
-  {
-   "id": "b24-q015",
+   "id": "b24-q028",
    "type": "multi",
    "level": 3,
    "points": 2,
@@ -892,6 +1088,406 @@ registerLesson({
     0,
     2
    ]
+  },
+  {
+   "id": "b24-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các dụng cụ cần cho việc quan sát sinh vật đơn bào:",
+   "options": [
+    "Kính hiển vi",
+    "Lam kính, lamen",
+    "Ống nhỏ giọt",
+    "Cân điện tử"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b24-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các cơ quan thuộc hệ tiêu hoá ở người:",
+   "options": [
+    "Dạ dày",
+    "Ruột non",
+    "Phổi",
+    "Gan"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b24-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các cơ thể đa bào được quan sát trong bài:",
+   "options": [
+    "Cây hành",
+    "Cây ớt",
+    "Trùng giày",
+    "Trùng roi"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b24-q032",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các cơ quan thuộc hệ hô hấp ở người:",
+   "options": [
+    "Mũi",
+    "Khí quản",
+    "Phổi",
+    "Tim"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b24-q033",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các đặc điểm ĐÚNG của cây hành:",
+   "options": [
+    "Rễ chùm",
+    "Lá hình ống",
+    "Thân hoá gỗ phân nhánh",
+    "Thân dạng đĩa nhỏ"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b24-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các lưu ý ĐÚNG khi làm thực hành với nước ao:",
+   "options": [
+    "Đeo găng tay, không để nước ao dính vào miệng",
+    "Rửa tay bằng xà phòng sau khi làm",
+    "Uống thử nước ao để kiểm tra",
+    "Đổ nước ao thừa đúng nơi quy định"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b24-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các nhận xét ĐÚNG khi so sánh trùng giày và cây ớt:",
+   "options": [
+    "Trùng giày là cơ thể đơn bào, cây ớt là cơ thể đa bào",
+    "Cả hai đều được cấu tạo từ tế bào",
+    "Cây ớt có các cơ quan, hệ cơ quan; trùng giày thì không",
+    "Trùng giày nhìn rõ bằng mắt thường như cây ớt"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b24-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Cây hành có rễ ___, gồm nhiều rễ nhỏ màu trắng.",
+   "answer": [
+    "chùm",
+    "chum"
+   ]
+  },
+  {
+   "id": "b24-q037",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Để quan sát sinh vật đơn bào cần dùng kính ___.",
+   "answer": [
+    "hiển vi",
+    "hien vi"
+   ]
+  },
+  {
+   "id": "b24-q038",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Hệ ___ có chức năng trao đổi khí O₂ và CO₂ giữa cơ thể và môi trường.",
+   "answer": [
+    "hô hấp",
+    "ho hap"
+   ]
+  },
+  {
+   "id": "b24-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Cây ớt có rễ ___, gồm một rễ chính và nhiều rễ con.",
+   "answer": [
+    "cọc",
+    "coc"
+   ]
+  },
+  {
+   "id": "b24-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Trùng roi xanh di chuyển nhờ có ___.",
+   "answer": [
+    "roi"
+   ]
+  },
+  {
+   "id": "b24-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Trùng giày, trùng roi là các sinh vật ___ bào.",
+   "answer": [
+    "đơn",
+    "don"
+   ]
+  },
+  {
+   "id": "b24-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Trùng biến hình di chuyển bằng ___ giả.",
+   "answer": [
+    "chân",
+    "chan"
+   ]
+  },
+  {
+   "id": "b24-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Trùng roi xanh có màu xanh nhờ chứa ___ lạp.",
+   "answer": [
+    "lục",
+    "luc"
+   ]
+  },
+  {
+   "id": "b24-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Hệ tuần hoàn gồm tim và ___ máu.",
+   "answer": [
+    "mạch",
+    "mach",
+    "hệ mạch",
+    "he mach"
+   ]
+  },
+  {
+   "id": "b24-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Hệ thần kinh gồm não, ___ sống và dây thần kinh.",
+   "answer": [
+    "tuỷ",
+    "tủy",
+    "tuy"
+   ]
+  },
+  {
+   "id": "b24-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Để làm chậm sinh vật đơn bào bơi quá nhanh, có thể đặt vài sợi ___ mỏng vào giọt nước.",
+   "answer": [
+    "bông",
+    "bong"
+   ]
+  },
+  {
+   "id": "b24-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Trùng giày di chuyển nhờ các ___ bơi phủ khắp cơ thể.",
+   "answer": [
+    "lông",
+    "long"
+   ]
+  },
+  {
+   "id": "b24-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Thận, ống dẫn nước tiểu, bóng đái thuộc hệ ___.",
+   "answer": [
+    "bài tiết",
+    "bai tiet"
+   ]
+  },
+  {
+   "id": "b24-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Thân cây ớt hoá ___, phân nhiều cành.",
+   "answer": [
+    "gỗ",
+    "go"
+   ]
+  },
+  {
+   "id": "b24-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Nên lấy giọt nước ở lớp ___ xanh trên mặt ao để dễ tìm thấy sinh vật đơn bào.",
+   "answer": [
+    "váng",
+    "vang"
+   ]
+  },
+  {
+   "id": "b24-q051",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Trình bày các bước làm tiêu bản quan sát sinh vật đơn bào trong nước ao. Khi không tìm thấy sinh vật, em xử lí thế nào?",
+   "answer": "(1) Dùng thìa khuấy đều nước ao trong cốc. (2) Dùng ống nhỏ giọt lấy 1 giọt nhỏ lên lam kính, đậy lamen. (3) Dùng giấy thấm hút nước tràn ra ngoài. (4) Quan sát ở vật kính 10x rồi 40x. Nếu không thấy sinh vật: lấy lại mẫu ở chỗ có nhiều sinh vật (váng, gần rêu), khuấy đều trước khi hút, điều chỉnh ánh sáng và tiêu cự.",
+   "rubric": "Đủ 4 bước đúng thứ tự: 2đ (đúng 2–3 bước: 1đ). Nêu cách xử lí hợp lí: 1đ."
+  },
+  {
+   "id": "b24-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên các dụng cụ, mẫu vật cần cho bài quan sát sinh vật đơn bào.",
+   "answer": "Kính hiển vi, lam kính, lamen, ống nhỏ giọt, giấy thấm, găng tay, mẫu nước ao (hồ, vũng nước đọng).",
+   "rubric": "Kể đúng từ 4 dụng cụ/mẫu vật: 1đ; 2–3: 0,5đ."
+  },
+  {
+   "id": "b24-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 3 sinh vật đơn bào có thể quan sát được trong giọt nước ao.",
+   "answer": "Trùng giày, trùng roi xanh, trùng biến hình (amip), tảo đơn bào...",
+   "rubric": "Đúng mỗi sinh vật: 0,25đ; đủ 3: 1đ."
+  },
+  {
+   "id": "b24-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Mô tả hình dạng trùng giày và cách di chuyển của nó.",
+   "answer": "Trùng giày có hình dạng giống chiếc đế giày, cơ thể là một tế bào; di chuyển nhờ các lông bơi phủ khắp cơ thể.",
+   "rubric": "Hình dạng: 0,5đ. Cách di chuyển: 0,5đ."
+  },
+  {
+   "id": "b24-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu đặc điểm rễ, thân, lá của cây hành.",
+   "answer": "Rễ chùm gồm nhiều rễ nhỏ màu trắng; thân dạng đĩa nhỏ ở gốc; lá hình ống, màu xanh, phần gốc lá phình to tạo thành củ (bẹ lá).",
+   "rubric": "Đúng rễ: 0,25đ; thân: 0,25đ; lá: 0,5đ."
+  },
+  {
+   "id": "b24-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên các hệ cơ quan ở người quan sát được trên mô hình.",
+   "answer": "Hệ tiêu hoá, hệ tuần hoàn, hệ hô hấp, hệ thần kinh, hệ bài tiết, hệ vận động...",
+   "rubric": "Kể đúng từ 4 hệ: 1đ; 2–3 hệ: 0,5đ."
+  },
+  {
+   "id": "b24-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Mô tả các bộ phận của cây ớt và sắp xếp chúng vào hệ rễ, hệ chồi.",
+   "answer": "Cây ớt có rễ cọc (hệ rễ); thân hoá gỗ phân cành, lá đơn mọc so le, hoa màu trắng mọc ở kẽ lá, quả thuôn nhọn khi chín màu đỏ (hệ chồi gồm thân, lá, hoa, quả).",
+   "rubric": "Mô tả đúng các bộ phận: 1đ. Phân vào hệ rễ, hệ chồi đúng: 1đ."
+  },
+  {
+   "id": "b24-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "So sánh trùng roi xanh và trùng biến hình về hình dạng, cách di chuyển và màu sắc.",
+   "answer": "Trùng roi xanh: hình thoi, có roi để bơi, màu xanh lục do có lục lạp. Trùng biến hình: hình dạng luôn thay đổi, di chuyển bằng chân giả, không màu (không có lục lạp).",
+   "rubric": "Mỗi tiêu chí so sánh đúng: 0,5đ; nêu cả hai đều đơn bào: 0,5đ."
+  },
+  {
+   "id": "b24-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu vị trí và chức năng của hệ tiêu hoá và hệ hô hấp ở người.",
+   "answer": "Hệ tiêu hoá: từ miệng (phần đầu) qua khoang ngực (thực quản) đến khoang bụng (dạ dày, ruột...); biến đổi thức ăn, hấp thụ chất dinh dưỡng, thải phân. Hệ hô hấp: mũi, khí quản ở đầu – cổ, phổi trong khoang ngực; trao đổi khí, lấy O₂ thải CO₂.",
+   "rubric": "Mỗi hệ: vị trí 0,5đ, chức năng 0,5đ."
+  },
+  {
+   "id": "b24-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao trong bài thực hành phải đeo găng tay và rửa tay sau khi tiếp xúc với nước ao?",
+   "answer": "Nước ao chứa nhiều vi sinh vật, trong đó có loại gây bệnh (tiêu chảy, nấm da...), và có thể chứa chất bẩn. Đeo găng tay, rửa tay bằng xà phòng giúp tránh vi sinh vật xâm nhập cơ thể qua tay, miệng, vết xước.",
+   "rubric": "Nêu nước ao chứa vi sinh vật gây bệnh: 1đ. Nêu tác dụng phòng bệnh của biện pháp: 1đ."
+  },
+  {
+   "id": "b24-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Một bạn soi nhiều lần giọt nước máy nhưng không thấy sinh vật đơn bào nào. Hãy giải thích và hướng dẫn bạn cách lấy mẫu để quan sát thành công.",
+   "answer": "Nước máy đã được lọc và khử trùng nên hầu như không có sinh vật đơn bào. Cần lấy mẫu nước ao, hồ, vũng nước đọng có nhiều chất hữu cơ; lấy ở lớp váng xanh hoặc gần rễ bèo, cây thuỷ sinh; có thể ngâm rơm/cỏ khô vài ngày để gây nuôi; nhỏ 1 giọt lên lam kính, đậy lamen, quan sát từ vật kính nhỏ đến lớn, soi nhiều vị trí.",
+   "rubric": "Giải thích vì sao nước máy không có: 1đ. Nêu nguồn mẫu và vị trí lấy đúng: 1đ. Nêu thao tác làm tiêu bản, quan sát: 1đ."
+  },
+  {
+   "id": "b24-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Từ kết quả quan sát trùng giày và cây ớt, hãy chứng minh rằng cơ thể đa bào có cấu tạo phức tạp hơn cơ thể đơn bào.",
+   "answer": "Trùng giày chỉ gồm một tế bào, tế bào đó thực hiện mọi chức năng sống (ăn, di chuyển, hô hấp, bài tiết, sinh sản), rất nhỏ, phải dùng kính hiển vi. Cây ớt gồm rất nhiều tế bào, các tế bào phân hoá thành mô, các mô tạo thành cơ quan (rễ, thân, lá, hoa, quả), các cơ quan tạo thành hệ rễ và hệ chồi, mỗi cơ quan đảm nhận chức năng riêng và phối hợp với nhau. Vậy cơ thể đa bào có nhiều cấp tổ chức, phân công chức năng nên phức tạp hơn.",
+   "rubric": "Mô tả trùng giày: 1đ. Mô tả các cấp tổ chức của cây ớt: 1,5đ. Kết luận: 0,5đ."
   }
  ]
 });

@@ -616,6 +616,272 @@ registerLesson({
   },
   {
    "id": "b02-q007",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Vì sao không được ăn uống trong phòng thực hành?",
+   "options": [
+    "Vì làm bẩn sàn",
+    "Vì thức ăn có thể nhiễm hoá chất, gây ngộ độc",
+    "Vì tốn thời gian",
+    "Vì giáo viên không thích"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b02-q008",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Biển có hình đầu lâu xương chéo cảnh báo điều gì?",
+   "options": [
+    "Chất dễ cháy",
+    "Điện cao thế",
+    "Lối thoát hiểm",
+    "Chất độc"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b02-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Biển báo có hình tam giác đều, viền đen hoặc đỏ, nền vàng là:",
+   "options": [
+    "Biển cảnh báo",
+    "Biển cấm",
+    "Biển chỉ dẫn",
+    "Biển thông tin"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b02-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Biển báo hình chữ nhật hoặc hình vuông, nền xanh hoặc đỏ là:",
+   "options": [
+    "Biển cấm",
+    "Biển chỉ dẫn",
+    "Biển cảnh báo",
+    "Biển nguy hiểm"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b02-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Khi vào phòng thực hành, học sinh chỉ được làm thí nghiệm khi:",
+   "options": [
+    "Thấy dụng cụ có sẵn trên bàn",
+    "Bạn bè rủ làm",
+    "Có sự hướng dẫn và giám sát của giáo viên",
+    "Giờ ra chơi"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b02-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Găng tay dùng trong phòng thực hành có tác dụng:",
+   "options": [
+    "Làm đẹp tay",
+    "Giữ ấm tay",
+    "Giúp cầm dụng cụ nhanh hơn",
+    "Bảo vệ tay khi tiếp xúc hoá chất, vật nóng"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b02-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Áo choàng (áo blouse) trong phòng thực hành dùng để:",
+   "options": [
+    "Bảo vệ cơ thể và quần áo khỏi hoá chất",
+    "Thay cho đồng phục",
+    "Giữ ấm",
+    "Làm dấu hiệu nhận biết giáo viên"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b02-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Khi làm thí nghiệm, tóc dài cần:",
+   "options": [
+    "Để xoã tự nhiên",
+    "Buộc gọn gàng",
+    "Che mặt",
+    "Dùng tay giữ"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b02-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Biển có hình ngọn lửa trên nền vàng, viền đen cảnh báo điều gì?",
+   "options": [
+    "Chất độc",
+    "Chất ăn mòn",
+    "Chất dễ cháy",
+    "Điện cao thế"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b02-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Biển có hình tia sét trên nền vàng cảnh báo điều gì?",
+   "options": [
+    "Lối thoát hiểm",
+    "Chất phóng xạ",
+    "Chất dễ cháy",
+    "Nguy hiểm về điện"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b02-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Khi bị hoá chất bắn vào mắt, cần làm gì trước tiên?",
+   "options": [
+    "Rửa mắt ngay bằng nhiều nước sạch và báo giáo viên",
+    "Nhắm mắt và tiếp tục làm thí nghiệm",
+    "Dụi mắt thật mạnh",
+    "Nhỏ thuốc nhỏ mắt bất kì"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b02-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Biển \"Lối thoát hiểm\" thuộc loại biển báo nào?",
+   "options": [
+    "Biển cấm",
+    "Biển chỉ dẫn",
+    "Biển cảnh báo",
+    "Biển nguy hiểm"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b02-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Khi đun nóng ống nghiệm chứa chất lỏng, miệng ống nghiệm phải:",
+   "options": [
+    "Hướng về phía mình",
+    "Hướng về phía bạn bên cạnh",
+    "Hướng ra chỗ không có người",
+    "Đậy kín nút"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b02-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Sau khi làm thí nghiệm xong, hoá chất thừa cần:",
+   "options": [
+    "Đổ trở lại lọ hoá chất ban đầu",
+    "Đổ vào bồn rửa tay",
+    "Mang về nhà",
+    "Xử lí theo hướng dẫn của giáo viên"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b02-q021",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Khi dùng ống hút nhỏ giọt lấy hoá chất, cách làm đúng là:",
+   "options": [
+    "Dùng quả bóp cao su của ống hút",
+    "Dùng miệng hút",
+    "Đổ trực tiếp từ lọ lớn vào ống",
+    "Dùng tay nhúng vào lọ"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b02-q022",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Bạn Bình làm vỡ ống nghiệm thuỷ tinh trên bàn thí nghiệm. Cách xử lí đúng là:",
+   "options": [
+    "Dùng tay nhặt nhanh các mảnh vỡ",
+    "Báo giáo viên, dùng chổi và hót rác thu gom mảnh vỡ vào nơi quy định",
+    "Để nguyên và làm tiếp",
+    "Gạt mảnh vỡ xuống đất cho gọn bàn"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b02-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Trên lọ hoá chất có biển hình bàn tay và thanh kim loại bị ăn mòn bởi chất lỏng. Khi dùng lọ này, em cần:",
+   "options": [
+    "Cầm tay trần cho chắc",
+    "Ngửi trực tiếp để nhận biết",
+    "Đeo găng tay và kính bảo hộ, tránh để hoá chất dính vào da",
+    "Pha thêm nước tuỳ ý"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b02-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Vì sao không được dùng tay ướt cắm hoặc rút phích điện trong phòng thực hành?",
+   "options": [
+    "Vì làm bẩn ổ điện",
+    "Vì tay sẽ bị lạnh",
+    "Vì làm hỏng phích điện",
+    "Vì nước dẫn điện, dễ bị điện giật"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b02-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Khi thấy có mùi khét và khói bốc ra từ một thiết bị điện đang dùng, việc làm đúng nhất là:",
+   "options": [
+    "Ngắt nguồn điện ngay (nếu an toàn) và báo giáo viên",
+    "Đổ nước vào thiết bị",
+    "Tiếp tục sử dụng",
+    "Mở thiết bị ra xem"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b02-q026",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -633,7 +899,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b02-q008",
+   "id": "b02-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -651,79 +917,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b02-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Biển cấm có hình tròn, viền màu ___.",
-   "answer": [
-    "đỏ",
-    "do"
-   ]
-  },
-  {
-   "id": "b02-q010",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Khi làm thí nghiệm cần đeo ___ bảo vệ để che chở cho mắt.",
-   "answer": [
-    "kính",
-    "kinh"
-   ]
-  },
-  {
-   "id": "b02-q011",
-   "type": "fill",
-   "level": 2,
-   "points": 1,
-   "text": "Khi xảy ra sự cố trong phòng thực hành, phải báo ngay cho ___.",
-   "answer": [
-    "giáo viên",
-    "giao vien",
-    "thầy cô",
-    "thay co"
-   ]
-  },
-  {
-   "id": "b02-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Em hãy nêu ít nhất 3 quy định an toàn trong phòng thực hành và giải thích vì sao cần tuân thủ.",
-   "answer": "Ví dụ: (1) Chỉ vào phòng khi có giáo viên – tránh tự ý làm thí nghiệm gây nguy hiểm; (2) Mặc đồ bảo hộ – bảo vệ mắt, da khỏi hoá chất; (3) Không ăn uống, nếm ngửi hoá chất – tránh ngộ độc; (4) Báo giáo viên khi có sự cố – xử lí kịp thời; (5) Dọn dẹp, rửa tay – tránh nhiễm hoá chất.",
-   "rubric": "Mỗi quy định đúng kèm giải thích hợp lí: 1đ (tối đa 3đ)."
-  },
-  {
-   "id": "b02-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Vì sao không được ăn uống trong phòng thực hành?",
-   "options": [
-    "Vì làm bẩn sàn",
-    "Vì thức ăn có thể nhiễm hoá chất, gây ngộ độc",
-    "Vì tốn thời gian",
-    "Vì giáo viên không thích"
-   ],
-   "answer": 1
-  },
-  {
-   "id": "b02-q014",
-   "type": "single",
-   "level": 2,
-   "points": 1,
-   "text": "Biển có hình đầu lâu xương chéo cảnh báo điều gì?",
-   "options": [
-    "Chất dễ cháy",
-    "Điện cao thế",
-    "Lối thoát hiểm",
-    "Chất độc"
-   ],
-   "answer": 3
-  },
-  {
-   "id": "b02-q015",
+   "id": "b02-q028",
    "type": "multi",
    "level": 3,
    "points": 2,
@@ -739,6 +933,421 @@ registerLesson({
     1,
     3
    ]
+  },
+  {
+   "id": "b02-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các biển báo thường gặp trong phòng thực hành:",
+   "options": [
+    "Biển cấm",
+    "Biển cảnh báo",
+    "Biển chỉ dẫn",
+    "Biển quảng cáo"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b02-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các việc nên làm trong phòng thực hành:",
+   "options": [
+    "Mặc đồ bảo hộ",
+    "Làm theo hướng dẫn của giáo viên",
+    "Nếm thử hoá chất",
+    "Giữ trật tự, ngăn nắp"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b02-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các dụng cụ bảo hộ cá nhân:",
+   "options": [
+    "Kính bảo vệ mắt",
+    "Găng tay",
+    "Khẩu trang",
+    "Ống nghiệm"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b02-q032",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các biển cảnh báo (hình tam giác, nền vàng):",
+   "options": [
+    "Chất độc",
+    "Chất dễ cháy",
+    "Cấm lửa",
+    "Nguy hiểm về điện"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b02-q033",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các việc cần làm khi bị bỏng nhẹ do chạm vào vật nóng:",
+   "options": [
+    "Báo ngay cho giáo viên",
+    "Ngâm hoặc xả vùng bỏng dưới nước sạch, mát",
+    "Bôi kem đánh răng lên vết bỏng",
+    "Chọc vỡ bóng nước"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b02-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Bạn Hoa vừa đổ axit loãng ra bàn và dính vào tay. Chọn TẤT CẢ các việc đúng:",
+   "options": [
+    "Báo ngay cho giáo viên",
+    "Rửa tay dưới vòi nước sạch nhiều lần",
+    "Lau tay vào áo cho khô",
+    "Làm theo hướng dẫn xử lí hoá chất đổ của giáo viên"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b02-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các lí do phải đọc kĩ nhãn trên lọ hoá chất trước khi dùng:",
+   "options": [
+    "Biết tên hoá chất để dùng đúng",
+    "Biết mức độ nguy hiểm để có biện pháp bảo hộ",
+    "Để biết giá tiền của hoá chất",
+    "Tránh nhầm lẫn gây tai nạn"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b02-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Biển cấm có hình tròn, viền màu ___.",
+   "answer": [
+    "đỏ",
+    "do"
+   ]
+  },
+  {
+   "id": "b02-q037",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Khi làm thí nghiệm cần đeo ___ bảo vệ để che chở cho mắt.",
+   "answer": [
+    "kính",
+    "kinh"
+   ]
+  },
+  {
+   "id": "b02-q038",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Khi xảy ra sự cố trong phòng thực hành, phải báo ngay cho ___.",
+   "answer": [
+    "giáo viên",
+    "giao vien",
+    "thầy cô",
+    "thay co"
+   ]
+  },
+  {
+   "id": "b02-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Biển cảnh báo có hình ___, nền vàng, viền đen hoặc đỏ.",
+   "answer": [
+    "tam giác",
+    "tam giac",
+    "tam giác đều",
+    "tam giac deu"
+   ]
+  },
+  {
+   "id": "b02-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Biển chỉ dẫn có hình chữ nhật hoặc hình vuông, nền xanh hoặc ___.",
+   "answer": [
+    "đỏ",
+    "do"
+   ]
+  },
+  {
+   "id": "b02-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Tuyệt đối không được ___ hoặc nếm thử hoá chất.",
+   "answer": [
+    "ăn",
+    "an",
+    "uống",
+    "uong"
+   ]
+  },
+  {
+   "id": "b02-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Muốn ngửi mùi hoá chất, ta dùng tay ___ nhẹ hơi hoá chất về phía mũi.",
+   "answer": [
+    "phẩy",
+    "phay",
+    "quạt",
+    "quat"
+   ]
+  },
+  {
+   "id": "b02-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Khi bị hoá chất bắn vào mắt, cần rửa ngay bằng nhiều ___ sạch.",
+   "answer": [
+    "nước",
+    "nuoc"
+   ]
+  },
+  {
+   "id": "b02-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Biển có hình đầu lâu xương chéo cảnh báo chất ___.",
+   "answer": [
+    "độc",
+    "doc"
+   ]
+  },
+  {
+   "id": "b02-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Sau khi làm thí nghiệm, phải rửa sạch ___ bằng xà phòng.",
+   "answer": [
+    "tay",
+    "đôi tay",
+    "doi tay"
+   ]
+  },
+  {
+   "id": "b02-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Khi đun nóng chất lỏng trong ống nghiệm, phải hướng miệng ống nghiệm về phía không có ___ để tránh chất lỏng bắn vào.",
+   "answer": [
+    "người",
+    "nguoi"
+   ]
+  },
+  {
+   "id": "b02-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Không dùng tay ướt chạm vào thiết bị điện vì nước có thể ___ điện, gây nguy hiểm.",
+   "answer": [
+    "dẫn",
+    "dan"
+   ]
+  },
+  {
+   "id": "b02-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Khi có cháy nhỏ do cồn trong phòng thực hành, KHÔNG dùng nước mà dùng khăn ướt hoặc cát để ___ lửa.",
+   "answer": [
+    "dập",
+    "dap",
+    "dập tắt",
+    "dap tat"
+   ]
+  },
+  {
+   "id": "b02-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Biển có hình tròn, viền đỏ, gạch chéo trên hình ngọn lửa có nghĩa là cấm ___.",
+   "answer": [
+    "lửa",
+    "lua",
+    "lửa trần",
+    "lua tran"
+   ]
+  },
+  {
+   "id": "b02-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Hoá chất thừa sau thí nghiệm không được đổ lại vào lọ ban đầu vì có thể làm ___ hoá chất trong lọ.",
+   "answer": [
+    "bẩn",
+    "ban",
+    "hỏng",
+    "hong",
+    "nhiễm bẩn",
+    "nhiem ban"
+   ]
+  },
+  {
+   "id": "b02-q051",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Em hãy nêu ít nhất 3 quy định an toàn trong phòng thực hành và giải thích vì sao cần tuân thủ.",
+   "answer": "Ví dụ: (1) Chỉ vào phòng khi có giáo viên – tránh tự ý làm thí nghiệm gây nguy hiểm; (2) Mặc đồ bảo hộ – bảo vệ mắt, da khỏi hoá chất; (3) Không ăn uống, nếm ngửi hoá chất – tránh ngộ độc; (4) Báo giáo viên khi có sự cố – xử lí kịp thời; (5) Dọn dẹp, rửa tay – tránh nhiễm hoá chất.",
+   "rubric": "Mỗi quy định đúng kèm giải thích hợp lí: 1đ (tối đa 3đ)."
+  },
+  {
+   "id": "b02-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 3 loại biển báo thường gặp trong phòng thực hành.",
+   "answer": "Biển cấm, biển cảnh báo (nguy hiểm), biển chỉ dẫn.",
+   "rubric": "1 điểm: nêu đủ 3 loại 1 đ; nêu 2 loại 0,5 đ."
+  },
+  {
+   "id": "b02-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu đặc điểm hình dạng và màu sắc của biển cấm.",
+   "answer": "Biển cấm có hình tròn, nền trắng, viền đỏ, thường có gạch chéo đỏ, hình vẽ màu đen.",
+   "rubric": "1 điểm: hình tròn 0,5 đ; viền đỏ (nền trắng) 0,5 đ."
+  },
+  {
+   "id": "b02-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 4 đồ dùng bảo hộ cá nhân khi làm thí nghiệm.",
+   "answer": "Kính bảo vệ mắt, găng tay, khẩu trang, áo choàng phòng thí nghiệm.",
+   "rubric": "1 điểm: mỗi đồ dùng đúng 0,25 đ."
+  },
+  {
+   "id": "b02-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Khi xảy ra sự cố trong phòng thực hành, em cần làm gì đầu tiên?",
+   "answer": "Bình tĩnh, báo ngay cho giáo viên phụ trách để được hướng dẫn xử lí, không tự ý xử lí khi chưa biết cách.",
+   "rubric": "1 điểm: nêu báo ngay cho giáo viên 1 đ (nếu chỉ nêu bình tĩnh 0,5 đ)."
+  },
+  {
+   "id": "b02-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Vì sao phải đeo kính bảo vệ mắt khi làm thí nghiệm với hoá chất?",
+   "answer": "Để tránh hoá chất hoặc mảnh vỡ bắn vào mắt gây tổn thương, có thể gây mù.",
+   "rubric": "1 điểm: nêu đúng tác dụng bảo vệ mắt khỏi hoá chất/mảnh vỡ 1 đ."
+  },
+  {
+   "id": "b02-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu cách ngửi mùi hoá chất đúng và giải thích vì sao không được ngửi trực tiếp.",
+   "answer": "Đặt lọ hoá chất cách xa mũi, dùng tay phẩy nhẹ hơi hoá chất về phía mũi. Không ngửi trực tiếp vì nhiều hoá chất có hơi độc, gây hại đường hô hấp, ngộ độc.",
+   "rubric": "2 điểm: nêu đúng cách ngửi 1 đ; giải thích đúng 1 đ."
+  },
+  {
+   "id": "b02-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Phân biệt biển cảnh báo và biển chỉ dẫn về hình dạng, màu sắc và ý nghĩa.",
+   "answer": "Biển cảnh báo: hình tam giác đều, nền vàng, viền đen/đỏ, báo hiệu khu vực hoặc chất nguy hiểm. Biển chỉ dẫn: hình chữ nhật/vuông, nền xanh hoặc đỏ, chỉ dẫn thông tin (lối thoát hiểm, nơi có nước rửa mắt, bình chữa cháy...).",
+   "rubric": "2 điểm: mỗi biển nêu đúng hình dạng – màu sắc 0,5 đ và ý nghĩa 0,5 đ."
+  },
+  {
+   "id": "b02-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Hãy nêu 4 việc cần làm sau khi kết thúc buổi thực hành.",
+   "answer": "Thu gom chất thải, hoá chất thừa theo hướng dẫn; lau dọn sạch sẽ chỗ làm; rửa sạch và sắp xếp dụng cụ đúng nơi quy định; rửa tay bằng xà phòng; tắt điện, nước trước khi ra về.",
+   "rubric": "2 điểm: mỗi việc đúng 0,5 đ (tối đa 2 đ)."
+  },
+  {
+   "id": "b02-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Kể tên 2 biển cảnh báo và nêu ý nghĩa của mỗi biển.",
+   "answer": "Ví dụ: biển đầu lâu xương chéo – cảnh báo chất độc; biển ngọn lửa – chất dễ cháy; biển tia sét – nguy hiểm về điện; biển ăn mòn – chất ăn mòn.",
+   "rubric": "2 điểm: mỗi biển đúng tên 0,5 đ, ý nghĩa 0,5 đ."
+  },
+  {
+   "id": "b02-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Trong giờ thực hành, bạn Tuấn vừa ăn bánh vừa làm thí nghiệm, lại tự ý trộn các hoá chất với nhau để \"xem có gì xảy ra\". Hãy chỉ ra các việc làm sai của Tuấn, nêu tác hại có thể xảy ra và khuyên bạn.",
+   "answer": "Sai: (1) ăn uống trong phòng thực hành – hoá chất có thể dính vào thức ăn gây ngộ độc; (2) tự ý trộn hoá chất khi không có hướng dẫn – có thể gây cháy nổ, sinh khí độc, bỏng. Lời khuyên: không mang đồ ăn vào phòng thực hành, chỉ làm thí nghiệm theo đúng hướng dẫn và sự giám sát của giáo viên.",
+   "rubric": "3 điểm: chỉ ra đúng 2 việc sai 1 đ; nêu tác hại mỗi việc 0,5 đ (1 đ); lời khuyên phù hợp 1 đ."
+  },
+  {
+   "id": "b02-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Khi đang đun nóng bằng đèn cồn, bạn em làm đổ đèn và cồn bắt lửa cháy trên bàn. Em sẽ làm gì? Vì sao không dùng nước để dập?",
+   "answer": "Bình tĩnh, báo ngay giáo viên; dùng khăn ướt (hoặc cát) trùm lên đám cháy để dập lửa, di chuyển các bạn và vật dễ cháy ra xa. Không dùng nước vì cồn có thể loang theo nước khiến đám cháy lan rộng hơn.",
+   "rubric": "3 điểm: báo giáo viên, bình tĩnh 0,5 đ; dùng khăn ướt/cát dập lửa 1 đ; đưa người, vật dễ cháy ra xa 0,5 đ; giải thích không dùng nước 1 đ."
   }
  ]
 });

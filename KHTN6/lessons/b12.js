@@ -780,6 +780,272 @@ registerLesson({
   },
   {
    "id": "b12-q007",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Để làm cốc uống trà nóng, vật liệu nào phù hợp nhất?",
+   "options": [
+    "Sứ",
+    "Nhựa mỏng",
+    "Giấy",
+    "Nhôm"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b12-q008",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Nếu rác thải không được xử lí sẽ dẫn đến",
+   "options": [
+    "Môi trường sạch hơn",
+    "Tiết kiệm tài nguyên",
+    "Ô nhiễm môi trường, gây bệnh",
+    "Đất màu mỡ hơn"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b12-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Vật liệu nào sau đây dễ vỡ?",
+   "options": [
+    "Cao su",
+    "Thuỷ tinh",
+    "Nhựa dẻo",
+    "Vải"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b12-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Gỗ là vật liệu có nguồn gốc từ",
+   "options": [
+    "Quặng kim loại",
+    "Động vật",
+    "Thực vật",
+    "Dầu mỏ"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b12-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Nhựa có ưu điểm nào sau đây?",
+   "options": [
+    "Dễ phân huỷ trong tự nhiên",
+    "Dẫn điện rất tốt",
+    "Chịu được nhiệt độ rất cao",
+    "Nhẹ, bền, dễ tạo hình, giá rẻ"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b12-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Vật liệu nào sau đây dẫn nhiệt tốt?",
+   "options": [
+    "Nhôm",
+    "Gỗ",
+    "Nhựa",
+    "Cao su"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b12-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Lốp xe đạp được làm chủ yếu từ vật liệu nào?",
+   "options": [
+    "Thuỷ tinh",
+    "Cao su",
+    "Gốm",
+    "Gỗ"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b12-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Gạch, ngói, bát đĩa sứ được làm từ vật liệu",
+   "options": [
+    "Nhựa",
+    "Kim loại",
+    "Gốm",
+    "Cao su"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b12-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Vì sao vỏ dây điện thường làm bằng nhựa?",
+   "options": [
+    "Nhựa rất nặng và cứng",
+    "Nhựa dẫn điện tốt",
+    "Nhựa dẫn nhiệt tốt",
+    "Nhựa cách điện tốt"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b12-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Nhược điểm chính của đồ dùng bằng sắt, thép là",
+   "options": [
+    "Dễ bị gỉ khi để ở nơi ẩm",
+    "Dễ vỡ khi va chạm",
+    "Không dẫn điện",
+    "Rất nhẹ"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b12-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Để hạn chế đồ dùng bằng sắt bị gỉ, nên",
+   "options": [
+    "Ngâm trong nước muối",
+    "Lau khô, sơn hoặc bôi dầu mỡ",
+    "Để ngoài trời mưa",
+    "Phơi ở nơi ẩm ướt"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b12-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Gỗ được dùng làm bàn ghế, tủ vì gỗ",
+   "options": [
+    "Không bao giờ bị mối mọt",
+    "Dẫn điện tốt",
+    "Bền, dễ gia công, có vân đẹp",
+    "Dẻo như cao su"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b12-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Thuỷ tinh được dùng làm cửa kính, chai lọ vì",
+   "options": [
+    "Nhẹ hơn nhựa",
+    "Rất dẻo, không vỡ",
+    "Dẫn điện tốt",
+    "Trong suốt, không bị gỉ, dễ lau rửa"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b12-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Việc làm nào là sử dụng vật liệu an toàn?",
+   "options": [
+    "Không dùng hộp nhựa thường để đựng thức ăn nóng trong lò vi sóng",
+    "Dùng tay ướt cắm điện",
+    "Để đồ thuỷ tinh ở mép bàn",
+    "Dùng dây điện bị hở vỏ nhựa"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b12-q021",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Dùng túi vải thay túi nilon khi đi chợ là biện pháp",
+   "options": [
+    "Tăng rác thải nhựa",
+    "Giảm thiểu rác thải nhựa",
+    "Không có lợi ích gì",
+    "Làm tốn tài nguyên hơn"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b12-q022",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Nồi gang, chảo sắt cầm lâu bị nóng tay vì kim loại",
+   "options": [
+    "Dẫn điện kém",
+    "Cách nhiệt tốt",
+    "Dẫn nhiệt tốt",
+    "Có tính đàn hồi"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b12-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một bạn muốn làm cán cho chiếc chảo rán. Vật liệu phù hợp nhất là",
+   "options": [
+    "Đồng",
+    "Nhôm",
+    "Sắt",
+    "Nhựa chịu nhiệt hoặc gỗ"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b12-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Khung cửa sổ nhà ven biển nên chọn vật liệu nào để bền lâu?",
+   "options": [
+    "Nhôm hoặc nhựa lõi thép",
+    "Sắt không sơn",
+    "Gỗ không qua xử lí",
+    "Bìa carton"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b12-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Vì sao các dụng cụ của thợ điện như kìm, tua vít có cán bọc nhựa hoặc cao su?",
+   "options": [
+    "Nhựa, cao su giúp dụng cụ dẫn điện tốt hơn",
+    "Nhựa, cao su cách điện, bảo vệ người dùng khỏi bị điện giật",
+    "Để dụng cụ nặng hơn",
+    "Để dụng cụ dẫn nhiệt tốt hơn"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b12-q026",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -797,7 +1063,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b12-q008",
+   "id": "b12-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -815,79 +1081,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b12-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Kim loại dẫn điện và dẫn ___ tốt.",
-   "answer": [
-    "nhiệt",
-    "nhiet"
-   ]
-  },
-  {
-   "id": "b12-q010",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Vật liệu là chất hoặc hỗn hợp chất được dùng để chế tạo ___.",
-   "answer": [
-    "sản phẩm",
-    "san pham"
-   ]
-  },
-  {
-   "id": "b12-q011",
-   "type": "fill",
-   "level": 2,
-   "points": 1,
-   "text": "Rác thải hữu cơ dễ phân huỷ có thể ủ làm ___ cho cây.",
-   "answer": [
-    "phân bón",
-    "phan bon",
-    "phân",
-    "phan"
-   ]
-  },
-  {
-   "id": "b12-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Chiếc ấm điện đun nước được làm từ những vật liệu nào? Giải thích vì sao chọn các vật liệu đó.",
-   "answer": "Thân ấm làm bằng kim loại (inox) vì bền, chịu nhiệt, dẫn nhiệt tốt; nắp và tay cầm làm bằng nhựa vì cách nhiệt, cách điện, tránh bỏng và giật; dây điện có lõi đồng dẫn điện, vỏ nhựa cách điện.",
-   "rubric": "Nêu đúng vật liệu thân ấm + lí do: 1đ; tay cầm/nắp + lí do: 1đ; dây điện + lí do: 1đ."
-  },
-  {
-   "id": "b12-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Để làm cốc uống trà nóng, vật liệu nào phù hợp nhất?",
-   "options": [
-    "Sứ",
-    "Nhựa mỏng",
-    "Giấy",
-    "Nhôm"
-   ],
-   "answer": 0
-  },
-  {
-   "id": "b12-q014",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Nếu rác thải không được xử lí sẽ dẫn đến",
-   "options": [
-    "Môi trường sạch hơn",
-    "Tiết kiệm tài nguyên",
-    "Ô nhiễm môi trường, gây bệnh",
-    "Đất màu mỡ hơn"
-   ],
-   "answer": 2
-  },
-  {
-   "id": "b12-q015",
+   "id": "b12-q028",
    "type": "multi",
    "level": 3,
    "points": 2,
@@ -903,6 +1097,412 @@ registerLesson({
     1,
     3
    ]
+  },
+  {
+   "id": "b12-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các vật liệu có trong cuộc sống hằng ngày:",
+   "options": [
+    "Kim loại",
+    "Nhựa",
+    "Gỗ",
+    "Oxygen"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b12-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các tính chất của kim loại:",
+   "options": [
+    "Dẫn điện tốt",
+    "Dẫn nhiệt tốt",
+    "Cách điện",
+    "Có ánh kim"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b12-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các đồ vật làm từ thuỷ tinh:",
+   "options": [
+    "Cốc uống nước trong suốt",
+    "Kính cửa sổ",
+    "Lốp xe",
+    "Bóng đèn"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b12-q032",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các vật liệu dễ bị cháy:",
+   "options": [
+    "Gỗ",
+    "Nhựa",
+    "Thuỷ tinh",
+    "Vải"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b12-q033",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các việc làm thể hiện sử dụng vật liệu hiệu quả, bảo vệ môi trường:",
+   "options": [
+    "Phân loại rác tại nguồn",
+    "Tái chế giấy, lon nhôm",
+    "Dùng đồ nhựa dùng một lần",
+    "Sửa chữa đồ dùng hỏng để dùng tiếp"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b12-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Một gia đình muốn làm hàng rào bền, chịu được mưa nắng. Chọn TẤT CẢ các lựa chọn hợp lí:",
+   "options": [
+    "Thép sơn chống gỉ",
+    "Gạch xây",
+    "Giấy bìa",
+    "Inox (thép không gỉ)"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b12-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các phát biểu ĐÚNG về rác thải nhựa:",
+   "options": [
+    "Nhựa rất lâu phân huỷ trong tự nhiên",
+    "Đốt nhựa sinh ra khí độc",
+    "Nhựa phân huỷ hoàn toàn sau vài ngày",
+    "Rác thải nhựa gây hại cho sinh vật biển"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b12-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Kim loại dẫn điện và dẫn ___ tốt.",
+   "answer": [
+    "nhiệt",
+    "nhiet"
+   ]
+  },
+  {
+   "id": "b12-q037",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Vật liệu là chất hoặc hỗn hợp chất được dùng để chế tạo ___.",
+   "answer": [
+    "sản phẩm",
+    "san pham"
+   ]
+  },
+  {
+   "id": "b12-q038",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Rác thải hữu cơ dễ phân huỷ có thể ủ làm ___ cho cây.",
+   "answer": [
+    "phân bón",
+    "phan bon",
+    "phân",
+    "phan"
+   ]
+  },
+  {
+   "id": "b12-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Cao su có tính ___ tốt nên được dùng làm lốp xe, dây chun.",
+   "answer": [
+    "đàn hồi",
+    "dan hoi"
+   ]
+  },
+  {
+   "id": "b12-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Thuỷ tinh là vật liệu trong suốt nhưng dễ ___.",
+   "answer": [
+    "vỡ",
+    "vo"
+   ]
+  },
+  {
+   "id": "b12-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Vải là vật liệu chủ yếu dùng để may ___.",
+   "answer": [
+    "quần áo",
+    "quan ao",
+    "áo quần"
+   ]
+  },
+  {
+   "id": "b12-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Đồ dùng bằng sắt để nơi ẩm ướt sẽ dễ bị ___.",
+   "answer": [
+    "gỉ",
+    "gỉ sét",
+    "rỉ",
+    "rỉ sét",
+    "gi",
+    "ri"
+   ]
+  },
+  {
+   "id": "b12-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Gỗ là vật liệu dễ bị mối mọt và dễ bị ___ khi gặp lửa.",
+   "answer": [
+    "cháy",
+    "chay"
+   ]
+  },
+  {
+   "id": "b12-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Ba biện pháp sử dụng vật liệu bền vững là giảm thiểu, tái sử dụng và tái ___.",
+   "answer": [
+    "chế",
+    "che"
+   ]
+  },
+  {
+   "id": "b12-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Gốm được sản xuất bằng cách nung ___ ở nhiệt độ cao.",
+   "answer": [
+    "đất sét",
+    "dat set"
+   ]
+  },
+  {
+   "id": "b12-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Nồi nấu ăn bằng kim loại nhưng quai nồi làm bằng nhựa vì nhựa dẫn ___ kém, không làm bỏng tay.",
+   "answer": [
+    "nhiệt",
+    "nhiet"
+   ]
+  },
+  {
+   "id": "b12-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Dây dẫn điện trong nhà thường có lõi bằng ___ vì kim loại này dẫn điện rất tốt.",
+   "answer": [
+    "đồng",
+    "dong"
+   ]
+  },
+  {
+   "id": "b12-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Dùng chai nhựa cũ làm chậu trồng cây là biện pháp tái ___ vật liệu.",
+   "answer": [
+    "sử dụng",
+    "su dung"
+   ]
+  },
+  {
+   "id": "b12-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Không nên dùng hộp ___ thông thường để hâm nóng thức ăn vì có thể sinh ra chất độc hại.",
+   "answer": [
+    "nhựa",
+    "nhua"
+   ]
+  },
+  {
+   "id": "b12-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Vỏ lon nước ngọt bằng ___ có thể thu gom để tái chế.",
+   "answer": [
+    "nhôm",
+    "nhom"
+   ]
+  },
+  {
+   "id": "b12-q051",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Chiếc ấm điện đun nước được làm từ những vật liệu nào? Giải thích vì sao chọn các vật liệu đó.",
+   "answer": "Thân ấm làm bằng kim loại (inox) vì bền, chịu nhiệt, dẫn nhiệt tốt; nắp và tay cầm làm bằng nhựa vì cách nhiệt, cách điện, tránh bỏng và giật; dây điện có lõi đồng dẫn điện, vỏ nhựa cách điện.",
+   "rubric": "Nêu đúng vật liệu thân ấm + lí do: 1đ; tay cầm/nắp + lí do: 1đ; dây điện + lí do: 1đ."
+  },
+  {
+   "id": "b12-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 5 vật liệu thường dùng trong cuộc sống.",
+   "answer": "Kim loại, nhựa, gỗ, cao su, thuỷ tinh, gốm (sứ), vải...",
+   "rubric": "Mỗi vật liệu đúng: 0,2đ (tối đa 1đ)."
+  },
+  {
+   "id": "b12-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu tính chất của cao su và ứng dụng của nó.",
+   "answer": "Cao su có tính đàn hồi tốt, chịu mài mòn, cách điện, cách nhiệt, không thấm nước. Dùng làm lốp xe, ủng, găng tay, dây chun, vỏ bọc dây điện.",
+   "rubric": "Nêu tính chất: 0,5đ; nêu ứng dụng: 0,5đ."
+  },
+  {
+   "id": "b12-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu ưu điểm và nhược điểm của thuỷ tinh.",
+   "answer": "Ưu điểm: trong suốt, không gỉ, dễ lau rửa, ít bị ăn mòn. Nhược điểm: dễ vỡ, nặng.",
+   "rubric": "Ưu điểm: 0,5đ; nhược điểm: 0,5đ."
+  },
+  {
+   "id": "b12-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Vật liệu là gì? Cho 2 ví dụ.",
+   "answer": "Vật liệu là một chất hoặc hỗn hợp một số chất được con người sử dụng như là nguyên liệu đầu vào trong quá trình sản xuất để tạo ra những sản phẩm phục vụ cuộc sống. Ví dụ: gỗ, kim loại.",
+   "rubric": "Khái niệm đúng: 0,5đ; 2 ví dụ đúng: 0,5đ."
+  },
+  {
+   "id": "b12-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu tính chất của kim loại.",
+   "answer": "Kim loại có ánh kim, dẫn điện, dẫn nhiệt tốt, dễ uốn, dễ dát mỏng, bền; nhiều kim loại (như sắt) dễ bị gỉ.",
+   "rubric": "Nêu được ít nhất 3 tính chất: 1đ; 1–2 tính chất: 0,5đ."
+  },
+  {
+   "id": "b12-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Thế nào là sử dụng vật liệu an toàn, hiệu quả, đảm bảo phát triển bền vững? Nêu ví dụ.",
+   "answer": "Là lựa chọn vật liệu phù hợp với mục đích; dùng đúng cách, an toàn; tiết kiệm; thực hiện giảm thiểu, tái sử dụng, tái chế. Ví dụ: dùng túi vải thay túi nilon, tái chế giấy, lon nhôm, sửa đồ hỏng để dùng tiếp.",
+   "rubric": "Nêu ý nghĩa (phù hợp, an toàn, tiết kiệm, 3R): 1đ; ví dụ phù hợp: 1đ."
+  },
+  {
+   "id": "b12-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao nhựa được dùng rất rộng rãi nhưng lại gây ô nhiễm môi trường nghiêm trọng?",
+   "answer": "Nhựa nhẹ, bền, dễ tạo hình, cách điện, rẻ nên được dùng nhiều. Nhưng nhựa rất khó phân huỷ (hàng trăm năm), đốt sinh khí độc, rác nhựa trôi ra biển gây hại sinh vật, vi nhựa đi vào chuỗi thức ăn.",
+   "rubric": "Giải thích vì sao dùng rộng rãi: 1đ; giải thích tác hại: 1đ."
+  },
+  {
+   "id": "b12-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "So sánh tính chất của gỗ và kim loại về dẫn điện, dẫn nhiệt, khả năng cháy và độ bền.",
+   "answer": "Gỗ: dẫn điện, dẫn nhiệt kém, dễ cháy, dễ bị mối mọt, ẩm mục. Kim loại: dẫn điện, dẫn nhiệt tốt, không cháy, bền, cứng nhưng một số dễ bị gỉ.",
+   "rubric": "Mỗi tiêu chí so sánh đúng: 0,5đ (tối đa 2đ)."
+  },
+  {
+   "id": "b12-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu 4 việc em có thể làm để giảm rác thải nhựa.",
+   "answer": "Dùng túi vải, giỏ khi đi chợ; dùng bình nước cá nhân thay chai nhựa dùng một lần; không dùng ống hút nhựa; phân loại rác nhựa để tái chế; tái sử dụng chai lọ nhựa.",
+   "rubric": "Mỗi việc làm phù hợp: 0,5đ (tối đa 2đ)."
+  },
+  {
+   "id": "b12-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Em cần chọn vật liệu làm một chiếc cốc cho em bé 2 tuổi tự uống nước. Em chọn vật liệu nào trong các vật liệu: thuỷ tinh, sứ, nhựa an toàn thực phẩm, kim loại? Giải thích.",
+   "answer": "Nên chọn nhựa an toàn thực phẩm (không chứa BPA) hoặc inox: nhẹ, không vỡ khi bé làm rơi, an toàn. Không chọn thuỷ tinh, sứ vì dễ vỡ, có thể gây đứt tay; cốc kim loại thường dẫn nhiệt tốt, dễ nóng khi đựng nước ấm nên cần cẩn thận.",
+   "rubric": "Chọn hợp lí: 1đ; giải thích ưu điểm của vật liệu chọn: 1đ; giải thích vì sao loại các vật liệu khác: 1đ."
+  },
+  {
+   "id": "b12-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Ở nhiều vùng ven biển, đồ dùng bằng sắt rất nhanh bị gỉ. Hãy giải thích và đề xuất cách lựa chọn, bảo quản vật liệu cho phù hợp.",
+   "answer": "Không khí ven biển ẩm và có muối nên sắt bị gỉ nhanh. Cách khắc phục: chọn vật liệu chống gỉ như inox, nhôm, nhựa; với đồ sắt cần sơn chống gỉ, bôi dầu mỡ, lau khô sau khi dùng, để nơi khô ráo, kiểm tra và sơn lại định kì.",
+   "rubric": "Giải thích nguyên nhân: 1đ; đề xuất chọn vật liệu: 1đ; đề xuất cách bảo quản: 1đ."
   }
  ]
 });

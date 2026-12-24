@@ -704,6 +704,272 @@ registerLesson({
   },
   {
    "id": "b34-q007",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Vì sao lượng nước mưa chảy trên mặt đất ở đồi trọc lớn hơn nơi có rừng?",
+   "options": [
+    "Đồi trọc mưa nhiều hơn",
+    "Không có cây làm vật cản giảm dòng chảy",
+    "Đất đồi trọc hút nước tốt hơn",
+    "Rừng làm nước bốc hơi hết"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b34-q008",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một cây có rễ thật, có mạch dẫn, sinh sản bằng bào tử. Cây đó thuộc ngành:",
+   "options": [
+    "Dương xỉ",
+    "Rêu",
+    "Hạt trần",
+    "Hạt kín"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b34-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Cây thông thuộc ngành thực vật nào?",
+   "options": [
+    "Hạt trần",
+    "Hạt kín",
+    "Dương xỉ",
+    "Rêu"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b34-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Nhóm thực vật nào chưa có mạch dẫn?",
+   "options": [
+    "Dương xỉ",
+    "Rêu",
+    "Hạt trần",
+    "Hạt kín"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b34-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Ngành thực vật nào có số loài nhiều nhất?",
+   "options": [
+    "Rêu",
+    "Dương xỉ",
+    "Hạt kín",
+    "Hạt trần"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b34-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Rêu thường sống ở nơi nào?",
+   "options": [
+    "Sa mạc khô nóng",
+    "Giữa biển khơi",
+    "Trên cát nóng",
+    "Nơi ẩm ướt như chân tường, bờ giếng"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b34-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Thực vật quang hợp hấp thụ khí nào và thải ra khí nào?",
+   "options": [
+    "Hấp thụ carbon dioxide, thải oxygen",
+    "Hấp thụ oxygen, thải carbon dioxide",
+    "Hấp thụ nitrogen, thải oxygen",
+    "Hấp thụ oxygen, thải nitrogen"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b34-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Cây nào sau đây được dùng làm lương thực?",
+   "options": [
+    "Cây vạn tuế",
+    "Cây lúa",
+    "Cây dương xỉ",
+    "Cây rêu"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b34-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Rêu và dương xỉ giống nhau ở đặc điểm nào?",
+   "options": [
+    "Có mạch dẫn",
+    "Có rễ thật",
+    "Sinh sản bằng bào tử",
+    "Có hạt"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b34-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Cơ quan sinh sản của cây thông là:",
+   "options": [
+    "Hoa",
+    "Túi bào tử",
+    "Quả",
+    "Nón"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b34-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Hạt của cây Hạt trần có đặc điểm:",
+   "options": [
+    "Nằm lộ trên các vảy của nón",
+    "Nằm trong quả",
+    "Không có hạt",
+    "Nằm trong túi bào tử"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b34-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Cây nào sau đây là cây thuốc?",
+   "options": [
+    "Cây lúa nước",
+    "Cây xạ đen",
+    "Cây phi lao",
+    "Cây bạch đàn"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b34-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Vì sao nhiều loài động vật sống trong rừng?",
+   "options": [
+    "Rừng có nhiều ánh sáng mạnh",
+    "Rừng không có kẻ thù",
+    "Rừng cung cấp thức ăn và nơi ở cho động vật",
+    "Rừng ít nước"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b34-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Trồng cây phi lao ven biển có tác dụng chủ yếu là:",
+   "options": [
+    "Lấy quả ăn",
+    "Làm thuốc",
+    "Lấy hoa trang trí",
+    "Chắn gió, chắn cát"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b34-q021",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Dương xỉ tiến hoá hơn rêu ở điểm nào?",
+   "options": [
+    "Có rễ thật và mạch dẫn",
+    "Sinh sản bằng hạt",
+    "Có hoa, quả",
+    "Sống ở nơi ẩm"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b34-q022",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Cây nào sau đây có thể gây hại cho sức khoẻ con người?",
+   "options": [
+    "Cây cam",
+    "Cây thuốc lá",
+    "Cây rau muống",
+    "Cây lúa"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b34-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Sau một trận mưa lớn, vùng đồi trọc bị sạt lở, đất trôi nhiều còn vùng có rừng thì ít. Giải thích đúng là:",
+   "options": [
+    "Rừng làm mưa ít hơn",
+    "Đất ở rừng cứng như đá",
+    "Rễ cây giữ đất, tán cây làm giảm sức nước mưa",
+    "Rừng làm nước bốc hơi ngay"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b34-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một cây sống ở nơi ẩm, cao vài cm, có rễ giả, chưa có mạch dẫn. Cây đó thuộc ngành:",
+   "options": [
+    "Dương xỉ",
+    "Hạt trần",
+    "Hạt kín",
+    "Rêu"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b34-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Trong phòng ngủ đóng kín cửa, vì sao không nên để quá nhiều cây xanh vào ban đêm?",
+   "options": [
+    "Ban đêm cây không quang hợp mà chỉ hô hấp, lấy oxygen và thải carbon dioxide",
+    "Ban đêm cây thải nhiều oxygen gây ngộ độc",
+    "Cây hút hết nước trong phòng",
+    "Cây phát ra ánh sáng gây mất ngủ"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b34-q026",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -721,7 +987,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b34-q008",
+   "id": "b34-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -739,79 +1005,9 @@ registerLesson({
    ]
   },
   {
-   "id": "b34-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Thực vật có chất ___ nên tự quang hợp được.",
-   "answer": [
-    "diệp lục",
-    "diep luc"
-   ]
-  },
-  {
-   "id": "b34-q010",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Ngành thực vật có hoa và quả là ngành Hạt ___.",
-   "answer": [
-    "kín",
-    "kin"
-   ]
-  },
-  {
-   "id": "b34-q011",
-   "type": "fill",
-   "level": 2,
-   "points": 1,
-   "text": "Để tránh rêu mọc ở chân tường, cần giữ khu vực đó luôn khô ___.",
-   "answer": [
-    "ráo",
-    "rao"
-   ]
-  },
-  {
-   "id": "b34-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Vì sao nói “rừng là lá phổi xanh của Trái Đất”? Em cần làm gì để bảo vệ rừng?",
-   "answer": "Cây xanh quang hợp hấp thụ CO₂ và thải O₂, làm sạch không khí, điều hoà khí hậu như lá phổi. Rừng còn chống xói mòn, giữ nước. Để bảo vệ: không chặt phá, đốt rừng; tham gia trồng cây; tuyên truyền bảo vệ rừng.",
-   "rubric": "Giải thích vai trò hấp thụ CO₂ – thải O₂: 1,5đ. Nêu ít nhất 2 biện pháp bảo vệ: 1,5đ."
-  },
-  {
-   "id": "b34-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Vì sao lượng nước mưa chảy trên mặt đất ở đồi trọc lớn hơn nơi có rừng?",
-   "options": [
-    "Đồi trọc mưa nhiều hơn",
-    "Không có cây làm vật cản giảm dòng chảy",
-    "Đất đồi trọc hút nước tốt hơn",
-    "Rừng làm nước bốc hơi hết"
-   ],
-   "answer": 1
-  },
-  {
-   "id": "b34-q014",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Một cây có rễ thật, có mạch dẫn, sinh sản bằng bào tử. Cây đó thuộc ngành:",
-   "options": [
-    "Dương xỉ",
-    "Rêu",
-    "Hạt trần",
-    "Hạt kín"
-   ],
-   "answer": 0
-  },
-  {
-   "id": "b34-q015",
+   "id": "b34-q028",
    "type": "multi",
-   "level": 2,
+   "level": 1,
    "points": 2,
    "text": "Chọn TẤT CẢ các cây thuộc ngành Hạt kín:",
    "options": [
@@ -825,6 +1021,412 @@ registerLesson({
     1,
     3
    ]
+  },
+  {
+   "id": "b34-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ ngành thực vật sinh sản bằng hạt:",
+   "options": [
+    "Hạt trần",
+    "Hạt kín",
+    "Dương xỉ",
+    "Rêu"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b34-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ đặc điểm chung của thực vật:",
+   "options": [
+    "Đa bào, nhân thực",
+    "Có diệp lục",
+    "Tự quang hợp",
+    "Di chuyển tự do"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b34-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ vai trò của thực vật đối với con người:",
+   "options": [
+    "Cung cấp lương thực, thực phẩm",
+    "Cung cấp gỗ, thuốc",
+    "Làm cảnh, cung cấp oxygen",
+    "Gây bệnh lang ben"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b34-q032",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ ngành thực vật sinh sản bằng bào tử:",
+   "options": [
+    "Rêu",
+    "Dương xỉ",
+    "Hạt trần",
+    "Hạt kín"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b34-q033",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ việc làm góp phần bảo vệ thực vật:",
+   "options": [
+    "Trồng cây gây rừng",
+    "Không chặt phá, đốt rừng bừa bãi",
+    "Khai thác gỗ quý tuỳ ý",
+    "Tuyên truyền bảo vệ rừng"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b34-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ hậu quả của việc phá rừng:",
+   "options": [
+    "Xói mòn, sạt lở đất",
+    "Lũ lụt, hạn hán tăng",
+    "Mất nơi ở của động vật",
+    "Không khí trong lành hơn"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b34-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Một cây có hoa, quả và hạt nằm trong quả. Chọn TẤT CẢ nhận định đúng về cây đó:",
+   "options": [
+    "Thuộc ngành Hạt kín",
+    "Có mạch dẫn",
+    "Sinh sản bằng bào tử",
+    "Có rễ thật"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b34-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Thực vật có chất ___ nên tự quang hợp được.",
+   "answer": [
+    "diệp lục",
+    "diep luc"
+   ]
+  },
+  {
+   "id": "b34-q037",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Ngành thực vật có hoa và quả là ngành Hạt ___.",
+   "answer": [
+    "kín",
+    "kin"
+   ]
+  },
+  {
+   "id": "b34-q038",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Để tránh rêu mọc ở chân tường, cần giữ khu vực đó luôn khô ___.",
+   "answer": [
+    "ráo",
+    "rao"
+   ]
+  },
+  {
+   "id": "b34-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Cây thông thuộc ngành Hạt ___.",
+   "answer": [
+    "trần",
+    "tran"
+   ]
+  },
+  {
+   "id": "b34-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Rêu chưa có rễ thật, chỉ có rễ ___.",
+   "answer": [
+    "giả",
+    "gia"
+   ]
+  },
+  {
+   "id": "b34-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Dương xỉ sinh sản bằng ___.",
+   "answer": [
+    "bào tử",
+    "bao tu"
+   ]
+  },
+  {
+   "id": "b34-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Thực vật được chia thành hai nhóm lớn: thực vật không có mạch và thực vật có ___.",
+   "answer": [
+    "mạch",
+    "mach",
+    "mạch dẫn",
+    "mach dan"
+   ]
+  },
+  {
+   "id": "b34-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Ở cây Hạt kín, hạt được bảo vệ bên trong ___.",
+   "answer": [
+    "quả",
+    "qua"
+   ]
+  },
+  {
+   "id": "b34-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Khi quang hợp, thực vật thải ra khí ___ cần cho sự hô hấp của sinh vật.",
+   "answer": [
+    "oxygen",
+    "oxi",
+    "ô xi",
+    "o xi",
+    "o2"
+   ]
+  },
+  {
+   "id": "b34-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Lá non của cây dương xỉ có đặc điểm cuộn ___.",
+   "answer": [
+    "tròn",
+    "tron"
+   ]
+  },
+  {
+   "id": "b34-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Ngành thực vật tiến hoá nhất là ngành Hạt ___.",
+   "answer": [
+    "kín",
+    "kin"
+   ]
+  },
+  {
+   "id": "b34-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Rễ cây giữ đất, chống ___ mòn ở vùng đồi núi.",
+   "answer": [
+    "xói",
+    "xoi"
+   ]
+  },
+  {
+   "id": "b34-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Thực vật hấp thụ khí ___ khi quang hợp, góp phần giảm hiệu ứng nhà kính.",
+   "answer": [
+    "carbon dioxide",
+    "co2",
+    "cacbonic",
+    "khí cacbonic",
+    "khi cacbonic",
+    "carbonic"
+   ]
+  },
+  {
+   "id": "b34-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Rừng được ví là “lá ___ xanh” của Trái Đất.",
+   "answer": [
+    "phổi",
+    "phoi"
+   ]
+  },
+  {
+   "id": "b34-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Cây có rễ thật, có mạch dẫn, có hạt nhưng không có hoa thuộc ngành Hạt ___.",
+   "answer": [
+    "trần",
+    "tran"
+   ]
+  },
+  {
+   "id": "b34-q051",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Vì sao nói “rừng là lá phổi xanh của Trái Đất”? Em cần làm gì để bảo vệ rừng?",
+   "answer": "Cây xanh quang hợp hấp thụ CO₂ và thải O₂, làm sạch không khí, điều hoà khí hậu như lá phổi. Rừng còn chống xói mòn, giữ nước. Để bảo vệ: không chặt phá, đốt rừng; tham gia trồng cây; tuyên truyền bảo vệ rừng.",
+   "rubric": "Giải thích vai trò hấp thụ CO₂ – thải O₂: 1,5đ. Nêu ít nhất 2 biện pháp bảo vệ: 1,5đ."
+  },
+  {
+   "id": "b34-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu đặc điểm chung của thực vật.",
+   "answer": "Thực vật là sinh vật đa bào, nhân thực, tế bào có thành cellulose, có diệp lục nên tự tổng hợp chất hữu cơ nhờ quang hợp, phần lớn sống cố định.",
+   "rubric": "Nêu đúng 2 đặc điểm: 0,5đ; từ 3 đặc điểm trở lên: 1đ."
+  },
+  {
+   "id": "b34-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 4 ngành thực vật chính và cho mỗi ngành một ví dụ.",
+   "answer": "Rêu: rêu tường. Dương xỉ: cây rau bợ, lông cu li. Hạt trần: cây thông, vạn tuế. Hạt kín: cây lúa, cây cam.",
+   "rubric": "Mỗi ngành kèm ví dụ đúng: 0,25đ."
+  },
+  {
+   "id": "b34-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu vai trò của thực vật đối với động vật.",
+   "answer": "Thực vật cung cấp thức ăn (lá, quả, hạt), nơi ở và nơi sinh sản cho nhiều loài động vật; cung cấp oxygen cho động vật hô hấp.",
+   "rubric": "Nêu đúng 2 vai trò: 1đ (mỗi vai trò 0,5đ)."
+  },
+  {
+   "id": "b34-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 4 loại cây dùng làm lương thực, thực phẩm ở địa phương em.",
+   "answer": "Ví dụ: lúa, ngô, khoai lang, sắn, rau muống, cải, bí đỏ, đậu...",
+   "rubric": "Mỗi cây đúng: 0,25đ."
+  },
+  {
+   "id": "b34-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu đặc điểm nhận biết cây rêu.",
+   "answer": "Rêu là cây nhỏ, thấp, sống nơi ẩm; có rễ giả, thân và lá nhỏ; chưa có mạch dẫn; sinh sản bằng bào tử.",
+   "rubric": "Nêu đúng 2 đặc điểm: 0,5đ; từ 3 đặc điểm trở lên: 1đ."
+  },
+  {
+   "id": "b34-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "So sánh cây dương xỉ và cây thông.",
+   "answer": "Giống: đều có rễ thật, thân, lá, có mạch dẫn. Khác: dương xỉ sinh sản bằng bào tử, túi bào tử ở mặt dưới lá; thông sinh sản bằng hạt, cơ quan sinh sản là nón, hạt nằm lộ trên vảy nón.",
+   "rubric": "Nêu điểm giống: 1đ. Nêu điểm khác về sinh sản: 1đ."
+  },
+  {
+   "id": "b34-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao trong nhà nên trồng một số chậu cây xanh như lưỡi hổ, trầu bà?",
+   "answer": "Cây xanh quang hợp hấp thụ khí carbon dioxide, thải oxygen; một số cây còn hấp thụ bớt bụi và chất độc trong không khí, tăng độ ẩm, tạo không gian xanh mát, giảm căng thẳng.",
+   "rubric": "Nêu vai trò điều hoà khí: 1đ. Nêu vai trò khác (lọc bụi, thẩm mĩ): 1đ."
+  },
+  {
+   "id": "b34-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Thực vật có vai trò gì trong việc bảo vệ đất và nguồn nước?",
+   "answer": "Rễ cây giữ đất, chống xói mòn, sạt lở; tán lá cản bớt sức nước mưa, làm nước thấm từ từ xuống đất tạo nguồn nước ngầm, hạn chế lũ lụt, hạn hán; lá rụng làm tăng chất mùn cho đất.",
+   "rubric": "Vai trò bảo vệ đất: 1đ. Vai trò giữ nguồn nước: 1đ."
+  },
+  {
+   "id": "b34-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao nói Hạt kín là ngành thực vật tiến hoá nhất?",
+   "answer": "Hạt kín có rễ, thân, lá thật đa dạng, mạch dẫn phát triển; có hoa và quả; hạt nằm trong quả được bảo vệ tốt; thích nghi với nhiều môi trường sống, số loài nhiều nhất.",
+   "rubric": "Nêu có hoa, quả, hạt trong quả: 1đ. Nêu sự đa dạng, thích nghi: 1đ."
+  },
+  {
+   "id": "b34-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Ở nhiều vùng núi, rừng đầu nguồn bị chặt phá làm nương rẫy. Hãy phân tích hậu quả và đề xuất giải pháp.",
+   "answer": "Hậu quả: đất bị xói mòn, sạt lở; mất khả năng giữ nước gây lũ quét, lũ ống mùa mưa, hạn hán mùa khô; mất nơi ở của động vật, giảm đa dạng sinh học; khí hậu thay đổi, không khí ô nhiễm hơn. Giải pháp: trồng lại rừng, bảo vệ rừng đầu nguồn; không đốt nương làm rẫy bừa bãi; giao đất giao rừng cho người dân bảo vệ; tuyên truyền nâng cao ý thức.",
+   "rubric": "Nêu ít nhất 3 hậu quả: 1,5đ. Nêu ít nhất 3 giải pháp: 1,5đ."
+  },
+  {
+   "id": "b34-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Trường em muốn trồng thêm cây xanh. Em hãy đề xuất loại cây trồng ở sân trường và trong lớp học, giải thích lí do lựa chọn.",
+   "answer": "Sân trường: cây bóng mát như bàng, phượng, sấu, lim... tán rộng cho bóng mát, hấp thụ CO₂, giảm bụi, tiếng ồn. Trong lớp: cây chịu bóng như lưỡi hổ, trầu bà, kim tiền... dễ chăm sóc, lọc không khí, tạo không gian xanh. Tránh cây có gai, nhựa độc, hoa gây dị ứng.",
+   "rubric": "Đề xuất cây sân trường hợp lí: 1đ. Cây trong lớp hợp lí: 1đ. Giải thích lí do, lưu ý an toàn: 1đ."
   }
  ]
 });

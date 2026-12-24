@@ -730,6 +730,272 @@ registerLesson({
   },
   {
    "id": "b09-q007",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Hiện tượng nào KHÔNG tạo ra chất mới?",
+   "options": [
+    "Nến cháy",
+    "Trứng luộc đông lại",
+    "Thức ăn bị ôi thiu",
+    "Nước đá tan thành nước"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b09-q008",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Bạn An nói: \"Vật sống luôn là vật thể tự nhiên\". Ví dụ nào đúng với nhận xét này?",
+   "options": [
+    "Con cá trong ao",
+    "Cái bàn gỗ",
+    "Viên gạch",
+    "Chiếc lá nhựa"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b09-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Vật thể nào sau đây là vật thể nhân tạo?",
+   "options": [
+    "Cái bàn",
+    "Con mèo",
+    "Cây lúa",
+    "Hòn đá"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b09-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Chất có ở đâu?",
+   "options": [
+    "Chỉ có trong vật thể nhân tạo",
+    "Chỉ có trong vật sống",
+    "Ở khắp nơi, trong mọi vật thể",
+    "Chỉ có trong không khí"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b09-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Vật nào sau đây là vật sống?",
+   "options": [
+    "Quyển sách",
+    "Con gà",
+    "Chiếc xe đạp",
+    "Viên gạch"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b09-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Trong \"cốc thuỷ tinh\", chất tạo nên vật thể là:",
+   "options": [
+    "Cốc",
+    "Nước",
+    "Không khí",
+    "Thuỷ tinh"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b09-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Màu sắc, mùi, vị, thể (rắn, lỏng, khí) là:",
+   "options": [
+    "Tính chất vật lí",
+    "Tính chất hoá học",
+    "Vật thể nhân tạo",
+    "Vật sống"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b09-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Ở nhiệt độ phòng, oxygen tồn tại ở thể:",
+   "options": [
+    "Rắn",
+    "Lỏng",
+    "Khí",
+    "Không xác định"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b09-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Quá trình nào sau đây thể hiện tính chất vật lí của chất?",
+   "options": [
+    "Đốt cháy cây nến",
+    "Nước đá tan thành nước lỏng",
+    "Sắt bị gỉ",
+    "Thức ăn bị ôi thiu"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b09-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Dấu hiệu nào cho biết đã có chất mới tạo thành?",
+   "options": [
+    "Chất bị cắt nhỏ",
+    "Chất chuyển từ rắn sang lỏng",
+    "Chất hoà tan vào nước",
+    "Có sự thay đổi màu sắc, sinh ra chất khí hoặc chất kết tủa"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b09-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Hiện tượng nào sau đây thể hiện tính chất hoá học?",
+   "options": [
+    "Đường cháy thành than khi đun quá lửa",
+    "Muối hoà tan vào nước",
+    "Cồn bay hơi",
+    "Thanh sắt bị uốn cong"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b09-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Trong các vật thể sau, đâu là vật thể tự nhiên không sống?",
+   "options": [
+    "Con cá",
+    "Ngôi nhà",
+    "Nước biển",
+    "Cái bút"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b09-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Nhóm nào chỉ gồm các chất?",
+   "options": [
+    "Cái nồi, nhôm, sắt",
+    "Nhôm, sắt, nước",
+    "Bàn, ghế, gỗ",
+    "Xe đạp, cao su, thép"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b09-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Tính chất nào sau đây giúp phân biệt đường và muối ăn mà không cần nếm?",
+   "options": [
+    "Thể (rắn)",
+    "Màu trắng",
+    "Tan trong nước",
+    "Khi đun nóng, đường bị chảy và hoá đen còn muối thì không"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b09-q021",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Vì sao người ta dùng đồng để làm lõi dây điện?",
+   "options": [
+    "Đồng dẫn điện tốt",
+    "Đồng có màu đỏ đẹp",
+    "Đồng nhẹ hơn nhựa",
+    "Đồng dễ cháy"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b09-q022",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Câu nào mô tả TÍNH CHẤT HOÁ HỌC của sắt?",
+   "options": [
+    "Sắt có màu trắng xám",
+    "Sắt dẫn điện, dẫn nhiệt",
+    "Sắt để lâu ngoài không khí ẩm bị gỉ",
+    "Sắt có thể bị nam châm hút"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b09-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Có hai lọ mất nhãn đựng bột đường và bột muối. Cách nhận biết đơn giản và an toàn nhất là:",
+   "options": [
+    "Quan sát màu sắc",
+    "Hoà vào nước rồi xem có tan không",
+    "Ngửi mùi",
+    "Đun nóng mỗi chất trên lửa: chất nào chảy ra, hoá đen là đường"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b09-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Người ta dùng nhôm làm xoong nồi chủ yếu nhờ các tính chất:",
+   "options": [
+    "Dẫn nhiệt tốt, nhẹ, bền",
+    "Màu trắng bạc, có ánh kim",
+    "Bị nam châm hút",
+    "Dễ cháy trong không khí"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b09-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Hiện tượng nào sau đây có tạo thành chất mới?",
+   "options": [
+    "Hoà tan đường vào nước",
+    "Cắt nhỏ tờ giấy",
+    "Đốt tờ giấy thành tro",
+    "Phơi quần áo cho khô"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b09-q026",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -747,7 +1013,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b09-q008",
+   "id": "b09-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -765,78 +1031,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b09-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Khả năng biến đổi thành chất khác gọi là tính chất ___.",
-   "answer": [
-    "hoá học",
-    "hóa học",
-    "hoa hoc"
-   ]
-  },
-  {
-   "id": "b09-q010",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Mọi vật thể đều được tạo nên từ ___.",
-   "answer": [
-    "chất",
-    "chat"
-   ]
-  },
-  {
-   "id": "b09-q011",
-   "type": "fill",
-   "level": 2,
-   "points": 1,
-   "text": "Vật thể có sẵn trong tự nhiên gọi là vật thể ___.",
-   "answer": [
-    "tự nhiên",
-    "tu nhien"
-   ]
-  },
-  {
-   "id": "b09-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Em hãy nêu 2 ví dụ về tính chất vật lí và 1 ví dụ về tính chất hoá học của đường. Giải thích vì sao.",
-   "answer": "Vật lí: đường màu trắng, thể rắn; đường tan trong nước (không tạo chất mới). Hoá học: đun nóng đường hoá đen, có mùi khét vì đường đã biến đổi thành chất khác.",
-   "rubric": "Mỗi ví dụ đúng: 0,75đ. Giải thích đúng tiêu chí có/không tạo chất mới: 0,75đ."
-  },
-  {
-   "id": "b09-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Hiện tượng nào KHÔNG tạo ra chất mới?",
-   "options": [
-    "Nến cháy",
-    "Trứng luộc đông lại",
-    "Thức ăn bị ôi thiu",
-    "Nước đá tan thành nước"
-   ],
-   "answer": 3
-  },
-  {
-   "id": "b09-q014",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Bạn An nói: \"Vật sống luôn là vật thể tự nhiên\". Ví dụ nào đúng với nhận xét này?",
-   "options": [
-    "Con cá trong ao",
-    "Cái bàn gỗ",
-    "Viên gạch",
-    "Chiếc lá nhựa"
-   ],
-   "answer": 0
-  },
-  {
-   "id": "b09-q015",
+   "id": "b09-q028",
    "type": "multi",
    "level": 3,
    "points": 2,
@@ -852,6 +1047,418 @@ registerLesson({
     1,
     3
    ]
+  },
+  {
+   "id": "b09-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các vật thể tự nhiên:",
+   "options": [
+    "Cây xoài",
+    "Quả núi",
+    "Cái ghế nhựa",
+    "Dòng sông"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b09-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các vật sống:",
+   "options": [
+    "Con chó",
+    "Cây bàng",
+    "Hòn sỏi",
+    "Vi khuẩn"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b09-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các chất (không phải vật thể):",
+   "options": [
+    "Nước",
+    "Cái cốc",
+    "Nhôm",
+    "Muối ăn"
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "b09-q032",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các tính chất hoá học:",
+   "options": [
+    "Gỗ cháy thành than",
+    "Sữa để lâu bị chua",
+    "Nước sôi ở 100 °C",
+    "Muối tan trong nước"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b09-q033",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các quá trình KHÔNG tạo ra chất mới:",
+   "options": [
+    "Nước đá tan chảy",
+    "Hoà tan muối vào nước",
+    "Đốt cháy cồn",
+    "Thuỷ tinh nóng chảy được thổi thành bình"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b09-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Khi nướng bánh mì, vỏ bánh chuyển màu nâu, có mùi thơm và có vị khác bột ban đầu. Chọn TẤT CẢ các nhận xét ĐÚNG:",
+   "options": [
+    "Có sự thay đổi màu sắc, mùi vị",
+    "Đã có chất mới tạo thành",
+    "Quá trình này thể hiện tính chất hoá học của chất trong bột",
+    "Chỉ có sự thay đổi thể của chất"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b09-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các ứng dụng dựa trên TÍNH CHẤT VẬT LÍ của chất:",
+   "options": [
+    "Dùng nhựa bọc dây điện vì nhựa không dẫn điện",
+    "Dùng nồi nhôm nấu ăn vì nhôm dẫn nhiệt tốt",
+    "Đốt gas để đun nấu",
+    "Dùng nam châm tách vụn sắt ra khỏi cát"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b09-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Khả năng biến đổi thành chất khác gọi là tính chất ___.",
+   "answer": [
+    "hoá học",
+    "hóa học",
+    "hoa hoc"
+   ]
+  },
+  {
+   "id": "b09-q037",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Mọi vật thể đều được tạo nên từ ___.",
+   "answer": [
+    "chất",
+    "chat"
+   ]
+  },
+  {
+   "id": "b09-q038",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Vật thể có sẵn trong tự nhiên gọi là vật thể ___.",
+   "answer": [
+    "tự nhiên",
+    "tu nhien"
+   ]
+  },
+  {
+   "id": "b09-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Vật thể do con người tạo ra gọi là vật thể ___.",
+   "answer": [
+    "nhân tạo",
+    "nhan tao"
+   ]
+  },
+  {
+   "id": "b09-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Vật thể có các đặc trưng sống (trao đổi chất, sinh trưởng, sinh sản...) gọi là vật ___.",
+   "answer": [
+    "sống",
+    "song",
+    "vật sống",
+    "vat song"
+   ]
+  },
+  {
+   "id": "b09-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Màu sắc, mùi vị, thể, tính tan... là tính chất ___ của chất.",
+   "answer": [
+    "vật lí",
+    "vat li",
+    "vật lý",
+    "vat ly"
+   ]
+  },
+  {
+   "id": "b09-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Sự cháy của than, gỗ là biểu hiện tính chất ___ của chất.",
+   "answer": [
+    "hoá học",
+    "hóa học",
+    "hoa hoc"
+   ]
+  },
+  {
+   "id": "b09-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Muối ăn có thể ___ trong nước tạo thành dung dịch nước muối.",
+   "answer": [
+    "tan",
+    "hoà tan",
+    "hòa tan",
+    "hoa tan"
+   ]
+  },
+  {
+   "id": "b09-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Đồng được dùng làm dây điện vì có khả năng dẫn ___ tốt.",
+   "answer": [
+    "điện",
+    "dien"
+   ]
+  },
+  {
+   "id": "b09-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Trong \"chiếc lốp xe làm bằng cao su\", chất là ___.",
+   "answer": [
+    "cao su",
+    "cao-su"
+   ]
+  },
+  {
+   "id": "b09-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Khi đốt cháy, cây nến vừa nóng chảy (tính chất vật lí), vừa cháy tạo ra khí carbon dioxide và hơi nước, thể hiện tính chất ___ của nến.",
+   "answer": [
+    "hoá học",
+    "hóa học",
+    "hoa hoc"
+   ]
+  },
+  {
+   "id": "b09-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Cơm để lâu bị ôi thiu, có mùi chua: đã có ___ mới tạo thành.",
+   "answer": [
+    "chất",
+    "chat"
+   ]
+  },
+  {
+   "id": "b09-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Người ta dùng nam châm để tách bột sắt ra khỏi bột lưu huỳnh, dựa vào tính chất ___ của sắt.",
+   "answer": [
+    "vật lí",
+    "vat li",
+    "vật lý",
+    "vat ly",
+    "bị nam châm hút",
+    "bi nam cham hut"
+   ]
+  },
+  {
+   "id": "b09-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Nhiệt độ mà tại đó chất rắn bắt đầu chuyển sang thể lỏng gọi là nhiệt độ ___; đây là một tính chất vật lí của chất.",
+   "answer": [
+    "nóng chảy",
+    "nong chay"
+   ]
+  },
+  {
+   "id": "b09-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Quả chuối chín chuyển từ màu xanh sang vàng và có vị ngọt hơn: đây là sự biến đổi có tạo thành chất mới, thể hiện tính chất ___.",
+   "answer": [
+    "hoá học",
+    "hóa học",
+    "hoa hoc"
+   ]
+  },
+  {
+   "id": "b09-q051",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Em hãy nêu 2 ví dụ về tính chất vật lí và 1 ví dụ về tính chất hoá học của đường. Giải thích vì sao.",
+   "answer": "Vật lí: đường màu trắng, thể rắn; đường tan trong nước (không tạo chất mới). Hoá học: đun nóng đường hoá đen, có mùi khét vì đường đã biến đổi thành chất khác.",
+   "rubric": "Mỗi ví dụ đúng: 0,75đ. Giải thích đúng tiêu chí có/không tạo chất mới: 0,75đ."
+  },
+  {
+   "id": "b09-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Vật thể tự nhiên và vật thể nhân tạo khác nhau như thế nào? Cho mỗi loại 1 ví dụ.",
+   "answer": "Vật thể tự nhiên là vật thể có sẵn trong tự nhiên (ví dụ: cây cối, núi, sông). Vật thể nhân tạo là vật thể do con người tạo ra (ví dụ: bàn, ghế, xe đạp).",
+   "rubric": "Phân biệt đúng 2 khái niệm: 0,5đ. Mỗi ví dụ đúng: 0,25đ."
+  },
+  {
+   "id": "b09-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Thế nào là vật sống, vật không sống? Cho ví dụ.",
+   "answer": "Vật sống là vật có các đặc trưng sống như trao đổi chất, sinh trưởng, sinh sản, cảm ứng (ví dụ: con mèo, cây lúa). Vật không sống là vật không có các đặc trưng đó (ví dụ: hòn đá, cái bàn).",
+   "rubric": "Nêu đúng 2 khái niệm: 0,5đ. Ví dụ đúng: 0,5đ."
+  },
+  {
+   "id": "b09-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 4 tính chất vật lí của chất.",
+   "answer": "Thể (rắn, lỏng, khí), màu sắc, mùi, vị, hình dạng, kích thước, khối lượng riêng, tính tan, tính dẫn điện, dẫn nhiệt, nhiệt độ nóng chảy, nhiệt độ sôi...",
+   "rubric": "Mỗi tính chất đúng: 0,25đ (tối đa 1đ)."
+  },
+  {
+   "id": "b09-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Tính chất hoá học của chất là gì? Cho 1 ví dụ.",
+   "answer": "Tính chất hoá học là khả năng của chất biến đổi thành chất khác (tạo ra chất mới). Ví dụ: gỗ cháy tạo thành than và khí; sắt bị gỉ trong không khí ẩm.",
+   "rubric": "Nêu đúng khái niệm: 0,5đ. Ví dụ đúng: 0,5đ."
+  },
+  {
+   "id": "b09-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Trong câu \"Ấm đun nước làm bằng nhôm\", hãy chỉ ra vật thể và chất.",
+   "answer": "Vật thể: ấm đun nước. Chất: nhôm.",
+   "rubric": "Chỉ đúng vật thể: 0,5đ. Chỉ đúng chất: 0,5đ."
+  },
+  {
+   "id": "b09-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Phân biệt tính chất vật lí và tính chất hoá học của chất. Mỗi loại cho 1 ví dụ về nước hoặc muối ăn.",
+   "answer": "Tính chất vật lí là các tính chất không cần biến đổi chất thành chất khác vẫn quan sát/đo được: thể, màu, mùi, vị, tính tan, nhiệt độ sôi... Ví dụ: nước là chất lỏng không màu, sôi ở 100 °C. Tính chất hoá học là khả năng biến đổi thành chất khác. Ví dụ: nước bị điện phân tạo thành khí hydrogen và oxygen.",
+   "rubric": "Nêu đúng 2 khái niệm: 1đ. Mỗi ví dụ đúng: 0,5đ."
+  },
+  {
+   "id": "b09-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu 2 dấu hiệu cho biết có chất mới được tạo thành. Lấy ví dụ minh hoạ.",
+   "answer": "Dấu hiệu: thay đổi màu sắc, mùi; sinh ra chất khí (sủi bọt); xuất hiện chất kết tủa; toả nhiệt hoặc phát sáng. Ví dụ: đốt giấy, giấy chuyển thành tro đen và có khói; cho viên sủi vào nước thấy sủi bọt khí.",
+   "rubric": "Mỗi dấu hiệu đúng: 0,5đ (tối đa 1đ). Ví dụ minh hoạ đúng: 1đ."
+  },
+  {
+   "id": "b09-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Hãy kể tên 2 vật thể tự nhiên, 2 vật thể nhân tạo có trong lớp học hoặc ở nhà, và chỉ ra chất tạo nên mỗi vật thể đó.",
+   "answer": "Ví dụ: vật thể tự nhiên – không khí (chứa oxygen, nitrogen), cây cảnh (chứa nước, cellulose). Vật thể nhân tạo – cửa kính (thuỷ tinh), bàn học (gỗ), dây điện (đồng, nhựa).",
+   "rubric": "Mỗi vật thể đúng kèm chất: 0,5đ (4 vật thể = 2đ)."
+  },
+  {
+   "id": "b09-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Khi làm thí nghiệm đun nóng đường trong bát sứ, em quan sát được hiện tượng gì? Hiện tượng đó thể hiện tính chất gì của đường?",
+   "answer": "Lúc đầu đường nóng chảy thành chất lỏng (tính chất vật lí). Đun tiếp, đường chuyển dần sang màu vàng, nâu rồi đen, có mùi khét: đường bị phân huỷ thành than và hơi nước, có chất mới tạo thành, thể hiện tính chất hoá học.",
+   "rubric": "Mô tả hiện tượng nóng chảy: 0,5đ. Mô tả hoá đen, mùi khét: 0,5đ. Phân biệt đúng tính chất vật lí – hoá học: 1đ."
+  },
+  {
+   "id": "b09-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Một chiếc đinh sắt để ngoài trời mưa một thời gian bị phủ một lớp gỉ màu nâu đỏ. a) Đây là tính chất vật lí hay hoá học của sắt? Giải thích. b) Đề xuất 2 cách để hạn chế đồ dùng bằng sắt bị gỉ.",
+   "answer": "a) Là tính chất hoá học, vì sắt đã biến đổi thành chất mới (gỉ sắt) có màu nâu đỏ, giòn xốp, khác hẳn sắt ban đầu. b) Sơn phủ, bôi dầu mỡ lên bề mặt; để đồ dùng nơi khô ráo; lau khô sau khi dùng; mạ kẽm, mạ crom...",
+   "rubric": "a) Xác định đúng: 0,5đ; giải thích đúng: 1đ. b) Mỗi cách hợp lí: 0,75đ (2 cách = 1,5đ)."
+  },
+  {
+   "id": "b09-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Em hãy giải thích vì sao: a) Xoong nồi thường làm bằng kim loại nhưng tay cầm làm bằng nhựa hoặc gỗ. b) Dây điện có lõi bằng đồng, vỏ bọc bằng nhựa. Các ứng dụng này dựa vào loại tính chất nào?",
+   "answer": "a) Kim loại dẫn nhiệt tốt nên làm thân nồi giúp nấu nhanh; nhựa, gỗ dẫn nhiệt kém nên làm tay cầm để không bị bỏng. b) Đồng dẫn điện tốt nên làm lõi; nhựa không dẫn điện nên làm vỏ để an toàn, tránh điện giật. Các ứng dụng dựa vào tính chất vật lí (tính dẫn nhiệt, dẫn điện) của chất.",
+   "rubric": "Giải thích đúng ý a: 1đ. Giải thích đúng ý b: 1đ. Nêu đúng là tính chất vật lí: 1đ."
   }
  ]
 });

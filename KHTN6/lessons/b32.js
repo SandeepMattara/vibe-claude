@@ -746,6 +746,272 @@ registerLesson({
   },
   {
    "id": "b32-q007",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Đặc điểm nào giúp phân biệt nấm với thực vật?",
+   "options": [
+    "Nấm có tế bào nhân thực",
+    "Nấm không có diệp lục, sống dị dưỡng",
+    "Nấm có thể là đa bào",
+    "Nấm sống ở nơi ẩm"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b32-q008",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Trong hệ sinh thái, nấm hoại sinh có vai trò chủ yếu là gì?",
+   "options": [
+    "Sản xuất chất hữu cơ",
+    "Thụ phấn cho hoa",
+    "Thải khí oxygen",
+    "Phân huỷ xác sinh vật thành chất khoáng"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b32-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Nấm thuộc nhóm sinh vật nào?",
+   "options": [
+    "Sinh vật nhân thực",
+    "Sinh vật nhân sơ",
+    "Virus",
+    "Thực vật"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b32-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Nấm men là loại nấm có cơ thể:",
+   "options": [
+    "Đa bào có mũ và cuống",
+    "Đơn bào",
+    "Gồm rễ, thân, lá",
+    "Không có tế bào"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b32-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Nấm thường sống ở nơi có điều kiện:",
+   "options": [
+    "Khô hạn, nhiều nắng",
+    "Lạnh giá quanh năm",
+    "Nóng ẩm, giàu chất dinh dưỡng",
+    "Không có chất hữu cơ"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b32-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Nấm rơm thuộc nhóm nấm nào?",
+   "options": [
+    "Nấm túi",
+    "Nấm tiếp hợp",
+    "Nấm men",
+    "Nấm đảm"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b32-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Bệnh nào sau đây ở người do nấm gây ra?",
+   "options": [
+    "Lang ben",
+    "Cảm cúm",
+    "Sởi",
+    "Thuỷ đậu"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b32-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Mốc đen trên bánh mì thuộc nhóm nấm:",
+   "options": [
+    "Nấm đảm",
+    "Nấm tiếp hợp",
+    "Nấm túi",
+    "Nấm rơm"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b32-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Bào tử của nấm mũ (nấm đảm) được hình thành ở:",
+   "options": [
+    "Cuống nấm",
+    "Sợi nấm trong đất",
+    "Các phiến dưới mũ nấm",
+    "Bao gốc"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b32-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Vì sao nấm không được xếp vào giới Thực vật?",
+   "options": [
+    "Có tế bào nhân thực",
+    "Có cơ thể đa bào",
+    "Sống trên cạn",
+    "Không có diệp lục, không tự quang hợp"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b32-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Trong làm bánh mì, nấm men có tác dụng:",
+   "options": [
+    "Lên men tạo khí làm bột nở xốp",
+    "Tạo màu vàng cho bánh",
+    "Làm bánh cứng hơn",
+    "Diệt vi khuẩn trong bột"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b32-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Dấu hiệu nào thường gặp ở nấm độc?",
+   "options": [
+    "Màu trắng ngà, không có mùi",
+    "Màu sắc sặc sỡ, có vòng cuống và bao gốc",
+    "Mọc trên rơm do người trồng",
+    "Được bán ở chợ có nguồn gốc rõ ràng"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b32-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Hắc lào, lang ben dễ lây qua con đường nào?",
+   "options": [
+    "Muỗi đốt",
+    "Ăn rau sống",
+    "Tiếp xúc trực tiếp hoặc dùng chung đồ cá nhân",
+    "Hít khói bụi"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b32-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Thuốc kháng sinh penicillin được chiết xuất từ:",
+   "options": [
+    "Vi khuẩn lam",
+    "Tảo lục",
+    "Cây xạ đen",
+    "Nấm Penicillium"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b32-q021",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Nấm hoại sinh lấy chất dinh dưỡng từ:",
+   "options": [
+    "Xác sinh vật và chất hữu cơ mục",
+    "Ánh sáng mặt trời",
+    "Khí carbon dioxide",
+    "Nước mưa"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b32-q022",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Nấm linh chi thuộc nhóm nấm:",
+   "options": [
+    "Nấm túi",
+    "Nấm đảm",
+    "Nấm tiếp hợp",
+    "Nấm men"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b32-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một gia đình hái nấm lạ trong rừng về nấu ăn và bị nôn, đau bụng. Cách xử lí ban đầu đúng là:",
+   "options": [
+    "Uống thêm nước nấm để giải độc",
+    "Nằm nghỉ ở nhà chờ hết",
+    "Gây nôn (nếu tỉnh táo) và đưa ngay đến cơ sở y tế, mang theo mẫu nấm",
+    "Uống rượu cho ấm bụng"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b32-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Quần áo ẩm để lâu trong tủ bị mốc. Biện pháp phòng tránh hiệu quả nhất là:",
+   "options": [
+    "Gấp chặt quần áo ẩm",
+    "Đóng kín tủ quanh năm",
+    "Phun nước thơm vào tủ",
+    "Phơi khô quần áo, giữ tủ khô thoáng"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b32-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Người trồng nấm rơm thường ủ rơm ẩm và che tối vì:",
+   "options": [
+    "Nấm không quang hợp, cần độ ẩm và chất hữu cơ từ rơm",
+    "Nấm cần ánh sáng mạnh để quang hợp",
+    "Rơm khô làm nấm lớn nhanh",
+    "Để nấm có màu xanh"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b32-q026",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -763,7 +1029,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b32-q008",
+   "id": "b32-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -781,80 +1047,9 @@ registerLesson({
    ]
   },
   {
-   "id": "b32-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Nấm sinh sản chủ yếu bằng ___.",
-   "answer": [
-    "bào tử",
-    "bao tu"
-   ]
-  },
-  {
-   "id": "b32-q010",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Nấm dùng làm bánh mì, rượu, bia là nấm ___.",
-   "answer": [
-    "men",
-    "nấm men",
-    "nam men"
-   ]
-  },
-  {
-   "id": "b32-q011",
-   "type": "fill",
-   "level": 2,
-   "points": 1,
-   "text": "Bệnh mốc cam là bệnh do nấm gây ra ở ___ vật.",
-   "answer": [
-    "thực",
-    "thuc"
-   ]
-  },
-  {
-   "id": "b32-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Kể tên một số bệnh do nấm gây ra ở người, thực vật, động vật và nêu các biện pháp phòng bệnh.",
-   "answer": "Người: nấm lưỡi, lang ben, hắc lào; thực vật: bệnh mốc cam; động vật: bệnh nấm da. Phòng bệnh: dùng thuốc kháng nấm; hạn chế tiếp xúc nguồn lây (vật nuôi, người bệnh); vệ sinh cá nhân thường xuyên; vệ sinh môi trường sạch sẽ, thoáng mát; chú ý màu sắc, hạn sử dụng khi mua thực phẩm.",
-   "rubric": "Nêu đúng bệnh ở 3 đối tượng: 1,5đ (0,5đ/đối tượng). Nêu ít nhất 3 biện pháp: 1,5đ."
-  },
-  {
-   "id": "b32-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Đặc điểm nào giúp phân biệt nấm với thực vật?",
-   "options": [
-    "Nấm có tế bào nhân thực",
-    "Nấm không có diệp lục, sống dị dưỡng",
-    "Nấm có thể là đa bào",
-    "Nấm sống ở nơi ẩm"
-   ],
-   "answer": 1
-  },
-  {
-   "id": "b32-q014",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Trong hệ sinh thái, nấm hoại sinh có vai trò chủ yếu là gì?",
-   "options": [
-    "Sản xuất chất hữu cơ",
-    "Thụ phấn cho hoa",
-    "Thải khí oxygen",
-    "Phân huỷ xác sinh vật thành chất khoáng"
-   ],
-   "answer": 3
-  },
-  {
-   "id": "b32-q015",
+   "id": "b32-q028",
    "type": "multi",
-   "level": 2,
+   "level": 1,
    "points": 2,
    "text": "Chọn TẤT CẢ các bệnh do nấm gây ra:",
    "options": [
@@ -868,6 +1063,411 @@ registerLesson({
     1,
     2
    ]
+  },
+  {
+   "id": "b32-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các loại nấm ăn được thường gặp:",
+   "options": [
+    "Nấm rơm",
+    "Nấm hương",
+    "Mộc nhĩ",
+    "Nấm độc tán trắng"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b32-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các nhóm nấm được học:",
+   "options": [
+    "Nấm đảm",
+    "Nấm túi",
+    "Nấm tiếp hợp",
+    "Nấm lá kim"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b32-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ biện pháp phòng bệnh do nấm:",
+   "options": [
+    "Vệ sinh cá nhân thường xuyên",
+    "Không dùng chung khăn, quần áo",
+    "Mặc quần áo ẩm cả ngày",
+    "Giữ nơi ở khô ráo, thoáng mát"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b32-q032",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ cách làm giúp hạn chế nấm mốc phát triển trên thực phẩm:",
+   "options": [
+    "Phơi, sấy khô",
+    "Bảo quản lạnh",
+    "Để nơi ẩm thấp",
+    "Đóng gói kín"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b32-q033",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ ứng dụng của nấm men trong đời sống:",
+   "options": [
+    "Làm bánh mì",
+    "Nấu rượu, làm bia",
+    "Làm phân bón vô cơ",
+    "Sản xuất men vi sinh, thức ăn chăn nuôi"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b32-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Một bạn bị lang ben. Chọn TẤT CẢ lời khuyên đúng:",
+   "options": [
+    "Đi khám và dùng thuốc kháng nấm theo chỉ dẫn",
+    "Không dùng chung khăn tắm",
+    "Mặc quần áo khô, thoáng",
+    "Tự ý bôi thuốc không rõ nguồn gốc"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b32-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ lí do nấm được coi là có vai trò quan trọng trong tự nhiên:",
+   "options": [
+    "Phân huỷ xác sinh vật, trả lại chất khoáng cho đất",
+    "Là thức ăn của một số động vật",
+    "Cộng sinh với rễ cây giúp cây hút nước, khoáng",
+    "Quang hợp tạo oxygen"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b32-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Nấm sinh sản chủ yếu bằng ___.",
+   "answer": [
+    "bào tử",
+    "bao tu"
+   ]
+  },
+  {
+   "id": "b32-q037",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Nấm dùng làm bánh mì, rượu, bia là nấm ___.",
+   "answer": [
+    "men",
+    "nấm men",
+    "nam men"
+   ]
+  },
+  {
+   "id": "b32-q038",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Bệnh mốc cam là bệnh do nấm gây ra ở ___ vật.",
+   "answer": [
+    "thực",
+    "thuc"
+   ]
+  },
+  {
+   "id": "b32-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Nấm là sinh vật nhân ___, sống dị dưỡng.",
+   "answer": [
+    "thực",
+    "thuc"
+   ]
+  },
+  {
+   "id": "b32-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Nấm rơm, nấm linh chi thuộc nhóm nấm ___.",
+   "answer": [
+    "đảm",
+    "dam"
+   ]
+  },
+  {
+   "id": "b32-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Hắc lào, lang ben là bệnh do ___ gây ra ở người.",
+   "answer": [
+    "nấm",
+    "nam"
+   ]
+  },
+  {
+   "id": "b32-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Nấm men thuộc nhóm nấm ___.",
+   "answer": [
+    "túi",
+    "tui"
+   ]
+  },
+  {
+   "id": "b32-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Mốc gây ôi thiu thực phẩm thuộc nhóm nấm ___ hợp.",
+   "answer": [
+    "tiếp",
+    "tiep"
+   ]
+  },
+  {
+   "id": "b32-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Nấm không có chất ___ nên không tự quang hợp được.",
+   "answer": [
+    "diệp lục",
+    "diep luc"
+   ]
+  },
+  {
+   "id": "b32-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Cơ thể nấm mũ gồm mũ nấm, cuống nấm và ___ nấm.",
+   "answer": [
+    "sợi",
+    "soi"
+   ]
+  },
+  {
+   "id": "b32-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Nấm sống bằng cách lấy chất hữu cơ từ xác sinh vật được gọi là nấm ___ sinh.",
+   "answer": [
+    "hoại",
+    "hoai"
+   ]
+  },
+  {
+   "id": "b32-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Thuốc kháng sinh penicillin được sản xuất từ nấm ___.",
+   "answer": [
+    "penicillium",
+    "mốc xanh",
+    "moc xanh",
+    "penicilium"
+   ]
+  },
+  {
+   "id": "b32-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Nấm phân huỷ xác sinh vật thành các chất ___ trả lại cho đất.",
+   "answer": [
+    "khoáng",
+    "khoang",
+    "vô cơ",
+    "vo co"
+   ]
+  },
+  {
+   "id": "b32-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Để bánh mì lâu mốc, cần bảo quản nơi khô ráo, thoáng mát hoặc trong tủ ___.",
+   "answer": [
+    "lạnh",
+    "lanh"
+   ]
+  },
+  {
+   "id": "b32-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Nấm độc thường có màu sắc ___, có vòng cuống và bao gốc.",
+   "answer": [
+    "sặc sỡ",
+    "sac so",
+    "sặc sở"
+   ]
+  },
+  {
+   "id": "b32-q051",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Kể tên một số bệnh do nấm gây ra ở người, thực vật, động vật và nêu các biện pháp phòng bệnh.",
+   "answer": "Người: nấm lưỡi, lang ben, hắc lào; thực vật: bệnh mốc cam; động vật: bệnh nấm da. Phòng bệnh: dùng thuốc kháng nấm; hạn chế tiếp xúc nguồn lây (vật nuôi, người bệnh); vệ sinh cá nhân thường xuyên; vệ sinh môi trường sạch sẽ, thoáng mát; chú ý màu sắc, hạn sử dụng khi mua thực phẩm.",
+   "rubric": "Nêu đúng bệnh ở 3 đối tượng: 1,5đ (0,5đ/đối tượng). Nêu ít nhất 3 biện pháp: 1,5đ."
+  },
+  {
+   "id": "b32-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu đặc điểm chung của nấm.",
+   "answer": "Nấm là sinh vật nhân thực, có cơ thể đơn bào (nấm men) hoặc đa bào (nấm mũ, nấm mốc), không có diệp lục, sống dị dưỡng (hoại sinh hoặc kí sinh), sinh sản chủ yếu bằng bào tử.",
+   "rubric": "Nêu đúng 2 đặc điểm: 0,5đ; từ 3 đặc điểm trở lên: 1đ."
+  },
+  {
+   "id": "b32-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 3 nhóm nấm và cho mỗi nhóm một ví dụ.",
+   "answer": "Nấm đảm: nấm rơm (hoặc linh chi, nấm hương). Nấm túi: nấm men. Nấm tiếp hợp: mốc đen bánh mì (mốc gây ôi thiu).",
+   "rubric": "Mỗi nhóm có ví dụ đúng: khoảng 0,33đ (đủ 3 nhóm: 1đ)."
+  },
+  {
+   "id": "b32-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 4 loại nấm dùng làm thức ăn.",
+   "answer": "Ví dụ: nấm rơm, nấm hương, nấm sò, mộc nhĩ (nấm mỡ, nấm kim châm...).",
+   "rubric": "Mỗi loại đúng: 0,25đ."
+  },
+  {
+   "id": "b32-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu cấu tạo của một cây nấm mũ (nấm rơm).",
+   "answer": "Nấm mũ gồm: mũ nấm (mặt dưới có các phiến chứa bào tử), cuống nấm, bao gốc và sợi nấm ở dưới.",
+   "rubric": "Nêu đúng 2 bộ phận: 0,5đ; từ 3 bộ phận trở lên: 1đ."
+  },
+  {
+   "id": "b32-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nấm có vai trò gì đối với con người?",
+   "answer": "Làm thức ăn (nấm rơm, nấm hương); làm dược liệu (linh chi, đông trùng hạ thảo); dùng trong chế biến thực phẩm (nấm men làm bánh mì, bia, rượu); sản xuất thuốc kháng sinh (penicillin).",
+   "rubric": "Nêu đúng 2 vai trò: 0,5đ; từ 3 vai trò trở lên: 1đ."
+  },
+  {
+   "id": "b32-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Giải thích vì sao nấm được tách thành một giới riêng, không xếp chung với thực vật.",
+   "answer": "Vì nấm không có diệp lục nên không tự quang hợp, phải sống dị dưỡng (hoại sinh, kí sinh); cơ thể không có rễ, thân, lá; sinh sản chủ yếu bằng bào tử.",
+   "rubric": "Nêu không có diệp lục, không quang hợp: 1đ. Nêu sống dị dưỡng: 0,5đ. Nêu thêm đặc điểm khác: 0,5đ."
+  },
+  {
+   "id": "b32-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao thức ăn để lâu ngoài không khí, nhất là khi trời nồm ẩm, dễ bị mốc? Nêu 2 cách bảo quản thức ăn.",
+   "answer": "Không khí có sẵn bào tử nấm mốc; thức ăn giàu chất dinh dưỡng, gặp độ ẩm và nhiệt độ thích hợp, bào tử nảy mầm phát triển thành mốc. Cách bảo quản: để tủ lạnh; phơi/sấy khô; đóng gói kín; không để thức ăn quá lâu.",
+   "rubric": "Giải thích nguyên nhân: 1đ. Nêu đúng 2 cách bảo quản: 1đ."
+  },
+  {
+   "id": "b32-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu cách nhận biết nấm độc và những lưu ý để tránh ngộ độc nấm.",
+   "answer": "Nấm độc thường có màu sắc sặc sỡ, có vòng ở cuống, có bao gốc, có thể có mùi khó chịu (tuy nhiên có loài nấm độc màu trắng). Lưu ý: không hái, ăn nấm lạ mọc hoang; chỉ mua nấm có nguồn gốc rõ ràng; khi có dấu hiệu ngộ độc phải đến cơ sở y tế ngay.",
+   "rubric": "Nêu dấu hiệu nấm độc: 1đ. Nêu ít nhất 2 lưu ý: 1đ."
+  },
+  {
+   "id": "b32-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Trình bày vai trò của nấm trong tự nhiên.",
+   "answer": "Nấm hoại sinh phân huỷ chất thải, xác động vật, thực vật thành chất khoáng trả lại cho đất, giúp làm sạch môi trường; một số nấm cộng sinh với rễ cây hoặc với tảo (địa y) giúp cây hút nước, khoáng; nấm là thức ăn cho một số động vật.",
+   "rubric": "Vai trò phân huỷ: 1đ. Vai trò khác (cộng sinh, thức ăn): 1đ."
+  },
+  {
+   "id": "b32-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Gia đình Lan bị ngộ độc sau khi ăn nấm hái trong rừng. Hãy giải thích nguyên nhân, nêu cách xử lí ban đầu và lời khuyên để phòng tránh.",
+   "answer": "Nguyên nhân: nấm hái trong rừng có thể là nấm độc, nhiều loài khó phân biệt với nấm ăn được; độc tố không bị phá huỷ khi nấu chín. Xử lí: nếu còn tỉnh táo có thể gây nôn, uống nước; đưa ngay đến cơ sở y tế gần nhất, mang theo mẫu nấm. Phòng tránh: không hái, ăn nấm lạ, nấm mọc hoang; chỉ dùng nấm trồng, có nguồn gốc rõ ràng; tuyên truyền cho người thân.",
+   "rubric": "Giải thích nguyên nhân: 1đ. Cách xử lí đúng: 1đ. Ít nhất 2 lời khuyên phòng tránh: 1đ."
+  },
+  {
+   "id": "b32-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Em hãy giải thích vì sao người ta có thể trồng nấm rơm từ rơm rạ và nêu ý nghĩa của việc này đối với môi trường và kinh tế.",
+   "answer": "Nấm rơm sống hoại sinh, không quang hợp, lấy chất hữu cơ từ rơm rạ ẩm mục để sinh trưởng; rơm rạ cung cấp dinh dưỡng, độ ẩm thích hợp. Ý nghĩa: tận dụng phụ phẩm nông nghiệp, giảm đốt rơm gây ô nhiễm không khí; bã sau trồng nấm làm phân bón; tạo thực phẩm giàu dinh dưỡng, tăng thu nhập cho nông dân.",
+   "rubric": "Giải thích dựa trên dinh dưỡng hoại sinh: 1đ. Ý nghĩa môi trường: 1đ. Ý nghĩa kinh tế: 1đ."
   }
  ]
 });

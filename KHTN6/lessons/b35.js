@@ -715,6 +715,272 @@ registerLesson({
   },
   {
    "id": "b35-q007",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một cây có mạch dẫn, có hạt, không có hoa và quả. Cây đó thuộc ngành:",
+   "options": [
+    "Rêu",
+    "Dương xỉ",
+    "Hạt trần",
+    "Hạt kín"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b35-q008",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Vì sao không nên nếm thử mẫu thực vật lạ khi thực hành?",
+   "options": [
+    "Vì làm hỏng mẫu",
+    "Vì có thể có chất độc",
+    "Vì mất thời gian",
+    "Vì làm bẩn tay"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b35-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Dụng cụ dùng để cắt lát mỏng thân cây khi thực hành là:",
+   "options": [
+    "Dao lam",
+    "Búa",
+    "Kéo cắt tóc",
+    "Thước kẻ"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b35-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Mẫu cây nào sau đây thuộc ngành Rêu?",
+   "options": [
+    "Cây thông",
+    "Rêu tường",
+    "Bí ngô",
+    "Rau bợ"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b35-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Cơ quan sinh sản của cây bí ngô là:",
+   "options": [
+    "Nón",
+    "Túi bào tử",
+    "Hoa",
+    "Rễ giả"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b35-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Để quan sát hình dạng ngoài của cây rêu, ta dùng:",
+   "options": [
+    "Ống nhòm",
+    "Nhiệt kế",
+    "Cân",
+    "Kính lúp"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b35-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Lá cây thông có hình dạng:",
+   "options": [
+    "Hình kim",
+    "Hình bản rộng",
+    "Hình tim",
+    "Lá kép lông chim"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b35-q014",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Câu hỏi đầu tiên trong khoá phân loại các nhóm thực vật thường là:",
+   "options": [
+    "Cây có màu xanh không?",
+    "Cây có mạch dẫn không?",
+    "Cây cao hay thấp?",
+    "Cây sống ở đâu?"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b35-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Rễ của cây rêu có đặc điểm:",
+   "options": [
+    "Là rễ cọc to khoẻ",
+    "Là rễ chùm có mạch dẫn",
+    "Là rễ giả, chưa có mạch dẫn",
+    "Là rễ củ"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b35-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Cây lông cu li được xếp vào ngành Dương xỉ vì:",
+   "options": [
+    "Có nón chứa hạt",
+    "Có hoa và quả",
+    "Có rễ giả",
+    "Có lá non cuộn tròn và túi bào tử dưới lá"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b35-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Khi quan sát nón cái của cây thông, ta thấy hạt:",
+   "options": [
+    "Nằm lộ trên các vảy nón",
+    "Nằm trong quả mọng",
+    "Nằm ở mặt dưới lá",
+    "Nằm trong túi bào tử"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b35-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Lát cắt ngang thân cây cần mỏng để:",
+   "options": [
+    "Mẫu khô nhanh",
+    "Ánh sáng xuyên qua, quan sát rõ dưới kính hiển vi",
+    "Tiết kiệm mẫu vật",
+    "Cây không bị đau"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b35-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Cây nào trong các mẫu thực hành có thể xếp vào nhóm có mạch dẫn nhưng không có hạt?",
+   "options": [
+    "Rêu",
+    "Thông",
+    "Dương xỉ",
+    "Bí ngô"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b35-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Trong khoá phân loại, sau khi xác định cây có hạt, câu hỏi tiếp theo để phân biệt Hạt trần và Hạt kín là:",
+   "options": [
+    "Cây có rễ giả không?",
+    "Cây có mạch dẫn không?",
+    "Lá có màu xanh không?",
+    "Hạt có nằm trong quả không?"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b35-q021",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Khi dùng dao lam cắt mẫu, cách làm an toàn là:",
+   "options": [
+    "Cắt hướng lưỡi dao ra xa tay, thao tác cẩn thận",
+    "Cắt về phía người đối diện",
+    "Vừa cắt vừa đùa nghịch",
+    "Cầm lưỡi dao bằng tay trần"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b35-q022",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một bạn tìm thấy cây mọc ở thân cây cau, thấp, mềm, không có hoa, có rễ giả. Bạn xếp cây vào ngành Hạt kín. Nhận xét đúng là:",
+   "options": [
+    "Đúng vì cây mọc trên thân cây cau",
+    "Sai, cây có rễ giả, không hoa phải là Rêu",
+    "Đúng vì cây có màu xanh",
+    "Sai, cây đó là Hạt trần"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b35-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Cây vạn tuế có nón, hạt lộ, không có hoa. Theo khoá phân loại, vạn tuế thuộc ngành:",
+   "options": [
+    "Hạt kín",
+    "Dương xỉ",
+    "Hạt trần",
+    "Rêu"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b35-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Khi quan sát vườn trường, em thấy cây cỏ mần trầu có hoa nhỏ, có hạt trong quả. Cây này thuộc ngành:",
+   "options": [
+    "Hạt trần",
+    "Dương xỉ",
+    "Rêu",
+    "Hạt kín"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b35-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Vì sao dương xỉ có thể sống ở nơi khô ráo hơn rêu và cao lớn hơn rêu?",
+   "options": [
+    "Có rễ thật và mạch dẫn vận chuyển nước, chất khoáng",
+    "Có hoa, quả",
+    "Sinh sản bằng hạt",
+    "Có rễ giả bám chắc"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b35-q026",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -732,7 +998,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b35-q008",
+   "id": "b35-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -750,79 +1016,9 @@ registerLesson({
    ]
   },
   {
-   "id": "b35-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Rêu chưa có ___ dẫn.",
-   "answer": [
-    "mạch",
-    "mach"
-   ]
-  },
-  {
-   "id": "b35-q010",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Túi bào tử của dương xỉ nằm ở mặt ___ của lá.",
-   "answer": [
-    "dưới",
-    "duoi"
-   ]
-  },
-  {
-   "id": "b35-q011",
-   "type": "fill",
-   "level": 2,
-   "points": 1,
-   "text": "Ở cây Hạt trần, hạt nằm lộ trên các vảy của ___.",
-   "answer": [
-    "nón",
-    "non"
-   ]
-  },
-  {
-   "id": "b35-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Em được giao 4 mẫu: rêu, dương xỉ, cành thông, cây bí ngô. Hãy trình bày cách phân biệt chúng dựa vào khoá phân loại.",
-   "answer": "Hỏi 1: có mạch dẫn không? Không → rêu. Hỏi 2: có hạt không? Không (sinh sản bào tử, túi bào tử dưới lá) → dương xỉ. Hỏi 3: hạt nằm trong quả không? Không, hạt lộ trên nón → cành thông (Hạt trần). Có hoa, quả, hạt trong quả → bí ngô (Hạt kín).",
-   "rubric": "Mỗi bước phân biệt đúng và kết luận đúng mẫu: 1đ (3 bước, tối đa 3đ)."
-  },
-  {
-   "id": "b35-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Một cây có mạch dẫn, có hạt, không có hoa và quả. Cây đó thuộc ngành:",
-   "options": [
-    "Rêu",
-    "Dương xỉ",
-    "Hạt trần",
-    "Hạt kín"
-   ],
-   "answer": 2
-  },
-  {
-   "id": "b35-q014",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Vì sao không nên nếm thử mẫu thực vật lạ khi thực hành?",
-   "options": [
-    "Vì làm hỏng mẫu",
-    "Vì có thể có chất độc",
-    "Vì mất thời gian",
-    "Vì làm bẩn tay"
-   ],
-   "answer": 1
-  },
-  {
-   "id": "b35-q015",
+   "id": "b35-q028",
    "type": "multi",
-   "level": 2,
+   "level": 1,
    "points": 2,
    "text": "Chọn TẤT CẢ dấu hiệu nhận biết cây Dương xỉ:",
    "options": [
@@ -836,6 +1032,403 @@ registerLesson({
     1,
     3
    ]
+  },
+  {
+   "id": "b35-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ mẫu vật được dùng trong bài thực hành:",
+   "options": [
+    "Cây rêu",
+    "Cây dương xỉ",
+    "Cành thông",
+    "Nấm rơm"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b35-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ dụng cụ cần dùng trong bài thực hành:",
+   "options": [
+    "Kính lúp",
+    "Kính hiển vi",
+    "Dao lam",
+    "Nhiệt kế"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b35-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ mẫu cây có mạch dẫn:",
+   "options": [
+    "Dương xỉ",
+    "Thông",
+    "Bí ngô",
+    "Rêu"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b35-q032",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ mẫu cây sinh sản bằng hạt:",
+   "options": [
+    "Thông",
+    "Bí ngô",
+    "Rêu",
+    "Vạn tuế"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b35-q033",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ đặc điểm dùng làm tiêu chí trong khoá phân loại 4 ngành thực vật:",
+   "options": [
+    "Có mạch dẫn hay không",
+    "Có hạt hay không",
+    "Hạt nằm trong quả hay không",
+    "Chiều cao của cây"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b35-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ nhận xét đúng khi so sánh cây thông và cây bí ngô:",
+   "options": [
+    "Đều có mạch dẫn",
+    "Đều sinh sản bằng hạt",
+    "Thông có nón, bí ngô có hoa",
+    "Đều có hạt nằm trong quả"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b35-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ việc làm đúng khi đi quan sát và thu mẫu cây ở vườn trường:",
+   "options": [
+    "Chỉ lấy lượng mẫu vừa đủ",
+    "Không nếm thử cây lạ",
+    "Rửa tay sau khi thu mẫu",
+    "Nhổ bỏ cả bụi cây để mang về"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b35-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Rêu chưa có ___ dẫn.",
+   "answer": [
+    "mạch",
+    "mach"
+   ]
+  },
+  {
+   "id": "b35-q037",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Túi bào tử của dương xỉ nằm ở mặt ___ của lá.",
+   "answer": [
+    "dưới",
+    "duoi"
+   ]
+  },
+  {
+   "id": "b35-q038",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Ở cây Hạt trần, hạt nằm lộ trên các vảy của ___.",
+   "answer": [
+    "nón",
+    "non"
+   ]
+  },
+  {
+   "id": "b35-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Cây thông có lá hình ___.",
+   "answer": [
+    "kim"
+   ]
+  },
+  {
+   "id": "b35-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Cơ quan sinh sản của cây bí ngô là ___.",
+   "answer": [
+    "hoa"
+   ]
+  },
+  {
+   "id": "b35-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Cây rêu có rễ ___.",
+   "answer": [
+    "giả",
+    "gia"
+   ]
+  },
+  {
+   "id": "b35-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Lá non của cây dương xỉ có đặc điểm cuộn ___ ở đầu.",
+   "answer": [
+    "tròn",
+    "tron"
+   ]
+  },
+  {
+   "id": "b35-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Để soi dưới kính hiển vi, cần cắt lát ngang thân cây thật ___.",
+   "answer": [
+    "mỏng",
+    "mong"
+   ]
+  },
+  {
+   "id": "b35-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Hạt của cây bí ngô được bảo vệ bên trong ___.",
+   "answer": [
+    "quả",
+    "qua"
+   ]
+  },
+  {
+   "id": "b35-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Cây thông có hai loại nón là nón đực và nón ___.",
+   "answer": [
+    "cái",
+    "cai"
+   ]
+  },
+  {
+   "id": "b35-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Câu hỏi đầu tiên trong khoá phân loại là cây có ___ dẫn hay không.",
+   "answer": [
+    "mạch",
+    "mach"
+   ]
+  },
+  {
+   "id": "b35-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Cây có mạch dẫn, chưa có hạt, sinh sản bằng bào tử thuộc ngành ___.",
+   "answer": [
+    "dương xỉ",
+    "duong xi"
+   ]
+  },
+  {
+   "id": "b35-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Cây vạn tuế có hạt lộ trên nón nên thuộc ngành Hạt ___.",
+   "answer": [
+    "trần",
+    "tran"
+   ]
+  },
+  {
+   "id": "b35-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Cây có hoa, quả, hạt nằm trong quả thuộc ngành Hạt ___.",
+   "answer": [
+    "kín",
+    "kin"
+   ]
+  },
+  {
+   "id": "b35-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Trong 4 mẫu thực hành, mẫu duy nhất chưa có mạch dẫn là cây ___.",
+   "answer": [
+    "rêu",
+    "reu"
+   ]
+  },
+  {
+   "id": "b35-q051",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Em được giao 4 mẫu: rêu, dương xỉ, cành thông, cây bí ngô. Hãy trình bày cách phân biệt chúng dựa vào khoá phân loại.",
+   "answer": "Hỏi 1: có mạch dẫn không? Không → rêu. Hỏi 2: có hạt không? Không (sinh sản bào tử, túi bào tử dưới lá) → dương xỉ. Hỏi 3: hạt nằm trong quả không? Không, hạt lộ trên nón → cành thông (Hạt trần). Có hoa, quả, hạt trong quả → bí ngô (Hạt kín).",
+   "rubric": "Mỗi bước phân biệt đúng và kết luận đúng mẫu: 1đ (3 bước, tối đa 3đ)."
+  },
+  {
+   "id": "b35-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên các mẫu vật và dụng cụ cần chuẩn bị trong bài thực hành quan sát và phân biệt một số nhóm thực vật.",
+   "answer": "Mẫu vật: cây rêu, cây dương xỉ, cành thông có nón, cây/hoa/quả bí ngô. Dụng cụ: kính lúp, kính hiển vi, lam kính, lamen, dao lam, kim mũi mác.",
+   "rubric": "Nêu đúng mẫu vật: 0,5đ. Nêu đúng ít nhất 3 dụng cụ: 0,5đ."
+  },
+  {
+   "id": "b35-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu đặc điểm nhận biết cây dương xỉ.",
+   "answer": "Dương xỉ có rễ thật, thân, lá thật, có mạch dẫn; lá non cuộn tròn ở đầu; mặt dưới lá có các túi bào tử màu nâu; sinh sản bằng bào tử.",
+   "rubric": "Nêu đúng 2 đặc điểm: 0,5đ; từ 3 đặc điểm trở lên: 1đ."
+  },
+  {
+   "id": "b35-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu đặc điểm nhận biết cây thông.",
+   "answer": "Cây thông có lá hình kim, thân gỗ, có mạch dẫn; cơ quan sinh sản là nón (nón đực, nón cái); hạt nằm lộ trên các vảy của nón cái, chưa có hoa, quả.",
+   "rubric": "Nêu đúng 2 đặc điểm: 0,5đ; từ 3 đặc điểm trở lên: 1đ."
+  },
+  {
+   "id": "b35-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu đặc điểm nhận biết cây bí ngô (cây Hạt kín).",
+   "answer": "Bí ngô có rễ, thân, lá thật, có mạch dẫn; có hoa, quả; hạt nằm trong quả.",
+   "rubric": "Nêu có hoa, quả: 0,5đ. Nêu hạt nằm trong quả: 0,5đ."
+  },
+  {
+   "id": "b35-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu các lưu ý an toàn trong bài thực hành quan sát thực vật.",
+   "answer": "Cẩn thận khi dùng dao lam, kim mũi mác; cầm kính hiển vi bằng hai tay; không nếm thử mẫu cây; không bẻ cây bừa bãi; rửa tay sau thực hành.",
+   "rubric": "Nêu đúng 2 lưu ý: 0,5đ; từ 3 lưu ý trở lên: 1đ."
+  },
+  {
+   "id": "b35-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "So sánh cây rêu và cây dương xỉ dựa trên kết quả quan sát.",
+   "answer": "Giống: đều sinh sản bằng bào tử, chưa có hạt. Khác: rêu có rễ giả, chưa có mạch dẫn, cây nhỏ thấp; dương xỉ có rễ thật, có mạch dẫn, lá non cuộn tròn, túi bào tử ở mặt dưới lá, cây lớn hơn.",
+   "rubric": "Nêu điểm giống: 0,5đ. Nêu điểm khác về rễ và mạch dẫn: 1đ. Nêu điểm khác khác (túi bào tử, kích thước): 0,5đ."
+  },
+  {
+   "id": "b35-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Trình bày cách quan sát cành thông có nón.",
+   "answer": "Dùng kính lúp quan sát lá hình kim; quan sát nón đực (nhỏ, mọc thành cụm) và nón cái (lớn hơn); tách các vảy nón cái để thấy hạt nằm lộ trên vảy; vẽ hình, ghi chú.",
+   "rubric": "Quan sát lá: 0,5đ. Phân biệt nón đực, nón cái: 0,5đ. Tách vảy thấy hạt lộ: 0,5đ. Vẽ hình, ghi chú: 0,5đ."
+  },
+  {
+   "id": "b35-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao cây thông và cây bí ngô đều có hạt nhưng lại thuộc hai ngành khác nhau?",
+   "answer": "Cây thông chưa có hoa, quả; hạt nằm lộ trên vảy nón nên thuộc ngành Hạt trần. Cây bí ngô có hoa, quả, hạt nằm trong quả được bảo vệ nên thuộc ngành Hạt kín.",
+   "rubric": "Giải thích cây thông: 1đ. Giải thích cây bí ngô: 1đ."
+  },
+  {
+   "id": "b35-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Trình bày các bước cắt và quan sát lát cắt ngang thân cây dưới kính hiển vi.",
+   "answer": "Dùng dao lam cắt ngang thân thật mỏng, đều; đặt lát cắt lên lam kính có giọt nước; đậy lamen, thấm nước thừa; quan sát ở vật kính 10x rồi 40x để xem có mạch dẫn hay không; vẽ hình.",
+   "rubric": "Cắt lát mỏng đúng cách: 0,5đ. Làm tiêu bản: 0,5đ. Quan sát vật kính 10x → 40x: 0,5đ. Nhận xét/vẽ hình: 0,5đ."
+  },
+  {
+   "id": "b35-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Em được giao phân loại các cây trong vườn trường gồm: rêu ở chân tường, cây dương xỉ, cây vạn tuế, cây phượng, cây lúa. Hãy lập bảng hoặc sơ đồ khoá phân loại và xếp mỗi cây vào ngành phù hợp.",
+   "answer": "Khoá: (1) Có mạch dẫn? Không → Rêu (rêu chân tường). Có → (2) Có hạt? Không → Dương xỉ (cây dương xỉ). Có → (3) Hạt nằm trong quả? Không → Hạt trần (vạn tuế). Có → Hạt kín (phượng, lúa).",
+   "rubric": "Lập khoá phân loại đúng thứ tự 3 tiêu chí: 1,5đ. Xếp đúng 5 cây: 1,5đ (mỗi cây sai trừ 0,25đ)."
+  },
+  {
+   "id": "b35-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Một bạn cho rằng: “Cây nào có màu xanh và cao lớn thì thuộc ngành Hạt kín”. Em có đồng ý không? Dựa vào kết quả thực hành, hãy giải thích và nêu các đặc điểm đúng để nhận biết ngành Hạt kín.",
+   "answer": "Không đồng ý. Màu xanh (diệp lục) có ở mọi ngành thực vật; cây cao lớn có thể là Hạt trần (thông) hoặc dương xỉ thân gỗ, còn nhiều cây Hạt kín nhỏ (cỏ, lúa). Đặc điểm nhận biết Hạt kín: có rễ, thân, lá thật, có mạch dẫn; có hoa, quả; hạt nằm trong quả.",
+   "rubric": "Nêu không đồng ý và giải thích có phản ví dụ: 1,5đ. Nêu đúng đặc điểm nhận biết Hạt kín: 1,5đ."
   }
  ]
 });

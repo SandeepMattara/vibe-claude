@@ -728,6 +728,272 @@ registerLesson({
   },
   {
    "id": "b21-q007",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một bạn quan sát thấy tế bào hình nhiều cạnh xếp sát nhau, có thành tế bào. Đó là tế bào:",
+   "options": [
+    "Trứng cá",
+    "Vi khuẩn",
+    "Biểu bì hành tây",
+    "Hồng cầu"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b21-q008",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Ô cắt trên mặt trong vảy hành có kích thước khoảng:",
+   "options": [
+    "7–8 cm",
+    "1 µm",
+    "70–80 mm",
+    "7–8 mm"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b21-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Dụng cụ dùng để nhỏ nước cất lên lam kính là:",
+   "options": [
+    "Ống nhỏ giọt",
+    "Kim mũi mác",
+    "Panh (kẹp)",
+    "Đĩa đồng hồ"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b21-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Dụng cụ dùng để lột lớp biểu bì mỏng của vảy hành là:",
+   "options": [
+    "Đĩa petri",
+    "Panh (kẹp) hoặc kim mũi mác",
+    "Ống nhỏ giọt",
+    "Lamen"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b21-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Tấm thuỷ tinh dày, hình chữ nhật dùng để đặt mẫu vật là:",
+   "options": [
+    "Lamen",
+    "Đĩa petri",
+    "Lam kính",
+    "Kính lúp"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b21-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Tế bào trứng cá có thể quan sát được bằng:",
+   "options": [
+    "Chỉ kính hiển vi điện tử",
+    "Chỉ kính thiên văn",
+    "Không quan sát được",
+    "Mắt thường hoặc kính lúp"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b21-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Lớp biểu bì vảy hành được lấy ở:",
+   "options": [
+    "Mặt trong của vảy hành",
+    "Rễ hành",
+    "Lá hành xanh",
+    "Cuống hành"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b21-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Tế bào biểu bì vảy hành có hình dạng chủ yếu là:",
+   "options": [
+    "Hình cầu",
+    "Hình nhiều cạnh, xếp sát nhau",
+    "Hình sợi dài",
+    "Hình sao"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b21-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Khi đậy lamen, cần đặt nghiêng lamen rồi hạ từ từ để:",
+   "options": [
+    "Mẫu vật khô nhanh",
+    "Mẫu vật có màu",
+    "Không tạo bọt khí",
+    "Lamen không vỡ khi soi"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b21-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Khi đã thấy rõ tế bào ở vật kính 10x, muốn xem chi tiết hơn ta nên:",
+   "options": [
+    "Đổi sang vật kính 4x",
+    "Rút lam kính ra",
+    "Tắt đèn",
+    "Chuyển sang vật kính 40x rồi điều chỉnh ốc vi cấp"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b21-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Tế bào trứng cá có hình dạng:",
+   "options": [
+    "Gần hình cầu",
+    "Hình nhiều cạnh",
+    "Hình que",
+    "Hình lò xo"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b21-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Vì sao lớp biểu bì hành cần lột thật mỏng?",
+   "options": [
+    "Để tế bào chết nhanh",
+    "Để ánh sáng xuyên qua, thấy rõ từng lớp tế bào",
+    "Để tiêu bản nặng hơn",
+    "Để tế bào to ra"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b21-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Nếu tiêu bản có nhiều nước tràn ra ngoài lamen, cần:",
+   "options": [
+    "Thêm nước",
+    "Lật ngược tiêu bản",
+    "Dùng giấy thấm hút bớt nước thừa",
+    "Thổi mạnh vào lamen"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b21-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Điểm giống nhau giữa tế bào biểu bì hành và tế bào trứng cá là đều có:",
+   "options": [
+    "Thành tế bào",
+    "Lục lạp",
+    "Vách xenlulozơ",
+    "Màng tế bào, tế bào chất và nhân"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b21-q021",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Bộ phận nào của kính hiển vi chứa vật kính?",
+   "options": [
+    "Bàn kính",
+    "Đĩa quay gắn vật kính",
+    "Chân kính",
+    "Gương/đèn chiếu sáng"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b21-q022",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Bạn An soi tiêu bản hành tây thấy nhiều vòng tròn đen viền dày, rỗng bên trong. Nguyên nhân có thể là:",
+   "options": [
+    "Có bọt khí do đậy lamen sai cách",
+    "Đó là nhân tế bào",
+    "Đó là lục lạp",
+    "Đó là tế bào trứng cá"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b21-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Khi quan sát, hình ảnh tế bào bị mờ dù đã đúng vật kính. Thao tác nên làm là:",
+   "options": [
+    "Đổi mẫu vật khác ngay",
+    "Vặn ốc vi cấp để chỉnh rõ nét",
+    "Nhỏ thêm nhiều nước",
+    "Đậy thêm một lamen"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b21-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một tế bào quan sát được không có thành tế bào, có hình gần cầu, chứa nhiều chất dinh dưỡng. Đó nhiều khả năng là:",
+   "options": [
+    "Tế bào biểu bì hành",
+    "Tế bào lá cây",
+    "Tế bào trứng cá",
+    "Tế bào vi khuẩn"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b21-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Lớp biểu bì bị gấp nếp khi đặt lên lam kính sẽ gây hậu quả:",
+   "options": [
+    "Tế bào to hơn",
+    "Tế bào có màu xanh",
+    "Không ảnh hưởng gì",
+    "Các lớp tế bào chồng lên nhau, khó quan sát"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b21-q026",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -745,7 +1011,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b21-q008",
+   "id": "b21-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -763,77 +1029,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b21-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Khi làm tiêu bản hành tây, nhỏ một giọt nước ___ lên lam kính.",
-   "answer": [
-    "cất",
-    "cat"
-   ]
-  },
-  {
-   "id": "b21-q010",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Trứng gà là một ___ có kích thước lớn.",
-   "answer": [
-    "tế bào",
-    "te bao"
-   ]
-  },
-  {
-   "id": "b21-q011",
-   "type": "fill",
-   "level": 2,
-   "points": 1,
-   "text": "Tế bào thực vật khác tế bào động vật vì có ___ tế bào.",
-   "answer": [
-    "thành",
-    "thanh"
-   ]
-  },
-  {
-   "id": "b21-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Trứng gà là một tế bào lớn. Lòng đỏ và lòng trắng thuộc thành phần nào của tế bào? Nêu vai trò của chúng khi trứng phát triển thành gà con.",
-   "answer": "Lòng đỏ và lòng trắng thuộc tế bào chất. Nếu trứng được thụ tinh, phôi nằm ở lòng đỏ sẽ phát triển thành gà con nhờ chất dinh dưỡng từ lòng đỏ (chủ yếu protein) và lòng trắng (chủ yếu nước và muối khoáng).",
-   "rubric": "Xác định đúng tế bào chất: 1đ. Nêu phôi ở lòng đỏ phát triển thành gà con: 1đ. Nêu vai trò dinh dưỡng của lòng đỏ, lòng trắng: 1đ."
-  },
-  {
-   "id": "b21-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Một bạn quan sát thấy tế bào hình nhiều cạnh xếp sát nhau, có thành tế bào. Đó là tế bào:",
-   "options": [
-    "Trứng cá",
-    "Vi khuẩn",
-    "Biểu bì hành tây",
-    "Hồng cầu"
-   ],
-   "answer": 2
-  },
-  {
-   "id": "b21-q014",
-   "type": "single",
-   "level": 2,
-   "points": 1,
-   "text": "Ô cắt trên mặt trong vảy hành có kích thước khoảng:",
-   "options": [
-    "7–8 cm",
-    "1 µm",
-    "70–80 mm",
-    "7–8 mm"
-   ],
-   "answer": 3
-  },
-  {
-   "id": "b21-q015",
+   "id": "b21-q028",
    "type": "multi",
    "level": 3,
    "points": 2,
@@ -848,6 +1044,404 @@ registerLesson({
     0,
     1
    ]
+  },
+  {
+   "id": "b21-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các dụng cụ cần cho bài thực hành quan sát tế bào:",
+   "options": [
+    "Kính hiển vi",
+    "Lam kính và lamen",
+    "Nhiệt kế",
+    "Cân đồng hồ"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b21-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các mẫu vật được quan sát trong bài:",
+   "options": [
+    "Vảy hành tây",
+    "Trứng cá",
+    "Lá thông khô",
+    "Hạt cát"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b21-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các thành phần có ở cả tế bào hành và tế bào trứng cá:",
+   "options": [
+    "Màng tế bào",
+    "Thành tế bào",
+    "Tế bào chất",
+    "Nhân"
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "b21-q032",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các dụng cụ làm bằng thuỷ tinh dễ vỡ, cần cầm cẩn thận:",
+   "options": [
+    "Lam kính",
+    "Lamen",
+    "Giấy thấm",
+    "Kim mũi mác"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b21-q033",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các việc cần làm sau khi kết thúc buổi thực hành:",
+   "options": [
+    "Lau sạch lam kính, lamen",
+    "Để kính hiển vi ở vật kính lớn nhất, bật đèn",
+    "Thu dọn mẫu vật, vệ sinh bàn",
+    "Cất kính hiển vi đúng nơi quy định"
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "b21-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các nguyên nhân khiến KHÔNG quan sát thấy tế bào trên kính hiển vi:",
+   "options": [
+    "Lớp biểu bì quá dày",
+    "Chưa điều chỉnh ốc để lấy nét",
+    "Mẫu vật không nằm giữa vùng sáng",
+    "Dùng nước cất để làm tiêu bản"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b21-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các kết luận ĐÚNG rút ra từ bài thực hành:",
+   "options": [
+    "Tế bào hành có thành tế bào, tế bào trứng cá thì không",
+    "Tế bào có hình dạng, kích thước khác nhau",
+    "Mọi tế bào đều phải dùng kính hiển vi mới thấy",
+    "Tế bào trứng cá to hơn tế bào biểu bì hành"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b21-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Khi làm tiêu bản hành tây, nhỏ một giọt nước ___ lên lam kính.",
+   "answer": [
+    "cất",
+    "cat"
+   ]
+  },
+  {
+   "id": "b21-q037",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Trứng gà là một ___ có kích thước lớn.",
+   "answer": [
+    "tế bào",
+    "te bao"
+   ]
+  },
+  {
+   "id": "b21-q038",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Tế bào thực vật khác tế bào động vật vì có ___ tế bào.",
+   "answer": [
+    "thành",
+    "thanh"
+   ]
+  },
+  {
+   "id": "b21-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Tấm kính mỏng dùng để đậy lên mẫu vật gọi là ___.",
+   "answer": [
+    "lamen",
+    "la men"
+   ]
+  },
+  {
+   "id": "b21-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Khi làm tiêu bản, ta đặt mẫu vật lên tấm ___ kính.",
+   "answer": [
+    "lam"
+   ]
+  },
+  {
+   "id": "b21-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Muốn tách các trứng cá rời nhau, ta cho trứng vào đĩa có chứa ___.",
+   "answer": [
+    "nước",
+    "nuoc",
+    "nước sạch"
+   ]
+  },
+  {
+   "id": "b21-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Đậy lamen nghiêng từ một cạnh để tránh tạo ___ khí.",
+   "answer": [
+    "bọt",
+    "bot"
+   ]
+  },
+  {
+   "id": "b21-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Dùng ___ thấm để hút bớt nước thừa tràn ra ngoài lamen.",
+   "answer": [
+    "giấy",
+    "giay"
+   ]
+  },
+  {
+   "id": "b21-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Khi đổi sang vật kính lớn, ta dùng ốc ___ cấp để chỉnh cho ảnh rõ nét.",
+   "answer": [
+    "vi"
+   ]
+  },
+  {
+   "id": "b21-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Tế bào biểu bì vảy hành xếp sát nhau, mỗi tế bào có hình nhiều ___.",
+   "answer": [
+    "cạnh",
+    "canh"
+   ]
+  },
+  {
+   "id": "b21-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Tế bào trứng cá chứa nhiều chất ___ để nuôi phôi phát triển.",
+   "answer": [
+    "dinh dưỡng",
+    "dinh duong"
+   ]
+  },
+  {
+   "id": "b21-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Thành phần giúp tế bào hành có hình dạng ổn định, xếp khít nhau là ___ tế bào.",
+   "answer": [
+    "thành",
+    "thanh"
+   ]
+  },
+  {
+   "id": "b21-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Vật kính 10x và thị kính 10x cho độ phóng đại tổng cộng là ___ lần.",
+   "answer": [
+    "100",
+    "một trăm",
+    "mot tram"
+   ]
+  },
+  {
+   "id": "b21-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Thành phần điều khiển mọi hoạt động sống, quan sát thấy là một chấm đậm trong tế bào là ___.",
+   "answer": [
+    "nhân",
+    "nhan",
+    "nhân tế bào",
+    "nhan te bao"
+   ]
+  },
+  {
+   "id": "b21-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Tế bào trứng cá thuộc loại tế bào ___ vật.",
+   "answer": [
+    "động",
+    "dong"
+   ]
+  },
+  {
+   "id": "b21-q051",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Trứng gà là một tế bào lớn. Lòng đỏ và lòng trắng thuộc thành phần nào của tế bào? Nêu vai trò của chúng khi trứng phát triển thành gà con.",
+   "answer": "Lòng đỏ và lòng trắng thuộc tế bào chất. Nếu trứng được thụ tinh, phôi nằm ở lòng đỏ sẽ phát triển thành gà con nhờ chất dinh dưỡng từ lòng đỏ (chủ yếu protein) và lòng trắng (chủ yếu nước và muối khoáng).",
+   "rubric": "Xác định đúng tế bào chất: 1đ. Nêu phôi ở lòng đỏ phát triển thành gà con: 1đ. Nêu vai trò dinh dưỡng của lòng đỏ, lòng trắng: 1đ."
+  },
+  {
+   "id": "b21-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên các dụng cụ cần dùng để làm tiêu bản tế bào biểu bì vảy hành.",
+   "answer": "Kính hiển vi, lam kính, lamen, ống nhỏ giọt, panh (kẹp) hoặc kim mũi mác, giấy thấm, nước cất, dao/kéo, củ hành tây.",
+   "rubric": "Kể đúng từ 4 dụng cụ trở lên: 1đ; kể 2–3 dụng cụ: 0,5đ."
+  },
+  {
+   "id": "b21-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Mô tả hình dạng tế bào biểu bì vảy hành quan sát được dưới kính hiển vi.",
+   "answer": "Các tế bào có hình nhiều cạnh (gần chữ nhật), xếp sát nhau thành lớp; mỗi tế bào có thành tế bào bao ngoài, bên trong có nhân.",
+   "rubric": "Nêu hình nhiều cạnh, xếp sát nhau: 0,5đ. Nêu thấy thành tế bào/nhân: 0,5đ."
+  },
+  {
+   "id": "b21-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Mô tả hình dạng tế bào trứng cá.",
+   "answer": "Tế bào trứng cá có hình gần cầu, khá lớn, có thể nhìn bằng mắt thường hoặc kính lúp; bên trong chứa tế bào chất nhiều chất dinh dưỡng và nhân.",
+   "rubric": "Hình gần cầu: 0,5đ. Kích thước lớn, thấy được bằng mắt thường/kính lúp: 0,5đ."
+  },
+  {
+   "id": "b21-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu 2 điều cần lưu ý để giữ an toàn khi làm bài thực hành quan sát tế bào.",
+   "answer": "Cẩn thận khi dùng dao, kim mũi mác để tránh đứt tay; cầm lam kính, lamen nhẹ nhàng vì dễ vỡ; dùng kính hiển vi đúng cách; giữ vệ sinh, rửa tay sau khi làm.",
+   "rubric": "Mỗi lưu ý đúng: 0,5đ (tối đa 1đ)."
+  },
+  {
+   "id": "b21-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Vì sao khi quan sát tiêu bản phải bắt đầu với vật kính có độ phóng đại nhỏ?",
+   "answer": "Vì vật kính nhỏ cho thị trường rộng, dễ tìm thấy mẫu vật và lấy nét; sau đó mới chuyển sang vật kính lớn để quan sát chi tiết.",
+   "rubric": "Nêu dễ tìm mẫu, thị trường rộng: 0,5đ. Nêu sau đó chuyển vật kính lớn: 0,5đ."
+  },
+  {
+   "id": "b21-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Trình bày các bước làm tiêu bản tế bào biểu bì vảy hành.",
+   "answer": "B1: Nhỏ một giọt nước cất lên giữa lam kính. B2: Bóc một vảy hành, dùng kẹp lột lớp biểu bì mỏng ở mặt trong (khoảng 7–8 mm). B3: Đặt lớp biểu bì lên giọt nước, dàn phẳng, không gấp nếp. B4: Đậy lamen nghiêng từ một cạnh, tránh bọt khí; dùng giấy thấm hút nước thừa. B5: Đặt lên kính hiển vi quan sát từ vật kính nhỏ đến lớn.",
+   "rubric": "Nêu đủ, đúng thứ tự 4–5 bước: 2đ; nêu được 2–3 bước: 1đ; 1 bước: 0,5đ."
+  },
+  {
+   "id": "b21-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "So sánh tế bào biểu bì vảy hành và tế bào trứng cá (2 điểm giống, 2 điểm khác).",
+   "answer": "Giống: đều có màng tế bào, tế bào chất, nhân. Khác: tế bào hành hình nhiều cạnh, có thành tế bào, nhỏ, phải dùng kính hiển vi; tế bào trứng cá hình gần cầu, không có thành tế bào, lớn, thấy bằng mắt thường hoặc kính lúp.",
+   "rubric": "Điểm giống: 1đ. Mỗi điểm khác đúng: 0,5đ (tối đa 1đ)."
+  },
+  {
+   "id": "b21-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vẽ (hoặc mô tả) và chú thích các thành phần của một tế bào biểu bì vảy hành quan sát được.",
+   "answer": "Tế bào hình nhiều cạnh; chú thích: thành tế bào (lớp ngoài cùng), màng tế bào (sát thành), tế bào chất (phần trong suốt), nhân (chấm đậm). Không quan sát thấy lục lạp.",
+   "rubric": "Hình dạng đúng: 0,5đ. Chú thích đúng mỗi thành phần: 0,25đ (tối đa 1đ). Nêu không có lục lạp: 0,5đ."
+  },
+  {
+   "id": "b21-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Khi quan sát, bạn Lan thấy nhiều vòng tròn viền đen, sáng ở giữa và không thấy rõ tế bào. Giải thích nguyên nhân và nêu cách khắc phục.",
+   "answer": "Đó là bọt khí do đậy lamen không đúng cách (đặt thẳng xuống) hoặc ít nước. Khắc phục: làm lại tiêu bản, nhỏ đủ nước, đậy lamen nghiêng từ một cạnh rồi hạ từ từ; hút nước thừa bằng giấy thấm.",
+   "rubric": "Xác định bọt khí và nguyên nhân: 1đ. Nêu cách khắc phục đúng: 1đ."
+  },
+  {
+   "id": "b21-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Vì sao tế bào trứng cá có thể nhìn thấy bằng mắt thường trong khi tế bào biểu bì hành phải dùng kính hiển vi? Kích thước lớn của trứng cá có ý nghĩa gì?",
+   "answer": "Tế bào trứng cá có kích thước lớn (khoảng 1 mm trở lên) vì tích luỹ nhiều chất dinh dưỡng trong tế bào chất; tế bào biểu bì hành rất nhỏ (khoảng vài chục micromet) nên mắt thường không thấy. Lượng chất dinh dưỡng dự trữ lớn giúp nuôi phôi phát triển thành cá con khi chưa tự kiếm ăn được.",
+   "rubric": "So sánh kích thước: 1đ. Giải thích do chứa nhiều chất dinh dưỡng: 1đ. Nêu ý nghĩa nuôi phôi: 1đ."
+  },
+  {
+   "id": "b21-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Một bạn cho rằng: \"Tế bào hành tây có lục lạp vì hành là thực vật\". Em có đồng ý không? Dựa vào kết quả quan sát, hãy giải thích.",
+   "answer": "Không đồng ý. Tế bào biểu bì vảy hành nằm trong củ, không tiếp xúc ánh sáng, không quang hợp nên không có lục lạp (không có màu xanh). Lục lạp chỉ có ở tế bào các bộ phận màu xanh của cây như lá. Tuy vậy tế bào hành vẫn là tế bào thực vật vì có thành tế bào.",
+   "rubric": "Nêu không đồng ý: 0,5đ. Giải thích vảy hành không có lục lạp vì không quang hợp: 1,5đ. Nêu dấu hiệu nhận biết tế bào thực vật là thành tế bào: 1đ."
   }
  ]
 });

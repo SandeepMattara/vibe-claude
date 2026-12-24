@@ -572,12 +572,12 @@ registerLesson({
    "points": 1,
    "text": "Dụng cụ dùng để chiết là",
    "options": [
-    "Phễu chiết",
     "Giấy lọc",
+    "Phễu chiết",
     "Bát sứ",
     "Đèn cồn"
    ],
-   "answer": 0
+   "answer": 1
   },
   {
    "id": "b17-q002",
@@ -586,12 +586,12 @@ registerLesson({
    "points": 1,
    "text": "Phương pháp lọc dùng để tách",
    "options": [
+    "Chất rắn không tan ra khỏi chất lỏng",
     "Hai chất lỏng không tan",
     "Muối ra khỏi nước muối",
-    "Chất rắn không tan ra khỏi chất lỏng",
     "Hai chất khí"
    ],
-   "answer": 2
+   "answer": 0
   },
   {
    "id": "b17-q003",
@@ -601,11 +601,11 @@ registerLesson({
    "text": "Cô cạn là làm cho dung môi",
    "options": [
     "Đông đặc",
-    "Bay hơi",
     "Nóng chảy",
-    "Ngưng tụ"
+    "Ngưng tụ",
+    "Bay hơi"
    ],
-   "answer": 1
+   "answer": 3
   },
   {
    "id": "b17-q004",
@@ -616,27 +616,111 @@ registerLesson({
    "options": [
     "Lọc",
     "Chiết",
-    "Gạn",
-    "Cô cạn"
+    "Cô cạn",
+    "Gạn"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b17-q005",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Dụng cụ dùng trong phương pháp lọc gồm",
+   "options": [
+    "Phễu chiết",
+    "Phễu và giấy lọc",
+    "Bát sứ và đèn cồn",
+    "Nam châm"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b17-q006",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Dụng cụ dùng để chứa dung dịch khi cô cạn là",
+   "options": [
+    "Bát sứ",
+    "Giấy lọc",
+    "Phễu chiết",
+    "Ống đong"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b17-q007",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Phương pháp chiết dùng để tách",
+   "options": [
+    "Chất rắn tan trong nước",
+    "Chất rắn không tan khỏi nước",
+    "Hai chất khí",
+    "Hai chất lỏng không tan vào nhau"
    ],
    "answer": 3
   },
   {
-   "id": "b17-q005",
+   "id": "b17-q008",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Khi lọc hỗn hợp cát và nước, chất còn lại trên giấy lọc là",
+   "options": [
+    "Nước",
+    "Không có gì",
+    "Cát",
+    "Cả cát và nước"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b17-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Phương pháp cô cạn dùng để tách",
+   "options": [
+    "Hai chất lỏng không tan",
+    "Chất rắn tan ra khỏi dung dịch",
+    "Chất rắn không tan khỏi chất lỏng",
+    "Sắt ra khỏi lưu huỳnh"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b17-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Muốn có nước muối trong từ nước muối lẫn cát, ta dùng phương pháp",
+   "options": [
+    "Lọc",
+    "Cô cạn",
+    "Chiết",
+    "Dùng nam châm"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b17-q011",
    "type": "single",
    "level": 2,
    "points": 1,
    "text": "Hỗn hợp nào tách được bằng phương pháp chiết?",
    "options": [
-    "Nước và dầu hoả",
     "Muối và nước",
     "Cát và nước",
-    "Đường và nước"
+    "Đường và nước",
+    "Nước và dầu hoả"
    ],
-   "answer": 0
+   "answer": 3
   },
   {
-   "id": "b17-q006",
+   "id": "b17-q012",
    "type": "single",
    "level": 2,
    "points": 1,
@@ -650,7 +734,259 @@ registerLesson({
    "answer": 2
   },
   {
-   "id": "b17-q007",
+   "id": "b17-q013",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Khi chiết hỗn hợp dầu ăn và nước, chất chảy xuống trước là",
+   "options": [
+    "Dầu ăn, vì nằm ở lớp dưới",
+    "Nước, vì nặng hơn nằm ở lớp dưới",
+    "Cả hai cùng chảy",
+    "Dầu ăn, vì nhẹ hơn"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b17-q014",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Phương pháp lọc dựa trên sự khác nhau về",
+   "options": [
+    "Khả năng tan trong nước (kích thước hạt) của các chất",
+    "Màu sắc của các chất",
+    "Mùi của các chất",
+    "Khả năng bị nam châm hút"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b17-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Pha cà phê phin (nước đi qua phin, bã giữ lại) là ứng dụng của phương pháp",
+   "options": [
+    "Chiết",
+    "Cô cạn",
+    "Chưng cất",
+    "Lọc"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b17-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Để tách muối ăn ra khỏi nước muối, ta dựa vào tính chất nào?",
+   "options": [
+    "Muối nặng hơn nước",
+    "Muối có màu trắng",
+    "Nước dễ bay hơi còn muối không bay hơi",
+    "Muối bị nam châm hút"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b17-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Hỗn hợp nào sau đây KHÔNG tách được bằng phương pháp lọc?",
+   "options": [
+    "Cát lẫn nước",
+    "Muối ăn tan trong nước",
+    "Bã chè lẫn nước chè",
+    "Bùn lẫn nước"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b17-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Lọc nước đục bằng bình lọc có các lớp sỏi, cát, than hoạt tính dựa trên phương pháp",
+   "options": [
+    "Lọc",
+    "Cô cạn",
+    "Chiết",
+    "Bay hơi"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b17-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Mục đích của việc tách chất ra khỏi hỗn hợp là",
+   "options": [
+    "Làm hỗn hợp có nhiều chất hơn",
+    "Tạo ra chất mới",
+    "Làm chất biến mất",
+    "Thu được chất tinh khiết hoặc loại bỏ chất không mong muốn"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b17-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Ở các ruộng muối, người dân tạo ra muối từ nước biển nhờ",
+   "options": [
+    "Lọc nước biển qua giấy lọc",
+    "Chiết nước biển",
+    "Nắng và gió làm nước bay hơi",
+    "Dùng nam châm hút muối"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b17-q021",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Khi chiết dầu và nước, nên khoá phễu chiết lúc nào?",
+   "options": [
+    "Ngay khi mở",
+    "Khi lớp nước vừa chảy hết",
+    "Khi dầu chảy hết",
+    "Không cần khoá"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b17-q022",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Hỗn hợp gồm bột sắt và bột lưu huỳnh. Cách tách đơn giản là",
+   "options": [
+    "Dùng nam châm hút sắt",
+    "Cô cạn",
+    "Chiết",
+    "Lọc"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b17-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Hỗn hợp gồm cát, muối ăn và nước. Trình tự tách lấy muối ăn khan hợp lí là",
+   "options": [
+    "Cô cạn rồi chiết",
+    "Chiết rồi lọc",
+    "Dùng nam châm rồi chiết",
+    "Lọc bỏ cát, rồi cô cạn nước lọc"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b17-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Hỗn hợp gồm dầu ăn, nước và cát. Cách tách phù hợp là",
+   "options": [
+    "Chỉ cần cô cạn",
+    "Chỉ cần lọc",
+    "Lọc bỏ cát, sau đó chiết tách dầu và nước",
+    "Dùng nam châm rồi cô cạn"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b17-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Muốn thu được nước tinh khiết từ nước muối (thu cả nước, không chỉ thu muối) thì nên dùng",
+   "options": [
+    "Lọc qua giấy lọc",
+    "Chưng cất (đun sôi và ngưng tụ hơi nước)",
+    "Chiết bằng phễu chiết",
+    "Để lắng"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b17-q026",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các dụng cụ cần dùng khi cô cạn dung dịch muối:",
+   "options": [
+    "Bát sứ",
+    "Đèn cồn",
+    "Kiềng đun hoặc giá đỡ",
+    "Phễu chiết"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b17-q027",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các hỗn hợp tách được bằng phương pháp chiết:",
+   "options": [
+    "Dầu ăn và nước",
+    "Dầu hoả và nước",
+    "Muối và nước",
+    "Cát và nước"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b17-q028",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các hỗn hợp tách được bằng phương pháp cô cạn để lấy chất rắn:",
+   "options": [
+    "Nước muối",
+    "Nước đường",
+    "Dầu ăn và nước",
+    "Cát và nước"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b17-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các dụng cụ cần dùng khi lọc:",
+   "options": [
+    "Phễu",
+    "Giấy lọc",
+    "Cốc thuỷ tinh",
+    "Đèn cồn"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b17-q030",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -668,7 +1004,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b17-q008",
+   "id": "b17-q031",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -686,81 +1022,24 @@ registerLesson({
    ]
   },
   {
-   "id": "b17-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Phương pháp tách hai chất lỏng không tan vào nhau gọi là ___.",
-   "answer": [
-    "chiết",
-    "chiet"
-   ]
-  },
-  {
-   "id": "b17-q010",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Làm muối từ nước biển là áp dụng phương pháp ___.",
-   "answer": [
-    "cô cạn",
-    "co can",
-    "bay hơi",
-    "bay hoi"
-   ]
-  },
-  {
-   "id": "b17-q011",
-   "type": "fill",
+   "id": "b17-q032",
+   "type": "multi",
    "level": 2,
-   "points": 1,
-   "text": "Tách chất dựa vào sự khác nhau về tính chất ___ của các chất.",
+   "points": 2,
+   "text": "Chọn TẤT CẢ các ứng dụng của phương pháp lọc trong đời sống:",
+   "options": [
+    "Lọc nước giếng qua bể lọc cát, sỏi",
+    "Pha trà bằng túi lọc",
+    "Làm muối từ nước biển",
+    "Vớt váng dầu loang trên nước"
+   ],
    "answer": [
-    "vật lí",
-    "vật lý",
-    "vat li",
-    "vat ly"
+    0,
+    1
    ]
   },
   {
-   "id": "b17-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Có một mẫu muối ăn lẫn cát. Em hãy đề xuất cách tách lấy muối sạch và giải thích từng bước.",
-   "answer": "Bước 1: Hoà tan hỗn hợp vào nước, khuấy đều — muối tan, cát không tan. Bước 2: Lọc hỗn hợp qua giấy lọc — cát bị giữ lại, nước muối chảy qua. Bước 3: Cô cạn nước muối (đun hoặc phơi) — nước bay hơi, thu được muối.",
-   "rubric": "Mỗi bước đúng kèm giải thích: 1đ."
-  },
-  {
-   "id": "b17-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Khi chiết dầu và nước, nên khoá phễu chiết lúc nào?",
-   "options": [
-    "Ngay khi mở",
-    "Khi lớp nước vừa chảy hết",
-    "Khi dầu chảy hết",
-    "Không cần khoá"
-   ],
-   "answer": 1
-  },
-  {
-   "id": "b17-q014",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Hỗn hợp gồm bột sắt và bột lưu huỳnh. Cách tách đơn giản là",
-   "options": [
-    "Cô cạn",
-    "Chiết",
-    "Lọc",
-    "Dùng nam châm hút sắt"
-   ],
-   "answer": 3
-  },
-  {
-   "id": "b17-q015",
+   "id": "b17-q033",
    "type": "multi",
    "level": 3,
    "points": 2,
@@ -776,6 +1055,330 @@ registerLesson({
     1,
     2
    ]
+  },
+  {
+   "id": "b17-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các việc làm ĐÚNG khi lọc:",
+   "options": [
+    "Gấp giấy lọc vừa khít phễu",
+    "Rót hỗn hợp từ từ theo đũa thuỷ tinh",
+    "Đổ hỗn hợp tràn qua mép giấy lọc",
+    "Rót thật nhanh để lọc cho mau"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b17-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các trường hợp áp dụng phương pháp tách chất dựa vào sự bay hơi của nước:",
+   "options": [
+    "Làm muối từ nước biển",
+    "Phơi khô thóc",
+    "Thu đường từ nước mía (nấu đường)",
+    "Tách dầu ăn khỏi nước"
+   ],
+   "answer": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "b17-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Phương pháp tách hai chất lỏng không tan vào nhau gọi là ___.",
+   "answer": [
+    "chiết",
+    "chiet"
+   ]
+  },
+  {
+   "id": "b17-q037",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Làm muối từ nước biển là áp dụng phương pháp ___.",
+   "answer": [
+    "cô cạn",
+    "co can",
+    "bay hơi",
+    "bay hoi"
+   ]
+  },
+  {
+   "id": "b17-q038",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Tách chất rắn không tan ra khỏi chất lỏng dùng phương pháp ___.",
+   "answer": [
+    "lọc",
+    "loc"
+   ]
+  },
+  {
+   "id": "b17-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Dụng cụ quan trọng nhất của phương pháp chiết là ___ chiết.",
+   "answer": [
+    "phễu",
+    "pheu"
+   ]
+  },
+  {
+   "id": "b17-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Để tách muối từ dung dịch nước muối, ta đun cho nước ___ hết.",
+   "answer": [
+    "bay hơi",
+    "bay hoi",
+    "bốc hơi",
+    "boc hoi"
+   ]
+  },
+  {
+   "id": "b17-q041",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Tách chất dựa vào sự khác nhau về tính chất ___ của các chất.",
+   "answer": [
+    "vật lí",
+    "vat li",
+    "vật lý",
+    "vat ly"
+   ]
+  },
+  {
+   "id": "b17-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Khi chiết, chất lỏng nặng hơn nằm ở lớp ___ và chảy ra trước.",
+   "answer": [
+    "dưới",
+    "duoi"
+   ]
+  },
+  {
+   "id": "b17-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Phương pháp lọc giữ lại chất rắn trên ___ lọc.",
+   "answer": [
+    "giấy",
+    "giay"
+   ]
+  },
+  {
+   "id": "b17-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Đánh phèn để làm trong nước là cho các hạt bẩn kết lại và ___ xuống đáy.",
+   "answer": [
+    "lắng",
+    "lang",
+    "chìm",
+    "chim"
+   ]
+  },
+  {
+   "id": "b17-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Cô cạn dựa vào sự khác nhau về khả năng ___ của các chất.",
+   "answer": [
+    "bay hơi",
+    "bay hoi",
+    "bốc hơi",
+    "boc hoi"
+   ]
+  },
+  {
+   "id": "b17-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Để tách bột sắt khỏi bột lưu huỳnh, ta dùng ___ vì sắt bị hút còn lưu huỳnh thì không.",
+   "answer": [
+    "nam châm",
+    "nam cham"
+   ]
+  },
+  {
+   "id": "b17-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Hỗn hợp cát và muối: hoà vào nước, ___ để bỏ cát, rồi cô cạn nước lọc để lấy muối.",
+   "answer": [
+    "lọc",
+    "loc"
+   ]
+  },
+  {
+   "id": "b17-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Váng dầu loang trên mặt nước có thể thu hồi dựa trên nguyên tắc của phương pháp ___ vì dầu nhẹ hơn và không tan trong nước.",
+   "answer": [
+    "chiết",
+    "chiet"
+   ]
+  },
+  {
+   "id": "b17-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Muốn thu nước tinh khiết từ nước biển, người ta đun sôi rồi làm lạnh cho hơi nước ___ lại.",
+   "answer": [
+    "ngưng tụ",
+    "ngung tu",
+    "ngưng",
+    "ngung"
+   ]
+  },
+  {
+   "id": "b17-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Khi chiết dầu và nước, ta phải ___ khoá phễu chiết ngay khi lớp nước vừa chảy hết.",
+   "answer": [
+    "đóng",
+    "dong",
+    "khoá",
+    "khoa",
+    "khóa",
+    "vặn",
+    "van"
+   ]
+  },
+  {
+   "id": "b17-q051",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 3 phương pháp tách chất ra khỏi hỗn hợp đã học và nêu mỗi phương pháp dùng để tách loại hỗn hợp nào.",
+   "answer": "Lọc: tách chất rắn không tan khỏi chất lỏng. Cô cạn: tách chất rắn tan trong dung dịch. Chiết: tách hai chất lỏng không tan vào nhau.",
+   "rubric": "Mỗi phương pháp đúng tên và loại hỗn hợp: khoảng 0,33đ (đủ 3 ý: 1đ)."
+  },
+  {
+   "id": "b17-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu tên các dụng cụ dùng trong phương pháp lọc.",
+   "answer": "Phễu, giấy lọc, giá đỡ (giá sắt), cốc thuỷ tinh, đũa thuỷ tinh.",
+   "rubric": "Nêu được từ 3 dụng cụ đúng trở lên: 1đ; 1–2 dụng cụ: 0,5đ."
+  },
+  {
+   "id": "b17-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Vì sao cần tách chất ra khỏi hỗn hợp? Cho 1 ví dụ.",
+   "answer": "Để thu được chất tinh khiết phục vụ nhu cầu đời sống, sản xuất, nghiên cứu hoặc loại bỏ chất không mong muốn. Ví dụ: làm muối từ nước biển, lọc nước bẩn thành nước sạch.",
+   "rubric": "Nêu mục đích: 0,5đ; ví dụ đúng: 0,5đ."
+  },
+  {
+   "id": "b17-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu cách tách dầu ăn ra khỏi hỗn hợp dầu ăn và nước.",
+   "answer": "Dùng phương pháp chiết: đổ hỗn hợp vào phễu chiết, để yên cho tách lớp (dầu ở trên, nước ở dưới), mở khoá cho nước chảy xuống, khoá lại khi nước vừa hết, thu dầu còn lại.",
+   "rubric": "Nêu đúng phương pháp chiết: 0,5đ; các bước cơ bản: 0,5đ."
+  },
+  {
+   "id": "b17-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Làm muối từ nước biển là áp dụng phương pháp tách chất nào? Giải thích ngắn gọn.",
+   "answer": "Phương pháp cô cạn (bay hơi): dẫn nước biển vào ruộng, nắng và gió làm nước bay hơi, muối kết tinh lại.",
+   "rubric": "Nêu đúng phương pháp: 0,5đ; giải thích: 0,5đ."
+  },
+  {
+   "id": "b17-q056",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Trình bày các bước tiến hành thí nghiệm cô cạn để thu muối ăn từ dung dịch nước muối.",
+   "answer": "Rót dung dịch nước muối vào bát sứ, đặt lên kiềng (giá) có lưới; đun bằng đèn cồn, khuấy nhẹ; khi gần cạn thì tắt đèn cho nước bay hơi hết nhờ nhiệt còn lại; thu được muối kết tinh màu trắng.",
+   "rubric": "Nêu đúng dụng cụ: 0,5đ; các bước đun: 1đ; kết quả, lưu ý an toàn: 0,5đ."
+  },
+  {
+   "id": "b17-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "So sánh phương pháp lọc và phương pháp chiết (mục đích, dụng cụ).",
+   "answer": "Lọc: tách chất rắn không tan ra khỏi chất lỏng, dùng phễu, giấy lọc. Chiết: tách hai chất lỏng không tan vào nhau, dùng phễu chiết. Giống: đều tách chất dựa vào tính chất vật lí, không tạo chất mới.",
+   "rubric": "Mục đích mỗi phương pháp: 0,5đ x 2; dụng cụ mỗi phương pháp: 0,5đ x 2."
+  },
+  {
+   "id": "b17-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Ở nông thôn, người ta thường làm bể lọc nước với các lớp sỏi, cát, than. Bể lọc này hoạt động theo phương pháp nào? Vai trò của các lớp vật liệu là gì?",
+   "answer": "Theo phương pháp lọc. Sỏi giữ lại các hạt bẩn to, cát giữ các hạt bẩn nhỏ hơn, than hoạt tính hấp phụ chất gây mùi, màu; nước sạch chảy qua phía dưới.",
+   "rubric": "Nêu phương pháp lọc: 0,5đ; vai trò các lớp: 1,5đ."
+  },
+  {
+   "id": "b17-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao khi chiết dầu ăn và nước cần để yên hỗn hợp trong phễu chiết một thời gian trước khi mở khoá?",
+   "answer": "Để dầu và nước tách hoàn toàn thành hai lớp riêng biệt (dầu nhẹ hơn ở trên, nước ở dưới), khi mở khoá chỉ có nước chảy xuống, tách được triệt để.",
+   "rubric": "Nêu tách thành hai lớp: 1đ; giải thích vì dầu nhẹ hơn, không tan: 1đ."
+  },
+  {
+   "id": "b17-q060",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Có một mẫu muối ăn lẫn cát. Em hãy đề xuất cách tách lấy muối sạch và giải thích từng bước.",
+   "answer": "Bước 1: Hoà tan hỗn hợp vào nước, khuấy đều — muối tan, cát không tan. Bước 2: Lọc hỗn hợp qua giấy lọc — cát bị giữ lại, nước muối chảy qua. Bước 3: Cô cạn nước muối (đun hoặc phơi) — nước bay hơi, thu được muối.",
+   "rubric": "Mỗi bước đúng kèm giải thích: 1đ."
+  },
+  {
+   "id": "b17-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Có hỗn hợp gồm bột sắt, cát và muối ăn. Em hãy nêu cách tách riêng từng chất.",
+   "answer": "Dùng nam châm hút bột sắt ra khỏi hỗn hợp. Hoà phần còn lại (cát + muối) vào nước, khuấy cho muối tan. Lọc hỗn hợp: cát giữ lại trên giấy lọc, rửa và phơi khô thu cát. Cô cạn nước lọc thu được muối ăn.",
+   "rubric": "Tách sắt bằng nam châm: 0,75đ; hoà tan + lọc lấy cát: 1đ; cô cạn lấy muối: 0,75đ; trình tự hợp lí: 0,5đ."
+  },
+  {
+   "id": "b17-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Gạo bị lẫn trấu và sạn. Dựa vào tính chất khác nhau của các chất, em hãy đề xuất cách tách để có gạo sạch nấu cơm.",
+   "answer": "Cho gạo vào nước: trấu nhẹ nổi lên, vớt bỏ (dựa vào khối lượng riêng). Vo gạo và gạn lấy gạo: sạn nặng hơn chìm ở đáy, gạn nhẹ phần gạo sang dụng cụ khác (hoặc dùng rá/sàng lắc). Có thể sàng sảy để loại trấu trước khi vo.",
+   "rubric": "Nêu cách loại trấu kèm giải thích: 1,25đ; cách loại sạn kèm giải thích: 1,25đ; trình bày hợp lí: 0,5đ."
   }
  ]
 });

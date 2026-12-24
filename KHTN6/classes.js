@@ -9,7 +9,26 @@ let editingClass = null;
 let classSaveTimer = null;
 
 function loadClasses() {
+  if (localStorage.getItem('classes') === null) seedDemoClass();
   return JSON.parse(localStorage.getItem('classes') || '{}');
+}
+
+// Lớp 7/1 mẫu để test (tên học sinh giả), chỉ tạo khi trình duyệt chưa có danh sách lớp nào
+function seedDemoClass() {
+  const ho = ['Nguyễn', 'Trần', 'Lê', 'Phạm', 'Hoàng', 'Võ', 'Đặng', 'Bùi', 'Đỗ', 'Huỳnh'];
+  const dem = ['Minh', 'Gia', 'Ngọc', 'Thanh', 'Quốc', 'Bảo', 'Khánh', 'Hoài', 'Đức', 'Phương'];
+  const ten = [['An', 'Nam'], ['Bình', 'Nam'], ['Chi', 'Nữ'], ['Dũng', 'Nam'], ['Giang', 'Nữ'], ['Hà', 'Nữ'], ['Hải', 'Nam'], ['Hân', 'Nữ'],
+    ['Huy', 'Nam'], ['Khang', 'Nam'], ['Lan', 'Nữ'], ['Linh', 'Nữ'], ['Long', 'Nam'], ['Mai', 'Nữ'], ['My', 'Nữ'], ['Nhi', 'Nữ'],
+    ['Phát', 'Nam'], ['Phúc', 'Nam'], ['Quân', 'Nam'], ['Quỳnh', 'Nữ'], ['Sơn', 'Nam'], ['Tâm', 'Nữ'], ['Thảo', 'Nữ'], ['Thịnh', 'Nam'],
+    ['Trang', 'Nữ'], ['Trí', 'Nam'], ['Tú', 'Nam'], ['Uyên', 'Nữ'], ['Vy', 'Nữ'], ['Yến', 'Nữ']];
+  const students = ten.map(([t, g], k) => ({
+    name: `${ho[k % ho.length]} ${dem[(k * 3) % dem.length]} ${t}`,
+    dob: `${String(1 + (k * 7) % 28).padStart(2, '0')}/${String(1 + (k * 5) % 12).padStart(2, '0')}/2014`,
+    gender: g, phone: '09' + String(10000000 + k * 1234567).slice(0, 8),
+  }));
+  const now = new Date().toISOString();
+  localStorage.setItem('classes', JSON.stringify({ demo71: { uid: 'demo71', name: '7/1', code: '71', year: '2026-2027', school: 'Lớp mẫu để test',
+    students, source: 'mẫu', createdAt: now, updatedAt: now } }));
 }
 
 function storeClass(c) {

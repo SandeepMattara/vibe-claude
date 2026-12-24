@@ -673,6 +673,272 @@ registerLesson({
   },
   {
    "id": "b38-q007",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Nếu thực vật trong một khu rừng biến mất, điều gì xảy ra?",
+   "options": [
+    "Động vật ăn thịt tăng",
+    "Động vật ăn thực vật thiếu thức ăn, giảm; kéo theo động vật ăn thịt giảm",
+    "Chuột tăng mạnh",
+    "Không ảnh hưởng"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b38-q008",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Rạn san hô bị phá huỷ sẽ ảnh hưởng thế nào đến biển?",
+   "options": [
+    "Tăng số loài cá",
+    "Nước biển sạch hơn",
+    "Nhiều loài mất nơi sống, đa dạng giảm",
+    "Không ảnh hưởng"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b38-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Đa dạng sinh học là:",
+   "options": [
+    "Sự phong phú về số lượng loài, số cá thể trong loài và môi trường sống",
+    "Số lượng cây xanh trong thành phố",
+    "Số lượng động vật nuôi trong nhà",
+    "Sự giống nhau giữa các loài sinh vật"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b38-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Môi trường nào sau đây có đa dạng sinh học thấp nhất?",
+   "options": [
+    "Rừng mưa nhiệt đới",
+    "Hoang mạc",
+    "Rạn san hô",
+    "Rừng ngập mặn"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b38-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Vườn quốc gia Cúc Phương thuộc tỉnh nào?",
+   "options": [
+    "Lâm Đồng",
+    "Quảng Bình",
+    "Ninh Bình",
+    "Đồng Nai"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b38-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Hành động nào góp phần bảo vệ đa dạng sinh học?",
+   "options": [
+    "Săn bắt động vật hoang dã",
+    "Đốt rừng làm nương rẫy",
+    "Xả rác xuống sông",
+    "Trồng cây gây rừng"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b38-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Thực vật ở hoang mạc như xương rồng có lá biến thành gai nhằm:",
+   "options": [
+    "Giảm thoát hơi nước",
+    "Hút nhiều ánh sáng",
+    "Bắt côn trùng",
+    "Thu hút chim"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b38-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Lạc đà sống ở hoang mạc có bướu chứa:",
+   "options": [
+    "Nước tinh khiết",
+    "Mỡ dự trữ",
+    "Không khí",
+    "Thức ăn chưa tiêu hoá"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b38-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Ở vùng cực, động vật như gấu trắng có lớp mỡ dày và bộ lông rậm để:",
+   "options": [
+    "Bơi nhanh hơn",
+    "Ngụy trang trong rừng",
+    "Giữ nhiệt, chống lạnh",
+    "Bay xa hơn"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b38-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Đa dạng sinh học có vai trò gì đối với tự nhiên?",
+   "options": [
+    "Làm tăng ô nhiễm",
+    "Làm khí hậu nóng lên",
+    "Gây ra lũ lụt",
+    "Góp phần giữ cân bằng sinh thái"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b38-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Việc sử dụng tràn lan thuốc bảo vệ thực vật ảnh hưởng thế nào đến đa dạng sinh học?",
+   "options": [
+    "Giết chết nhiều sinh vật có ích, gây ô nhiễm",
+    "Làm tăng số loài",
+    "Không ảnh hưởng gì",
+    "Giúp động vật hoang dã phát triển"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b38-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Sách Đỏ Việt Nam ghi tên:",
+   "options": [
+    "Các loài cây ăn quả",
+    "Các loài sinh vật quý hiếm có nguy cơ tuyệt chủng",
+    "Các loài vật nuôi phổ biến",
+    "Các loài gây hại mùa màng"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b38-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Đa dạng sinh học cung cấp cho con người những sản phẩm nào?",
+   "options": [
+    "Chỉ có gỗ",
+    "Chỉ có không khí",
+    "Lương thực, thực phẩm, dược liệu, nguyên liệu",
+    "Chỉ có nước ngọt"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b38-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Loài nào sau đây có nguy cơ tuyệt chủng ở Việt Nam do săn bắt?",
+   "options": [
+    "Gà nhà",
+    "Chuột nhắt",
+    "Chim sẻ",
+    "Tê tê"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b38-q021",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Nguyên nhân nào sau đây là nguyên nhân tự nhiên làm suy giảm đa dạng sinh học?",
+   "options": [
+    "Hạn hán kéo dài",
+    "Khai thác gỗ trái phép",
+    "Buôn bán động vật hoang dã",
+    "Xây dựng nhà máy"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b38-q022",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Rừng ngập mặn ven biển có vai trò quan trọng nào?",
+   "options": [
+    "Cung cấp tuyết",
+    "Chắn sóng, chống xói lở bờ biển",
+    "Làm tăng độ mặn của đất liền",
+    "Tạo ra sa mạc"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b38-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một khu rừng bị đốt để trồng một loại cây duy nhất. Điều gì xảy ra với đa dạng sinh học của khu vực đó?",
+   "options": [
+    "Tăng lên vì có thêm cây trồng",
+    "Không thay đổi",
+    "Giảm mạnh vì mất nơi ở và thức ăn của nhiều loài",
+    "Tăng vì đất màu mỡ hơn"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b38-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Vì sao không nên thả các loài ngoại lai như ốc bươu vàng ra tự nhiên?",
+   "options": [
+    "Vì chúng ăn ít",
+    "Vì chúng chết nhanh",
+    "Vì chúng làm đẹp cảnh quan",
+    "Vì chúng có thể lấn át, gây hại cho loài bản địa"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b38-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Hành động nào của học sinh thể hiện bảo vệ đa dạng sinh học hiệu quả nhất trong cuộc sống hằng ngày?",
+   "options": [
+    "Không mua bán, sử dụng sản phẩm từ động vật hoang dã",
+    "Bẻ cành cây trong công viên",
+    "Bắt chim về nuôi",
+    "Dùng nhiều túi nilon"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b38-q026",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -690,7 +956,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b38-q008",
+   "id": "b38-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -708,77 +974,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b38-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Môi trường có đa dạng sinh học cao nhất là rừng mưa ___ đới.",
-   "answer": [
-    "nhiệt",
-    "nhiet"
-   ]
-  },
-  {
-   "id": "b38-q010",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Để bảo vệ các loài quý hiếm, người ta thành lập vườn quốc gia và khu ___.",
-   "answer": [
-    "bảo tồn",
-    "bao ton"
-   ]
-  },
-  {
-   "id": "b38-q011",
-   "type": "fill",
-   "level": 2,
-   "points": 1,
-   "text": "Cháy rừng, núi lửa là nguyên nhân ___ gây suy giảm đa dạng sinh học.",
-   "answer": [
-    "tự nhiên",
-    "tu nhien"
-   ]
-  },
-  {
-   "id": "b38-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Nêu 3 nguyên nhân gây suy giảm đa dạng sinh học và đề xuất biện pháp khắc phục tương ứng.",
-   "answer": "(1) Phá rừng → trồng rừng, cấm chặt phá rừng. (2) Săn bắt, buôn bán động vật hoang dã → nghiêm cấm, xử phạt, không mua sản phẩm từ động vật hoang dã. (3) Ô nhiễm môi trường → xử lí rác thải, nước thải, giảm rác nhựa. Ngoài ra: lập khu bảo tồn, tuyên truyền.",
-   "rubric": "Mỗi cặp nguyên nhân – biện pháp đúng: 1đ (tối đa 3đ). Chỉ nêu nguyên nhân: 0,5đ/ý."
-  },
-  {
-   "id": "b38-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Nếu thực vật trong một khu rừng biến mất, điều gì xảy ra?",
-   "options": [
-    "Động vật ăn thịt tăng",
-    "Động vật ăn thực vật thiếu thức ăn, giảm; kéo theo động vật ăn thịt giảm",
-    "Chuột tăng mạnh",
-    "Không ảnh hưởng"
-   ],
-   "answer": 1
-  },
-  {
-   "id": "b38-q014",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Rạn san hô bị phá huỷ sẽ ảnh hưởng thế nào đến biển?",
-   "options": [
-    "Tăng số loài cá",
-    "Nước biển sạch hơn",
-    "Nhiều loài mất nơi sống, đa dạng giảm",
-    "Không ảnh hưởng"
-   ],
-   "answer": 2
-  },
-  {
-   "id": "b38-q015",
+   "id": "b38-q028",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -794,6 +990,409 @@ registerLesson({
     1,
     2
    ]
+  },
+  {
+   "id": "b38-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ môi trường có đa dạng sinh học cao:",
+   "options": [
+    "Rừng mưa nhiệt đới",
+    "Rạn san hô",
+    "Hoang mạc",
+    "Vùng cực"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b38-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ biện pháp bảo vệ đa dạng sinh học:",
+   "options": [
+    "Trồng cây gây rừng",
+    "Cấm săn bắt động vật hoang dã",
+    "Xây dựng khu bảo tồn",
+    "Phá rừng làm khu công nghiệp"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b38-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ động vật quý hiếm cần được bảo vệ ở Việt Nam:",
+   "options": [
+    "Voọc mũi hếch",
+    "Sao la",
+    "Chuột nhắt",
+    "Hổ"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b38-q032",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ đặc điểm thích nghi của động vật ở vùng lạnh:",
+   "options": [
+    "Lớp mỡ dưới da dày",
+    "Bộ lông dày",
+    "Da trần, mỏng",
+    "Ngủ đông vào mùa lạnh"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b38-q033",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ nguyên nhân do con người gây suy giảm đa dạng sinh học:",
+   "options": [
+    "Khai thác rừng bừa bãi",
+    "Ô nhiễm môi trường",
+    "Núi lửa phun trào",
+    "Buôn bán động vật hoang dã"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b38-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Khi một khu rừng bị chặt phá, chọn TẤT CẢ hậu quả có thể xảy ra:",
+   "options": [
+    "Nhiều loài mất nơi ở",
+    "Đất dễ bị xói mòn, lũ lụt",
+    "Không khí trong lành hơn",
+    "Nguy cơ tuyệt chủng của một số loài tăng"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b38-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ phát biểu ĐÚNG về đa dạng sinh học:",
+   "options": [
+    "Đa dạng sinh học ở rừng nhiệt đới cao hơn hoang mạc",
+    "Bảo vệ đa dạng sinh học là trách nhiệm của mọi người",
+    "Đa dạng sinh học không liên quan đến đời sống con người",
+    "Đa dạng sinh học góp phần điều hoà khí hậu"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b38-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Môi trường có đa dạng sinh học cao nhất là rừng mưa ___ đới.",
+   "answer": [
+    "nhiệt",
+    "nhiet"
+   ]
+  },
+  {
+   "id": "b38-q037",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Để bảo vệ các loài quý hiếm, người ta thành lập vườn quốc gia và khu ___.",
+   "answer": [
+    "bảo tồn",
+    "bao ton"
+   ]
+  },
+  {
+   "id": "b38-q038",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Cháy rừng, núi lửa là nguyên nhân ___ gây suy giảm đa dạng sinh học.",
+   "answer": [
+    "tự nhiên",
+    "tu nhien"
+   ]
+  },
+  {
+   "id": "b38-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Hoang mạc có khí hậu khô, nóng nên đa dạng sinh học ___.",
+   "answer": [
+    "thấp",
+    "thap"
+   ]
+  },
+  {
+   "id": "b38-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Cây xương rồng có lá biến thành ___ để giảm thoát hơi nước.",
+   "answer": [
+    "gai"
+   ]
+  },
+  {
+   "id": "b38-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Các loài quý hiếm có nguy cơ tuyệt chủng được ghi tên trong Sách ___ Việt Nam.",
+   "answer": [
+    "đỏ",
+    "do"
+   ]
+  },
+  {
+   "id": "b38-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Phá rừng, săn bắt động vật hoang dã là nguyên nhân do ___ gây suy giảm đa dạng sinh học.",
+   "answer": [
+    "con người",
+    "con nguoi",
+    "người",
+    "nguoi"
+   ]
+  },
+  {
+   "id": "b38-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Đa dạng sinh học giúp giữ ___ bằng sinh thái.",
+   "answer": [
+    "cân",
+    "can"
+   ]
+  },
+  {
+   "id": "b38-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Gấu Bắc Cực có lớp ___ dưới da dày giúp giữ nhiệt.",
+   "answer": [
+    "mỡ",
+    "mo"
+   ]
+  },
+  {
+   "id": "b38-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Rừng ___ mặn ven biển giúp chắn sóng, chống xói lở.",
+   "answer": [
+    "ngập",
+    "ngap"
+   ]
+  },
+  {
+   "id": "b38-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Loài từ nơi khác du nhập vào và gây hại cho loài bản địa được gọi là loài ___ lai.",
+   "answer": [
+    "ngoại",
+    "ngoai"
+   ]
+  },
+  {
+   "id": "b38-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Lạc đà có thể nhịn uống nước nhiều ngày nhờ dự trữ ___ trong bướu.",
+   "answer": [
+    "mỡ",
+    "mo"
+   ]
+  },
+  {
+   "id": "b38-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Sao la là loài thú quý hiếm, chỉ có ở dãy núi Trường ___ (Việt Nam và Lào).",
+   "answer": [
+    "sơn",
+    "son"
+   ]
+  },
+  {
+   "id": "b38-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Trồng nhiều loại cây khác nhau thay vì chỉ một loại cây giúp ___ đa dạng sinh học.",
+   "answer": [
+    "tăng",
+    "tang",
+    "bảo vệ",
+    "bao ve",
+    "tăng cường",
+    "tang cuong"
+   ]
+  },
+  {
+   "id": "b38-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Rạn ___ được ví như rừng nhiệt đới dưới đáy biển vì có rất nhiều loài sinh sống.",
+   "answer": [
+    "san hô",
+    "san ho"
+   ]
+  },
+  {
+   "id": "b38-q051",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Nêu 3 nguyên nhân gây suy giảm đa dạng sinh học và đề xuất biện pháp khắc phục tương ứng.",
+   "answer": "(1) Phá rừng → trồng rừng, cấm chặt phá rừng. (2) Săn bắt, buôn bán động vật hoang dã → nghiêm cấm, xử phạt, không mua sản phẩm từ động vật hoang dã. (3) Ô nhiễm môi trường → xử lí rác thải, nước thải, giảm rác nhựa. Ngoài ra: lập khu bảo tồn, tuyên truyền.",
+   "rubric": "Mỗi cặp nguyên nhân – biện pháp đúng: 1đ (tối đa 3đ). Chỉ nêu nguyên nhân: 0,5đ/ý."
+  },
+  {
+   "id": "b38-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Đa dạng sinh học là gì?",
+   "answer": "Đa dạng sinh học là sự phong phú, đa dạng về số lượng loài, số lượng cá thể trong loài và đa dạng về môi trường sống.",
+   "rubric": "Nêu đủ ba ý (số loài, số cá thể, môi trường sống): 1 điểm; thiếu ý trừ 0,3 điểm."
+  },
+  {
+   "id": "b38-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 4 vườn quốc gia ở Việt Nam.",
+   "answer": "Cúc Phương, Cát Tiên, Ba Vì, Phong Nha – Kẻ Bàng, Bạch Mã, Tam Đảo, Côn Đảo, U Minh Thượng, Xuân Thuỷ...",
+   "rubric": "Mỗi tên đúng: 0,25 điểm."
+  },
+  {
+   "id": "b38-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu 4 vai trò của đa dạng sinh học đối với con người.",
+   "answer": "Cung cấp lương thực, thực phẩm; cung cấp dược liệu; cung cấp gỗ, nguyên liệu; tạo cảnh quan, phục vụ du lịch; điều hoà khí hậu, bảo vệ môi trường sống.",
+   "rubric": "Mỗi vai trò: 0,25 điểm."
+  },
+  {
+   "id": "b38-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "So sánh đa dạng sinh học ở rừng mưa nhiệt đới và ở hoang mạc.",
+   "answer": "Rừng mưa nhiệt đới có đa dạng sinh học rất cao (nhiều loài, nhiều cá thể) do khí hậu ấm, ẩm. Hoang mạc có đa dạng sinh học thấp do khí hậu khô hạn, khắc nghiệt.",
+   "rubric": "Nêu đúng mỗi môi trường kèm lí do: 0,5 điểm."
+  },
+  {
+   "id": "b38-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu 4 việc làm của học sinh để bảo vệ đa dạng sinh học.",
+   "answer": "Trồng và chăm sóc cây xanh; không săn bắt chim, động vật hoang dã; không xả rác, giữ vệ sinh môi trường; tuyên truyền bảo vệ thiên nhiên; không sử dụng sản phẩm từ động vật quý hiếm.",
+   "rubric": "Mỗi việc làm hợp lí: 0,25 điểm."
+  },
+  {
+   "id": "b38-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu các đặc điểm thích nghi của thực vật và động vật ở hoang mạc.",
+   "answer": "Thực vật: lá biến thành gai (xương rồng), thân mọng nước dự trữ nước, rễ dài hoặc lan rộng hút nước. Động vật: lạc đà có bướu dự trữ mỡ, chân to chống lún; nhiều loài hoạt động về đêm, ít uống nước.",
+   "rubric": "Thực vật: 1 điểm (2 đặc điểm). Động vật: 1 điểm (2 đặc điểm)."
+  },
+  {
+   "id": "b38-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao cần bảo vệ đa dạng sinh học?",
+   "answer": "Đa dạng sinh học cung cấp lương thực, thực phẩm, dược liệu, nguyên liệu cho con người; giúp giữ cân bằng sinh thái, điều hoà khí hậu, bảo vệ đất và nước. Hiện nay đa dạng sinh học đang bị suy giảm nghiêm trọng, nhiều loài có nguy cơ tuyệt chủng.",
+   "rubric": "Vai trò với con người: 1 điểm; vai trò với tự nhiên và thực trạng suy giảm: 1 điểm."
+  },
+  {
+   "id": "b38-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu 2 nguyên nhân tự nhiên và 2 nguyên nhân do con người gây suy giảm đa dạng sinh học.",
+   "answer": "Tự nhiên: cháy rừng do sét, núi lửa, hạn hán, lũ lụt, biến đổi khí hậu. Con người: phá rừng, săn bắt buôn bán động vật hoang dã, ô nhiễm môi trường, du nhập loài ngoại lai.",
+   "rubric": "Mỗi nguyên nhân đúng: 0,5 điểm."
+  },
+  {
+   "id": "b38-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao rạn san hô được gọi là 'rừng mưa nhiệt đới dưới biển'?",
+   "answer": "Rạn san hô là nơi sinh sống, sinh sản, kiếm ăn của rất nhiều loài sinh vật biển (cá, tôm, cua, ốc, rong...), có đa dạng sinh học rất cao giống như rừng mưa nhiệt đới trên cạn.",
+   "rubric": "Nêu rạn san hô là nơi ở của nhiều loài: 1 điểm; liên hệ đa dạng sinh học cao như rừng nhiệt đới: 1 điểm."
+  },
+  {
+   "id": "b38-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Địa phương em có một khu rừng nhỏ đang bị người dân chặt cây lấy gỗ và săn bắt chim. Em hãy phân tích hậu quả và đề xuất giải pháp.",
+   "answer": "Hậu quả: mất nơi ở và thức ăn của nhiều loài, số loài giảm, một số loài có thể biến mất; mất cân bằng sinh thái (sâu hại tăng khi chim giảm); đất bị xói mòn, dễ lũ lụt, khí hậu kém trong lành. Giải pháp: tuyên truyền người dân bảo vệ rừng; trồng lại cây; báo chính quyền xử lí khai thác, săn bắt trái phép; phát triển nghề khác cho người dân thay thế khai thác rừng.",
+   "rubric": "Phân tích hậu quả (ít nhất 2 ý): 1,5 điểm. Đề xuất ít nhất 3 giải pháp hợp lí: 1,5 điểm."
+  },
+  {
+   "id": "b38-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Giải thích vì sao khi chim sâu trong một vùng bị săn bắt hết thì mùa màng ở vùng đó có thể bị thiệt hại.",
+   "answer": "Chim sâu ăn sâu bọ hại cây trồng. Khi chim bị săn bắt hết, sâu hại không còn kẻ thù tự nhiên nên sinh sản rất nhanh, phá hoại cây trồng làm mùa màng thiệt hại. Điều này cho thấy các loài trong tự nhiên có quan hệ với nhau, mất một loài sẽ làm mất cân bằng sinh thái.",
+   "rubric": "Nêu vai trò chim ăn sâu: 1 điểm. Giải thích sâu tăng gây hại: 1 điểm. Rút ra ý nghĩa về cân bằng sinh thái/đa dạng sinh học: 1 điểm."
   }
  ]
 });

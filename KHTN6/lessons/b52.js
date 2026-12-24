@@ -629,6 +629,272 @@ registerLesson({
   },
   {
    "id": "b52-q007",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Ngồi trên tàu đang chạy, thấy cây bên đường chạy lùi. Hiện tượng này giống với:",
+   "options": [
+    "Mặt Trời mọc ở Đông, lặn ở Tây",
+    "Mặt Trăng có nhiều hình dạng",
+    "Sao tự phát sáng",
+    "Trái Đất hình cầu"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b52-q008",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Nếu Trái Đất không tự quay quanh trục thì:",
+   "options": [
+    "Mọi nơi đều luôn là ban ngày",
+    "Ngày đêm vẫn luân phiên 24 giờ",
+    "Ta không thấy Mặt Trời mọc ở Đông, lặn ở Tây mỗi ngày",
+    "Mặt Trời sẽ tắt"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b52-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Mặt Trời mọc ở hướng nào?",
+   "options": [
+    "Hướng Tây",
+    "Hướng Đông",
+    "Hướng Nam",
+    "Hướng Bắc"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b52-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Thiên thể là:",
+   "options": [
+    "Các vật thể tự nhiên tồn tại trong không gian vũ trụ",
+    "Các vật do con người phóng lên vũ trụ",
+    "Chỉ các ngôi sao",
+    "Chỉ các hành tinh"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b52-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Trái Đất là một:",
+   "options": [
+    "Ngôi sao",
+    "Vệ tinh",
+    "Hành tinh",
+    "Sao chổi"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b52-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Thiên thể nào sau đây tự phát ra ánh sáng?",
+   "options": [
+    "Mặt Trăng",
+    "Trái Đất",
+    "Sao Hoả",
+    "Mặt Trời"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b52-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Thời gian Trái Đất tự quay một vòng quanh trục khoảng:",
+   "options": [
+    "24 giờ",
+    "12 giờ",
+    "30 ngày",
+    "365 ngày"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b52-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Mặt Trăng chuyển động quanh:",
+   "options": [
+    "Mặt Trời trực tiếp như một hành tinh",
+    "Sao Hoả",
+    "Trái Đất",
+    "Sao Mộc"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b52-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Ta thấy Mặt Trời 'chuyển động' từ Đông sang Tây vì:",
+   "options": [
+    "Mặt Trời quay quanh Trái Đất mỗi ngày",
+    "Trái Đất tự quay quanh trục từ Tây sang Đông",
+    "Trái Đất đứng yên",
+    "Mặt Trăng che Mặt Trời"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b52-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Hiện tượng ngày và đêm là do:",
+   "options": [
+    "Mặt Trời quay quanh Trái Đất",
+    "Mặt Trăng che khuất Mặt Trời",
+    "Mây che ánh sáng Mặt Trời",
+    "Trái Đất hình cầu và tự quay quanh trục"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b52-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Lúc giữa trưa, Mặt Trời ở vị trí:",
+   "options": [
+    "Cao nhất trên bầu trời",
+    "Sát đường chân trời phía Đông",
+    "Sát đường chân trời phía Tây",
+    "Dưới đường chân trời"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b52-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Hành tinh khác ngôi sao ở chỗ hành tinh:",
+   "options": [
+    "Tự phát sáng mạnh hơn",
+    "Luôn đứng yên",
+    "Không tự phát sáng, chuyển động quanh sao",
+    "Có nhiệt độ cao hơn sao"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b52-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Ban đêm ta nhìn thấy các hành tinh như Sao Kim là nhờ:",
+   "options": [
+    "Hành tinh tự phát sáng",
+    "Hành tinh phản xạ ánh sáng Mặt Trời",
+    "Ánh sáng của Mặt Trăng",
+    "Ánh đèn trên Trái Đất"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b52-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Buổi sáng, đứng quay mặt về phía Mặt Trời mọc thì sau lưng em là hướng:",
+   "options": [
+    "Đông",
+    "Nam",
+    "Bắc",
+    "Tây"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b52-q021",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Sao chổi là thiên thể:",
+   "options": [
+    "Có đuôi sáng khi đến gần Mặt Trời, chuyển động quanh Mặt Trời",
+    "Tự phát sáng như Mặt Trời",
+    "Là vệ tinh của Trái Đất",
+    "Là một ngôi sao rơi xuống Trái Đất"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b52-q022",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Vì sao khi ở Việt Nam là ban ngày thì ở một số nước phía bên kia Trái Đất là ban đêm?",
+   "options": [
+    "Vì nước đó ở gần Mặt Trăng",
+    "Vì Mặt Trời chỉ chiếu sáng Việt Nam",
+    "Vì Trái Đất hình cầu nên Mặt Trời chỉ chiếu sáng được một nửa",
+    "Vì nước đó có nhiều mây"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b52-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Buổi sáng, bóng của cột cờ ở sân trường đổ về hướng nào?",
+   "options": [
+    "Hướng Đông",
+    "Hướng Tây",
+    "Hướng Nam",
+    "Không có bóng"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b52-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Bạn Minh nói: 'Mặt Trời quay quanh Trái Đất nên ta thấy nó mọc và lặn'. Nhận xét đúng là:",
+   "options": [
+    "Minh nói đúng",
+    "Minh đúng một nửa vì Mặt Trời quay quanh Trái Đất mỗi năm",
+    "Mặt Trời đứng yên tuyệt đối",
+    "Minh sai, đó là chuyển động nhìn thấy do Trái Đất tự quay"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b52-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Em bị lạc trong rừng vào buổi chiều, thấy Mặt Trời ở phía trước mặt. Hướng Bắc nằm ở:",
+   "options": [
+    "Bên phải em",
+    "Bên trái em",
+    "Phía trước em",
+    "Phía sau em"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b52-q026",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -646,7 +912,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b52-q008",
+   "id": "b52-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -664,78 +930,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b52-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Thiên thể tự phát sáng được gọi là ___.",
-   "answer": [
-    "sao",
-    "ngôi sao",
-    "ngoi sao"
-   ]
-  },
-  {
-   "id": "b52-q010",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Mặt Trăng là ___ của Trái Đất.",
-   "answer": [
-    "vệ tinh",
-    "ve tinh"
-   ]
-  },
-  {
-   "id": "b52-q011",
-   "type": "fill",
-   "level": 2,
-   "points": 1,
-   "text": "Thiên thể không tự phát sáng và chuyển động quanh sao gọi là ___.",
-   "answer": [
-    "hành tinh",
-    "hanh tinh"
-   ]
-  },
-  {
-   "id": "b52-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Giải thích vì sao hằng ngày ta thấy Mặt Trời mọc ở phía Đông, lặn ở phía Tây, và vì sao có ngày và đêm luân phiên.",
-   "answer": "Trái Đất tự quay quanh trục từ Tây sang Đông nên người trên Trái Đất thấy Mặt Trời chuyển động ngược lại, từ Đông sang Tây (chuyển động nhìn thấy). Trái Đất hình cầu nên Mặt Trời chỉ chiếu sáng một nửa (ban ngày), nửa kia là ban đêm; do Trái Đất tự quay nên mọi nơi lần lượt có ngày và đêm luân phiên.",
-   "rubric": "Nêu Trái Đất tự quay Tây → Đông: 1đ. Giải thích chuyển động nhìn thấy ngược chiều: 1đ. Giải thích ngày đêm (hình cầu + tự quay): 1đ."
-  },
-  {
-   "id": "b52-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Ngồi trên tàu đang chạy, thấy cây bên đường chạy lùi. Hiện tượng này giống với:",
-   "options": [
-    "Mặt Trời mọc ở Đông, lặn ở Tây",
-    "Mặt Trăng có nhiều hình dạng",
-    "Sao tự phát sáng",
-    "Trái Đất hình cầu"
-   ],
-   "answer": 0
-  },
-  {
-   "id": "b52-q014",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Nếu Trái Đất không tự quay quanh trục thì:",
-   "options": [
-    "Mọi nơi đều luôn là ban ngày",
-    "Ngày đêm vẫn luân phiên 24 giờ",
-    "Ta không thấy Mặt Trời mọc ở Đông, lặn ở Tây mỗi ngày",
-    "Mặt Trời sẽ tắt"
-   ],
-   "answer": 2
-  },
-  {
-   "id": "b52-q015",
+   "id": "b52-q028",
    "type": "multi",
    "level": 3,
    "points": 2,
@@ -751,6 +946,416 @@ registerLesson({
     1,
     3
    ]
+  },
+  {
+   "id": "b52-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các thiên thể:",
+   "options": [
+    "Mặt Trời",
+    "Mặt Trăng",
+    "Vệ tinh nhân tạo",
+    "Sao Hoả"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b52-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các hành tinh:",
+   "options": [
+    "Trái Đất",
+    "Sao Mộc",
+    "Mặt Trăng",
+    "Sao Kim"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b52-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các phát biểu ĐÚNG về Mặt Trời:",
+   "options": [
+    "Là một ngôi sao",
+    "Tự phát ra ánh sáng",
+    "Là một hành tinh",
+    "Hằng ngày ta thấy mọc ở phía Đông"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b52-q032",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các ngôi sao (thiên thể tự phát sáng) trong các thiên thể sau:",
+   "options": [
+    "Mặt Trời",
+    "Sao Kim",
+    "Sao Bắc Cực",
+    "Trái Đất"
+   ],
+   "answer": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "b52-q033",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các phát biểu ĐÚNG về sự tự quay của Trái Đất:",
+   "options": [
+    "Trái Đất quay từ Tây sang Đông",
+    "Mỗi vòng mất khoảng 24 giờ",
+    "Trái Đất quay từ Đông sang Tây",
+    "Gây ra chuyển động nhìn thấy của Mặt Trời"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b52-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các hiện tượng là chuyển động 'nhìn thấy' (không phải chuyển động thật của vật quan sát):",
+   "options": [
+    "Mặt Trời mọc ở Đông, lặn ở Tây",
+    "Các ngôi sao di chuyển trên bầu trời đêm",
+    "Cây bên đường lùi lại khi ta ngồi trên ô tô",
+    "Chiếc xe chạy trên đường khi ta đứng yên bên đường"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b52-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các phát biểu ĐÚNG:",
+   "options": [
+    "Vệ tinh chuyển động quanh hành tinh",
+    "Hành tinh chuyển động quanh sao",
+    "Mặt Trăng tự phát sáng",
+    "Ngôi sao là thiên thể tự phát sáng"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b52-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Thiên thể tự phát sáng được gọi là ___.",
+   "answer": [
+    "sao",
+    "ngôi sao",
+    "ngoi sao"
+   ]
+  },
+  {
+   "id": "b52-q037",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Mặt Trăng là ___ của Trái Đất.",
+   "answer": [
+    "vệ tinh",
+    "ve tinh"
+   ]
+  },
+  {
+   "id": "b52-q038",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Thiên thể không tự phát sáng và chuyển động quanh sao gọi là ___.",
+   "answer": [
+    "hành tinh",
+    "hanh tinh"
+   ]
+  },
+  {
+   "id": "b52-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Mặt Trời mọc ở hướng ___.",
+   "answer": [
+    "đông",
+    "dong",
+    "phía đông",
+    "phia dong"
+   ]
+  },
+  {
+   "id": "b52-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Mặt Trời là một ngôi ___.",
+   "answer": [
+    "sao"
+   ]
+  },
+  {
+   "id": "b52-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Trái Đất tự quay quanh trục một vòng hết khoảng ___ giờ.",
+   "answer": [
+    "24",
+    "hai mươi bốn",
+    "hai muoi bon"
+   ]
+  },
+  {
+   "id": "b52-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Trái Đất tự quay quanh trục theo hướng từ Tây sang ___.",
+   "answer": [
+    "đông",
+    "dong"
+   ]
+  },
+  {
+   "id": "b52-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Nửa Trái Đất được Mặt Trời chiếu sáng là ban ___.",
+   "answer": [
+    "ngày",
+    "ngay"
+   ]
+  },
+  {
+   "id": "b52-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Chuyển động của Mặt Trời mà ta thấy hằng ngày chỉ là chuyển động ___ thấy.",
+   "answer": [
+    "nhìn",
+    "nhin"
+   ]
+  },
+  {
+   "id": "b52-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Thiên thể có đuôi sáng khi đến gần Mặt Trời gọi là sao ___.",
+   "answer": [
+    "chổi",
+    "choi"
+   ]
+  },
+  {
+   "id": "b52-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Buổi chiều, bóng cây đổ về hướng ___.",
+   "answer": [
+    "đông",
+    "dong",
+    "phía đông",
+    "phia dong"
+   ]
+  },
+  {
+   "id": "b52-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Buổi sáng quay mặt về phía Mặt Trời mọc thì tay trái chỉ hướng ___.",
+   "answer": [
+    "bắc",
+    "bac",
+    "phía bắc",
+    "phia bac"
+   ]
+  },
+  {
+   "id": "b52-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Nếu Trái Đất quay từ Đông sang Tây thì ta sẽ thấy Mặt Trời mọc ở hướng ___.",
+   "answer": [
+    "tây",
+    "tay",
+    "phía tây",
+    "phia tay"
+   ]
+  },
+  {
+   "id": "b52-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Trong 6 giờ, Trái Đất tự quay được khoảng ___ vòng.",
+   "answer": [
+    "1/4",
+    "một phần tư",
+    "mot phan tu",
+    "0,25",
+    "0.25"
+   ]
+  },
+  {
+   "id": "b52-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Lúc giữa trưa, bóng của cột cờ có độ dài ngắn ___ trong ngày.",
+   "answer": [
+    "nhất",
+    "nhat"
+   ]
+  },
+  {
+   "id": "b52-q051",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Giải thích vì sao hằng ngày ta thấy Mặt Trời mọc ở phía Đông, lặn ở phía Tây, và vì sao có ngày và đêm luân phiên.",
+   "answer": "Trái Đất tự quay quanh trục từ Tây sang Đông nên người trên Trái Đất thấy Mặt Trời chuyển động ngược lại, từ Đông sang Tây (chuyển động nhìn thấy). Trái Đất hình cầu nên Mặt Trời chỉ chiếu sáng một nửa (ban ngày), nửa kia là ban đêm; do Trái Đất tự quay nên mọi nơi lần lượt có ngày và đêm luân phiên.",
+   "rubric": "Nêu Trái Đất tự quay Tây → Đông: 1đ. Giải thích chuyển động nhìn thấy ngược chiều: 1đ. Giải thích ngày đêm (hình cầu + tự quay): 1đ."
+  },
+  {
+   "id": "b52-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Thiên thể là gì? Kể tên 3 thiên thể.",
+   "answer": "Thiên thể là các vật thể tự nhiên tồn tại trong không gian vũ trụ. Ví dụ: Mặt Trời, Mặt Trăng, Trái Đất, Sao Hoả, sao chổi.",
+   "rubric": "Nêu khái niệm: 0,5đ; kể đúng 3 thiên thể: 0,5đ."
+  },
+  {
+   "id": "b52-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Phân biệt sao và hành tinh.",
+   "answer": "Sao là thiên thể tự phát sáng (ví dụ Mặt Trời). Hành tinh là thiên thể không tự phát sáng, chuyển động quanh sao (ví dụ Trái Đất).",
+   "rubric": "Nêu đúng mỗi khái niệm: 0,5đ."
+  },
+  {
+   "id": "b52-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Vệ tinh là gì? Cho ví dụ.",
+   "answer": "Vệ tinh là thiên thể chuyển động quanh hành tinh. Ví dụ: Mặt Trăng là vệ tinh tự nhiên của Trái Đất.",
+   "rubric": "Khái niệm: 0,5đ; ví dụ đúng: 0,5đ."
+  },
+  {
+   "id": "b52-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Hằng ngày Mặt Trời mọc và lặn ở hướng nào?",
+   "answer": "Hằng ngày Mặt Trời mọc ở phía Đông, lặn ở phía Tây.",
+   "rubric": "Mỗi ý đúng: 0,5đ."
+  },
+  {
+   "id": "b52-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Trái Đất tự quay quanh trục theo hướng nào, mất bao lâu một vòng?",
+   "answer": "Trái Đất tự quay quanh trục từ Tây sang Đông, mỗi vòng khoảng 24 giờ (một ngày đêm).",
+   "rubric": "Hướng quay: 0,5đ; thời gian: 0,5đ."
+  },
+  {
+   "id": "b52-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao trên Trái Đất có hiện tượng ngày và đêm luân phiên nhau?",
+   "answer": "Vì Trái Đất hình cầu nên Mặt Trời chỉ chiếu sáng được một nửa: nửa được chiếu sáng là ngày, nửa kia là đêm. Do Trái Đất tự quay quanh trục nên mọi nơi lần lượt được chiếu sáng rồi chìm vào bóng tối, ngày và đêm luân phiên nhau.",
+   "rubric": "Giải thích ngày/đêm do hình cầu: 1đ; luân phiên do tự quay: 1đ."
+  },
+  {
+   "id": "b52-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Thế nào là chuyển động nhìn thấy? Lấy một ví dụ trong đời sống.",
+   "answer": "Chuyển động nhìn thấy là chuyển động mà ta quan sát được nhưng không phải chuyển động thật của vật, do chính người quan sát đang chuyển động. Ví dụ: ngồi trên ô tô thấy cây bên đường chạy lùi; thấy Mặt Trời mọc ở Đông, lặn ở Tây.",
+   "rubric": "Khái niệm: 1đ; ví dụ đúng: 1đ."
+  },
+  {
+   "id": "b52-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Mô tả sự thay đổi vị trí của Mặt Trời trên bầu trời từ sáng đến chiều trong một ngày.",
+   "answer": "Buổi sáng Mặt Trời xuất hiện ở phía Đông, thấp gần chân trời; càng gần trưa càng lên cao, giữa trưa ở cao nhất; buổi chiều Mặt Trời thấp dần về phía Tây rồi lặn.",
+   "rubric": "Mô tả đúng sáng: 0,5đ; trưa: 0,5đ; chiều và lặn ở Tây: 1đ."
+  },
+  {
+   "id": "b52-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao ban đêm ta nhìn thấy Mặt Trăng và các hành tinh dù chúng không tự phát sáng?",
+   "answer": "Mặt Trăng và các hành tinh được Mặt Trời chiếu sáng; chúng phản xạ (hắt lại) ánh sáng Mặt Trời tới mắt ta nên ta nhìn thấy chúng.",
+   "rubric": "Nêu được chúng phản xạ ánh sáng Mặt Trời: 1đ; giải thích ánh sáng truyền tới mắt: 1đ."
+  },
+  {
+   "id": "b52-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Em có thể dùng bóng của một chiếc que cắm thẳng đứng dưới nắng để xác định phương hướng như thế nào? Giải thích.",
+   "answer": "Buổi sáng Mặt Trời ở phía Đông nên bóng que đổ về phía Tây; buổi chiều Mặt Trời ở phía Tây nên bóng đổ về phía Đông. Đánh dấu đầu bóng: đầu bóng buổi sáng chỉ hướng Tây. Đứng quay mặt về phía Đông (ngược hướng bóng buổi sáng) thì tay trái là Bắc, tay phải là Nam. Cơ sở: chuyển động nhìn thấy của Mặt Trời từ Đông sang Tây.",
+   "rubric": "Xác định hướng bóng sáng/chiều: 1đ; suy ra 4 hướng: 1đ; giải thích dựa trên chuyển động nhìn thấy của Mặt Trời: 1đ."
+  },
+  {
+   "id": "b52-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Một bạn cho rằng: 'Mặt Trời là ngôi sao lớn nhất vũ trụ, còn các ngôi sao ban đêm chỉ là những đốm sáng nhỏ'. Em hãy nhận xét và giải thích.",
+   "answer": "Bạn chưa đúng. Mặt Trời là một ngôi sao cỡ trung bình; các ngôi sao ta thấy ban đêm cũng là những thiên thể tự phát sáng, nhiều sao còn lớn và sáng hơn Mặt Trời. Ta thấy Mặt Trời to và sáng vì nó ở gần Trái Đất nhất, còn các sao khác ở rất xa nên chỉ là đốm sáng nhỏ.",
+   "rubric": "Nhận xét bạn sai: 1đ; Mặt Trời là sao cỡ trung bình, các sao khác cũng tự phát sáng: 1đ; giải thích do khoảng cách: 1đ."
   }
  ]
 });

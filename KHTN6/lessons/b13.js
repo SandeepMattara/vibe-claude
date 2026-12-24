@@ -700,6 +700,272 @@ registerLesson({
   },
   {
    "id": "b13-q007",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Vì sao cần khai thác khoáng sản hợp lí?",
+   "options": [
+    "Vì khoáng sản vô hạn",
+    "Vì khoáng sản có hạn, không tái tạo, khai thác bừa gây ô nhiễm",
+    "Vì khoáng sản không có giá trị",
+    "Vì khai thác không gây hại"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b13-q008",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một mẫu đá khi nhỏ acid không sủi bọt. Kết luận nào hợp lí nhất?",
+   "options": [
+    "Đó chắc chắn là đá vôi",
+    "Acid đã hết tác dụng",
+    "Mẫu đá đó không phải đá vôi",
+    "Đá vôi không phản ứng với acid"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b13-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Nguyên liệu là",
+   "options": [
+    "Sản phẩm đã hoàn chỉnh để sử dụng",
+    "Vật liệu tự nhiên (vật liệu thô) chưa qua xử lí, cần được chế biến để tạo ra sản phẩm",
+    "Chất cháy được và toả nhiều nhiệt",
+    "Chất cung cấp năng lượng cho cơ thể"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b13-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Quặng là",
+   "options": [
+    "Một loại nhựa tổng hợp",
+    "Sản phẩm của nhà máy luyện kim",
+    "Đất đá chứa khoáng chất có ích với hàm lượng cao, có thể khai thác",
+    "Một loại nhiên liệu ở thể khí"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b13-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Cát là nguyên liệu chính để sản xuất",
+   "options": [
+    "Nhựa",
+    "Cao su",
+    "Gỗ",
+    "Thuỷ tinh"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b13-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Nguyên liệu nào sau đây có nguồn gốc từ thực vật?",
+   "options": [
+    "Gỗ",
+    "Quặng sắt",
+    "Đá vôi",
+    "Cát"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b13-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Đá vôi có màu thường gặp là",
+   "options": [
+    "Đỏ tươi",
+    "Trắng, xám",
+    "Xanh lá",
+    "Đen bóng"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b13-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Khai thác quá mức khoáng sản sẽ làm",
+   "options": [
+    "Không ảnh hưởng gì",
+    "Tài nguyên tăng thêm",
+    "Cạn kiệt tài nguyên",
+    "Không khí trong lành hơn"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b13-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Khi nung đá vôi ở nhiệt độ cao thu được",
+   "options": [
+    "Gang",
+    "Thuỷ tinh",
+    "Xi măng nguyên chất",
+    "Vôi sống và khí carbon dioxide"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b13-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Đá vôi là nguyên liệu để sản xuất xi măng cùng với",
+   "options": [
+    "Đất sét",
+    "Cát trắng",
+    "Quặng bauxite",
+    "Gỗ"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b13-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Nhỏ giấm ăn lên viên đá vôi thấy có bọt khí. Khí đó là",
+   "options": [
+    "Oxygen",
+    "Carbon dioxide",
+    "Nitrogen",
+    "Hydrogen"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b13-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Muối ăn có thể được sản xuất từ nguồn nguyên liệu nào?",
+   "options": [
+    "Đá vôi",
+    "Quặng sắt",
+    "Nước biển",
+    "Đất sét"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b13-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Đất sét được dùng để làm gạch, ngói vì",
+   "options": [
+    "Đất sét cháy được",
+    "Đất sét dẫn điện tốt",
+    "Đất sét tan trong nước",
+    "Đất sét dẻo khi ướt, dễ tạo hình, cứng lại khi nung"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b13-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Việc làm nào góp phần sử dụng nguyên liệu bền vững?",
+   "options": [
+    "Tái chế kim loại phế liệu",
+    "Khai thác quặng không có kế hoạch",
+    "Bỏ lon nhôm vào rác chung",
+    "Đốt bỏ giấy vụn"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b13-q021",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Đá vôi ít tan trong nước, nên",
+   "options": [
+    "Hoà tan làm nước uống",
+    "Được dùng làm vật liệu xây dựng bền",
+    "Dùng làm nhiên liệu",
+    "Dùng làm thức ăn chăn nuôi"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b13-q022",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Quặng nào sau đây là nguyên liệu sản xuất gang, thép?",
+   "options": [
+    "Quặng apatite",
+    "Quặng bauxite",
+    "Quặng hematite",
+    "Đất sét"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b13-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Vì sao nhà máy xi măng thường được xây dựng gần núi đá vôi?",
+   "options": [
+    "Vì đá vôi giúp không khí sạch",
+    "Vì đá vôi cháy được",
+    "Vì núi đá vôi có nhiều nước",
+    "Gần nguồn nguyên liệu, giảm chi phí vận chuyển"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b13-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Những công trình bằng đá vôi lâu ngày ở nơi có mưa acid sẽ",
+   "options": [
+    "Bị ăn mòn dần",
+    "Bền hơn",
+    "Đổi sang màu xanh",
+    "Không thay đổi gì"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b13-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Thu gom sắt vụn để luyện lại thép có lợi ích chính là",
+   "options": [
+    "Làm tăng khai thác quặng sắt",
+    "Tiết kiệm quặng sắt và năng lượng, giảm rác thải",
+    "Làm thép kém chất lượng",
+    "Gây ô nhiễm hơn khai thác quặng mới"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b13-q026",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -717,7 +983,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b13-q008",
+   "id": "b13-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -735,77 +1001,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b13-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Thành phần chính của đá vôi là calcium ___.",
-   "answer": [
-    "carbonate",
-    "cacbonat"
-   ]
-  },
-  {
-   "id": "b13-q010",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Gang và thép được sản xuất từ quặng ___.",
-   "answer": [
-    "sắt",
-    "sat"
-   ]
-  },
-  {
-   "id": "b13-q011",
-   "type": "fill",
-   "level": 2,
-   "points": 1,
-   "text": "Quặng apatite dùng để sản xuất phân ___.",
-   "answer": [
-    "lân",
-    "lan"
-   ]
-  },
-  {
-   "id": "b13-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Trình bày lợi ích và tác hại của việc khai thác khoáng sản (đá vôi, quặng). Đề xuất 2 cách sử dụng nguyên liệu hiệu quả.",
-   "answer": "Lợi ích: phát triển kinh tế, tạo việc làm, cung cấp nguyên liệu cho sản xuất. Tác hại: phá huỷ cảnh quan, sụt lún đất, ô nhiễm môi trường. Cách hiệu quả: khai thác có kế hoạch, đúng quy định; tái chế kim loại, sử dụng tiết kiệm.",
-   "rubric": "Lợi ích: 1đ; tác hại: 1đ; 2 cách sử dụng hiệu quả: 1đ."
-  },
-  {
-   "id": "b13-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Vì sao cần khai thác khoáng sản hợp lí?",
-   "options": [
-    "Vì khoáng sản vô hạn",
-    "Vì khoáng sản có hạn, không tái tạo, khai thác bừa gây ô nhiễm",
-    "Vì khoáng sản không có giá trị",
-    "Vì khai thác không gây hại"
-   ],
-   "answer": 1
-  },
-  {
-   "id": "b13-q014",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Một mẫu đá khi nhỏ acid không sủi bọt. Kết luận nào hợp lí nhất?",
-   "options": [
-    "Đó chắc chắn là đá vôi",
-    "Acid đã hết tác dụng",
-    "Mẫu đá đó không phải đá vôi",
-    "Đá vôi không phản ứng với acid"
-   ],
-   "answer": 2
-  },
-  {
-   "id": "b13-q015",
+   "id": "b13-q028",
    "type": "multi",
    "level": 3,
    "points": 2,
@@ -821,6 +1017,422 @@ registerLesson({
     1,
     2
    ]
+  },
+  {
+   "id": "b13-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các loại quặng:",
+   "options": [
+    "Quặng sắt",
+    "Quặng bauxite",
+    "Thuỷ tinh",
+    "Quặng apatite"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b13-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các sản phẩm được làm từ đất sét:",
+   "options": [
+    "Gạch",
+    "Ngói",
+    "Lốp xe",
+    "Bát đĩa gốm"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b13-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các tính chất của đá vôi:",
+   "options": [
+    "Cứng",
+    "Ít tan trong nước",
+    "Tan nhiều trong nước",
+    "Bị phân huỷ khi nung ở nhiệt độ cao"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b13-q032",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các nguyên liệu dùng trong xây dựng:",
+   "options": [
+    "Đá vôi",
+    "Cát",
+    "Đất sét",
+    "Dầu ăn"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b13-q033",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các biện pháp sử dụng nguyên liệu an toàn, hiệu quả:",
+   "options": [
+    "Khai thác có kế hoạch",
+    "Tái chế kim loại",
+    "Khai thác trái phép",
+    "Dùng vật liệu thay thế"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b13-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Một làng nghề nung vôi thủ công gây nhiều khói bụi. Chọn TẤT CẢ các ảnh hưởng có thể xảy ra:",
+   "options": [
+    "Ô nhiễm không khí",
+    "Người dân dễ mắc bệnh hô hấp",
+    "Lượng khoáng sản đá vôi tăng thêm",
+    "Cây trồng xung quanh bị ảnh hưởng"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b13-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các phát biểu ĐÚNG:",
+   "options": [
+    "Khoáng sản là tài nguyên không tái tạo",
+    "Có thể tái chế nhôm từ vỏ lon",
+    "Quặng có trữ lượng vô hạn",
+    "Cần bảo vệ môi trường khi khai thác khoáng sản"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b13-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Thành phần chính của đá vôi là calcium ___.",
+   "answer": [
+    "carbonate",
+    "cacbonat"
+   ]
+  },
+  {
+   "id": "b13-q037",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Gang và thép được sản xuất từ quặng ___.",
+   "answer": [
+    "sắt",
+    "sat"
+   ]
+  },
+  {
+   "id": "b13-q038",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Quặng apatite dùng để sản xuất phân ___.",
+   "answer": [
+    "lân",
+    "lan"
+   ]
+  },
+  {
+   "id": "b13-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Đất sét khi ___ thì dẻo, dễ nặn thành hình.",
+   "answer": [
+    "ướt",
+    "uot",
+    "ẩm",
+    "am"
+   ]
+  },
+  {
+   "id": "b13-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Đá vôi là nguyên liệu sản xuất vôi sống và ___.",
+   "answer": [
+    "xi măng",
+    "xi mang",
+    "ximang"
+   ]
+  },
+  {
+   "id": "b13-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Cát là nguyên liệu chính để sản xuất ___.",
+   "answer": [
+    "thuỷ tinh",
+    "thủy tinh",
+    "thuy tinh"
+   ]
+  },
+  {
+   "id": "b13-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Khi nung đá vôi, ngoài vôi sống còn sinh ra khí ___.",
+   "answer": [
+    "carbon dioxide",
+    "co2",
+    "cacbon dioxit",
+    "cacbonic",
+    "khí cacbonic"
+   ]
+  },
+  {
+   "id": "b13-q043",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Thành phần chính của vôi sống là calcium ___.",
+   "answer": [
+    "oxide",
+    "oxit",
+    "ôxit"
+   ]
+  },
+  {
+   "id": "b13-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Khoáng sản là tài nguyên không ___, cần khai thác hợp lí.",
+   "answer": [
+    "tái tạo",
+    "tai tao"
+   ]
+  },
+  {
+   "id": "b13-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Gạch, ngói được làm bằng cách nung ___.",
+   "answer": [
+    "đất sét",
+    "dat set"
+   ]
+  },
+  {
+   "id": "b13-q046",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Nguyên liệu là vật liệu tự nhiên (vật liệu ___) chưa qua xử lí.",
+   "answer": [
+    "thô",
+    "tho"
+   ]
+  },
+  {
+   "id": "b13-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Hang động đá vôi được hình thành do nước có hoà tan khí ___ chảy qua, làm đá vôi tan dần trong hàng triệu năm.",
+   "answer": [
+    "carbon dioxide",
+    "co2",
+    "cacbonic",
+    "cacbon dioxit"
+   ]
+  },
+  {
+   "id": "b13-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Đá ___ thường được dùng làm đá ốp lát, tạc tượng vì cứng, có vân đẹp, thành phần chính cũng là calcium carbonate.",
+   "answer": [
+    "hoa",
+    "đá hoa",
+    "cẩm thạch",
+    "cam thach",
+    "marble"
+   ]
+  },
+  {
+   "id": "b13-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Tượng, bậc thềm làm bằng đá vôi bị mưa acid làm ___ dần theo thời gian.",
+   "answer": [
+    "ăn mòn",
+    "an mon",
+    "mòn"
+   ]
+  },
+  {
+   "id": "b13-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Khai thác khoáng sản lộ thiên làm mất lớp đất mặt và phá huỷ ___ của nhiều loài sinh vật.",
+   "answer": [
+    "môi trường sống",
+    "nơi ở",
+    "mội trường sống",
+    "moi truong song",
+    "noi o"
+   ]
+  },
+  {
+   "id": "b13-q051",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Trình bày lợi ích và tác hại của việc khai thác khoáng sản (đá vôi, quặng). Đề xuất 2 cách sử dụng nguyên liệu hiệu quả.",
+   "answer": "Lợi ích: phát triển kinh tế, tạo việc làm, cung cấp nguyên liệu cho sản xuất. Tác hại: phá huỷ cảnh quan, sụt lún đất, ô nhiễm môi trường. Cách hiệu quả: khai thác có kế hoạch, đúng quy định; tái chế kim loại, sử dụng tiết kiệm.",
+   "rubric": "Lợi ích: 1đ; tác hại: 1đ; 2 cách sử dụng hiệu quả: 1đ."
+  },
+  {
+   "id": "b13-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 4 nguyên liệu thường dùng và cho biết mỗi nguyên liệu dùng để sản xuất gì.",
+   "answer": "Đá vôi → vôi sống, xi măng; quặng sắt → gang, thép; quặng bauxite → nhôm; cát → thuỷ tinh; đất sét → gạch, ngói, gốm.",
+   "rubric": "Mỗi cặp nguyên liệu – sản phẩm đúng: 0,25đ (tối đa 1đ)."
+  },
+  {
+   "id": "b13-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu tính chất của đá vôi.",
+   "answer": "Đá vôi cứng, màu trắng hoặc xám, ít tan trong nước, bị phân huỷ khi nung ở nhiệt độ cao tạo vôi sống, tác dụng với giấm (acid) sủi bọt khí.",
+   "rubric": "Nêu được ít nhất 3 tính chất: 1đ; 1–2 tính chất: 0,5đ."
+  },
+  {
+   "id": "b13-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Quặng là gì? Kể tên 2 loại quặng.",
+   "answer": "Quặng là đất đá chứa khoáng chất có ích với hàm lượng cao, có thể khai thác để sử dụng. Ví dụ: quặng sắt, quặng bauxite (nhôm), quặng apatite.",
+   "rubric": "Khái niệm: 0,5đ; 2 loại quặng đúng: 0,5đ."
+  },
+  {
+   "id": "b13-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu 2 ứng dụng của đá vôi trong đời sống.",
+   "answer": "Làm vật liệu xây dựng (đá xây, rải đường); sản xuất vôi sống, xi măng; làm phụ gia, khử chua đất (vôi).",
+   "rubric": "Mỗi ứng dụng đúng: 0,5đ."
+  },
+  {
+   "id": "b13-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Vì sao nói khoáng sản là tài nguyên không tái tạo?",
+   "answer": "Khoáng sản được hình thành trong lòng đất qua hàng triệu năm; khi khai thác hết thì không thể phục hồi trong thời gian ngắn, nên là tài nguyên không tái tạo.",
+   "rubric": "Nêu thời gian hình thành rất lâu: 0,5đ; khai thác hết không phục hồi: 0,5đ."
+  },
+  {
+   "id": "b13-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Trình bày cách nhận biết đá vôi bằng giấm ăn và giải thích hiện tượng.",
+   "answer": "Nhỏ vài giọt giấm ăn lên mẫu đá. Nếu thấy sủi bọt khí thì đó là đá vôi, vì đá vôi (calcium carbonate) tác dụng với acid trong giấm tạo ra khí carbon dioxide.",
+   "rubric": "Nêu cách làm: 1đ; hiện tượng và giải thích: 1đ."
+  },
+  {
+   "id": "b13-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu các biện pháp sử dụng nguyên liệu an toàn, hiệu quả và bảo đảm phát triển bền vững.",
+   "answer": "Khai thác hợp lí, có kế hoạch; sử dụng tiết kiệm; tái chế, tái sử dụng (kim loại, thuỷ tinh); tìm nguyên liệu thay thế; xử lí chất thải, phục hồi môi trường sau khai thác.",
+   "rubric": "Mỗi biện pháp phù hợp: 0,5đ (tối đa 2đ)."
+  },
+  {
+   "id": "b13-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Khai thác đá vôi, quặng bừa bãi gây ra những tác hại gì?",
+   "answer": "Cạn kiệt tài nguyên; ô nhiễm không khí (khói bụi), nước, đất; sạt lở, phá rừng, mất cảnh quan, mất môi trường sống của sinh vật; ảnh hưởng sức khoẻ người dân.",
+   "rubric": "Mỗi tác hại đúng: 0,5đ (tối đa 2đ)."
+  },
+  {
+   "id": "b13-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu sự khác nhau giữa nguyên liệu và vật liệu. Cho ví dụ.",
+   "answer": "Nguyên liệu là vật liệu tự nhiên, chưa qua chế biến (như quặng sắt, đá vôi, cát). Vật liệu là chất hoặc hỗn hợp chất đã được chế biến, dùng để chế tạo sản phẩm (như thép, xi măng, thuỷ tinh). Ví dụ: quặng sắt (nguyên liệu) → thép (vật liệu).",
+   "rubric": "Phân biệt đúng: 1đ; ví dụ đúng: 1đ."
+  },
+  {
+   "id": "b13-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Một học sinh nói: \"Vỏ lon nhôm là rác, vứt đi cũng không sao.\" Em có đồng ý không? Hãy giải thích dựa vào kiến thức về nguyên liệu.",
+   "answer": "Không đồng ý. Nhôm được sản xuất từ quặng bauxite – tài nguyên không tái tạo, quá trình khai thác và luyện nhôm tốn nhiều năng lượng và gây ô nhiễm. Vỏ lon nhôm có thể tái chế nhiều lần, giúp tiết kiệm quặng, năng lượng và giảm rác thải. Vì vậy cần thu gom, phân loại vỏ lon để tái chế.",
+   "rubric": "Nêu quan điểm đúng: 0,5đ; giải thích nguồn gốc nhôm, tài nguyên không tái tạo: 1đ; nêu lợi ích tái chế: 1đ; đề xuất hành động: 0,5đ."
+  },
+  {
+   "id": "b13-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Địa phương em có một mỏ đá vôi. Hãy đề xuất phương án khai thác để vừa phát triển kinh tế vừa bảo vệ môi trường.",
+   "answer": "Khai thác có giấy phép, theo quy hoạch, không khai thác quá mức; dùng công nghệ hiện đại, che chắn, phun nước giảm bụi; xử lí nước thải; trồng cây xanh, phục hồi môi trường sau khai thác; bảo đảm an toàn lao động và sức khoẻ người dân; bảo vệ hang động, cảnh quan có giá trị.",
+   "rubric": "Mỗi nhóm giải pháp hợp lí (quy hoạch; giảm ô nhiễm; phục hồi môi trường/an toàn): 1đ, tối đa 3đ."
   }
  ]
 });

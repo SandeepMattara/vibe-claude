@@ -727,6 +727,244 @@ registerLesson({
   },
   {
    "id": "b46-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Năng lượng đặc trưng cho khả năng nào của vật?",
+   "options": [
+    "Khả năng tác dụng lực",
+    "Khả năng thay đổi màu sắc",
+    "Khả năng hoà tan trong nước",
+    "Khả năng phát ra mùi"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b46-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Vật nào sau đây có năng lượng?",
+   "options": [
+    "Hòn đá nằm yên trên mặt đất",
+    "Viên phấn để trong hộp",
+    "Quả bóng đang lăn trên sân",
+    "Quyển sách đặt trên bàn thấp"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b46-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Đơn vị kilôjun được kí hiệu là:",
+   "options": [
+    "kJ",
+    "kW",
+    "kg",
+    "km"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b46-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Nguồn năng lượng chủ yếu cung cấp cho cây xanh quang hợp là:",
+   "options": [
+    "Năng lượng gió",
+    "Ánh sáng Mặt Trời",
+    "Năng lượng điện",
+    "Năng lượng âm thanh"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b46-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Xe máy chạy được là nhờ năng lượng lấy từ:",
+   "options": [
+    "Xăng",
+    "Nước",
+    "Không khí",
+    "Ánh sáng đèn"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b46-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Khi đun nước bằng bếp gas, năng lượng được truyền từ:",
+   "options": [
+    "Nước sang ngọn lửa",
+    "Nồi sang bếp",
+    "Ngọn lửa sang nồi và nước",
+    "Không khí sang ngọn lửa"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b46-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Gió thổi làm quay cánh chong chóng. Điều đó chứng tỏ:",
+   "options": [
+    "Gió không có năng lượng",
+    "Gió có năng lượng và truyền cho chong chóng",
+    "Chong chóng tự sinh ra năng lượng",
+    "Năng lượng truyền từ chong chóng sang gió"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b46-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "3 500 J bằng bao nhiêu kJ?",
+   "options": [
+    "35 kJ",
+    "0,35 kJ",
+    "350 kJ",
+    "3,5 kJ"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b46-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Một người nặng hoạt động mạnh như chơi bóng đá so với lúc ngồi đọc sách thì:",
+   "options": [
+    "Cần ít năng lượng hơn",
+    "Cần năng lượng như nhau",
+    "Không cần năng lượng",
+    "Cần nhiều năng lượng hơn"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b46-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Khi cầm cốc nước nóng, tay ta thấy ấm lên vì:",
+   "options": [
+    "Năng lượng nhiệt truyền từ cốc nước sang tay",
+    "Năng lượng nhiệt truyền từ tay sang cốc",
+    "Tay tự sinh ra nhiệt",
+    "Cốc nước mất khối lượng"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b46-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Năng lượng điện được truyền từ nhà máy điện đến các gia đình nhờ:",
+   "options": [
+    "Đường ống nước",
+    "Sóng âm thanh",
+    "Dây dẫn điện",
+    "Ánh sáng Mặt Trời"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b46-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Quả bóng bay đang bay lên cao. Nó có năng lượng vì:",
+   "options": [
+    "Nó có màu sắc",
+    "Nó có thể tác dụng lực lên vật khác",
+    "Nó được làm bằng cao su",
+    "Nó nhẹ hơn hòn đá"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b46-q021",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Trong các trường hợp sau, trường hợp nào năng lượng được truyền đi nhờ ánh sáng?",
+   "options": [
+    "Mặt Trời sưởi ấm Trái Đất",
+    "Gió đẩy thuyền buồm",
+    "Nước chảy quay bánh xe nước",
+    "Búa đóng đinh vào gỗ"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b46-q022",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một học sinh cần khoảng 2 000 kJ cho buổi sáng. Một ổ bánh mì cung cấp 1 000 kJ. Bạn cần ăn tối thiểu bao nhiêu ổ để đủ năng lượng?",
+   "options": [
+    "1 ổ",
+    "4 ổ",
+    "2 ổ",
+    "3 ổ"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b46-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Búa đang chuyển động đập vào đinh làm đinh lún sâu vào gỗ. Nếu búa chuyển động nhanh hơn thì:",
+   "options": [
+    "Đinh lún ít hơn vì búa có ít năng lượng hơn",
+    "Đinh không lún",
+    "Đinh lún như cũ",
+    "Đinh lún sâu hơn vì búa có nhiều năng lượng hơn"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b46-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Cùng một quả nặng, thả từ độ cao nào xuống đống cát sẽ tạo vết lõm sâu nhất?",
+   "options": [
+    "1 m",
+    "3 m",
+    "0,5 m",
+    "2 m"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b46-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Thả một viên đá lạnh vào cốc nước ấm. Sau một thời gian, nhận xét nào đúng?",
+   "options": [
+    "Nước ấm truyền năng lượng nhiệt cho viên đá, đá tan dần",
+    "Viên đá truyền năng lượng nhiệt cho nước, nước nóng lên",
+    "Không có sự truyền năng lượng",
+    "Viên đá tự sinh ra năng lượng để tan"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b46-q026",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -744,7 +982,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b46-q010",
+   "id": "b46-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -762,7 +1000,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b46-q011",
+   "id": "b46-q028",
    "type": "multi",
    "level": 3,
    "points": 2,
@@ -780,7 +1018,132 @@ registerLesson({
    ]
   },
   {
-   "id": "b46-q012",
+   "id": "b46-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các nguồn cung cấp năng lượng:",
+   "options": [
+    "Thức ăn",
+    "Xăng dầu",
+    "Hòn sỏi nằm yên",
+    "Ánh sáng Mặt Trời"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b46-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các đơn vị đo năng lượng:",
+   "options": [
+    "J",
+    "kJ",
+    "kg",
+    "m"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b46-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các hoạt động cần năng lượng:",
+   "options": [
+    "Chạy bộ",
+    "Thắp sáng bóng đèn",
+    "Đun sôi nước",
+    "Cây xanh lớn lên"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b46-q032",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các vật đang có năng lượng nhờ chuyển động:",
+   "options": [
+    "Dòng nước chảy xiết",
+    "Gió đang thổi",
+    "Quả bóng nằm yên trên sàn",
+    "Ô tô đang chạy"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b46-q033",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các trường hợp năng lượng được truyền nhờ tác dụng lực:",
+   "options": [
+    "Cầu thủ đá quả bóng bay đi",
+    "Gió đẩy thuyền buồm chạy",
+    "Mặt Trời sưởi ấm mặt đất",
+    "Người kéo xe hàng chuyển động"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b46-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các phát biểu đúng về sự truyền năng lượng:",
+   "options": [
+    "Năng lượng có thể truyền từ vật này sang vật khác",
+    "Năng lượng có thể truyền từ nơi này đến nơi khác",
+    "Năng lượng nhiệt tự truyền từ vật lạnh sang vật nóng hơn",
+    "Ánh sáng Mặt Trời truyền năng lượng đến Trái Đất"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b46-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Một bạn học sinh đạp xe đến trường. Chọn TẤT CẢ các nhận định đúng:",
+   "options": [
+    "Bạn cần năng lượng từ thức ăn để đạp xe",
+    "Bạn truyền năng lượng cho xe qua bàn đạp",
+    "Xe đạp tự sinh ra năng lượng",
+    "Đạp lên dốc cần nhiều năng lượng hơn đạp đường bằng"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b46-q036",
    "type": "fill",
    "level": 1,
    "points": 1,
@@ -792,7 +1155,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b46-q013",
+   "id": "b46-q037",
    "type": "fill",
    "level": 1,
    "points": 1,
@@ -803,7 +1166,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b46-q014",
+   "id": "b46-q038",
    "type": "fill",
    "level": 2,
    "points": 1,
@@ -815,13 +1178,252 @@ registerLesson({
    ]
   },
   {
-   "id": "b46-q015",
+   "id": "b46-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Năng lượng đặc trưng cho khả năng tác dụng ___ của vật.",
+   "answer": [
+    "lực",
+    "luc"
+   ]
+  },
+  {
+   "id": "b46-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Kí hiệu của đơn vị jun là ___.",
+   "answer": [
+    "j"
+   ]
+  },
+  {
+   "id": "b46-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Cây xanh cần năng lượng ánh sáng ___ để quang hợp.",
+   "answer": [
+    "mặt trời",
+    "mat troi"
+   ]
+  },
+  {
+   "id": "b46-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "5 kJ = ___ J.",
+   "answer": [
+    "5000",
+    "5 000",
+    "5.000"
+   ]
+  },
+  {
+   "id": "b46-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "2 500 J = ___ kJ.",
+   "answer": [
+    "2,5",
+    "2.5"
+   ]
+  },
+  {
+   "id": "b46-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Khi đun nước, năng lượng ___ được truyền từ ngọn lửa sang nước.",
+   "answer": [
+    "nhiệt",
+    "nhiet"
+   ]
+  },
+  {
+   "id": "b46-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Điện năng được truyền từ nhà máy điện đến nơi tiêu thụ bằng ___.",
+   "answer": [
+    "dây dẫn",
+    "day dan",
+    "dây điện",
+    "day dien",
+    "đường dây điện",
+    "duong day dien"
+   ]
+  },
+  {
+   "id": "b46-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Bữa sáng cung cấp 1,5 kJ nghĩa là cung cấp ___ J.",
+   "answer": [
+    "1500",
+    "1 500",
+    "1.500"
+   ]
+  },
+  {
+   "id": "b46-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Một vật được nâng càng cao thì khi rơi xuống càng có khả năng tác dụng lực mạnh, tức là có càng ___ năng lượng.",
+   "answer": [
+    "nhiều",
+    "nhieu",
+    "lớn",
+    "lon"
+   ]
+  },
+  {
+   "id": "b46-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Hoạt động chạy nhanh cần ___ năng lượng hơn đi bộ chậm.",
+   "answer": [
+    "nhiều",
+    "nhieu"
+   ]
+  },
+  {
+   "id": "b46-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Nhiệt luôn truyền từ vật nóng hơn sang vật ___ hơn.",
+   "answer": [
+    "lạnh",
+    "lanh"
+   ]
+  },
+  {
+   "id": "b46-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Ba gói bánh, mỗi gói cung cấp 800 kJ, tổng cộng cung cấp ___ kJ.",
+   "answer": [
+    "2400",
+    "2 400",
+    "2.400"
+   ]
+  },
+  {
+   "id": "b46-q051",
    "type": "essay",
    "level": 3,
    "points": 3,
    "text": "Trình bày việc sử dụng năng lượng trong các hoạt động hằng ngày của em (ít nhất 3 hoạt động) và nêu một ví dụ năng lượng truyền từ vật này sang vật khác, một ví dụ truyền từ nơi này đến nơi khác.",
    "answer": "Ví dụ: ăn uống lấy năng lượng từ thức ăn để đi học, chơi thể thao; dùng điện để thắp sáng, chạy quạt khi học bài; dùng gas để nấu ăn; đi xe máy dùng xăng. Truyền từ vật sang vật: chân đá quả bóng, lửa đun nóng nồi nước. Truyền từ nơi đến nơi: điện truyền từ nhà máy điện về nhà theo dây dẫn, ánh sáng từ Mặt Trời đến Trái Đất.",
    "rubric": "1 điểm: nêu đúng ít nhất 3 hoạt động dùng năng lượng kèm nguồn năng lượng; 1 điểm: ví dụ đúng truyền từ vật sang vật; 1 điểm: ví dụ đúng truyền từ nơi đến nơi."
+  },
+  {
+   "id": "b46-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Năng lượng là gì? Kể tên đơn vị đo năng lượng.",
+   "answer": "Năng lượng đặc trưng cho khả năng tác dụng lực của vật (vật có năng lượng thì có khả năng tác dụng lực). Đơn vị đo năng lượng là jun (J), ngoài ra còn dùng kilôjun (kJ): 1 kJ = 1000 J.",
+   "rubric": "0,5 điểm: nêu đúng năng lượng đặc trưng cho khả năng tác dụng lực; 0,5 điểm: nêu đơn vị J (và kJ)."
+  },
+  {
+   "id": "b46-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 2 nguồn cung cấp năng lượng cho con người và 2 nguồn cung cấp năng lượng cho máy móc.",
+   "answer": "Con người: thức ăn, nước uống (đồ ăn như cơm, bánh mì...). Máy móc: xăng dầu, điện, than, khí gas, ánh sáng Mặt Trời...",
+   "rubric": "0,5 điểm: 2 nguồn cho con người đúng; 0,5 điểm: 2 nguồn cho máy móc đúng."
+  },
+  {
+   "id": "b46-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu một ví dụ năng lượng truyền từ vật này sang vật khác.",
+   "answer": "Ví dụ: cầu thủ đá vào quả bóng, năng lượng truyền từ chân sang quả bóng làm bóng bay đi; hoặc ngọn lửa đun nóng nồi nước.",
+   "rubric": "1 điểm: ví dụ đúng, chỉ rõ vật truyền và vật nhận năng lượng (nêu ví dụ nhưng không chỉ rõ: 0,5 điểm)."
+  },
+  {
+   "id": "b46-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu một ví dụ năng lượng truyền từ nơi này đến nơi khác.",
+   "answer": "Ví dụ: năng lượng ánh sáng truyền từ Mặt Trời đến Trái Đất; điện năng truyền từ nhà máy điện theo dây dẫn đến các gia đình.",
+   "rubric": "1 điểm: ví dụ đúng, chỉ rõ nơi đi và nơi đến (thiếu: 0,5 điểm)."
+  },
+  {
+   "id": "b46-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Đổi đơn vị: a) 3 kJ = ? J; b) 4 000 J = ? kJ.",
+   "answer": "a) 3 kJ = 3 000 J. b) 4 000 J = 4 kJ.",
+   "rubric": "Mỗi ý đúng 0,5 điểm."
+  },
+  {
+   "id": "b46-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao nói mọi hoạt động của con người và máy móc đều cần năng lượng? Lấy 2 ví dụ.",
+   "answer": "Vì muốn hoạt động (di chuyển, làm việc, phát sáng, làm nóng...) thì phải tác dụng lực hoặc làm biến đổi vật, điều đó cần năng lượng. Ví dụ: con người cần năng lượng từ thức ăn để chạy, học; ô tô cần năng lượng từ xăng để chạy; bóng đèn cần điện năng để sáng.",
+   "rubric": "1 điểm: giải thích đúng; 1 điểm: 2 ví dụ đúng (mỗi ví dụ 0,5 điểm)."
+  },
+  {
+   "id": "b46-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "So sánh năng lượng cần dùng khi em ngủ, khi em đi bộ và khi em đá bóng. Giải thích.",
+   "answer": "Ngủ cần ít năng lượng nhất, đi bộ cần nhiều hơn, đá bóng cần nhiều nhất. Vì hoạt động càng mạnh, cơ thể phải tác dụng lực càng nhiều và liên tục nên càng tiêu tốn nhiều năng lượng.",
+   "rubric": "1 điểm: sắp xếp đúng thứ tự; 1 điểm: giải thích đúng."
+  },
+  {
+   "id": "b46-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu sự truyền năng lượng khi dùng ấm điện đun nước.",
+   "answer": "Năng lượng điện truyền theo dây dẫn từ ổ điện đến ấm, ấm biến đổi thành năng lượng nhiệt làm nóng bộ phận đun; năng lượng nhiệt truyền từ bộ phận đun sang nước làm nước nóng lên và sôi.",
+   "rubric": "1 điểm: nêu điện năng truyền theo dây dẫn đến ấm; 1 điểm: nêu nhiệt truyền từ ấm sang nước."
+  },
+  {
+   "id": "b46-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Một quả nặng được thả từ các độ cao khác nhau xuống khay cát. Em dự đoán kết quả và rút ra nhận xét gì về năng lượng của quả nặng?",
+   "answer": "Thả từ càng cao thì vết lõm trên cát càng sâu. Nhận xét: quả nặng ở càng cao thì có càng nhiều năng lượng, khả năng tác dụng lực lên cát càng lớn.",
+   "rubric": "1 điểm: dự đoán đúng; 1 điểm: nhận xét đúng về năng lượng."
+  },
+  {
+   "id": "b46-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Một học sinh mỗi ngày cần khoảng 8 000 kJ. Bữa sáng cung cấp 2 000 kJ, bữa trưa 3 000 kJ. Bữa tối cần cung cấp bao nhiêu để đủ? Nếu bạn bỏ bữa sáng thì điều gì có thể xảy ra?",
+   "answer": "Bữa tối cần: 8 000 − 2 000 − 3 000 = 3 000 kJ. Nếu bỏ bữa sáng, cơ thể thiếu năng lượng cho buổi sáng nên dễ mệt mỏi, đói, khó tập trung học tập; về lâu dài ảnh hưởng sức khoẻ.",
+   "rubric": "1,5 điểm: tính đúng 3 000 kJ (đúng phép tính nhưng sai đơn vị: 1 điểm); 1,5 điểm: nêu hậu quả hợp lí do thiếu năng lượng."
+  },
+  {
+   "id": "b46-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Bạn An nói: \"Khi em đá quả bóng, năng lượng chỉ có ở chân em, quả bóng không có năng lượng.\" Em có đồng ý không? Giải thích và nêu cách kiểm chứng.",
+   "answer": "Không đồng ý. Khi đá, năng lượng đã truyền từ chân sang quả bóng; quả bóng đang bay có năng lượng vì nó có thể tác dụng lực lên vật khác. Kiểm chứng: cho quả bóng đang bay chạm vào vật nhẹ (lon nhựa, khung thành, tay thủ môn) thì thấy vật đó bị đẩy, bị rung hoặc tay thấy lực đẩy.",
+   "rubric": "1 điểm: không đồng ý; 1 điểm: giải thích năng lượng truyền từ chân sang bóng, bóng có khả năng tác dụng lực; 1 điểm: cách kiểm chứng hợp lí."
   }
  ]
 });

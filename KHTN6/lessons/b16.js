@@ -835,12 +835,12 @@ registerLesson({
    "points": 1,
    "text": "Hỗn hợp là",
    "options": [
-    "Gồm hai hay nhiều chất trộn lẫn",
     "Chỉ gồm một chất",
+    "Gồm hai hay nhiều chất trộn lẫn",
     "Chất không tan",
     "Chất rắn"
    ],
-   "answer": 0
+   "answer": 1
   },
   {
    "id": "b16-q002",
@@ -849,12 +849,12 @@ registerLesson({
    "points": 1,
    "text": "Dung môi thường dùng nhất là",
    "options": [
+    "Nước",
     "Xăng",
     "Dầu ăn",
-    "Cồn",
-    "Nước"
+    "Cồn"
    ],
-   "answer": 3
+   "answer": 0
   },
   {
    "id": "b16-q003",
@@ -864,11 +864,11 @@ registerLesson({
    "text": "Chất rắn không tan lơ lửng trong chất lỏng tạo thành",
    "options": [
     "Dung dịch",
-    "Huyền phù",
     "Nhũ tương",
-    "Chất tinh khiết"
+    "Chất tinh khiết",
+    "Huyền phù"
    ],
-   "answer": 1
+   "answer": 3
   },
   {
    "id": "b16-q004",
@@ -887,19 +887,103 @@ registerLesson({
   {
    "id": "b16-q005",
    "type": "single",
-   "level": 2,
+   "level": 1,
    "points": 1,
-   "text": "Dầu giấm lắc đều là",
+   "text": "Chất tinh khiết là",
    "options": [
-    "Nhũ tương",
-    "Dung dịch",
-    "Huyền phù",
-    "Chất tinh khiết"
+    "Gồm nhiều chất trộn lẫn",
+    "Chỉ gồm một chất duy nhất",
+    "Luôn là chất lỏng",
+    "Luôn tan trong nước"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b16-q006",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Hỗn hợp đồng nhất là hỗn hợp",
+   "options": [
+    "Có thành phần giống nhau ở mọi vị trí",
+    "Có thể nhìn thấy rõ các thành phần riêng",
+    "Luôn tách lớp khi để yên",
+    "Chỉ chứa một chất"
    ],
    "answer": 0
   },
   {
-   "id": "b16-q006",
+   "id": "b16-q007",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Trong nước muối, chất tan là",
+   "options": [
+    "Nước",
+    "Không khí",
+    "Cả muối và nước đều là dung môi",
+    "Muối ăn"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b16-q008",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Hỗn hợp nào sau đây là hỗn hợp không đồng nhất?",
+   "options": [
+    "Nước đường",
+    "Nước muối",
+    "Cát lẫn nước",
+    "Không khí sạch"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b16-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Chất nào sau đây tan tốt trong nước?",
+   "options": [
+    "Cát",
+    "Muối ăn",
+    "Dầu ăn",
+    "Đá vôi"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b16-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Không khí là",
+   "options": [
+    "Hỗn hợp nhiều chất khí",
+    "Chất tinh khiết",
+    "Dung dịch lỏng",
+    "Huyền phù"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b16-q011",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Dầu giấm lắc đều là",
+   "options": [
+    "Dung dịch",
+    "Huyền phù",
+    "Chất tinh khiết",
+    "Nhũ tương"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b16-q012",
    "type": "single",
    "level": 2,
    "points": 1,
@@ -907,13 +991,264 @@ registerLesson({
    "options": [
     "Biến thành chất khác",
     "Biến mất hoàn toàn",
-    "Lắng xuống đáy",
-    "Chia nhỏ thành hạt không nhìn thấy, không đổi thành chất khác"
+    "Chia nhỏ thành hạt không nhìn thấy, không đổi thành chất khác",
+    "Lắng xuống đáy"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b16-q013",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Nước cất được coi là",
+   "options": [
+    "Dung dịch",
+    "Chất tinh khiết",
+    "Huyền phù",
+    "Nhũ tương"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b16-q014",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Cách nào giúp đường tan nhanh hơn trong cốc nước?",
+   "options": [
+    "Khuấy đều và dùng nước ấm",
+    "Để cốc vào tủ lạnh",
+    "Dùng đường cục to, không khuấy",
+    "Đậy nắp và để yên"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b16-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Hỗn hợp bột sắn dây khuấy trong nước, để yên một lúc thì",
+   "options": [
+    "Trở nên trong suốt vì là dung dịch",
+    "Tách thành hai lớp chất lỏng",
+    "Không thay đổi gì",
+    "Bột lắng xuống đáy vì đó là huyền phù"
    ],
    "answer": 3
   },
   {
-   "id": "b16-q007",
+   "id": "b16-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Nước biển là hỗn hợp vì",
+   "options": [
+    "Có màu xanh",
+    "Có vị mặn nên là chất tinh khiết",
+    "Có nước và nhiều muối, chất khác hoà tan",
+    "Chỉ chứa nước"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b16-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Đặc điểm để phân biệt nhũ tương với huyền phù là",
+   "options": [
+    "Nhũ tương luôn trong suốt",
+    "Nhũ tương có chất lỏng phân tán, huyền phù có chất rắn phân tán",
+    "Huyền phù không bao giờ lắng",
+    "Nhũ tương chỉ gồm một chất"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b16-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Nếu tiếp tục cho muối vào cốc nước đến khi muối không tan thêm được nữa thì",
+   "options": [
+    "Dung dịch đã bão hoà, muối thừa lắng xuống đáy",
+    "Nước biến thành muối",
+    "Muối biến mất hoàn toàn",
+    "Dung dịch trở thành nhũ tương"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b16-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Hỗn hợp nào sau đây là nhũ tương?",
+   "options": [
+    "Nước chanh đã lọc",
+    "Nước phù sa",
+    "Nước muối",
+    "Sữa tươi"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b16-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Tính chất của chất tinh khiết là",
+   "options": [
+    "Thay đổi theo tỉ lệ các thành phần",
+    "Luôn có màu trắng",
+    "Có tính chất xác định, không đổi",
+    "Luôn có vị ngọt"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b16-q021",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Nhãn hộp sữa ghi “Lắc đều trước khi sử dụng” vì",
+   "options": [
+    "Sữa là dung dịch",
+    "Sữa là nhũ tương, để lâu dễ tách lớp",
+    "Sữa là chất tinh khiết",
+    "Để sữa nóng lên"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b16-q022",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Nước trong đầm lầy có nhiều bùn đất lơ lửng thuộc loại",
+   "options": [
+    "Huyền phù",
+    "Dung dịch",
+    "Nhũ tương",
+    "Chất tinh khiết"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b16-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Bạn An pha hai cốc nước chanh, cốc nào cũng cùng lượng nước nhưng cốc thứ hai nhiều đường hơn nên ngọt hơn. Điều này chứng tỏ",
+   "options": [
+    "Nước chanh là chất tinh khiết",
+    "Đường không tan trong nước",
+    "Đường biến thành chất khác",
+    "Tính chất của hỗn hợp phụ thuộc vào thành phần, tỉ lệ các chất"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b16-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một chất lỏng trong suốt, đun cạn thấy còn cặn trắng ở đáy. Chất lỏng đó nhiều khả năng là",
+   "options": [
+    "Nước cất",
+    "Nhũ tương",
+    "Dung dịch có chất rắn hoà tan",
+    "Huyền phù"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b16-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Ở cùng điều kiện, cho cùng một lượng nước vào hai cốc, cốc 1 hoà tan được 30 g chất X, cốc 2 hoà tan được 5 g chất Y. Kết luận đúng là",
+   "options": [
+    "Chất Y tan nhiều hơn chất X",
+    "Chất X tan trong nước nhiều hơn chất Y",
+    "X và Y tan như nhau",
+    "Cả hai chất đều không tan"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b16-q026",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các chất tinh khiết:",
+   "options": [
+    "Nước cất",
+    "Khí oxygen nguyên chất",
+    "Nước chanh",
+    "Nước biển"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b16-q027",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các huyền phù:",
+   "options": [
+    "Nước phù sa",
+    "Nước bột sắn dây",
+    "Nước đường",
+    "Nước muối"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b16-q028",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các ví dụ về hỗn hợp:",
+   "options": [
+    "Không khí",
+    "Nước biển",
+    "Nước cất",
+    "Sữa"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b16-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các chất tan được trong nước:",
+   "options": [
+    "Đường",
+    "Muối ăn",
+    "Cát",
+    "Dầu ăn"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b16-q030",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -931,7 +1266,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b16-q008",
+   "id": "b16-q031",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -949,81 +1284,25 @@ registerLesson({
    ]
   },
   {
-   "id": "b16-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Dung dịch là hỗn hợp đồng nhất của dung môi và chất ___.",
-   "answer": [
-    "tan"
-   ]
-  },
-  {
-   "id": "b16-q010",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Chất lỏng không tan phân tán trong chất lỏng khác tạo thành ___.",
-   "answer": [
-    "nhũ tương",
-    "nhu tuong"
-   ]
-  },
-  {
-   "id": "b16-q011",
-   "type": "fill",
+   "id": "b16-q032",
+   "type": "multi",
    "level": 2,
-   "points": 1,
-   "text": "Nhìn chung, khi nhiệt độ ___ thì chất rắn tan nhanh và nhiều hơn.",
+   "points": 2,
+   "text": "Chọn TẤT CẢ các yếu tố làm chất rắn hoà tan nhanh hơn trong nước:",
+   "options": [
+    "Khuấy đều",
+    "Nghiền nhỏ chất rắn",
+    "Tăng nhiệt độ của nước",
+    "Làm lạnh nước"
+   ],
    "answer": [
-    "tăng",
-    "tang",
-    "tăng lên",
-    "tang len",
-    "cao",
-    "càng cao",
-    "cang cao"
+    0,
+    1,
+    2
    ]
   },
   {
-   "id": "b16-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Em hãy phân biệt dung dịch, huyền phù và nhũ tương. Mỗi loại cho 1 ví dụ.",
-   "answer": "Dung dịch: hỗn hợp đồng nhất của chất tan và dung môi, trong suốt (nước muối). Huyền phù: chất rắn không tan lơ lửng trong chất lỏng, để lâu lắng xuống (nước bột sắn dây, nước phù sa). Nhũ tương: chất lỏng không tan phân tán trong chất lỏng khác, để lâu tách lớp (sữa, dầu giấm lắc đều).",
-   "rubric": "Mỗi loại nêu đúng đặc điểm + ví dụ: 1đ."
-  },
-  {
-   "id": "b16-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Nhãn hộp sữa ghi “Lắc đều trước khi sử dụng” vì",
-   "options": [
-    "Sữa là dung dịch",
-    "Sữa là nhũ tương, để lâu dễ tách lớp",
-    "Sữa là chất tinh khiết",
-    "Để sữa nóng lên"
-   ],
-   "answer": 1
-  },
-  {
-   "id": "b16-q014",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Nước trong đầm lầy có nhiều bùn đất lơ lửng thuộc loại",
-   "options": [
-    "Dung dịch",
-    "Nhũ tương",
-    "Huyền phù",
-    "Chất tinh khiết"
-   ],
-   "answer": 2
-  },
-  {
-   "id": "b16-q015",
+   "id": "b16-q033",
    "type": "multi",
    "level": 3,
    "points": 2,
@@ -1039,6 +1318,330 @@ registerLesson({
     1,
     3
    ]
+  },
+  {
+   "id": "b16-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các trường hợp sẽ để lâu thấy tách lớp hoặc lắng cặn:",
+   "options": [
+    "Dầu ăn lắc với nước",
+    "Nước phù sa",
+    "Nước muối",
+    "Nước đường"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b16-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các phát biểu ĐÚNG về dung dịch:",
+   "options": [
+    "Dung dịch gồm dung môi và chất tan",
+    "Dung dịch có thể có nhiều chất tan",
+    "Dung dịch là chất tinh khiết",
+    "Nước có thể hoà tan được mọi chất"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b16-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Dung dịch là hỗn hợp đồng nhất của dung môi và chất ___.",
+   "answer": [
+    "tan"
+   ]
+  },
+  {
+   "id": "b16-q037",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Chất lỏng không tan phân tán trong chất lỏng khác tạo thành ___.",
+   "answer": [
+    "nhũ tương",
+    "nhu tuong"
+   ]
+  },
+  {
+   "id": "b16-q038",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Hỗn hợp gồm ___ hay nhiều chất trộn lẫn vào nhau.",
+   "answer": [
+    "hai",
+    "2"
+   ]
+  },
+  {
+   "id": "b16-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Chất chỉ gồm một chất duy nhất được gọi là chất ___.",
+   "answer": [
+    "tinh khiết",
+    "tinh khiet"
+   ]
+  },
+  {
+   "id": "b16-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Trong dung dịch nước đường, nước đóng vai trò là ___.",
+   "answer": [
+    "dung môi",
+    "dung moi"
+   ]
+  },
+  {
+   "id": "b16-q041",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Nhìn chung, khi nhiệt độ ___ thì chất rắn tan nhanh và nhiều hơn.",
+   "answer": [
+    "tăng",
+    "tang",
+    "tăng lên",
+    "tang len",
+    "cao",
+    "càng cao",
+    "cang cao"
+   ]
+  },
+  {
+   "id": "b16-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Hỗn hợp có thành phần không giống nhau trong toàn bộ hỗn hợp gọi là hỗn hợp không ___.",
+   "answer": [
+    "đồng nhất",
+    "dong nhat"
+   ]
+  },
+  {
+   "id": "b16-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Hỗn hợp gồm các hạt chất rắn không tan lơ lửng trong chất lỏng gọi là ___.",
+   "answer": [
+    "huyền phù",
+    "huyen phu"
+   ]
+  },
+  {
+   "id": "b16-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Muốn chất rắn tan nhanh hơn ta có thể khuấy, đun nóng hoặc ___ nhỏ chất rắn.",
+   "answer": [
+    "nghiền",
+    "nghien",
+    "tán",
+    "tan",
+    "đập",
+    "dap"
+   ]
+  },
+  {
+   "id": "b16-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Sữa, dầu giấm lắc đều là ví dụ về ___.",
+   "answer": [
+    "nhũ tương",
+    "nhu tuong"
+   ]
+  },
+  {
+   "id": "b16-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Một dung dịch không thể hoà tan thêm chất tan ở nhiệt độ xác định gọi là dung dịch ___.",
+   "answer": [
+    "bão hoà",
+    "bao hoa",
+    "bão hòa"
+   ]
+  },
+  {
+   "id": "b16-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Nước phù sa để lâu sẽ thấy đất ___ xuống đáy.",
+   "answer": [
+    "lắng",
+    "lang",
+    "lắng đọng",
+    "lang dong",
+    "chìm",
+    "chim"
+   ]
+  },
+  {
+   "id": "b16-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Hoà 20 g muối vào 100 g nước, khối lượng dung dịch nước muối thu được là ___ g.",
+   "answer": [
+    "120"
+   ]
+  },
+  {
+   "id": "b16-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Dầu ăn không tan trong nước nhưng tan được trong ___ (một loại dung môi thường dùng tẩy vết dầu mỡ).",
+   "answer": [
+    "xăng",
+    "xang",
+    "dầu hoả",
+    "dau hoa",
+    "dầu hỏa",
+    "cồn",
+    "con"
+   ]
+  },
+  {
+   "id": "b16-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Khi pha nước chanh, đường tan trong nước, còn tép chanh không tan tạo thành hỗn hợp không đồng nhất dạng ___.",
+   "answer": [
+    "huyền phù",
+    "huyen phu"
+   ]
+  },
+  {
+   "id": "b16-q051",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Hỗn hợp là gì? Cho 2 ví dụ về hỗn hợp.",
+   "answer": "Hỗn hợp là sự trộn lẫn của hai hay nhiều chất với nhau. Ví dụ: không khí, nước biển, nước chanh, sữa…",
+   "rubric": "Định nghĩa đúng: 0,5đ; 2 ví dụ đúng: 0,5đ (mỗi ví dụ 0,25đ)."
+  },
+  {
+   "id": "b16-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Chất tinh khiết là gì? Cho 2 ví dụ.",
+   "answer": "Chất tinh khiết là chất chỉ gồm một chất duy nhất, có tính chất xác định. Ví dụ: nước cất, vàng nguyên chất, khí oxygen tinh khiết.",
+   "rubric": "Định nghĩa đúng: 0,5đ; 2 ví dụ đúng: 0,5đ."
+  },
+  {
+   "id": "b16-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Dung dịch là gì? Hãy chỉ ra dung môi và chất tan trong nước muối.",
+   "answer": "Dung dịch là hỗn hợp đồng nhất của dung môi và chất tan. Trong nước muối: dung môi là nước, chất tan là muối ăn.",
+   "rubric": "Định nghĩa: 0,5đ; chỉ đúng dung môi: 0,25đ; chất tan: 0,25đ."
+  },
+  {
+   "id": "b16-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Thế nào là hỗn hợp đồng nhất và hỗn hợp không đồng nhất? Mỗi loại cho 1 ví dụ.",
+   "answer": "Hỗn hợp đồng nhất có thành phần giống nhau ở mọi vị trí, không phân biệt được các chất (nước muối, không khí). Hỗn hợp không đồng nhất có thành phần không giống nhau, phân biệt được các thành phần (cát lẫn nước, nước phù sa).",
+   "rubric": "Mỗi khái niệm đúng 0,25đ; mỗi ví dụ đúng 0,25đ."
+  },
+  {
+   "id": "b16-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 2 chất tan được và 2 chất không tan được trong nước.",
+   "answer": "Chất tan: muối ăn, đường, giấm. Chất không tan: cát, dầu ăn, đá vôi, bột mì.",
+   "rubric": "Mỗi chất đúng 0,25đ."
+  },
+  {
+   "id": "b16-q056",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu các yếu tố ảnh hưởng đến lượng chất rắn hoà tan và tốc độ hoà tan trong nước. Cho ví dụ.",
+   "answer": "Lượng chất hoà tan phụ thuộc vào bản chất chất tan, lượng dung môi và nhiệt độ (thường nhiệt độ cao chất rắn tan nhiều hơn). Tốc độ hoà tan tăng khi khuấy, nghiền nhỏ chất rắn, đun nóng. Ví dụ: pha đường bằng nước ấm và khuấy thì đường tan nhanh hơn.",
+   "rubric": "Nêu đúng các yếu tố về lượng chất tan: 0,75đ; các cách làm tan nhanh: 0,75đ; ví dụ: 0,5đ."
+  },
+  {
+   "id": "b16-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "So sánh chất tinh khiết và hỗn hợp về thành phần và tính chất.",
+   "answer": "Chất tinh khiết chỉ gồm một chất, có tính chất xác định, không đổi (nước cất sôi ở 100 °C). Hỗn hợp gồm hai hay nhiều chất, tính chất thay đổi theo thành phần và tỉ lệ các chất (nước muối càng nhiều muối càng mặn).",
+   "rubric": "So sánh thành phần: 1đ; tính chất: 1đ."
+  },
+  {
+   "id": "b16-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao khi để lâu, chai nước cam ép có lớp cặn ở đáy? Cần làm gì trước khi uống?",
+   "answer": "Nước cam ép có các tép, xơ cam là chất rắn không tan lơ lửng trong nước (huyền phù), để lâu chúng lắng xuống đáy. Trước khi uống cần lắc đều để các thành phần phân bố đều.",
+   "rubric": "Giải thích là huyền phù, chất rắn lắng: 1,5đ; nêu cách lắc đều: 0,5đ."
+  },
+  {
+   "id": "b16-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Em hãy làm thí nghiệm (mô tả) để chứng tỏ muối ăn tan trong nước còn cát không tan trong nước.",
+   "answer": "Lấy hai cốc nước như nhau, cho vào cốc 1 một thìa muối, cốc 2 một thìa cát, khuấy đều. Cốc 1 muối tan hết, nước trong suốt (dung dịch). Cốc 2 cát không tan, lắng xuống đáy.",
+   "rubric": "Mô tả cách làm: 1đ; nêu hiện tượng và kết luận: 1đ."
+  },
+  {
+   "id": "b16-q060",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Em hãy phân biệt dung dịch, huyền phù và nhũ tương. Mỗi loại cho 1 ví dụ.",
+   "answer": "Dung dịch: hỗn hợp đồng nhất của chất tan và dung môi, trong suốt (nước muối). Huyền phù: chất rắn không tan lơ lửng trong chất lỏng, để lâu lắng xuống (nước bột sắn dây, nước phù sa). Nhũ tương: chất lỏng không tan phân tán trong chất lỏng khác, để lâu tách lớp (sữa, dầu giấm lắc đều).",
+   "rubric": "Mỗi loại nêu đúng đặc điểm + ví dụ: 1đ."
+  },
+  {
+   "id": "b16-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Bạn Minh nói: \"Nước khoáng đóng chai trong suốt nên là chất tinh khiết\". Em có đồng ý không? Giải thích và đề xuất cách kiểm tra đơn giản.",
+   "answer": "Không đồng ý. Nước khoáng là dung dịch, có hoà tan nhiều muối khoáng nên là hỗn hợp đồng nhất; trong suốt không có nghĩa là tinh khiết. Kiểm tra: đun cạn một ít nước khoáng trên đĩa/thìa kim loại, thấy còn cặn trắng (muối khoáng), trong khi nước cất đun cạn không để lại cặn.",
+   "rubric": "Trả lời không đồng ý: 0,5đ; giải thích là dung dịch/hỗn hợp: 1,25đ; đề xuất cách kiểm tra hợp lí: 1,25đ."
+  },
+  {
+   "id": "b16-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Mẹ muốn pha một cốc nước đường thật nhanh để kịp cho em bé uống. Em hãy đề xuất cách làm và giải thích dựa trên các yếu tố ảnh hưởng đến sự hoà tan.",
+   "answer": "Dùng đường kính hạt nhỏ hoặc nghiền nhỏ (tăng diện tích tiếp xúc), dùng nước ấm (nhiệt độ cao chất rắn tan nhanh hơn), khuấy đều (giúp chất tan tiếp xúc với dung môi mới). Không cho quá nhiều đường để tránh dung dịch bão hoà, đường không tan hết.",
+   "rubric": "Mỗi biện pháp kèm giải thích đúng: 0,75đ (3 biện pháp: 2,25đ); lưu ý lượng đường/bão hoà: 0,75đ."
   }
  ]
 });

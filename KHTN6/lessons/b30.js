@@ -752,6 +752,244 @@ registerLesson({
   },
   {
    "id": "b30-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Nguyên sinh vật là nhóm sinh vật có cấu tạo tế bào:",
+   "options": [
+    "Nhân sơ",
+    "Nhân thực",
+    "Chưa có tế bào",
+    "Không có nhân và không có màng"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b30-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Trùng roi xanh di chuyển nhờ:",
+   "options": [
+    "Roi",
+    "Lông bơi",
+    "Chân giả",
+    "Vây"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b30-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Trùng biến hình di chuyển bằng:",
+   "options": [
+    "Roi",
+    "Lông bơi",
+    "Chân giả",
+    "Cánh"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b30-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Tác nhân gây bệnh kiết lị là:",
+   "options": [
+    "Vi khuẩn lao",
+    "Virus",
+    "Trùng roi xanh",
+    "Trùng kiết lị"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b30-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Bệnh sốt rét lây truyền qua trung gian là:",
+   "options": [
+    "Ruồi",
+    "Muỗi Anopheles",
+    "Chuột",
+    "Gián"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b30-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Tảo lục là nguyên sinh vật có khả năng:",
+   "options": [
+    "Quang hợp",
+    "Gây bệnh sốt rét",
+    "Di chuyển bằng chân giả",
+    "Kí sinh trong máu"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b30-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Trùng roi xanh được xem là sinh vật trung gian giữa thực vật và động vật vì:",
+   "options": [
+    "Có vỏ cứng",
+    "Có chân giả",
+    "Vừa có lục lạp quang hợp vừa di chuyển được nhờ roi",
+    "Sống kí sinh"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b30-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Bệnh kiết lị lây qua con đường:",
+   "options": [
+    "Muỗi đốt",
+    "Hô hấp",
+    "Vết cắn của chó",
+    "Ăn uống thức ăn, nước có bào xác trùng kiết lị"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b30-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Hình dạng của trùng biến hình:",
+   "options": [
+    "Hình chiếc giày",
+    "Không cố định, luôn thay đổi",
+    "Hình thoi có roi",
+    "Hình cầu cố định"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b30-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Nguyên sinh vật nào sau đây có hình dạng giống chiếc giày?",
+   "options": [
+    "Trùng giày",
+    "Trùng roi xanh",
+    "Trùng sốt rét",
+    "Tảo silic"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b30-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Hiện tượng 'thuỷ triều đỏ' gây chết cá, tôm là do:",
+   "options": [
+    "Vi khuẩn lactic",
+    "Virus cúm",
+    "Tảo phát triển quá mức (tảo nở hoa)",
+    "Trùng sốt rét"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b30-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Triệu chứng điển hình của bệnh sốt rét là:",
+   "options": [
+    "Ho kéo dài, khạc đờm",
+    "Đau bụng, phân có máu",
+    "Nổi mụn nước",
+    "Sốt, rét run theo cơn, đổ mồ hôi"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b30-q021",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Vùng núi có nhiều người mắc sốt rét. Biện pháp hiệu quả nhất để giảm số ca bệnh là:",
+   "options": [
+    "Cho người dân uống kháng sinh",
+    "Ngủ màn, phun thuốc diệt muỗi, phát quang bụi rậm, khơi thông cống rãnh",
+    "Cấm người dân uống nước",
+    "Không cho người dân ra ngoài"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b30-q022",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một gia đình hay ăn rau sống không rửa kĩ, uống nước lã. Họ có nguy cơ cao mắc bệnh:",
+   "options": [
+    "Kiết lị",
+    "Sốt rét",
+    "Cúm",
+    "Dại"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b30-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Vì sao người bị sốt rét lâu ngày thường bị thiếu máu, da xanh xao?",
+   "options": [
+    "Do mất nước",
+    "Do ăn ít",
+    "Do trùng sốt rét phá huỷ hồng cầu",
+    "Do bị muỗi hút hết máu"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b30-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Ao nuôi cá có nước màu xanh lục đậm, cá nổi đầu vào sáng sớm. Nguyên nhân hợp lý là:",
+   "options": [
+    "Nước quá sạch",
+    "Cá thiếu thức ăn",
+    "Có quá nhiều oxygen",
+    "Tảo phát triển quá mức, ban đêm hô hấp làm nước thiếu oxygen"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b30-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Điểm giống nhau giữa trùng sốt rét và trùng kiết lị là:",
+   "options": [
+    "Đều có lục lạp",
+    "Đều sống kí sinh và gây bệnh cho người",
+    "Đều lây qua muỗi",
+    "Đều di chuyển bằng roi"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b30-q026",
    "type": "multi",
    "level": 1,
    "points": 2,
@@ -769,7 +1007,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b30-q010",
+   "id": "b30-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -787,7 +1025,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b30-q011",
+   "id": "b30-q028",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -805,7 +1043,132 @@ registerLesson({
    ]
   },
   {
-   "id": "b30-q012",
+   "id": "b30-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ nguyên sinh vật gây bệnh cho người:",
+   "options": [
+    "Trùng sốt rét",
+    "Trùng kiết lị",
+    "Tảo lục",
+    "Trùng roi xanh"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b30-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ hình thức di chuyển ở nguyên sinh vật:",
+   "options": [
+    "Roi",
+    "Lông bơi",
+    "Chân giả",
+    "Cánh"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b30-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ nguyên sinh vật có khả năng quang hợp:",
+   "options": [
+    "Tảo lục",
+    "Trùng roi xanh",
+    "Trùng biến hình",
+    "Tảo silic"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b30-q032",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ biện pháp phòng bệnh kiết lị:",
+   "options": [
+    "Ăn chín uống sôi",
+    "Rửa tay trước khi ăn",
+    "Ngủ màn",
+    "Giữ vệ sinh nguồn nước, thực phẩm"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b30-q033",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ ý đúng về bệnh sốt rét:",
+   "options": [
+    "Do trùng sốt rét gây ra",
+    "Lây qua muỗi Anopheles",
+    "Lây qua ăn uống",
+    "Trùng sốt rét phá huỷ hồng cầu"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b30-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ tác hại của nguyên sinh vật:",
+   "options": [
+    "Gây bệnh cho người và động vật",
+    "Tảo nở hoa gây ô nhiễm nước",
+    "Cung cấp oxygen",
+    "Gây thuỷ triều đỏ làm chết sinh vật biển"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b30-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ điểm khác nhau giữa trùng roi xanh và trùng biến hình:",
+   "options": [
+    "Trùng roi xanh có lục lạp, trùng biến hình không có",
+    "Trùng roi xanh di chuyển bằng roi, trùng biến hình bằng chân giả",
+    "Trùng roi xanh nhân sơ, trùng biến hình nhân thực",
+    "Trùng roi xanh có hình dạng ổn định hơn, trùng biến hình luôn thay đổi hình dạng"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b30-q036",
    "type": "fill",
    "level": 1,
    "points": 1,
@@ -816,7 +1179,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b30-q013",
+   "id": "b30-q037",
    "type": "fill",
    "level": 2,
    "points": 1,
@@ -827,7 +1190,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b30-q014",
+   "id": "b30-q038",
    "type": "fill",
    "level": 3,
    "points": 1,
@@ -838,13 +1201,262 @@ registerLesson({
    ]
   },
   {
-   "id": "b30-q015",
+   "id": "b30-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Trùng roi xanh có ___ nên có thể quang hợp.",
+   "answer": [
+    "lục lạp",
+    "luc lap",
+    "diệp lục",
+    "diep luc"
+   ]
+  },
+  {
+   "id": "b30-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Trùng giày di chuyển nhờ ___ bơi.",
+   "answer": [
+    "lông",
+    "long"
+   ]
+  },
+  {
+   "id": "b30-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Bệnh kiết lị do trùng ___ gây ra.",
+   "answer": [
+    "kiết lị",
+    "kiet li",
+    "kiết lỵ",
+    "kiet ly"
+   ]
+  },
+  {
+   "id": "b30-q042",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Phần lớn nguyên sinh vật có kích thước ___ chỉ quan sát được bằng kính hiển vi.",
+   "answer": [
+    "nhỏ",
+    "nho",
+    "hiển vi",
+    "hien vi",
+    "rất nhỏ",
+    "rat nho"
+   ]
+  },
+  {
+   "id": "b30-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Trùng roi xanh di chuyển nhờ ___.",
+   "answer": [
+    "roi"
+   ]
+  },
+  {
+   "id": "b30-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Trùng kiết lị kí sinh ở ___ người, gây loét.",
+   "answer": [
+    "ruột",
+    "ruot",
+    "thành ruột",
+    "thanh ruot"
+   ]
+  },
+  {
+   "id": "b30-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Tảo nhờ quang hợp mà cung cấp khí ___ cho sinh vật dưới nước.",
+   "answer": [
+    "oxygen",
+    "oxi",
+    "ô xi",
+    "o xi",
+    "ôxi"
+   ]
+  },
+  {
+   "id": "b30-q046",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Ngủ ___ là biện pháp tránh muỗi đốt, phòng bệnh sốt rét.",
+   "answer": [
+    "màn",
+    "man",
+    "mùng",
+    "mung"
+   ]
+  },
+  {
+   "id": "b30-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Trùng kiết lị tồn tại trong môi trường dưới dạng ___ xác, theo thức ăn, nước uống vào ruột.",
+   "answer": [
+    "bào",
+    "bao"
+   ]
+  },
+  {
+   "id": "b30-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Tảo phát triển quá mức trên biển gây hiện tượng thuỷ triều ___.",
+   "answer": [
+    "đỏ",
+    "do"
+   ]
+  },
+  {
+   "id": "b30-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Diệt bọ gậy (ấu trùng muỗi) giúp phòng bệnh ___.",
+   "answer": [
+    "sốt rét",
+    "sot ret",
+    "sốt xuất huyết",
+    "sot xuat huyet"
+   ]
+  },
+  {
+   "id": "b30-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Rong biển, tảo được dùng làm ___ cho người và thức ăn cho động vật.",
+   "answer": [
+    "thực phẩm",
+    "thuc pham",
+    "thức ăn",
+    "thuc an"
+   ]
+  },
+  {
+   "id": "b30-q051",
    "type": "essay",
    "level": 3,
    "points": 3,
    "text": "Trình bày con đường lây truyền và biện pháp phòng tránh bệnh sốt rét, bệnh kiết lị.",
    "answer": "Sốt rét: trùng sốt rét (Plasmodium) truyền theo đường máu qua muỗi Anopheles, gây sốt, rét, mệt mỏi, đau đầu; phòng bằng ngủ màn, diệt muỗi, phát quang bụi rậm, khơi thông cống rãnh. Kiết lị: bào xác trùng kiết lị theo thức ăn, nước uống vào ruột; phòng bằng ăn chín uống sôi, rửa tay, giữ vệ sinh thực phẩm và nguồn nước.",
    "rubric": "1 điểm: con đường lây sốt rét đúng. 0,5 điểm: biện pháp phòng sốt rét. 1 điểm: con đường lây kiết lị đúng. 0,5 điểm: biện pháp phòng kiết lị."
+  },
+  {
+   "id": "b30-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 4 đại diện của nguyên sinh vật.",
+   "answer": "Trùng roi xanh, trùng giày, trùng biến hình, trùng sốt rét, trùng kiết lị, tảo lục, tảo silic.",
+   "rubric": "1 điểm: mỗi đại diện đúng 0,25."
+  },
+  {
+   "id": "b30-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu đặc điểm chung của nguyên sinh vật.",
+   "answer": "Nguyên sinh vật là sinh vật nhân thực, phần lớn có cơ thể đơn bào (một số đa bào như tảo), kích thước hiển vi; có hình dạng đa dạng; một số tự dưỡng (có lục lạp), một số dị dưỡng.",
+   "rubric": "1 điểm: nhân thực (0,25); phần lớn đơn bào, kích thước nhỏ (0,5); hình dạng/dinh dưỡng đa dạng (0,25)."
+  },
+  {
+   "id": "b30-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 2 bệnh do nguyên sinh vật gây ra ở người và tác nhân gây bệnh.",
+   "answer": "Bệnh sốt rét do trùng sốt rét; bệnh kiết lị do trùng kiết lị.",
+   "rubric": "1 điểm: mỗi bệnh kèm tác nhân đúng 0,5."
+  },
+  {
+   "id": "b30-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu 3 vai trò có lợi của nguyên sinh vật.",
+   "answer": "Cung cấp oxygen nhờ quang hợp (tảo); làm thức ăn cho động vật dưới nước; làm thực phẩm cho người (rong biển); một số dùng làm thuốc, chỉ thị môi trường.",
+   "rubric": "1 điểm: 1 vai trò 0,33; 3 vai trò đúng 1 điểm."
+  },
+  {
+   "id": "b30-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên các hình thức di chuyển của nguyên sinh vật, mỗi hình thức cho một ví dụ.",
+   "answer": "Bằng roi (trùng roi xanh); bằng lông bơi (trùng giày); bằng chân giả (trùng biến hình).",
+   "rubric": "1 điểm: mỗi hình thức kèm ví dụ ~0,33."
+  },
+  {
+   "id": "b30-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Trình bày tác nhân, con đường lây truyền và triệu chứng của bệnh kiết lị.",
+   "answer": "Tác nhân: trùng kiết lị. Lây truyền: bào xác trùng kiết lị theo thức ăn, nước uống bị nhiễm vào ruột người, chui ra kí sinh ở thành ruột. Triệu chứng: đau bụng, đi ngoài nhiều lần, phân có máu và chất nhầy, mệt mỏi.",
+   "rubric": "2 điểm: tác nhân (0,5); đường lây (0,75); triệu chứng (0,75)."
+  },
+  {
+   "id": "b30-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao trùng roi xanh được xem là trung gian giữa thực vật và động vật?",
+   "answer": "Trùng roi xanh có lục lạp nên quang hợp, tự dưỡng như thực vật; đồng thời di chuyển được nhờ roi và khi thiếu ánh sáng có thể dị dưỡng như động vật.",
+   "rubric": "2 điểm: đặc điểm giống thực vật (1); đặc điểm giống động vật (1)."
+  },
+  {
+   "id": "b30-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu tác hại của tảo phát triển quá mức trong ao hồ, biển.",
+   "answer": "Tảo nở hoa làm nước đổi màu, bẩn; ban đêm tảo hô hấp và khi chết bị phân huỷ làm nước thiếu oxygen khiến cá, tôm chết; một số tảo tiết chất độc; trên biển gây thuỷ triều đỏ làm chết nhiều sinh vật biển, ảnh hưởng nuôi trồng và du lịch.",
+   "rubric": "2 điểm: thiếu oxygen làm chết cá tôm (1); chất độc/thuỷ triều đỏ/ô nhiễm (1)."
+  },
+  {
+   "id": "b30-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "So sánh bệnh sốt rét và bệnh kiết lị về tác nhân và con đường lây truyền.",
+   "answer": "Sốt rét: tác nhân trùng sốt rét, lây qua đường máu do muỗi Anopheles đốt, kí sinh trong máu phá huỷ hồng cầu. Kiết lị: tác nhân trùng kiết lị, lây qua đường tiêu hoá (ăn uống thức ăn, nước nhiễm bào xác), kí sinh ở ruột.",
+   "rubric": "2 điểm: tác nhân hai bệnh (1); con đường lây hai bệnh (1)."
+  },
+  {
+   "id": "b30-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Địa phương em đang có nhiều ca sốt rét. Em hãy đề xuất kế hoạch hành động của gia đình và cộng đồng để phòng bệnh, giải thích tác dụng của từng biện pháp.",
+   "answer": "Ngủ màn (kể cả ban ngày ở vùng dịch) để tránh muỗi đốt; phun thuốc diệt muỗi, dùng hương xua muỗi để giảm muỗi trưởng thành; phát quang bụi rậm, khơi thông cống rãnh, lấp vũng nước đọng để diệt nơi muỗi đẻ và bọ gậy; mặc quần áo dài; người có triệu chứng đến cơ sở y tế xét nghiệm, điều trị đủ liều để không làm nguồn lây; tuyên truyền cho hàng xóm.",
+   "rubric": "3 điểm: nêu ít nhất 4 biện pháp hợp lý (2); giải thích tác dụng (cắt nguồn muỗi, tránh muỗi đốt, điều trị nguồn bệnh) (1)."
+  },
+  {
+   "id": "b30-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Có ý kiến cho rằng 'nguyên sinh vật chỉ có hại vì gây bệnh'. Em có đồng ý không? Dùng hiểu biết về nguyên sinh vật để giải thích.",
+   "answer": "Không đồng ý. Một số nguyên sinh vật gây bệnh (trùng sốt rét, trùng kiết lị) và tảo nở hoa gây ô nhiễm nước. Nhưng nhiều nguyên sinh vật có lợi: tảo quang hợp cung cấp oxygen và là thức ăn cho cá, tôm; rong biển làm thực phẩm, nguyên liệu làm thuốc, mĩ phẩm; tham gia chuỗi thức ăn, làm sạch nước. Cần phòng tránh nguyên sinh vật có hại và khai thác hợp lý nguyên sinh vật có lợi.",
+   "rubric": "3 điểm: nêu không đồng ý (0,5); nêu tác hại có ví dụ (0,75); ít nhất 3 lợi ích (1,25); kết luận hợp lý (0,5)."
   }
  ]
 });

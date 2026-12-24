@@ -628,6 +628,272 @@ registerLesson({
   },
   {
    "id": "b33-q007",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một nhóm để bánh mì nhiều ngày nhưng không thấy mốc. Nguyên nhân có thể là:",
+   "options": [
+    "Bánh mì quá ngon",
+    "Nhiệt độ hoặc độ ẩm không phù hợp",
+    "Bánh mì có màu trắng",
+    "Để bánh trên bàn học"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b33-q008",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Muốn bánh mì lâu bị mốc, cách bảo quản nào tốt nhất?",
+   "options": [
+    "Để nơi ẩm, ấm",
+    "Để hở ngoài không khí",
+    "Đóng gói kín, để nơi khô mát hoặc tủ lạnh",
+    "Phun nước lên bánh"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b33-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Dụng cụ dùng để gắp đám mốc lên lam kính là:",
+   "options": [
+    "Panh",
+    "Kéo",
+    "Ống đong",
+    "Nhiệt kế"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b33-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Phần nằm ở gốc cuống nấm rơm, có dạng như cái chén bao quanh gốc gọi là:",
+   "options": [
+    "Mũ nấm",
+    "Bao gốc",
+    "Phiến nấm",
+    "Vảy nấm"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b33-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Mộc nhĩ thường mọc ở đâu trong tự nhiên?",
+   "options": [
+    "Trong nước biển",
+    "Trên lá cây xanh tươi",
+    "Trên thân gỗ mục",
+    "Trên đá khô"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b33-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Khi thực hành với mẫu nấm mốc, cần đeo:",
+   "options": [
+    "Kính râm",
+    "Mũ bảo hiểm",
+    "Găng tay len",
+    "Khẩu trang"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b33-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Nấm sò, mộc nhĩ được quan sát hình dạng ngoài bằng:",
+   "options": [
+    "Mắt thường hoặc kính lúp",
+    "Kính hiển vi điện tử",
+    "Ống nhòm",
+    "Kính thiên văn"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b33-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Muốn có mẫu mốc để quan sát, ta có thể:",
+   "options": [
+    "Cho bánh mì vào tủ đông",
+    "Để một miếng bánh mì ẩm ở nơi ấm vài ngày",
+    "Sấy khô bánh mì",
+    "Bọc kín bánh mì mới mua"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b33-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Trên bánh mì để lâu, mốc thường có dạng:",
+   "options": [
+    "Những cây nhỏ có lá xanh",
+    "Những hạt muối trắng",
+    "Lớp sợi mảnh như bông, có chấm nhỏ màu đen hoặc xanh",
+    "Lớp nước trong suốt"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b33-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Những chấm nhỏ li ti màu đen trên đám mốc bánh mì là:",
+   "options": [
+    "Hạt diệp lục",
+    "Trứng côn trùng",
+    "Hạt bụi",
+    "Túi chứa bào tử"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b33-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Vì sao phải dùng kim tách nhẹ đám mốc thành các mảnh nhỏ?",
+   "options": [
+    "Để các sợi nấm tách rời, dễ quan sát dưới kính",
+    "Để giết chết nấm mốc",
+    "Để mốc mọc nhanh hơn",
+    "Để làm khô mẫu"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b33-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Khi đậy lamen lên mẫu mốc, ta nên đặt lamen như thế nào để tránh bọt khí?",
+   "options": [
+    "Thả rơi lamen từ trên cao",
+    "Đặt nghiêng một cạnh rồi hạ từ từ",
+    "Ấn mạnh lamen xuống",
+    "Đặt lamen trước rồi mới nhỏ nước"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b33-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Phiến nấm của nấm rơm nằm ở vị trí nào?",
+   "options": [
+    "Trong bao gốc",
+    "Ở sợi nấm dưới đất",
+    "Mặt dưới mũ nấm",
+    "Trên đỉnh mũ nấm"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b33-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Điểm khác biệt dễ thấy giữa nấm rơm và mộc nhĩ khi quan sát là:",
+   "options": [
+    "Mộc nhĩ có phiến dưới mũ, nấm rơm không có",
+    "Nấm rơm có màu xanh lục",
+    "Mộc nhĩ có hoa",
+    "Nấm rơm có mũ và cuống, mộc nhĩ dạng tai mỏng không có cuống rõ"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b33-q021",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Kết luận rút ra từ bài thực hành quan sát các loại nấm là:",
+   "options": [
+    "Mỗi loại nấm có hình dạng, cấu tạo khác nhau",
+    "Mọi loại nấm đều giống hệt nhau",
+    "Nấm có rễ, thân, lá",
+    "Nấm đều có màu xanh"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b33-q022",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Sau thực hành, mẫu nấm mốc cần được xử lí như thế nào?",
+   "options": [
+    "Để lại trên bàn",
+    "Thu gom, bỏ vào túi kín và đúng nơi quy định",
+    "Cho vào cặp mang về",
+    "Đổ vào bồn rửa tay"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b33-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Hai miếng bánh mì giống nhau: miếng A để nơi ấm ẩm, miếng B để trong tủ lạnh. Sau 5 ngày, kết quả dự đoán đúng là:",
+   "options": [
+    "Miếng B mốc nhiều hơn miếng A",
+    "Cả hai đều không mốc",
+    "Miếng A mốc nhiều hơn miếng B",
+    "Cả hai mốc như nhau"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b33-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một bạn soi mẫu mốc nhưng chỉ thấy các khối đen dày, không thấy rõ sợi nấm. Nguyên nhân hợp lí nhất là:",
+   "options": [
+    "Dùng nước cất",
+    "Đậy lamen",
+    "Dùng vật kính 10x trước",
+    "Lấy mẫu quá dày, chưa tách mỏng"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b33-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Vì sao nên đeo khẩu trang khi thực hành với nấm mốc?",
+   "options": [
+    "Để tránh hít phải bào tử nấm có thể gây dị ứng, bệnh hô hấp",
+    "Để không ngửi thấy mùi bánh mì",
+    "Để kính hiển vi không bị mờ",
+    "Để giữ ấm cơ thể"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b33-q026",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -645,7 +911,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b33-q008",
+   "id": "b33-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -663,79 +929,9 @@ registerLesson({
    ]
   },
   {
-   "id": "b33-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Các phiến mỏng dưới mũ nấm là nơi chứa ___.",
-   "answer": [
-    "bào tử",
-    "bao tu"
-   ]
-  },
-  {
-   "id": "b33-q010",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Để quan sát sợi nấm mốc, ta dùng kính ___.",
-   "answer": [
-    "hiển vi",
-    "hien vi"
-   ]
-  },
-  {
-   "id": "b33-q011",
-   "type": "fill",
-   "level": 2,
-   "points": 1,
-   "text": "Khi làm tiêu bản, ta nhỏ 1–2 giọt nước ___ lên đám mốc.",
-   "answer": [
-    "cất",
-    "cat"
-   ]
-  },
-  {
-   "id": "b33-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Trình bày các bước làm tiêu bản và quan sát nấm mốc trên bánh mì. Nêu kết quả quan sát được.",
-   "answer": "Bước 1: dùng panh gắp một đám mốc nhỏ lên lam kính. Bước 2: nhỏ 1–2 giọt nước cất lên đám mốc. Bước 3: dùng kim tách nhẹ đám mốc thành các mảnh nhỏ. Bước 4: đậy lamen, thấm nước thừa, quan sát ở vật kính 10x và 40x. Kết quả: thấy các sợi nấm mảnh và túi bào tử ở đầu sợi.",
-   "rubric": "Nêu đủ 4 bước: 2đ (mỗi bước 0,5đ). Nêu đúng kết quả: 1đ."
-  },
-  {
-   "id": "b33-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Một nhóm để bánh mì nhiều ngày nhưng không thấy mốc. Nguyên nhân có thể là:",
-   "options": [
-    "Bánh mì quá ngon",
-    "Nhiệt độ hoặc độ ẩm không phù hợp",
-    "Bánh mì có màu trắng",
-    "Để bánh trên bàn học"
-   ],
-   "answer": 1
-  },
-  {
-   "id": "b33-q014",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Muốn bánh mì lâu bị mốc, cách bảo quản nào tốt nhất?",
-   "options": [
-    "Để nơi ẩm, ấm",
-    "Để hở ngoài không khí",
-    "Đóng gói kín, để nơi khô mát hoặc tủ lạnh",
-    "Phun nước lên bánh"
-   ],
-   "answer": 2
-  },
-  {
-   "id": "b33-q015",
+   "id": "b33-q028",
    "type": "multi",
-   "level": 2,
+   "level": 1,
    "points": 2,
    "text": "Chọn TẤT CẢ bộ phận quan sát được ở nấm rơm:",
    "options": [
@@ -749,6 +945,411 @@ registerLesson({
     1,
     2
    ]
+  },
+  {
+   "id": "b33-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ mẫu vật được dùng trong bài thực hành:",
+   "options": [
+    "Nấm mốc trên bánh mì",
+    "Nấm sò",
+    "Mộc nhĩ",
+    "Cây rêu"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b33-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ dụng cụ dùng để quan sát nấm:",
+   "options": [
+    "Kính lúp",
+    "Kính hiển vi",
+    "Lam kính, lamen",
+    "Nhiệt kế"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b33-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ điều kiện thuận lợi cho nấm mốc phát triển:",
+   "options": [
+    "Độ ẩm cao",
+    "Nhiệt độ ấm",
+    "Giàu chất dinh dưỡng",
+    "Khô ráo, lạnh"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b33-q032",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các bước đúng khi làm tiêu bản nấm mốc:",
+   "options": [
+    "Dùng panh gắp mốc lên lam kính",
+    "Nhỏ 1–2 giọt nước cất",
+    "Dùng kim tách nhẹ đám mốc",
+    "Đun nóng lam kính đến khô"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b33-q033",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ cách bảo quản giúp hạn chế thực phẩm bị mốc:",
+   "options": [
+    "Để trong tủ lạnh",
+    "Phơi khô, sấy khô",
+    "Đóng gói kín",
+    "Để nơi ẩm, ấm"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b33-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Mẫu mốc soi dưới kính bị mờ. Chọn TẤT CẢ nguyên nhân có thể:",
+   "options": [
+    "Mẫu quá dày",
+    "Có bọt khí dưới lamen",
+    "Chưa chỉnh ốc lấy nét",
+    "Dùng nước cất"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b33-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ nhận xét đúng rút ra khi quan sát nấm mốc dưới kính hiển vi:",
+   "options": [
+    "Cơ thể gồm nhiều sợi nấm",
+    "Có túi bào tử ở đầu sợi",
+    "Không có diệp lục",
+    "Có rễ, thân, lá"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b33-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Các phiến mỏng dưới mũ nấm là nơi chứa ___.",
+   "answer": [
+    "bào tử",
+    "bao tu"
+   ]
+  },
+  {
+   "id": "b33-q037",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Để quan sát sợi nấm mốc, ta dùng kính ___.",
+   "answer": [
+    "hiển vi",
+    "hien vi"
+   ]
+  },
+  {
+   "id": "b33-q038",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Khi làm tiêu bản, ta nhỏ 1–2 giọt nước ___ lên đám mốc.",
+   "answer": [
+    "cất",
+    "cat"
+   ]
+  },
+  {
+   "id": "b33-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Để gắp đám mốc lên lam kính, ta dùng ___.",
+   "answer": [
+    "panh",
+    "cái panh",
+    "cai panh"
+   ]
+  },
+  {
+   "id": "b33-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Khi thực hành với nấm mốc, cần đeo ___ để tránh hít bào tử.",
+   "answer": [
+    "khẩu trang",
+    "khau trang"
+   ]
+  },
+  {
+   "id": "b33-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Bộ phận hình chiếc ô của nấm rơm gọi là ___ nấm.",
+   "answer": [
+    "mũ",
+    "mu"
+   ]
+  },
+  {
+   "id": "b33-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Sau khi làm tiêu bản, quan sát nấm mốc ở vật kính 10x rồi chuyển sang vật kính ___.",
+   "answer": [
+    "40x",
+    "40"
+   ]
+  },
+  {
+   "id": "b33-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Phần như cái chén bao quanh gốc cuống nấm rơm gọi là ___ gốc.",
+   "answer": [
+    "bao"
+   ]
+  },
+  {
+   "id": "b33-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Mộc nhĩ thường mọc trên các thân ___ mục.",
+   "answer": [
+    "gỗ",
+    "go",
+    "cây",
+    "cay"
+   ]
+  },
+  {
+   "id": "b33-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Quan sát dưới kính hiển vi, nấm mốc gồm nhiều ___ nấm mảnh.",
+   "answer": [
+    "sợi",
+    "soi"
+   ]
+  },
+  {
+   "id": "b33-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Các chấm đen trên đám mốc bánh mì là các túi ___.",
+   "answer": [
+    "bào tử",
+    "bao tu"
+   ]
+  },
+  {
+   "id": "b33-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Bánh mì để trong tủ lạnh lâu bị mốc hơn vì nhiệt độ ___ làm nấm mốc chậm phát triển.",
+   "answer": [
+    "thấp",
+    "thap",
+    "lạnh",
+    "lanh"
+   ]
+  },
+  {
+   "id": "b33-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Khi đậy lamen, cần đặt nghiêng rồi hạ từ từ để tránh tạo ___ khí.",
+   "answer": [
+    "bọt",
+    "bot"
+   ]
+  },
+  {
+   "id": "b33-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Nấm không có diệp lục nên sống ___ dưỡng.",
+   "answer": [
+    "dị",
+    "di"
+   ]
+  },
+  {
+   "id": "b33-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Đám mốc phải được tách ___ thì mới thấy rõ sợi nấm dưới kính hiển vi.",
+   "answer": [
+    "mỏng",
+    "mong",
+    "nhỏ",
+    "nho"
+   ]
+  },
+  {
+   "id": "b33-q051",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Trình bày các bước làm tiêu bản và quan sát nấm mốc trên bánh mì. Nêu kết quả quan sát được.",
+   "answer": "Bước 1: dùng panh gắp một đám mốc nhỏ lên lam kính. Bước 2: nhỏ 1–2 giọt nước cất lên đám mốc. Bước 3: dùng kim tách nhẹ đám mốc thành các mảnh nhỏ. Bước 4: đậy lamen, thấm nước thừa, quan sát ở vật kính 10x và 40x. Kết quả: thấy các sợi nấm mảnh và túi bào tử ở đầu sợi.",
+   "rubric": "Nêu đủ 4 bước: 2đ (mỗi bước 0,5đ). Nêu đúng kết quả: 1đ."
+  },
+  {
+   "id": "b33-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên các dụng cụ cần dùng trong bài thực hành quan sát các loại nấm.",
+   "answer": "Kính lúp, kính hiển vi, lam kính, lamen, panh, kim mũi mác, ống nhỏ giọt, nước cất, khẩu trang, găng tay.",
+   "rubric": "Nêu đúng 2–3 dụng cụ: 0,5đ; từ 4 dụng cụ trở lên: 1đ."
+  },
+  {
+   "id": "b33-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên các bộ phận quan sát được ở nấm rơm.",
+   "answer": "Mũ nấm (có vảy), phiến nấm ở mặt dưới mũ, cổ nấm, cuống nấm, bao gốc, sợi nấm.",
+   "rubric": "Nêu đúng 2–3 bộ phận: 0,5đ; từ 4 bộ phận trở lên: 1đ."
+  },
+  {
+   "id": "b33-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu cách chuẩn bị mẫu nấm mốc ở nhà để mang đến lớp quan sát.",
+   "answer": "Lấy một miếng bánh mì (hoặc cơm), làm hơi ẩm, cho vào túi hoặc hộp, để nơi ấm, tối khoảng 3–5 ngày cho mốc mọc; mang đến lớp trong hộp kín.",
+   "rubric": "Nêu cách làm ẩm và để nơi ấm: 0,5đ. Nêu thời gian và đựng kín: 0,5đ."
+  },
+  {
+   "id": "b33-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu các lưu ý an toàn khi thực hành quan sát nấm.",
+   "answer": "Đeo khẩu trang, găng tay; không ăn, nếm mẫu nấm; cẩn thận với lam kính, kim; rửa tay sạch sau thực hành; thu gom mẫu đúng nơi quy định.",
+   "rubric": "Nêu đúng 2 lưu ý: 0,5đ; từ 3 lưu ý trở lên: 1đ."
+  },
+  {
+   "id": "b33-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Mô tả hình dạng nấm mốc trên bánh mì khi quan sát bằng mắt thường.",
+   "answer": "Nấm mốc là lớp sợi mảnh như bông (tơ) phủ trên bề mặt bánh, có những chấm nhỏ li ti màu đen, xanh hoặc trắng.",
+   "rubric": "Mô tả lớp sợi như bông: 0,5đ. Mô tả các chấm màu: 0,5đ."
+  },
+  {
+   "id": "b33-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "So sánh hình dạng ngoài của nấm rơm và mộc nhĩ.",
+   "answer": "Nấm rơm có hình chiếc ô, gồm mũ nấm, phiến dưới mũ, cuống và bao gốc. Mộc nhĩ có hình tai, mỏng, mềm, màu nâu đen, không có cuống và phiến rõ ràng, mọc bám trên gỗ mục.",
+   "rubric": "Mô tả đúng nấm rơm: 1đ. Mô tả đúng mộc nhĩ và nêu điểm khác: 1đ."
+  },
+  {
+   "id": "b33-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao khi làm tiêu bản nấm mốc phải nhỏ nước cất và tách nhỏ đám mốc?",
+   "answer": "Nhỏ nước cất giúp mẫu không bị khô, các sợi nấm dàn trải và lamen bám chặt, nước cất không lẫn tạp chất. Tách nhỏ đám mốc để các sợi nấm rời nhau, lớp mẫu mỏng, ánh sáng xuyên qua nên quan sát rõ sợi và bào tử.",
+   "rubric": "Giải thích việc nhỏ nước cất: 1đ. Giải thích việc tách nhỏ: 1đ."
+  },
+  {
+   "id": "b33-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Trình bày cách quan sát nấm sò hoặc nấm rơm bằng kính lúp.",
+   "answer": "Đặt mẫu nấm lên giấy hoặc khay; cầm kính lúp đưa lại gần mẫu, điều chỉnh khoảng cách đến khi thấy rõ; lần lượt quan sát mũ, phiến dưới mũ, cuống, bao gốc; vẽ hình và ghi chú các bộ phận.",
+   "rubric": "Đặt mẫu và dùng kính lúp đúng: 1đ. Quan sát đủ bộ phận, vẽ và ghi chú: 1đ."
+  },
+  {
+   "id": "b33-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Dựa vào bài thực hành, giải thích vì sao bánh mì để lâu ở nơi ẩm dễ bị mốc.",
+   "answer": "Trong không khí có nhiều bào tử nấm mốc. Bánh mì giàu chất dinh dưỡng; ở nơi ẩm, ấm, bào tử rơi vào bánh sẽ nảy mầm, phát triển thành sợi nấm và tạo túi bào tử, làm bánh bị mốc.",
+   "rubric": "Nêu nguồn bào tử trong không khí: 1đ. Nêu điều kiện ẩm, ấm, giàu dinh dưỡng: 1đ."
+  },
+  {
+   "id": "b33-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Hãy thiết kế một thí nghiệm đơn giản để chứng minh độ ẩm ảnh hưởng đến sự phát triển của nấm mốc trên bánh mì.",
+   "answer": "Lấy 2 miếng bánh mì giống nhau. Miếng A làm ẩm bằng vài giọt nước, miếng B để khô (hoặc sấy khô). Cho mỗi miếng vào một túi kín, để cùng một nơi, cùng nhiệt độ. Sau 5–7 ngày quan sát: miếng A mốc nhiều, miếng B ít hoặc không mốc. Kết luận: độ ẩm cao giúp nấm mốc phát triển.",
+   "rubric": "Thiết kế có mẫu đối chứng, chỉ khác độ ẩm: 1đ. Mô tả cách tiến hành, thời gian theo dõi: 1đ. Dự đoán kết quả và kết luận đúng: 1đ."
+  },
+  {
+   "id": "b33-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Gia đình em hay bị mốc gạo, mốc lạc vào mùa nồm. Dựa vào kiến thức bài học, hãy giải thích và đề xuất cách bảo quản. Vì sao không nên ăn lạc đã bị mốc?",
+   "answer": "Mùa nồm độ ẩm cao, nhiệt độ ấm, gạo và lạc giàu dinh dưỡng nên bào tử nấm mốc dễ nảy mầm, phát triển. Bảo quản: phơi khô, đựng trong thùng/lọ kín, để nơi khô ráo thoáng mát, kê cao khỏi nền, không để quá lâu. Không ăn lạc mốc vì một số nấm mốc sinh độc tố (như aflatoxin) gây hại gan, có thể gây ung thư, nấu chín vẫn không hết độc.",
+   "rubric": "Giải thích nguyên nhân: 1đ. Ít nhất 2 cách bảo quản: 1đ. Giải thích tác hại của lạc mốc: 1đ."
   }
  ]
 });

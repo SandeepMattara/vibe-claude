@@ -75,7 +75,7 @@ registerLesson({
   ],
   "summary_pages": [ {"title":"Tóm tắt (1/2)","items":[{"icon":"👁️","text":"..."}],"diagram":{...}}, {...} ],  // đúng 2 trang
   "review": [ {"text":"...","options":["A","B","C","D"],"answer":1,"explain":"..."} ],                       // đúng 10 câu
-  "bank": [ {"id":"b47-q001","type":"single","level":1,"points":1,"text":"...","options":[...],"answer":2}, ... ] // đúng 15 câu
+  "bank": [ {"id":"b47-q001","type":"single","level":1,"points":1,"text":"...","options":[...],"answer":2}, ... ] // đúng 62 câu: single 25 (5 khó), multi 10 (3 khó), fill 15 (5 khó), essay 12 (3 khó). Kiểm tra: node tools/check_bank.js
 });
 ```
 - **bank** mỗi bài: 8 `single` (answer = chỉ số), 3 `multi` (answer = mảng), 3 `fill` (answer = mảng đáp án chấp nhận, chữ thường, có cả bản không dấu), 1 `essay` (answer = đáp án mẫu, + `rubric`). `level` 1 dễ / 2 vừa / 3 khó.

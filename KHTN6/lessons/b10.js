@@ -676,6 +676,272 @@ registerLesson({
   },
   {
    "id": "b10-q007",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Để nước bay hơi nhanh hơn, ta KHÔNG nên làm gì?",
+   "options": [
+    "Tăng nhiệt độ",
+    "Tăng diện tích mặt thoáng",
+    "Thổi gió trên mặt nước",
+    "Đậy kín nắp"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b10-q008",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Bên ngoài cốc nước đá có giọt nước bám vào. Nước đó từ đâu?",
+   "options": [
+    "Nước trong cốc thấm ra",
+    "Hơi nước trong không khí ngưng tụ",
+    "Nước đá nóng chảy chảy ra",
+    "Thuỷ tinh tạo ra nước"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b10-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Chất nào sau đây ở thể rắn ở nhiệt độ phòng?",
+   "options": [
+    "Muối ăn",
+    "Nước",
+    "Không khí",
+    "Dầu ăn"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b10-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Sự chuyển từ thể rắn sang thể lỏng gọi là:",
+   "options": [
+    "Sự đông đặc",
+    "Sự nóng chảy",
+    "Sự ngưng tụ",
+    "Sự bay hơi"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b10-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Chất ở thể nào có hình dạng và thể tích xác định?",
+   "options": [
+    "Thể lỏng",
+    "Thể khí",
+    "Thể rắn",
+    "Thể hơi"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b10-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Chất ở thể nào dễ bị nén nhất?",
+   "options": [
+    "Thể rắn",
+    "Thể lỏng",
+    "Nước đá",
+    "Thể khí"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b10-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Ở áp suất thường, nước sôi ở:",
+   "options": [
+    "100 °C",
+    "0 °C",
+    "37 °C",
+    "50 °C"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b10-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Sự chuyển từ thể lỏng sang thể rắn gọi là:",
+   "options": [
+    "Sự nóng chảy",
+    "Sự bay hơi",
+    "Sự đông đặc",
+    "Sự sôi"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b10-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Hiện tượng nào sau đây là sự nóng chảy?",
+   "options": [
+    "Sương đọng trên lá",
+    "Cục nước đá để ngoài trời tan thành nước",
+    "Phơi quần áo cho khô",
+    "Nước trong ngăn đá thành đá"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b10-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Hiện tượng nào sau đây là sự bay hơi?",
+   "options": [
+    "Mực nước trong ao hồ giảm dần khi trời nắng",
+    "Làm kem que trong tủ lạnh",
+    "Đúc tượng đồng",
+    "Hơi nước đọng trên nắp nồi"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b10-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Hiện tượng nào sau đây là sự đông đặc?",
+   "options": [
+    "Ngọn nến đang cháy bị chảy",
+    "Mặt kính nhà tắm bị mờ",
+    "Nước để trong ngăn đá tủ lạnh hoá thành đá",
+    "Nước sôi trong ấm"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b10-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Điểm khác nhau giữa sự sôi và sự bay hơi là:",
+   "options": [
+    "Sự sôi là chuyển từ lỏng sang rắn",
+    "Sự bay hơi chỉ xảy ra ở 100 °C",
+    "Sự sôi chỉ xảy ra trên mặt thoáng",
+    "Sự sôi xảy ra ở nhiệt độ xác định, cả trong lòng và trên mặt thoáng chất lỏng"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b10-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Vì sao chất lỏng có thể rót được từ bình này sang bình khác?",
+   "options": [
+    "Vì chất lỏng có hình dạng cố định",
+    "Vì chất lỏng dễ chảy, có hình dạng theo vật chứa",
+    "Vì chất lỏng không có khối lượng",
+    "Vì chất lỏng rất dễ bị nén"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b10-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Mở lọ nước hoa ở góc phòng, một lát sau cả phòng có mùi thơm. Điều đó chứng tỏ:",
+   "options": [
+    "Chất khí lan toả, chiếm toàn bộ thể tích vật chứa",
+    "Chất lỏng không bay hơi",
+    "Chất khí có hình dạng cố định",
+    "Chất rắn dễ bị nén"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b10-q021",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Quá trình đúc đồ vật bằng kim loại (nấu chảy rồi đổ khuôn) gồm các quá trình chuyển thể:",
+   "options": [
+    "Bay hơi rồi ngưng tụ",
+    "Đông đặc rồi nóng chảy",
+    "Ngưng tụ rồi đông đặc",
+    "Nóng chảy rồi đông đặc"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b10-q022",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Phơi quần áo, trường hợp nào quần áo khô nhanh nhất?",
+   "options": [
+    "Trời nắng, có gió, trải rộng quần áo",
+    "Trời râm, không gió, gấp quần áo lại",
+    "Trời nắng, không gió, gấp quần áo lại",
+    "Trong phòng kín, treo chồng lên nhau"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b10-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Trong quá trình nước đá đang tan (áp suất thường), nhiệt độ của hỗn hợp nước và đá:",
+   "options": [
+    "Tăng liên tục",
+    "Giảm liên tục",
+    "Không thay đổi, giữ ở 0 °C",
+    "Tăng lên 100 °C"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b10-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Vì sao khi trồng chuối, mía người ta thường phạt bớt lá?",
+   "options": [
+    "Để cây hút nhiều nước hơn",
+    "Để giảm sự bay hơi nước qua lá, cây đỡ bị mất nước",
+    "Để cây lớn nhanh hơn",
+    "Để lá không bị ngưng tụ"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b10-q025",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Vào mùa đông, khi thở ra ta thấy có \"khói\" trắng trước miệng. Đó là do:",
+   "options": [
+    "Hơi nước trong hơi thở đông đặc thành băng",
+    "Hơi thở bị cháy",
+    "Khí carbon dioxide có màu trắng",
+    "Hơi nước trong hơi thở gặp lạnh ngưng tụ thành những giọt nước nhỏ"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b10-q026",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -693,7 +959,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b10-q008",
+   "id": "b10-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -711,79 +977,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b10-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Quá trình chất chuyển từ thể lỏng sang thể rắn gọi là sự ___.",
-   "answer": [
-    "đông đặc",
-    "dong dac"
-   ]
-  },
-  {
-   "id": "b10-q010",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Quá trình chất chuyển từ thể hơi sang thể lỏng gọi là sự ___.",
-   "answer": [
-    "ngưng tụ",
-    "ngung tu"
-   ]
-  },
-  {
-   "id": "b10-q011",
-   "type": "fill",
-   "level": 2,
-   "points": 1,
-   "text": "Sự bay hơi xảy ra trên ___ chất lỏng.",
-   "answer": [
-    "bề mặt",
-    "be mat",
-    "mặt thoáng",
-    "mat thoang"
-   ]
-  },
-  {
-   "id": "b10-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Hãy mô tả các quá trình chuyển thể của nước trong vòng tuần hoàn của nước trong tự nhiên.",
-   "answer": "Nước ở sông, hồ, biển bay hơi tạo thành hơi nước; hơi nước bay lên cao gặp lạnh ngưng tụ thành mây; mây tạo thành mưa rơi xuống; ở vùng rất lạnh nước đông đặc thành băng, tuyết, khi ấm lên lại nóng chảy thành nước.",
-   "rubric": "Nêu đúng bay hơi: 1đ; ngưng tụ (mây, mưa): 1đ; đông đặc/nóng chảy: 1đ."
-  },
-  {
-   "id": "b10-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Để nước bay hơi nhanh hơn, ta KHÔNG nên làm gì?",
-   "options": [
-    "Tăng nhiệt độ",
-    "Tăng diện tích mặt thoáng",
-    "Thổi gió trên mặt nước",
-    "Đậy kín nắp"
-   ],
-   "answer": 3
-  },
-  {
-   "id": "b10-q014",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Bên ngoài cốc nước đá có giọt nước bám vào. Nước đó từ đâu?",
-   "options": [
-    "Nước trong cốc thấm ra",
-    "Hơi nước trong không khí ngưng tụ",
-    "Nước đá nóng chảy chảy ra",
-    "Thuỷ tinh tạo ra nước"
-   ],
-   "answer": 1
-  },
-  {
-   "id": "b10-q015",
+   "id": "b10-q028",
    "type": "multi",
    "level": 3,
    "points": 2,
@@ -799,6 +993,418 @@ registerLesson({
     1,
     3
    ]
+  },
+  {
+   "id": "b10-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các đặc điểm của chất rắn:",
+   "options": [
+    "Có hình dạng xác định",
+    "Có thể tích xác định",
+    "Rất dễ bị nén",
+    "Dễ dàng lan toả trong không khí"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b10-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các chất ở thể lỏng ở nhiệt độ phòng:",
+   "options": [
+    "Nước",
+    "Dầu ăn",
+    "Sắt",
+    "Xăng"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b10-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các quá trình chuyển thể của chất:",
+   "options": [
+    "Nóng chảy",
+    "Đông đặc",
+    "Hoà tan",
+    "Ngưng tụ"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b10-q032",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các chất ở thể khí ở nhiệt độ phòng:",
+   "options": [
+    "Oxygen",
+    "Muối ăn",
+    "Khí carbon dioxide",
+    "Nitrogen"
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "b10-q033",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các hiện tượng có sự ngưng tụ:",
+   "options": [
+    "Sương mù vào sáng sớm",
+    "Giọt nước đọng trên nắp nồi khi nấu cơm",
+    "Phơi cá khô",
+    "Mặt gương nhà tắm bị mờ sau khi tắm nước nóng"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b10-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các yếu tố làm nước bay hơi nhanh hơn:",
+   "options": [
+    "Nhiệt độ cao",
+    "Có gió",
+    "Diện tích mặt thoáng nhỏ",
+    "Diện tích mặt thoáng lớn"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b10-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Làm muối từ nước biển: dẫn nước biển vào ruộng muối, phơi nắng nhiều ngày thu được muối. Chọn TẤT CẢ các nhận xét ĐÚNG:",
+   "options": [
+    "Nước trong nước biển bay hơi",
+    "Ruộng muối rộng, nông giúp tăng diện tích mặt thoáng",
+    "Muối bị bay hơi cùng với nước",
+    "Nắng và gió giúp nước bay hơi nhanh"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b10-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Quá trình chất chuyển từ thể lỏng sang thể rắn gọi là sự ___.",
+   "answer": [
+    "đông đặc",
+    "dong dac"
+   ]
+  },
+  {
+   "id": "b10-q037",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Quá trình chất chuyển từ thể hơi sang thể lỏng gọi là sự ___.",
+   "answer": [
+    "ngưng tụ",
+    "ngung tu"
+   ]
+  },
+  {
+   "id": "b10-q038",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Sự bay hơi xảy ra trên ___ chất lỏng.",
+   "answer": [
+    "bề mặt",
+    "be mat",
+    "mặt thoáng",
+    "mat thoang"
+   ]
+  },
+  {
+   "id": "b10-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Quá trình chất chuyển từ thể rắn sang thể lỏng gọi là sự ___.",
+   "answer": [
+    "nóng chảy",
+    "nong chay"
+   ]
+  },
+  {
+   "id": "b10-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Quá trình chất chuyển từ thể lỏng sang thể hơi gọi là sự ___.",
+   "answer": [
+    "bay hơi",
+    "bay hoi",
+    "hoá hơi",
+    "hóa hơi",
+    "hoa hoi"
+   ]
+  },
+  {
+   "id": "b10-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Chất tồn tại ở ba thể chính: rắn, lỏng và ___.",
+   "answer": [
+    "khí",
+    "khi",
+    "khí (hơi)",
+    "hơi"
+   ]
+  },
+  {
+   "id": "b10-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Ở áp suất thường, nước đá nóng chảy ở ___ °C.",
+   "answer": [
+    "0",
+    "không",
+    "khong"
+   ]
+  },
+  {
+   "id": "b10-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Chất ở thể ___ không có hình dạng và thể tích xác định, chiếm toàn bộ vật chứa.",
+   "answer": [
+    "khí",
+    "khi",
+    "hơi",
+    "hoi"
+   ]
+  },
+  {
+   "id": "b10-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Sự sôi là sự bay hơi xảy ra cả trong lòng và trên ___ của chất lỏng.",
+   "answer": [
+    "mặt thoáng",
+    "mat thoang",
+    "bề mặt",
+    "be mat"
+   ]
+  },
+  {
+   "id": "b10-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Trong suốt thời gian sôi, nhiệt độ của nước ___.",
+   "answer": [
+    "không thay đổi",
+    "khong thay doi",
+    "không đổi",
+    "khong doi"
+   ]
+  },
+  {
+   "id": "b10-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Sương đọng trên lá cây vào sáng sớm là kết quả của sự ___ hơi nước trong không khí.",
+   "answer": [
+    "ngưng tụ",
+    "ngung tu"
+   ]
+  },
+  {
+   "id": "b10-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Khi làm muối, người ta tận dụng sự ___ của nước biển dưới nắng và gió.",
+   "answer": [
+    "bay hơi",
+    "bay hoi"
+   ]
+  },
+  {
+   "id": "b10-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Nến được làm bằng sáp. Khi đốt, sáp ở gần bấc chuyển từ thể rắn sang thể ___.",
+   "answer": [
+    "lỏng",
+    "long"
+   ]
+  },
+  {
+   "id": "b10-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Để nước nhanh khô sau khi lau nhà, ta nên mở cửa sổ để có ___.",
+   "answer": [
+    "gió",
+    "gio"
+   ]
+  },
+  {
+   "id": "b10-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Thanh sô-cô-la để trong túi áo lúc trời nắng nóng bị mềm, chảy ra; đó là sự ___.",
+   "answer": [
+    "nóng chảy",
+    "nong chay"
+   ]
+  },
+  {
+   "id": "b10-q051",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Hãy mô tả các quá trình chuyển thể của nước trong vòng tuần hoàn của nước trong tự nhiên.",
+   "answer": "Nước ở sông, hồ, biển bay hơi tạo thành hơi nước; hơi nước bay lên cao gặp lạnh ngưng tụ thành mây; mây tạo thành mưa rơi xuống; ở vùng rất lạnh nước đông đặc thành băng, tuyết, khi ấm lên lại nóng chảy thành nước.",
+   "rubric": "Nêu đúng bay hơi: 1đ; ngưng tụ (mây, mưa): 1đ; đông đặc/nóng chảy: 1đ."
+  },
+  {
+   "id": "b10-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên ba thể chính của chất. Mỗi thể cho 1 ví dụ.",
+   "answer": "Thể rắn (ví dụ: sắt, muối ăn, nước đá), thể lỏng (ví dụ: nước, dầu ăn), thể khí (ví dụ: oxygen, hơi nước).",
+   "rubric": "Nêu đúng 3 thể: 0,5đ. Ví dụ đúng cho cả 3 thể: 0,5đ."
+  },
+  {
+   "id": "b10-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu đặc điểm về hình dạng và thể tích của chất ở thể lỏng.",
+   "answer": "Chất lỏng có hình dạng thay đổi theo hình dạng của vật chứa nhưng có thể tích xác định; khó bị nén; dễ chảy.",
+   "rubric": "Nêu đúng hình dạng: 0,5đ. Nêu đúng thể tích: 0,5đ."
+  },
+  {
+   "id": "b10-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Thế nào là sự nóng chảy và sự đông đặc? Cho ví dụ.",
+   "answer": "Sự nóng chảy là quá trình chất chuyển từ thể rắn sang thể lỏng (ví dụ: nước đá tan). Sự đông đặc là quá trình chất chuyển từ thể lỏng sang thể rắn (ví dụ: nước trong ngăn đá đóng băng).",
+   "rubric": "Mỗi khái niệm đúng kèm ví dụ: 0,5đ."
+  },
+  {
+   "id": "b10-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Thế nào là sự bay hơi và sự ngưng tụ?",
+   "answer": "Sự bay hơi là quá trình chất chuyển từ thể lỏng sang thể hơi. Sự ngưng tụ là quá trình chất chuyển từ thể hơi sang thể lỏng.",
+   "rubric": "Mỗi khái niệm đúng: 0,5đ."
+  },
+  {
+   "id": "b10-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu 2 đặc điểm của chất ở thể khí.",
+   "answer": "Chất khí không có hình dạng và thể tích xác định (chiếm toàn bộ thể tích vật chứa); dễ bị nén; dễ lan toả.",
+   "rubric": "Mỗi đặc điểm đúng: 0,5đ."
+  },
+  {
+   "id": "b10-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "So sánh sự bay hơi và sự sôi.",
+   "answer": "Giống: đều là quá trình chất chuyển từ thể lỏng sang thể hơi. Khác: sự bay hơi xảy ra ở mọi nhiệt độ, chỉ trên mặt thoáng chất lỏng; sự sôi xảy ra ở nhiệt độ xác định (nhiệt độ sôi), xảy ra cả trong lòng và trên mặt thoáng chất lỏng, trong suốt thời gian sôi nhiệt độ không đổi.",
+   "rubric": "Nêu điểm giống: 0,5đ. Nêu đúng khác về nhiệt độ: 0,75đ. Nêu đúng khác về vị trí xảy ra: 0,75đ."
+  },
+  {
+   "id": "b10-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu các yếu tố ảnh hưởng đến tốc độ bay hơi của chất lỏng. Lấy ví dụ trong đời sống.",
+   "answer": "Tốc độ bay hơi phụ thuộc vào nhiệt độ (càng cao càng nhanh), gió (gió càng mạnh càng nhanh), diện tích mặt thoáng (càng lớn càng nhanh). Ví dụ: phơi quần áo nơi có nắng, có gió, căng rộng quần áo thì khô nhanh.",
+   "rubric": "Nêu đúng 3 yếu tố: 1,5đ (mỗi yếu tố 0,5đ). Ví dụ đúng: 0,5đ."
+  },
+  {
+   "id": "b10-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao ta có thể đi trên mặt đất, nhưng khi bơm không khí vào quả bóng ta lại nén được nhiều không khí?",
+   "answer": "Mặt đất là chất rắn, có hình dạng, thể tích xác định, rất khó bị nén nên chịu được sức nặng của người. Không khí là chất khí, các hạt ở xa nhau nên rất dễ bị nén, vì vậy có thể bơm (nén) nhiều không khí vào quả bóng.",
+   "rubric": "Giải thích đúng đặc điểm chất rắn: 1đ. Giải thích đúng đặc điểm chất khí dễ nén: 1đ."
+  },
+  {
+   "id": "b10-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Kể tên các quá trình chuyển thể xảy ra khi làm kem que bằng nước cam và khi kem tan trong miệng.",
+   "answer": "Làm kem: nước cam (lỏng) để vào ngăn đá chuyển thành kem (rắn) – sự đông đặc. Khi ăn, kem nhận nhiệt từ miệng chuyển thành lỏng – sự nóng chảy.",
+   "rubric": "Nêu đúng sự đông đặc kèm giải thích: 1đ. Nêu đúng sự nóng chảy kèm giải thích: 1đ."
+  },
+  {
+   "id": "b10-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Khi nấu canh, nếu đậy nắp nồi thì sau một lúc mở ra thấy có nhiều giọt nước bám ở mặt dưới nắp. Giải thích hiện tượng và cho biết đã có những quá trình chuyển thể nào.",
+   "answer": "Khi đun, nước trong nồi nóng lên, bay hơi (và sôi) tạo thành hơi nước. Hơi nước bốc lên gặp nắp nồi có nhiệt độ thấp hơn thì ngưng tụ thành các giọt nước bám vào mặt dưới nắp. Các quá trình: bay hơi (sôi) và ngưng tụ.",
+   "rubric": "Giải thích sự bay hơi: 1đ. Giải thích sự ngưng tụ khi gặp nắp lạnh: 1đ. Nêu đúng tên 2 quá trình: 1đ."
+  },
+  {
+   "id": "b10-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Nhà bạn Lan có một chậu nước mưa. Em hãy đề xuất cách làm cho nước trong chậu bay hơi nhanh hơn và giải thích dựa vào kiến thức đã học. Ngược lại, muốn giữ nước lâu không bị cạn thì làm gì?",
+   "answer": "Muốn bay hơi nhanh: đổ nước ra khay rộng, nông (tăng diện tích mặt thoáng); đặt ở nơi có nắng (tăng nhiệt độ); đặt nơi có gió hoặc dùng quạt (tăng gió). Muốn giữ nước lâu: dùng nắp đậy, chứa trong thùng miệng nhỏ, để nơi râm mát, kín gió – vì giảm diện tích mặt thoáng, nhiệt độ và gió sẽ làm nước bay hơi chậm.",
+   "rubric": "Nêu đủ 3 cách làm bay hơi nhanh có giải thích: 1,5đ. Nêu đúng cách giữ nước lâu có giải thích: 1,5đ."
   }
  ]
 });

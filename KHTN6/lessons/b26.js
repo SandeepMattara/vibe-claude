@@ -710,6 +710,244 @@ registerLesson({
   },
   {
    "id": "b26-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Khoá lưỡng phân là cách phân loại sinh vật dựa trên:",
+   "options": [
+    "Kích thước lớn nhất của sinh vật",
+    "Từng cặp đặc điểm đối lập",
+    "Màu sắc yêu thích của người quan sát",
+    "Tuổi thọ của sinh vật"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b26-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Ở mỗi bước của khoá lưỡng phân, nhóm sinh vật được chia thành:",
+   "options": [
+    "Hai nhóm nhỏ hơn",
+    "Ba nhóm",
+    "Bốn nhóm",
+    "Nhiều nhóm tuỳ ý"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b26-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Cặp đặc điểm nào sau đây là đối lập?",
+   "options": [
+    "Có lá – có rễ",
+    "Có vảy – sống dưới nước",
+    "Có xương sống – không có xương sống",
+    "Có lông – biết bay"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b26-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Để xây dựng khoá lưỡng phân, bước đầu tiên cần làm là:",
+   "options": [
+    "Đặt tên khoa học cho sinh vật",
+    "Đếm số lượng cá thể",
+    "Vẽ sơ đồ ngay",
+    "Quan sát và liệt kê đặc điểm của các sinh vật"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b26-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Khoá lưỡng phân thường được trình bày dưới dạng:",
+   "options": [
+    "Bảng nhân",
+    "Sơ đồ phân nhánh hoặc bảng các bước",
+    "Biểu đồ cột",
+    "Bản đồ"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b26-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Đặc điểm nào sau đây DỄ quan sát nhất để phân loại động vật?",
+   "options": [
+    "Có cánh hay không có cánh",
+    "Số lượng gen",
+    "Cấu tạo tế bào",
+    "Thành phần máu"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b26-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Khi phân loại cây lúa, cây dương xỉ, cây thông, cặp đặc điểm 'có hoa – không có hoa' tách được:",
+   "options": [
+    "Thông với dương xỉ, lúa",
+    "Dương xỉ với lúa, thông",
+    "Lúa với dương xỉ, thông",
+    "Không tách được cây nào"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b26-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Cặp đặc điểm nào phù hợp để tách cá chép khỏi mèo?",
+   "options": [
+    "Có mắt – không có mắt",
+    "Ăn thức ăn – không ăn",
+    "Có đầu – không có đầu",
+    "Có vây – không có vây"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b26-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Một khoá lưỡng phân có 3 bước phân chia thì phân loại được tối đa bao nhiêu sinh vật (nếu mỗi bước chỉ tách 1 nhóm)?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b26-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Trong khoá lưỡng phân, sinh vật cuối cùng ở mỗi nhánh được:",
+   "options": [
+    "Xác định tên",
+    "Chia tiếp thành 2",
+    "Loại bỏ",
+    "Ghép lại với nhóm khác"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b26-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Vì sao không nên dùng đặc điểm 'to – nhỏ' để xây dựng khoá lưỡng phân?",
+   "options": [
+    "Vì quá dễ quan sát",
+    "Vì sinh vật nào cũng to",
+    "Vì đặc điểm này không rõ ràng, tuỳ cảm nhận người quan sát",
+    "Vì không có sinh vật nhỏ"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b26-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Để tách con ếch và con thằn lằn, nên dùng cặp đặc điểm:",
+   "options": [
+    "Có chân – không có chân",
+    "Có mắt – không có mắt",
+    "Có xương sống – không có xương sống",
+    "Da trần ẩm ướt – da có vảy khô"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b26-q021",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Bạn An dùng cặp 'có chân – có cánh' để chia nhóm chó, gà, cá, chim sẻ. Nhận xét nào đúng?",
+   "options": [
+    "Đúng, vì chia được 2 nhóm",
+    "Sai, vì đây không phải cặp đặc điểm đối lập (gà, chim sẻ vừa có chân vừa có cánh)",
+    "Đúng, vì chó có chân",
+    "Sai, vì cá không có cánh"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b26-q022",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Cho 4 cây: rêu, dương xỉ, thông, bưởi. Đặc điểm nào ở bước đầu tách riêng được rêu?",
+   "options": [
+    "Có mạch dẫn – không có mạch dẫn",
+    "Có hoa – không có hoa",
+    "Có hạt – không có hạt",
+    "Có quả – không có quả"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b26-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một khoá lưỡng phân: Bước 1: có lông vũ → (A); không có lông vũ → bước 2. Bước 2: có vây → (B); không có vây → (C). Với chim bồ câu, cá rô, chó thì A, B, C lần lượt là:",
+   "options": [
+    "Cá rô, chim bồ câu, chó",
+    "Chó, cá rô, chim bồ câu",
+    "Chim bồ câu, cá rô, chó",
+    "Chim bồ câu, chó, cá rô"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b26-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một bạn xây dựng khoá lưỡng phân cho 8 sinh vật, mỗi bước chia 1 nhóm thành 2. Số bước (số cặp đặc điểm) cần dùng là:",
+   "options": [
+    "8",
+    "4",
+    "3",
+    "7"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b26-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Gặp một con vật lạ ngoài vườn, em có khoá lưỡng phân về các loài động vật ở địa phương. Cách làm đúng là:",
+   "options": [
+    "Bắt đầu từ bước 1, chọn đặc điểm đúng với con vật và đi theo chỉ dẫn đến khi ra tên",
+    "Bắt đầu từ bước cuối cùng",
+    "Chọn ngẫu nhiên một nhánh",
+    "Chỉ đọc tên các con vật trong khoá"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b26-q026",
    "type": "multi",
    "level": 1,
    "points": 2,
@@ -727,7 +965,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b26-q010",
+   "id": "b26-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -745,7 +983,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b26-q011",
+   "id": "b26-q028",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -762,7 +1000,130 @@ registerLesson({
    ]
   },
   {
-   "id": "b26-q012",
+   "id": "b26-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ cặp đặc điểm đối lập dùng được để phân loại động vật:",
+   "options": [
+    "Có xương sống – không có xương sống",
+    "Có lông vũ – không có lông vũ",
+    "Hiền – dữ",
+    "Có vây – không có vây"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b26-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ ý đúng về khoá lưỡng phân:",
+   "options": [
+    "Mỗi bước chia thành 2 nhóm",
+    "Dựa vào cặp đặc điểm đối lập",
+    "Chỉ dùng cho thực vật",
+    "Giúp xác định tên sinh vật"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b26-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ sinh vật thuộc nhóm 'có cánh': ",
+   "options": [
+    "Chim sẻ",
+    "Bướm",
+    "Mèo",
+    "Cá chép"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b26-q032",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ cây thuộc nhóm 'có hoa' khi phân loại: rêu, cây cam, cây ngô, dương xỉ.",
+   "options": [
+    "Rêu",
+    "Cây cam",
+    "Cây ngô",
+    "Dương xỉ"
+   ],
+   "answer": [
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b26-q033",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Với nhóm: cá chép, ếch, rắn, chim sẻ, mèo, chọn TẤT CẢ con vật thuộc nhánh 'không có chân':",
+   "options": [
+    "Cá chép",
+    "Ếch",
+    "Rắn",
+    "Mèo"
+   ],
+   "answer": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "b26-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ đặc điểm KHÔNG phù hợp để xây dựng khoá lưỡng phân:",
+   "options": [
+    "Đẹp – xấu",
+    "Có lá – không có lá",
+    "Thơm – không thơm theo cảm nhận",
+    "Ngon – không ngon"
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "b26-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Một khoá lưỡng phân: Bước 1: có xương sống → bước 2; không có xương sống → giun đất. Bước 2: có lông mao → mèo; không có lông mao → cá. Chọn TẤT CẢ nhận xét đúng:",
+   "options": [
+    "Khoá phân loại được 3 sinh vật",
+    "Khoá có 2 bước phân chia",
+    "Mèo và cá cùng nhánh 'có xương sống'",
+    "Giun đất có lông mao"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b26-q036",
    "type": "fill",
    "level": 1,
    "points": 1,
@@ -775,7 +1136,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b26-q013",
+   "id": "b26-q037",
    "type": "fill",
    "level": 2,
    "points": 1,
@@ -786,7 +1147,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b26-q014",
+   "id": "b26-q038",
    "type": "fill",
    "level": 3,
    "points": 1,
@@ -798,13 +1159,258 @@ registerLesson({
    ]
   },
   {
-   "id": "b26-q015",
+   "id": "b26-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Cá chép và cá rô đều có ___, nên đặc điểm này không tách được hai loài cá đó.",
+   "answer": [
+    "vây",
+    "vay"
+   ]
+  },
+  {
+   "id": "b26-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Khoá lưỡng phân giúp ___ sinh vật một cách nhanh chóng.",
+   "answer": [
+    "phân loại",
+    "phan loai",
+    "xác định tên",
+    "xac dinh ten",
+    "nhận biết",
+    "nhan biet"
+   ]
+  },
+  {
+   "id": "b26-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Cá chép có vây, mèo thì ___ vây.",
+   "answer": [
+    "không có",
+    "khong co",
+    "không",
+    "khong"
+   ]
+  },
+  {
+   "id": "b26-q042",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Đặc điểm dùng trong khoá lưỡng phân phải dễ ___.",
+   "answer": [
+    "quan sát",
+    "quan sat",
+    "nhận biết",
+    "nhan biet"
+   ]
+  },
+  {
+   "id": "b26-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Việc phân chia trong khoá lưỡng phân kết thúc khi mỗi nhóm chỉ còn ___ sinh vật.",
+   "answer": [
+    "1",
+    "một",
+    "mot"
+   ]
+  },
+  {
+   "id": "b26-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Trong nhóm thực vật, cặp đặc điểm 'có mạch dẫn – không có mạch dẫn' tách được nhóm ___ ra khỏi các nhóm khác.",
+   "answer": [
+    "rêu",
+    "reu"
+   ]
+  },
+  {
+   "id": "b26-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Khoá lưỡng phân cho 4 sinh vật cần ít nhất ___ bước phân chia.",
+   "answer": [
+    "3",
+    "ba"
+   ]
+  },
+  {
+   "id": "b26-q046",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Để tách chim với các động vật khác, có thể dùng đặc điểm có lông ___.",
+   "answer": [
+    "vũ",
+    "vu"
+   ]
+  },
+  {
+   "id": "b26-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Nếu một khoá lưỡng phân có 9 bước phân chia thì nó phân loại được ___ sinh vật.",
+   "answer": [
+    "10",
+    "mười",
+    "muoi"
+   ]
+  },
+  {
+   "id": "b26-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Cây thông có hạt nhưng không có hoa; cây bưởi có hạt và có ___.",
+   "answer": [
+    "hoa",
+    "hoa và quả",
+    "hoa va qua"
+   ]
+  },
+  {
+   "id": "b26-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Khi phân loại dương xỉ và cây lúa, cặp đặc điểm 'có hạt – không có hạt' xếp ___ vào nhánh không có hạt.",
+   "answer": [
+    "dương xỉ",
+    "duong xi",
+    "cây dương xỉ",
+    "cay duong xi"
+   ]
+  },
+  {
+   "id": "b26-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Trong khoá: có xương sống → mèo; không có xương sống → ___ (chọn giữa mèo và giun đất).",
+   "answer": [
+    "giun đất",
+    "giun dat",
+    "giun"
+   ]
+  },
+  {
+   "id": "b26-q051",
    "type": "essay",
    "level": 3,
    "points": 3,
    "text": "Xây dựng khoá lưỡng phân cho 4 loài: chó, gà, cá, rắn. Trình bày các bước.",
    "answer": "Bước 1: có chân (chó, gà) / không có chân (cá, rắn). Bước 2: có 4 chân (chó) / có 2 chân (gà). Bước 3: có vây (cá) / không có vây (rắn).",
    "rubric": "1 điểm: bước 1 chia đúng 2 nhóm bằng đặc điểm đối lập. 1 điểm: tách đúng chó – gà. 1 điểm: tách đúng cá – rắn. Chấp nhận cách chia khác nếu hợp lý."
+  },
+  {
+   "id": "b26-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Khoá lưỡng phân là gì?",
+   "answer": "Khoá lưỡng phân là cách phân loại sinh vật dựa trên từng cặp đặc điểm đối lập, mỗi bước chia nhóm sinh vật thành hai nhóm nhỏ hơn cho đến khi xác định được từng sinh vật.",
+   "rubric": "1 điểm: nêu đúng dựa vào cặp đặc điểm đối lập (0,5) và mỗi bước chia thành 2 nhóm đến khi xác định từng sinh vật (0,5)."
+  },
+  {
+   "id": "b26-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu ý nghĩa (vai trò) của khoá lưỡng phân.",
+   "answer": "Khoá lưỡng phân giúp phân loại và xác định tên sinh vật nhanh chóng, dễ dàng; giúp sắp xếp sinh vật vào các nhóm, thuận lợi cho nghiên cứu, học tập.",
+   "rubric": "1 điểm: phân loại/xác định tên nhanh (0,5); sắp xếp sinh vật thành nhóm, thuận tiện nghiên cứu (0,5)."
+  },
+  {
+   "id": "b26-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 4 cặp đặc điểm đối lập có thể dùng để phân loại động vật.",
+   "answer": "Ví dụ: có xương sống – không có xương sống; có chân – không có chân; có cánh – không có cánh; có vây – không có vây; có lông vũ – không có lông vũ.",
+   "rubric": "1 điểm: mỗi cặp đối lập đúng 0,25 điểm (tối đa 4 cặp)."
+  },
+  {
+   "id": "b26-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu các bước xây dựng khoá lưỡng phân.",
+   "answer": "Bước 1: quan sát, liệt kê đặc điểm của các sinh vật. Bước 2: chọn một cặp đặc điểm đối lập để chia sinh vật thành 2 nhóm. Bước 3: tiếp tục chia mỗi nhóm thành 2 nhóm nhỏ hơn cho đến khi mỗi nhóm chỉ còn 1 sinh vật. Bước 4: trình bày dưới dạng sơ đồ hoặc bảng.",
+   "rubric": "1 điểm: nêu đủ các bước quan sát – chọn cặp đối lập – chia tiếp đến 1 sinh vật (0,25 mỗi bước) và trình bày sơ đồ (0,25)."
+  },
+  {
+   "id": "b26-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Khi chọn đặc điểm để xây dựng khoá lưỡng phân cần chú ý điều gì?",
+   "answer": "Đặc điểm phải đối lập rõ ràng, dễ quan sát, giúp chia nhóm thành hai; không dùng đặc điểm mơ hồ, tuỳ cảm nhận (đẹp – xấu, to – nhỏ).",
+   "rubric": "1 điểm: đối lập rõ ràng (0,5); dễ quan sát, tránh đặc điểm cảm tính (0,5)."
+  },
+  {
+   "id": "b26-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Xây dựng khoá lưỡng phân cho 4 cây: rêu, dương xỉ, thông, cây cam.",
+   "answer": "Bước 1: có mạch dẫn (dương xỉ, thông, cam) / không có mạch dẫn (rêu). Bước 2: có hạt (thông, cam) / không có hạt (dương xỉ). Bước 3: có hoa (cam) / không có hoa (thông).",
+   "rubric": "2 điểm: bước 1 tách đúng rêu (0,75); bước 2 tách đúng dương xỉ (0,75); bước 3 tách đúng thông – cam (0,5). Chấp nhận cách chia khác nếu hợp lý."
+  },
+  {
+   "id": "b26-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Xây dựng khoá lưỡng phân cho: chim bồ câu, cá chép, giun đất, mèo.",
+   "answer": "Bước 1: có xương sống (chim, cá, mèo) / không có xương sống (giun đất). Bước 2: có vây (cá chép) / không có vây (chim, mèo). Bước 3: có lông vũ (chim bồ câu) / có lông mao (mèo).",
+   "rubric": "2 điểm: mỗi bước đúng ~0,67 điểm; dùng cặp đối lập rõ ràng. Chấp nhận cách chia khác nếu hợp lý."
+  },
+  {
+   "id": "b26-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao cặp 'có cánh – có lông' không dùng được trong khoá lưỡng phân? Hãy sửa lại cho đúng.",
+   "answer": "Vì đây không phải cặp đặc điểm đối lập: một con vật có thể vừa có cánh vừa có lông (chim), nên không chia được thành 2 nhóm tách biệt. Sửa: 'có cánh – không có cánh' hoặc 'có lông – không có lông'.",
+   "rubric": "2 điểm: giải thích không đối lập, có sinh vật thuộc cả hai (1); sửa đúng thành cặp có – không có (1)."
+  },
+  {
+   "id": "b26-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Cho 5 sinh vật cần phân loại. Khoá lưỡng phân cần ít nhất bao nhiêu bước? Giải thích.",
+   "answer": "Cần ít nhất 4 bước. Mỗi bước tách một nhóm thành 2, tức tăng thêm 1 nhóm; từ 1 nhóm ban đầu cần thêm 4 lần chia để có 5 nhóm, mỗi nhóm 1 sinh vật.",
+   "rubric": "2 điểm: đáp số 4 (1); giải thích mỗi bước tăng thêm 1 nhóm (1)."
+  },
+  {
+   "id": "b26-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Em được giao phân loại các con vật: chó, gà, cá rô, rắn, ếch, bướm. Hãy xây dựng khoá lưỡng phân và trình bày dạng sơ đồ hoặc bảng.",
+   "answer": "Ví dụ: Bước 1: có xương sống (chó, gà, cá rô, rắn, ếch) / không có xương sống (bướm). Bước 2: có chân (chó, gà, ếch) / không có chân (cá rô, rắn). Bước 3: có vây (cá rô) / không có vây (rắn). Bước 4: có lông (chó, gà) / da trần (ếch). Bước 5: có lông vũ (gà) / có lông mao (chó).",
+   "rubric": "3 điểm: 5 bước, mỗi bước đúng 0,5 điểm (2,5); trình bày rõ ràng dạng sơ đồ/bảng (0,5). Chấp nhận cách chia khác nếu hợp lý."
+  },
+  {
+   "id": "b26-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Một bạn xây dựng khoá: Bước 1: sống dưới nước (cá, ếch, vịt) / sống trên cạn (mèo). Em hãy nhận xét và đề xuất cách sửa.",
+   "answer": "Đặc điểm 'sống dưới nước – sống trên cạn' không rõ ràng: ếch và vịt sống cả dưới nước lẫn trên cạn nên dễ gây nhầm. Nên dùng đặc điểm hình thái dễ quan sát: Bước 1: có vây (cá) / không có vây (ếch, vịt, mèo). Bước 2: có lông (vịt, mèo) / da trần (ếch). Bước 3: có lông vũ (vịt) / có lông mao (mèo).",
+   "rubric": "3 điểm: chỉ ra đặc điểm không rõ ràng, nêu ví dụ ếch/vịt (1); đề xuất khoá mới đúng, đủ bước (2)."
   }
  ]
 });

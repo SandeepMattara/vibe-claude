@@ -824,6 +824,244 @@ registerLesson({
   },
   {
    "id": "b27-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Kích thước của vi khuẩn thường:",
+   "options": [
+    "Lớn hơn tế bào thực vật",
+    "Rất nhỏ, chỉ thấy rõ dưới kính hiển vi",
+    "Nhìn thấy bằng mắt thường",
+    "Bằng hạt đậu"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b27-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Vi khuẩn gây bệnh giang mai có hình:",
+   "options": [
+    "Xoắn",
+    "Cầu",
+    "Que",
+    "Dấu phẩy"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b27-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Vi khuẩn có hình que được gọi là:",
+   "options": [
+    "Cầu khuẩn",
+    "Xoắn khuẩn",
+    "Trực khuẩn",
+    "Phẩy khuẩn"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b27-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Vi khuẩn có thể sống ở đâu?",
+   "options": [
+    "Chỉ trong nước",
+    "Chỉ trong đất",
+    "Chỉ trong cơ thể người",
+    "Hầu hết mọi nơi: đất, nước, không khí, cơ thể sinh vật"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b27-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Bộ phận giúp một số vi khuẩn di chuyển là:",
+   "options": [
+    "Vùng nhân",
+    "Roi",
+    "Màng tế bào",
+    "Chất tế bào"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b27-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Vật chất di truyền của vi khuẩn nằm ở:",
+   "options": [
+    "Vùng nhân",
+    "Thành tế bào",
+    "Roi",
+    "Lông"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b27-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Vi khuẩn được xếp vào giới:",
+   "options": [
+    "Thực vật",
+    "Nấm",
+    "Khởi sinh",
+    "Động vật"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b27-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Bệnh nào sau đây do vi khuẩn gây ra?",
+   "options": [
+    "Cúm",
+    "Sốt rét",
+    "Thuỷ đậu",
+    "Lao phổi"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b27-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Ngâm rau quả trong nước muối loãng trước khi ăn nhằm:",
+   "options": [
+    "Làm rau giòn hơn",
+    "Hạn chế vi khuẩn bám trên rau quả",
+    "Tăng vitamin",
+    "Làm rau xanh hơn"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b27-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Muối dưa, cà là ứng dụng hoạt động của vi khuẩn:",
+   "options": [
+    "Lactic",
+    "Lao",
+    "Tả",
+    "Uốn ván"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b27-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Bệnh tiêu chảy do vi khuẩn thường lây qua con đường:",
+   "options": [
+    "Muỗi đốt",
+    "Tiếp xúc với ánh nắng",
+    "Thức ăn, nước uống bị nhiễm khuẩn",
+    "Truyền qua lá cây"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b27-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Thịt cá để lâu ngoài không khí bị ôi thiu chủ yếu do:",
+   "options": [
+    "Ánh sáng",
+    "Oxygen",
+    "Nước bay hơi",
+    "Vi khuẩn phân huỷ"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b27-q021",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Bị vết thương sâu do đinh gỉ đâm, cần đi tiêm phòng để tránh bệnh:",
+   "options": [
+    "Lao",
+    "Uốn ván",
+    "Tả",
+    "Thương hàn"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b27-q022",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Ở ruộng trồng đậu, người ta ít phải bón phân đạm vì:",
+   "options": [
+    "Vi khuẩn nốt sần ở rễ đậu cố định đạm từ không khí",
+    "Cây đậu không cần đạm",
+    "Đất trồng đậu luôn giàu đạm",
+    "Cây đậu tự quang hợp tạo đạm"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b27-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Gia đình em muốn ủ rác hữu cơ làm phân bón. Vai trò chính của vi khuẩn trong quá trình này là:",
+   "options": [
+    "Làm rác khô hơn",
+    "Diệt côn trùng",
+    "Phân giải chất hữu cơ thành chất khoáng cho cây",
+    "Tạo màu cho phân"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b27-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Bác sĩ kê kháng sinh 7 ngày, uống 3 ngày thấy khỏe, bạn Nam định dừng thuốc. Lời khuyên đúng là:",
+   "options": [
+    "Dừng thuốc vì đã khỏe",
+    "Uống gấp đôi liều cho nhanh",
+    "Đổi sang thuốc khác",
+    "Uống đủ liều theo chỉ định của bác sĩ để tránh vi khuẩn kháng thuốc"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b27-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Vì sao thức ăn đóng hộp (đã tiệt trùng, kín) có thể bảo quản lâu?",
+   "options": [
+    "Vì có nhiều muối",
+    "Vì vi khuẩn đã bị diệt và không xâm nhập được",
+    "Vì hộp lạnh",
+    "Vì có ánh sáng"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b27-q026",
    "type": "multi",
    "level": 1,
    "points": 2,
@@ -841,7 +1079,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b27-q010",
+   "id": "b27-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -859,7 +1097,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b27-q011",
+   "id": "b27-q028",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -877,7 +1115,133 @@ registerLesson({
    ]
   },
   {
-   "id": "b27-q012",
+   "id": "b27-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ hình dạng của vi khuẩn:",
+   "options": [
+    "Hình cầu",
+    "Hình que",
+    "Hình xoắn",
+    "Hình lá"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b27-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ thực phẩm được chế biến nhờ vi khuẩn:",
+   "options": [
+    "Sữa chua",
+    "Dưa chua",
+    "Nước mắm",
+    "Rau luộc"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b27-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ môi trường có vi khuẩn sinh sống:",
+   "options": [
+    "Đất",
+    "Nước",
+    "Không khí",
+    "Không nơi nào"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b27-q032",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ tác hại của vi khuẩn:",
+   "options": [
+    "Gây bệnh cho người",
+    "Làm hỏng thực phẩm",
+    "Phân giải xác sinh vật",
+    "Gây bệnh cho cây trồng, vật nuôi"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b27-q033",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ cách bảo quản thực phẩm hạn chế vi khuẩn phát triển:",
+   "options": [
+    "Phơi khô",
+    "Ướp muối",
+    "Để ngoài trời nắng nóng nhiều ngày",
+    "Bảo quản lạnh"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b27-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ thói quen giúp phòng bệnh tiêu chảy do vi khuẩn:",
+   "options": [
+    "Uống nước đun sôi",
+    "Rửa tay trước khi ăn và sau khi đi vệ sinh",
+    "Ăn rau sống chưa rửa",
+    "Bảo quản thức ăn đúng cách"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b27-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ ý giải thích đúng vì sao vi khuẩn được gọi là sinh vật nhân sơ:",
+   "options": [
+    "Chưa có màng nhân",
+    "Vật chất di truyền nằm ở vùng nhân",
+    "Có nhân hoàn chỉnh",
+    "Cấu tạo tế bào đơn giản"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b27-q036",
    "type": "fill",
    "level": 1,
    "points": 1,
@@ -888,7 +1252,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b27-q013",
+   "id": "b27-q037",
    "type": "fill",
    "level": 2,
    "points": 1,
@@ -899,7 +1263,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b27-q014",
+   "id": "b27-q038",
    "type": "fill",
    "level": 3,
    "points": 1,
@@ -913,13 +1277,258 @@ registerLesson({
    ]
   },
   {
-   "id": "b27-q015",
+   "id": "b27-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Vi khuẩn có hình dấu phẩy được gọi là ___.",
+   "answer": [
+    "phẩy khuẩn",
+    "phay khuan"
+   ]
+  },
+  {
+   "id": "b27-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Vi khuẩn có hình xoắn được gọi là ___.",
+   "answer": [
+    "xoắn khuẩn",
+    "xoan khuan"
+   ]
+  },
+  {
+   "id": "b27-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Vi khuẩn có cơ thể chỉ gồm ___ tế bào.",
+   "answer": [
+    "1",
+    "một",
+    "mot"
+   ]
+  },
+  {
+   "id": "b27-q042",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Trong tế bào vi khuẩn, vật chất di truyền nằm ở ___.",
+   "answer": [
+    "vùng nhân",
+    "vung nhan"
+   ]
+  },
+  {
+   "id": "b27-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Một số vi khuẩn di chuyển nhờ ___.",
+   "answer": [
+    "roi",
+    "lông roi",
+    "long roi"
+   ]
+  },
+  {
+   "id": "b27-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Vi khuẩn phân giải xác động vật, thực vật thành ___ cung cấp cho cây.",
+   "answer": [
+    "chất khoáng",
+    "chat khoang",
+    "muối khoáng",
+    "muoi khoang"
+   ]
+  },
+  {
+   "id": "b27-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Thuốc dùng để tiêu diệt vi khuẩn gây bệnh được gọi là thuốc ___.",
+   "answer": [
+    "kháng sinh",
+    "khang sinh"
+   ]
+  },
+  {
+   "id": "b27-q046",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Bệnh lao do vi khuẩn lao gây ra, chủ yếu tấn công vào cơ quan ___.",
+   "answer": [
+    "phổi",
+    "phoi"
+   ]
+  },
+  {
+   "id": "b27-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Dùng kháng sinh không đúng cách làm vi khuẩn trở nên ___ thuốc.",
+   "answer": [
+    "kháng",
+    "khang",
+    "nhờn",
+    "nhon"
+   ]
+  },
+  {
+   "id": "b27-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Bệnh tả lây qua đường ___ do ăn uống thức ăn, nước bị nhiễm khuẩn.",
+   "answer": [
+    "tiêu hoá",
+    "tieu hoa",
+    "tiêu hóa",
+    "ăn uống",
+    "an uong"
+   ]
+  },
+  {
+   "id": "b27-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Để phòng bệnh uốn ván khi bị vết thương sâu, cần ___ phòng uốn ván.",
+   "answer": [
+    "tiêm",
+    "tiem",
+    "tiêm vaccine",
+    "tiem vaccine"
+   ]
+  },
+  {
+   "id": "b27-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Trong ruột người có vi khuẩn có lợi giúp ___ thức ăn và tổng hợp một số vitamin.",
+   "answer": [
+    "tiêu hoá",
+    "tieu hoa",
+    "tiêu hóa",
+    "phân giải",
+    "phan giai"
+   ]
+  },
+  {
+   "id": "b27-q051",
    "type": "essay",
    "level": 3,
    "points": 3,
    "text": "Nêu 2 vai trò có lợi, 2 tác hại của vi khuẩn và 2 biện pháp phòng bệnh do vi khuẩn.",
    "answer": "Có lợi: phân giải xác sinh vật thành chất khoáng; chế biến thực phẩm (sữa chua, dưa muối). Có hại: gây bệnh lao, tả; làm hỏng thức ăn. Phòng bệnh: ăn chín uống sôi, rửa tay bằng xà phòng, tiêm vaccine.",
    "rubric": "1 điểm: 2 vai trò có lợi đúng. 1 điểm: 2 tác hại đúng. 1 điểm: 2 biện pháp đúng. Mỗi ý đúng 0,5 điểm."
+  },
+  {
+   "id": "b27-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu cấu tạo của tế bào vi khuẩn.",
+   "answer": "Tế bào vi khuẩn gồm: thành tế bào, màng tế bào, chất tế bào và vùng nhân (chưa có màng nhân); một số vi khuẩn có roi, lông.",
+   "rubric": "1 điểm: thành tế bào, màng tế bào, chất tế bào, vùng nhân (mỗi ý 0,25)."
+  },
+  {
+   "id": "b27-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 4 hình dạng của vi khuẩn và cho ví dụ.",
+   "answer": "Hình cầu (cầu khuẩn, ví dụ phế cầu khuẩn), hình que (trực khuẩn, ví dụ vi khuẩn lao), hình dấu phẩy (phẩy khuẩn, ví dụ vi khuẩn tả), hình xoắn (xoắn khuẩn, ví dụ vi khuẩn giang mai).",
+   "rubric": "1 điểm: mỗi hình dạng kèm tên gọi/ví dụ đúng 0,25."
+  },
+  {
+   "id": "b27-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 3 thực phẩm được chế biến nhờ vi khuẩn.",
+   "answer": "Ví dụ: sữa chua, dưa muối/cà muối, nước mắm, phô mai, giấm.",
+   "rubric": "1 điểm: 1 thực phẩm đúng 0,25; 3 thực phẩm đúng 1 điểm (2 đúng: 0,5)."
+  },
+  {
+   "id": "b27-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 3 bệnh do vi khuẩn gây ra ở người.",
+   "answer": "Ví dụ: lao, tả, uốn ván, thương hàn, tiêu chảy, viêm phổi.",
+   "rubric": "1 điểm: mỗi bệnh đúng khoảng 0,33 điểm."
+  },
+  {
+   "id": "b27-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Vì sao vi khuẩn được gọi là sinh vật nhân sơ?",
+   "answer": "Vì tế bào vi khuẩn chưa có màng nhân, vật chất di truyền nằm ở vùng nhân trong chất tế bào.",
+   "rubric": "1 điểm: chưa có màng nhân (0,5); vật chất di truyền ở vùng nhân (0,5)."
+  },
+  {
+   "id": "b27-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Trình bày vai trò của vi khuẩn trong tự nhiên.",
+   "answer": "Vi khuẩn phân giải xác sinh vật, chất thải thành chất khoáng cho cây, làm sạch môi trường; vi khuẩn cố định đạm (nốt sần rễ cây họ Đậu) làm giàu đạm cho đất; góp phần hình thành than đá, dầu mỏ; là thức ăn cho một số sinh vật.",
+   "rubric": "2 điểm: phân giải, làm sạch môi trường (1); cố định đạm (0,5); vai trò khác đúng (0,5)."
+  },
+  {
+   "id": "b27-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao thức ăn để lâu ngoài không khí dễ bị ôi thiu? Nêu 2 cách bảo quản thức ăn.",
+   "answer": "Vì vi khuẩn từ không khí, dụng cụ bám vào thức ăn, phát triển và phân huỷ thức ăn làm ôi thiu. Bảo quản: để tủ lạnh, phơi/sấy khô, ướp muối, đóng hộp, đậy kín.",
+   "rubric": "2 điểm: giải thích do vi khuẩn phát triển, phân huỷ (1); 2 cách bảo quản đúng (0,5 mỗi cách)."
+  },
+  {
+   "id": "b27-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu đường lây truyền và cách phòng bệnh tả.",
+   "answer": "Bệnh tả do phẩy khuẩn tả gây ra, lây qua đường tiêu hoá khi ăn uống thức ăn, nước bị nhiễm khuẩn. Phòng bệnh: ăn chín uống sôi, rửa tay bằng xà phòng, giữ vệ sinh nguồn nước, xử lý phân và rác đúng cách.",
+   "rubric": "2 điểm: đường lây (1); ít nhất 2 biện pháp phòng (0,5 mỗi biện pháp)."
+  },
+  {
+   "id": "b27-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "So sánh tế bào vi khuẩn với tế bào thực vật (1 điểm giống, 2 điểm khác).",
+   "answer": "Giống: đều có màng tế bào, chất tế bào, thành tế bào. Khác: vi khuẩn chưa có nhân hoàn chỉnh (chỉ có vùng nhân), tế bào thực vật có nhân có màng nhân; vi khuẩn không có lục lạp, tế bào thực vật có lục lạp; vi khuẩn kích thước nhỏ hơn nhiều.",
+   "rubric": "2 điểm: điểm giống (0,5); mỗi điểm khác đúng 0,75."
+  },
+  {
+   "id": "b27-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Một học sinh nói: 'Vi khuẩn đều có hại, nên diệt hết vi khuẩn.' Em có đồng ý không? Giải thích.",
+   "answer": "Không đồng ý. Nhiều vi khuẩn có lợi: phân giải xác sinh vật làm sạch môi trường, cố định đạm cho đất, chế biến thực phẩm (sữa chua, dưa muối), vi khuẩn đường ruột giúp tiêu hoá, dùng sản xuất thuốc. Chỉ một số vi khuẩn gây bệnh, làm hỏng thực phẩm; cần phòng tránh vi khuẩn có hại chứ không diệt hết.",
+   "rubric": "3 điểm: nêu không đồng ý (0,5); ít nhất 3 vai trò có lợi (1,5); kết luận phòng tránh vi khuẩn có hại, không diệt hết (1)."
+  },
+  {
+   "id": "b27-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Vì sao không nên tự ý dùng kháng sinh và phải dùng đủ liều theo chỉ định của bác sĩ? Liên hệ thực tế.",
+   "answer": "Kháng sinh chỉ diệt vi khuẩn, không có tác dụng với virus (cảm cúm). Tự ý dùng hoặc dùng không đủ liều làm vi khuẩn chưa bị diệt hết, sống sót và trở nên kháng thuốc, lần sau điều trị khó hơn; kháng sinh còn có thể tiêu diệt vi khuẩn có lợi trong ruột, gây tác dụng phụ. Thực tế: chỉ dùng khi bác sĩ kê đơn, uống đủ liều đủ ngày, không mua kháng sinh tự chữa cảm cúm.",
+   "rubric": "3 điểm: kháng sinh không trị virus (0,5); giải thích kháng thuốc khi dùng sai/không đủ liều (1,5); liên hệ thực tế hợp lý (1)."
   }
  ]
 });

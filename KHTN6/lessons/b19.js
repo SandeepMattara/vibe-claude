@@ -593,12 +593,12 @@ registerLesson({
    "points": 1,
    "text": "Ba thành phần chính của tế bào là:",
    "options": [
-    "Màng tế bào, tế bào chất, nhân/vùng nhân",
     "Thành tế bào, lục lạp, nhân",
+    "Màng tế bào, tế bào chất, nhân/vùng nhân",
     "Màng, lục lạp, không bào",
     "Nhân, mô, cơ quan"
    ],
-   "answer": 0
+   "answer": 1
   },
   {
    "id": "b19-q002",
@@ -607,12 +607,12 @@ registerLesson({
    "points": 1,
    "text": "Tế bào chất nằm ở:",
    "options": [
-    "Ngoài màng tế bào",
     "Giữa màng tế bào và nhân/vùng nhân",
+    "Ngoài màng tế bào",
     "Trong nhân",
     "Ngoài thành tế bào"
    ],
-   "answer": 1
+   "answer": 0
   },
   {
    "id": "b19-q003",
@@ -623,10 +623,10 @@ registerLesson({
    "options": [
     "Ribosome",
     "Không bào",
-    "Lục lạp",
-    "Nhân"
+    "Nhân",
+    "Lục lạp"
    ],
-   "answer": 2
+   "answer": 3
   },
   {
    "id": "b19-q004",
@@ -637,41 +637,378 @@ registerLesson({
    "options": [
     "Nhân thực",
     "Tế bào thực vật",
-    "Tế bào động vật",
-    "Nhân sơ"
+    "Nhân sơ",
+    "Tế bào động vật"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b19-q005",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Thành phần bao bọc bên ngoài tế bào chất là",
+   "options": [
+    "Nhân",
+    "Màng tế bào",
+    "Lục lạp",
+    "Không bào"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b19-q006",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Nhân tế bào có chức năng",
+   "options": [
+    "Chứa vật chất di truyền, điều khiển mọi hoạt động sống của tế bào",
+    "Thực hiện quang hợp",
+    "Bao bọc tế bào",
+    "Chứa nước và muối khoáng"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b19-q007",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Tế bào chất là nơi",
+   "options": [
+    "Chứa vật chất di truyền duy nhất",
+    "Chỉ chứa nước",
+    "Thực hiện bảo vệ bên ngoài",
+    "Diễn ra phần lớn các hoạt động sống của tế bào"
    ],
    "answer": 3
   },
   {
-   "id": "b19-q005",
+   "id": "b19-q008",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Tế bào có màng nhân bao bọc vật chất di truyền gọi là",
+   "options": [
+    "Tế bào nhân sơ",
+    "Vi khuẩn",
+    "Tế bào nhân thực",
+    "Virus"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b19-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Thành phần giúp tế bào thực vật có hình dạng ổn định là",
+   "options": [
+    "Màng nhân",
+    "Thành tế bào",
+    "Ribosome",
+    "Tế bào chất"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b19-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Tế bào nào sau đây là tế bào nhân thực?",
+   "options": [
+    "Tế bào lá cây",
+    "Vi khuẩn E. coli",
+    "Vi khuẩn lao",
+    "Vi khuẩn lam"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b19-q011",
    "type": "single",
    "level": 2,
    "points": 1,
    "text": "Một tế bào có thành tế bào, lục lạp, không bào lớn ở trung tâm. Đó là tế bào:",
    "options": [
-    "Thực vật",
     "Động vật",
     "Vi khuẩn",
-    "Người"
+    "Người",
+    "Thực vật"
    ],
-   "answer": 0
+   "answer": 3
   },
   {
-   "id": "b19-q006",
+   "id": "b19-q012",
    "type": "single",
    "level": 2,
    "points": 1,
    "text": "Động vật sống dị dưỡng vì tế bào:",
    "options": [
     "Không có nhân",
-    "Không có lục lạp",
     "Không có màng",
+    "Không có lục lạp",
     "Không có tế bào chất"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b19-q013",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Chức năng của màng tế bào là:",
+   "options": [
+    "Điều khiển mọi hoạt động",
+    "Bao bọc và trao đổi chất với môi trường",
+    "Quang hợp",
+    "Chứa vật chất di truyền"
    ],
    "answer": 1
   },
   {
-   "id": "b19-q007",
+   "id": "b19-q014",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Điểm khác nhau cơ bản giữa tế bào nhân sơ và tế bào nhân thực là",
+   "options": [
+    "Tế bào nhân sơ chưa có màng nhân, tế bào nhân thực có màng nhân",
+    "Tế bào nhân sơ không có màng tế bào",
+    "Tế bào nhân thực không có tế bào chất",
+    "Tế bào nhân sơ có lục lạp"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b19-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Tế bào động vật khác tế bào thực vật ở chỗ",
+   "options": [
+    "Không có nhân",
+    "Không có màng tế bào",
+    "Không có tế bào chất",
+    "Không có thành tế bào và lục lạp"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b19-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Lá cây có màu xanh là do tế bào lá chứa",
+   "options": [
+    "Không bào lớn",
+    "Thành tế bào dày",
+    "Lục lạp có chất diệp lục",
+    "Nhân lớn"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b19-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Nếu nhân tế bào bị phá huỷ thì tế bào sẽ",
+   "options": [
+    "Quang hợp mạnh hơn",
+    "Không điều khiển được các hoạt động sống và dần chết",
+    "Phân chia nhanh hơn",
+    "Không thay đổi gì"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b19-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Tế bào vảy hành có hình dạng ổn định, không bị biến dạng nhờ có",
+   "options": [
+    "Thành tế bào",
+    "Lục lạp",
+    "Ti thể",
+    "Màng nhân"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b19-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Tế bào của vi khuẩn khác tế bào của nấm ở chỗ vi khuẩn",
+   "options": [
+    "Có nhân hoàn chỉnh",
+    "Không có màng tế bào",
+    "Có lục lạp",
+    "Có vùng nhân, không có màng nhân"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b19-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Tế bào niêm mạc miệng người thuộc loại",
+   "options": [
+    "Tế bào nhân sơ",
+    "Tế bào thực vật",
+    "Tế bào nhân thực, tế bào động vật",
+    "Tế bào vi khuẩn"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b19-q021",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Thành phần nào sau đây có ở cả tế bào nhân sơ và tế bào nhân thực?",
+   "options": [
+    "Màng nhân",
+    "Ribosome",
+    "Ti thể",
+    "Lục lạp"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b19-q022",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Khi quan sát một tế bào dưới kính hiển vi thấy có nhân, có màng tế bào, nhưng không thấy thành tế bào và lục lạp. Tế bào đó nhiều khả năng là",
+   "options": [
+    "Tế bào động vật",
+    "Tế bào lá cây",
+    "Tế bào vi khuẩn",
+    "Tế bào vảy hành"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b19-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Tế bào ở phần củ khoai tây nằm dưới đất KHÔNG có lục lạp hoạt động quang hợp. Điều này chứng tỏ",
+   "options": [
+    "Khoai tây là động vật",
+    "Củ khoai tây không có tế bào",
+    "Lục lạp có ở mọi tế bào sống",
+    "Không phải mọi tế bào thực vật đều có lục lạp"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b19-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Cho tế bào hồng cầu vào nước cất, tế bào trương lên và có thể vỡ; còn tế bào thực vật không vỡ. Thành phần giúp tế bào thực vật không vỡ là",
+   "options": [
+    "Màng nhân",
+    "Ribosome",
+    "Thành tế bào",
+    "Tế bào chất"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b19-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Vi khuẩn có kích thước rất nhỏ, chưa có màng nhân nhưng vẫn sống, sinh sản được vì",
+   "options": [
+    "Chúng có lục lạp để quang hợp",
+    "Chúng vẫn có màng tế bào, tế bào chất và vật chất di truyền ở vùng nhân",
+    "Chúng không cần trao đổi chất",
+    "Chúng có nhân hoàn chỉnh"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b19-q026",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các thành phần có ở mọi tế bào:",
+   "options": [
+    "Màng tế bào",
+    "Tế bào chất",
+    "Nhân hoặc vùng nhân",
+    "Lục lạp"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b19-q027",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các sinh vật có tế bào nhân thực:",
+   "options": [
+    "Cây lúa",
+    "Con mèo",
+    "Nấm men",
+    "Vi khuẩn E. coli"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b19-q028",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các thành phần có ở tế bào thực vật mà tế bào động vật KHÔNG có:",
+   "options": [
+    "Thành tế bào",
+    "Lục lạp",
+    "Nhân",
+    "Màng tế bào"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b19-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các thành phần cấu tạo nên tế bào động vật:",
+   "options": [
+    "Màng tế bào",
+    "Tế bào chất",
+    "Nhân",
+    "Thành tế bào"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b19-q030",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -689,7 +1026,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b19-q008",
+   "id": "b19-q031",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -707,77 +1044,25 @@ registerLesson({
    ]
   },
   {
-   "id": "b19-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Tế bào chưa có màng nhân gọi là tế bào nhân ___.",
-   "answer": [
-    "sơ",
-    "so"
-   ]
-  },
-  {
-   "id": "b19-q010",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Ở tế bào nhân sơ, vật chất di truyền nằm ở vùng ___.",
-   "answer": [
-    "nhân",
-    "nhan"
-   ]
-  },
-  {
-   "id": "b19-q011",
-   "type": "fill",
+   "id": "b19-q032",
+   "type": "multi",
    "level": 2,
-   "points": 1,
-   "text": "Thực vật có lục lạp nên có hình thức sống ___ dưỡng.",
+   "points": 2,
+   "text": "Chọn TẤT CẢ các cặp \"thành phần – chức năng\" ĐÚNG:",
+   "options": [
+    "Màng tế bào – kiểm soát sự ra vào của các chất",
+    "Nhân – điều khiển hoạt động sống",
+    "Lục lạp – quang hợp",
+    "Thành tế bào – chứa vật chất di truyền"
+   ],
    "answer": [
-    "tự",
-    "tu"
+    0,
+    1,
+    2
    ]
   },
   {
-   "id": "b19-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Vì sao rau củ và thịt cùng được bảo quản trong ngăn đá, khi rã đông rau củ bị dập nát còn thịt vẫn bình thường? Nêu cách bảo quản phù hợp.",
-   "answer": "Trong ngăn đá, nước trong tế bào đông cứng, dãn nở phá vỡ thành tế bào thực vật nên rau củ mất hình dạng, bị dập nát. Thịt cấu tạo từ tế bào động vật không có thành tế bào nên không bị như vậy. Chỉ nên bảo quản thịt, cá ở ngăn đá; rau củ ở ngăn mát.",
-   "rubric": "Giải thích nước đông đá phá vỡ thành tế bào rau: 1đ. Nêu tế bào động vật không có thành: 1đ. Nêu cách bảo quản đúng: 1đ."
-  },
-  {
-   "id": "b19-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Thành phần nào sau đây có ở cả tế bào nhân sơ và tế bào nhân thực?",
-   "options": [
-    "Màng nhân",
-    "Ti thể",
-    "Ribosome",
-    "Lục lạp"
-   ],
-   "answer": 2
-  },
-  {
-   "id": "b19-q014",
-   "type": "single",
-   "level": 2,
-   "points": 1,
-   "text": "Chức năng của màng tế bào là:",
-   "options": [
-    "Điều khiển mọi hoạt động",
-    "Quang hợp",
-    "Chứa vật chất di truyền",
-    "Bao bọc và trao đổi chất với môi trường"
-   ],
-   "answer": 3
-  },
-  {
-   "id": "b19-q015",
+   "id": "b19-q033",
    "type": "multi",
    "level": 3,
    "points": 2,
@@ -792,6 +1077,319 @@ registerLesson({
     1,
     2
    ]
+  },
+  {
+   "id": "b19-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các nhận xét ĐÚNG về tế bào nhân sơ:",
+   "options": [
+    "Có kích thước nhỏ",
+    "Chưa có màng nhân",
+    "Vật chất di truyền nằm ở vùng nhân",
+    "Có lục lạp và ti thể"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b19-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các thành phần có ở cả tế bào thực vật và tế bào động vật:",
+   "options": [
+    "Màng tế bào",
+    "Nhân",
+    "Thành tế bào",
+    "Ti thể"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b19-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Tế bào chưa có màng nhân gọi là tế bào nhân ___.",
+   "answer": [
+    "sơ",
+    "so"
+   ]
+  },
+  {
+   "id": "b19-q037",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Ở tế bào nhân sơ, vật chất di truyền nằm ở vùng ___.",
+   "answer": [
+    "nhân",
+    "nhan"
+   ]
+  },
+  {
+   "id": "b19-q038",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Thành phần điều khiển mọi hoạt động sống của tế bào là ___.",
+   "answer": [
+    "nhân",
+    "nhan",
+    "nhân tế bào",
+    "nhan te bao"
+   ]
+  },
+  {
+   "id": "b19-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Tế bào thực vật có ___ nên có khả năng quang hợp.",
+   "answer": [
+    "lục lạp",
+    "luc lap"
+   ]
+  },
+  {
+   "id": "b19-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Tế bào có nhân được bao bọc bởi màng nhân gọi là tế bào nhân ___.",
+   "answer": [
+    "thực",
+    "thuc"
+   ]
+  },
+  {
+   "id": "b19-q041",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Thực vật có lục lạp nên có hình thức sống ___ dưỡng.",
+   "answer": [
+    "tự",
+    "tu"
+   ]
+  },
+  {
+   "id": "b19-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Thành phần bao bọc tế bào, kiểm soát sự ra vào của các chất là ___ tế bào.",
+   "answer": [
+    "màng",
+    "mang"
+   ]
+  },
+  {
+   "id": "b19-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Ngoài màng tế bào, tế bào thực vật còn có ___ tế bào giúp nâng đỡ, bảo vệ.",
+   "answer": [
+    "thành",
+    "thanh"
+   ]
+  },
+  {
+   "id": "b19-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Nơi diễn ra phần lớn các hoạt động sống của tế bào là ___.",
+   "answer": [
+    "tế bào chất",
+    "te bao chat",
+    "chất tế bào",
+    "chat te bao"
+   ]
+  },
+  {
+   "id": "b19-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Tế bào động vật không có lục lạp nên động vật có kiểu dinh dưỡng ___.",
+   "answer": [
+    "dị dưỡng",
+    "di duong"
+   ]
+  },
+  {
+   "id": "b19-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Vi khuẩn có tế bào nhân sơ, trong khi nấm men có tế bào nhân ___.",
+   "answer": [
+    "thực",
+    "thuc"
+   ]
+  },
+  {
+   "id": "b19-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Hồng cầu bỏ vào nước cất có thể bị vỡ vì tế bào động vật không có ___ tế bào.",
+   "answer": [
+    "thành",
+    "thanh"
+   ]
+  },
+  {
+   "id": "b19-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Phần củ khoai tây nằm dưới đất có màu trắng vì tế bào ở đó không có ___ chứa diệp lục.",
+   "answer": [
+    "lục lạp",
+    "luc lap"
+   ]
+  },
+  {
+   "id": "b19-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Rau cải để lâu ngoài không khí bị héo do tế bào mất nước; thành phần kiểm soát sự ra vào của nước và các chất trong tế bào là ___ tế bào.",
+   "answer": [
+    "màng",
+    "mang"
+   ]
+  },
+  {
+   "id": "b19-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Chất diệp lục làm lá có màu xanh nằm trong bào quan ___.",
+   "answer": [
+    "lục lạp",
+    "luc lap"
+   ]
+  },
+  {
+   "id": "b19-q051",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu ba thành phần chính của tế bào.",
+   "answer": "Ba thành phần chính: màng tế bào, tế bào chất và nhân (ở tế bào nhân thực) hoặc vùng nhân (ở tế bào nhân sơ).",
+   "rubric": "Mỗi thành phần đúng khoảng 0,33đ (đủ 3: 1đ)."
+  },
+  {
+   "id": "b19-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu chức năng của màng tế bào và tế bào chất.",
+   "answer": "Màng tế bào bao bọc, bảo vệ tế bào và kiểm soát sự trao đổi chất giữa tế bào với môi trường. Tế bào chất là nơi diễn ra phần lớn các hoạt động sống của tế bào.",
+   "rubric": "Mỗi chức năng đúng: 0,5đ."
+  },
+  {
+   "id": "b19-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu chức năng của nhân tế bào.",
+   "answer": "Nhân chứa vật chất di truyền, là trung tâm điều khiển mọi hoạt động sống của tế bào.",
+   "rubric": "Chứa vật chất di truyền: 0,5đ; điều khiển hoạt động sống: 0,5đ."
+  },
+  {
+   "id": "b19-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Thế nào là tế bào nhân sơ và tế bào nhân thực? Mỗi loại cho 1 ví dụ.",
+   "answer": "Tế bào nhân sơ chưa có màng nhân, vật chất di truyền nằm ở vùng nhân (ví dụ: vi khuẩn). Tế bào nhân thực có màng nhân bao bọc vật chất di truyền tạo thành nhân hoàn chỉnh (ví dụ: tế bào thực vật, động vật, nấm).",
+   "rubric": "Mỗi khái niệm 0,25đ; mỗi ví dụ 0,25đ."
+  },
+  {
+   "id": "b19-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 2 thành phần chỉ có ở tế bào thực vật mà không có ở tế bào động vật.",
+   "answer": "Thành tế bào và lục lạp (ngoài ra tế bào thực vật thường có không bào lớn).",
+   "rubric": "Mỗi thành phần đúng: 0,5đ."
+  },
+  {
+   "id": "b19-q056",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "So sánh tế bào nhân sơ và tế bào nhân thực.",
+   "answer": "Giống: đều có màng tế bào, tế bào chất, vật chất di truyền, ribosome. Khác: tế bào nhân sơ chưa có màng nhân (vùng nhân), kích thước nhỏ, không có bào quan có màng; tế bào nhân thực có nhân hoàn chỉnh với màng nhân, kích thước lớn hơn, có nhiều bào quan có màng như ti thể, lục lạp.",
+   "rubric": "Nêu điểm giống: 0,5đ; nêu điểm khác (màng nhân, kích thước, bào quan): 1,5đ."
+  },
+  {
+   "id": "b19-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "So sánh tế bào thực vật và tế bào động vật.",
+   "answer": "Giống: đều là tế bào nhân thực, có màng tế bào, tế bào chất, nhân. Khác: tế bào thực vật có thành tế bào, lục lạp, không bào lớn; tế bào động vật không có thành tế bào và lục lạp, không bào nhỏ hoặc không có.",
+   "rubric": "Điểm giống: 0,5đ; điểm khác: 1,5đ."
+  },
+  {
+   "id": "b19-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao thực vật có thể tự tổng hợp chất hữu cơ còn động vật thì không?",
+   "answer": "Vì tế bào thực vật (ở lá, thân non) có lục lạp chứa diệp lục, thực hiện quang hợp tạo chất hữu cơ từ nước, khí carbon dioxide và ánh sáng (tự dưỡng). Tế bào động vật không có lục lạp nên phải lấy chất hữu cơ từ thức ăn (dị dưỡng).",
+   "rubric": "Giải thích về lục lạp, quang hợp ở thực vật: 1đ; động vật không có lục lạp nên dị dưỡng: 1đ."
+  },
+  {
+   "id": "b19-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Giải thích vì sao cây có thể đứng vững, có hình dạng ổn định dù không có bộ xương như động vật.",
+   "answer": "Vì mỗi tế bào thực vật có thành tế bào cứng (cấu tạo từ cellulose) bao ngoài màng tế bào, giúp tế bào có hình dạng ổn định, nâng đỡ và bảo vệ; nhiều tế bào như vậy tạo nên thân, cành vững chắc.",
+   "rubric": "Nêu vai trò thành tế bào: 1,5đ; liên hệ cả cây: 0,5đ."
+  },
+  {
+   "id": "b19-q060",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Vì sao rau củ và thịt cùng được bảo quản trong ngăn đá, khi rã đông rau củ bị dập nát còn thịt vẫn bình thường? Nêu cách bảo quản phù hợp.",
+   "answer": "Trong ngăn đá, nước trong tế bào đông cứng, dãn nở phá vỡ thành tế bào thực vật nên rau củ mất hình dạng, bị dập nát. Thịt cấu tạo từ tế bào động vật không có thành tế bào nên không bị như vậy. Chỉ nên bảo quản thịt, cá ở ngăn đá; rau củ ở ngăn mát.",
+   "rubric": "Giải thích nước đông đá phá vỡ thành tế bào rau: 1đ. Nêu tế bào động vật không có thành: 1đ. Nêu cách bảo quản đúng: 1đ."
+  },
+  {
+   "id": "b19-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Một bạn quan sát hai tiêu bản dưới kính hiển vi: tiêu bản A có tế bào hình nhiều cạnh, có thành rõ, có các hạt màu xanh; tiêu bản B có tế bào không có thành, không có hạt xanh, có nhân. Hãy xác định mỗi tiêu bản là tế bào gì và giải thích.",
+   "answer": "Tiêu bản A là tế bào thực vật (ví dụ tế bào lá) vì có thành tế bào và lục lạp (hạt màu xanh). Tiêu bản B là tế bào động vật (ví dụ tế bào niêm mạc miệng) vì có nhân (nhân thực) nhưng không có thành tế bào và lục lạp.",
+   "rubric": "Xác định đúng A: 0,75đ, giải thích: 0,75đ; xác định đúng B: 0,75đ, giải thích: 0,75đ."
+  },
+  {
+   "id": "b19-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Nếu ví tế bào như một \"nhà máy\", em hãy so sánh màng tế bào, tế bào chất, nhân và lục lạp với các bộ phận tương ứng của nhà máy và giải thích.",
+   "answer": "Màng tế bào như tường rào và cổng bảo vệ: bao bọc, kiểm soát ra vào. Tế bào chất như khu nhà xưởng: nơi diễn ra phần lớn hoạt động. Nhân như ban giám đốc (phòng điều hành): chứa thông tin và điều khiển mọi hoạt động. Lục lạp như xưởng sản xuất dùng năng lượng mặt trời: tạo chất hữu cơ nhờ quang hợp.",
+   "rubric": "Mỗi thành phần so sánh hợp lí kèm giải thích chức năng: 0,75đ (4 thành phần: 3đ)."
   }
  ]
 });

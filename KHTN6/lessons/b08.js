@@ -678,6 +678,272 @@ registerLesson({
   },
   {
    "id": "b08-q007",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Muốn đo nhiệt độ của nước đang đun đến khi sôi, nên chọn nhiệt kế nào?",
+   "options": [
+    "Nhiệt kế y tế (35–42 °C)",
+    "Nhiệt kế có thang đo -10 °C đến 110 °C",
+    "Nhiệt kế có thang đo 0 °C đến 50 °C",
+    "Không cần nhiệt kế"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b08-q008",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Nhiệt kế y tế có thang đo từ:",
+   "options": [
+    "0 °C đến 100 °C",
+    "-30 °C đến 50 °C",
+    "100 °C đến 300 °C",
+    "35 °C đến 42 °C"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b08-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Dụng cụ dùng để đo nhiệt độ là:",
+   "options": [
+    "Nhiệt kế",
+    "Đồng hồ",
+    "Cân",
+    "Thước"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b08-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Nhiệt độ cho biết:",
+   "options": [
+    "Khối lượng của vật",
+    "Mức độ nóng, lạnh của vật",
+    "Kích thước của vật",
+    "Thời gian vật nóng lên"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b08-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Kí hiệu của độ C là:",
+   "options": [
+    "°F",
+    "K",
+    "°C",
+    "C°"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b08-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Thân nhiệt bình thường của người khoảng:",
+   "options": [
+    "27 °C",
+    "45 °C",
+    "100 °C",
+    "37 °C"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b08-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Để đo nhiệt độ không khí trong phòng, nên dùng:",
+   "options": [
+    "Nhiệt kế y tế",
+    "Nhiệt kế rượu (nhiệt kế treo tường)",
+    "Đồng hồ bấm giây",
+    "Cân điện tử"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b08-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Khi đo nhiệt độ cơ thể bằng nhiệt kế y tế điện tử, có thể đặt nhiệt kế ở:",
+   "options": [
+    "Nách",
+    "Lòng bàn chân",
+    "Đầu ngón tay",
+    "Trên tóc"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b08-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Nhiệt kế y tế thuỷ ngân có chỗ thắt ở gần bầu để:",
+   "options": [
+    "Thuỷ ngân nở nhanh hơn",
+    "Nhiệt kế đẹp hơn",
+    "Thuỷ ngân không tự tụt xuống khi lấy nhiệt kế ra khỏi cơ thể",
+    "Đo được nhiệt độ nước sôi"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b08-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Nhiệt kế y tế KHÔNG dùng để đo nhiệt độ nước sôi vì:",
+   "options": [
+    "Nhiệt kế y tế quá nhỏ",
+    "Nhiệt kế y tế không có vạch chia",
+    "Nước sôi không có nhiệt độ",
+    "Thang đo của nhiệt kế y tế chỉ đến khoảng 42 °C"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b08-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Theo thang nhiệt độ Celsius, khoảng giữa nhiệt độ nước đá đang tan và nước đang sôi được chia thành:",
+   "options": [
+    "100 phần bằng nhau",
+    "10 phần bằng nhau",
+    "1 000 phần bằng nhau",
+    "212 phần bằng nhau"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b08-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Nhúng tay trái vào nước nóng, tay phải vào nước lạnh, rồi nhúng cả hai tay vào chậu nước ấm. Hiện tượng xảy ra là:",
+   "options": [
+    "Hai tay cảm thấy như nhau",
+    "Tay trái thấy ấm hơn, tay phải thấy lạnh hơn",
+    "Tay trái thấy lạnh, tay phải thấy ấm",
+    "Hai tay đều thấy rất nóng"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b08-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Nhiệt kế dùng chất lỏng hoạt động dựa trên hiện tượng:",
+   "options": [
+    "Chất lỏng bay hơi",
+    "Chất lỏng đông đặc",
+    "Chất lỏng đổi màu",
+    "Chất lỏng nở ra khi nóng, co lại khi lạnh"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b08-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Trước khi đo thân nhiệt bằng nhiệt kế y tế thuỷ ngân, cần:",
+   "options": [
+    "Vẩy mạnh cho thuỷ ngân tụt xuống dưới vạch 35 °C",
+    "Hơ nhiệt kế trên lửa",
+    "Ngâm nhiệt kế vào nước nóng",
+    "Lắc nhẹ cho đến 40 °C"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b08-q021",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Một bạn đo thân nhiệt được 36,8 °C. Bạn đó:",
+   "options": [
+    "Bị sốt cao",
+    "Có thân nhiệt bình thường",
+    "Bị hạ thân nhiệt nặng",
+    "Cần đi cấp cứu ngay"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b08-q022",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Buổi sáng nhiệt độ ngoài trời là 22 °C, buổi trưa tăng thêm 9 °C. Nhiệt độ buổi trưa là:",
+   "options": [
+    "13 °C",
+    "29 °C",
+    "31 °C",
+    "32 °C"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b08-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Muốn đo nhiệt độ của nước đá đang tan, nên chọn nhiệt kế có thang đo:",
+   "options": [
+    "Từ 35 °C đến 42 °C",
+    "Từ 20 °C đến 50 °C",
+    "Từ 50 °C đến 150 °C",
+    "Từ −20 °C đến 50 °C"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b08-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Khi đo nhiệt độ ở nách, vì sao phải giữ nhiệt kế đủ thời gian (theo hướng dẫn) mới đọc?",
+   "options": [
+    "Để chất lỏng trong nhiệt kế có cùng nhiệt độ với cơ thể",
+    "Để nhiệt kế không bị vỡ",
+    "Để nhiệt kế lạnh đi",
+    "Để thuỷ ngân bay hơi"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b08-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Ở các nước dùng thang Fahrenheit, nước đá đang tan ở 32 °F và nước sôi ở 212 °F. Một người có thân nhiệt 98,6 °F thì:",
+   "options": [
+    "Đang sốt rất cao",
+    "Có thân nhiệt bình thường (khoảng 37 °C)",
+    "Bị hạ thân nhiệt",
+    "Có nhiệt độ bằng nước sôi"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b08-q026",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -695,7 +961,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b08-q008",
+   "id": "b08-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -713,78 +979,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b08-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Dụng cụ dùng để đo nhiệt độ gọi là ___.",
-   "answer": [
-    "nhiệt kế",
-    "nhiet ke"
-   ]
-  },
-  {
-   "id": "b08-q010",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Theo thang Celsius, nước đá đang tan ở ___ °C.",
-   "answer": [
-    "0",
-    "không",
-    "khong"
-   ]
-  },
-  {
-   "id": "b08-q011",
-   "type": "fill",
-   "level": 2,
-   "points": 1,
-   "text": "Nhiệt kế hoạt động dựa trên sự nở vì ___ của chất lỏng.",
-   "answer": [
-    "nhiệt",
-    "nhiet"
-   ]
-  },
-  {
-   "id": "b08-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Trình bày cách dùng nhiệt kế y tế thuỷ ngân để đo thân nhiệt. Nếu chẳng may làm vỡ nhiệt kế thì em cần làm gì?",
-   "answer": "Cách đo: vẩy mạnh nhiệt kế cho thuỷ ngân tụt xuống dưới vạch 35 °C; kẹp nhiệt kế vào nách khoảng 2–3 phút; lấy ra, đọc nhiệt độ theo mực thuỷ ngân. Nếu làm vỡ: không chạm tay vào thuỷ ngân vì thuỷ ngân độc, tránh xa và báo ngay người lớn/giáo viên để thu gom an toàn.",
-   "rubric": "Nêu đúng 3 bước đo: 2đ. Nêu đúng cách xử lí khi vỡ: 1đ."
-  },
-  {
-   "id": "b08-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Muốn đo nhiệt độ của nước đang đun đến khi sôi, nên chọn nhiệt kế nào?",
-   "options": [
-    "Nhiệt kế y tế (35–42 °C)",
-    "Nhiệt kế có thang đo -10 °C đến 110 °C",
-    "Nhiệt kế có thang đo 0 °C đến 50 °C",
-    "Không cần nhiệt kế"
-   ],
-   "answer": 1
-  },
-  {
-   "id": "b08-q014",
-   "type": "single",
-   "level": 2,
-   "points": 1,
-   "text": "Nhiệt kế y tế có thang đo từ:",
-   "options": [
-    "0 °C đến 100 °C",
-    "-30 °C đến 50 °C",
-    "100 °C đến 300 °C",
-    "35 °C đến 42 °C"
-   ],
-   "answer": 3
-  },
-  {
-   "id": "b08-q015",
+   "id": "b08-q028",
    "type": "multi",
    "level": 3,
    "points": 2,
@@ -800,6 +995,412 @@ registerLesson({
     1,
     3
    ]
+  },
+  {
+   "id": "b08-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các dụng cụ dùng để đo nhiệt độ:",
+   "options": [
+    "Nhiệt kế y tế",
+    "Nhiệt kế rượu",
+    "Đồng hồ bấm giây",
+    "Nhiệt kế hồng ngoại"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b08-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các đơn vị đo nhiệt độ:",
+   "options": [
+    "Độ C (°C)",
+    "Độ F (°F)",
+    "Kilôgam (kg)",
+    "Kelvin (K)"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b08-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các mốc nhiệt độ ĐÚNG theo thang Celsius:",
+   "options": [
+    "Nước đá đang tan: 0 °C",
+    "Nước đang sôi (áp suất thường): 100 °C",
+    "Thân nhiệt bình thường: 50 °C",
+    "Nước đá đang tan: 100 °C"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b08-q032",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các trường hợp cần đo nhiệt độ trong đời sống:",
+   "options": [
+    "Đo thân nhiệt khi bị ốm",
+    "Theo dõi nhiệt độ không khí để dự báo thời tiết",
+    "Đo chiều cao của học sinh",
+    "Kiểm tra nhiệt độ tủ lạnh, lò ấp trứng"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b08-q033",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các việc làm SAI khi dùng nhiệt kế:",
+   "options": [
+    "Dùng nhiệt kế y tế đo nước sôi",
+    "Cầm vào bầu nhiệt kế khi đang đo",
+    "Mắt nhìn ngang mực chất lỏng khi đọc",
+    "Ước lượng nhiệt độ trước khi chọn nhiệt kế"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b08-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các cách xử lí ĐÚNG khi làm vỡ nhiệt kế thuỷ ngân:",
+   "options": [
+    "Mở cửa cho thoáng khí, đưa mọi người ra khỏi phòng",
+    "Dùng máy hút bụi hút thuỷ ngân",
+    "Rắc bột lưu huỳnh lên chỗ thuỷ ngân rơi rồi thu gom cẩn thận",
+    "Thu gom mảnh vỡ và thuỷ ngân vào lọ kín, không chạm tay trần"
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "b08-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Một bạn cảm thấy nước giếng mùa đông \"ấm\", mùa hè \"mát\", dù nhiệt kế đo thấy nhiệt độ nước gần như không đổi. Chọn TẤT CẢ các kết luận ĐÚNG:",
+   "options": [
+    "Cảm giác nóng lạnh của tay phụ thuộc nhiệt độ không khí xung quanh",
+    "Cảm giác của cơ thể không xác định chính xác nhiệt độ",
+    "Nhiệt kế đo sai",
+    "Muốn biết chính xác nhiệt độ phải dùng nhiệt kế"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b08-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Dụng cụ dùng để đo nhiệt độ gọi là ___.",
+   "answer": [
+    "nhiệt kế",
+    "nhiet ke"
+   ]
+  },
+  {
+   "id": "b08-q037",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Theo thang Celsius, nước đá đang tan ở ___ °C.",
+   "answer": [
+    "0",
+    "không",
+    "khong"
+   ]
+  },
+  {
+   "id": "b08-q038",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Nhiệt kế hoạt động dựa trên sự nở vì ___ của chất lỏng.",
+   "answer": [
+    "nhiệt",
+    "nhiet"
+   ]
+  },
+  {
+   "id": "b08-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Thân nhiệt bình thường của người khoảng ___ °C.",
+   "answer": [
+    "37",
+    "36,5",
+    "36.5",
+    "36,5 - 37,5"
+   ]
+  },
+  {
+   "id": "b08-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Nước đang sôi ở áp suất thường có nhiệt độ ___ °C.",
+   "answer": [
+    "100"
+   ]
+  },
+  {
+   "id": "b08-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Để đo nhiệt độ không khí trong phòng, ta dùng nhiệt kế ___.",
+   "answer": [
+    "rượu",
+    "ruou",
+    "treo tường",
+    "treo tuong"
+   ]
+  },
+  {
+   "id": "b08-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Đơn vị đo nhiệt độ trong hệ SI là ___ (K).",
+   "answer": [
+    "kelvin",
+    "ken-vin",
+    "ken vin"
+   ]
+  },
+  {
+   "id": "b08-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Nhiệt kế y tế thường có thang đo từ 35 °C đến ___ °C.",
+   "answer": [
+    "42"
+   ]
+  },
+  {
+   "id": "b08-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Khi đọc nhiệt kế, mắt nhìn ___ với mực chất lỏng trong ống.",
+   "answer": [
+    "ngang",
+    "ngang bằng",
+    "ngang bang",
+    "vuông góc",
+    "vuong goc"
+   ]
+  },
+  {
+   "id": "b08-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Nhiệt kế hồng ngoại đo nhiệt độ mà ___ tiếp xúc với vật.",
+   "answer": [
+    "không cần",
+    "khong can",
+    "không",
+    "khong"
+   ]
+  },
+  {
+   "id": "b08-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Nhiệt độ ban đêm là 18 °C, ban ngày cao hơn 12 °C. Nhiệt độ ban ngày là ___ °C.",
+   "answer": [
+    "30"
+   ]
+  },
+  {
+   "id": "b08-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Nước trong cốc ban đầu 25 °C, đun nóng đến khi sôi (áp suất thường), nhiệt độ nước đã tăng ___ °C.",
+   "answer": [
+    "75"
+   ]
+  },
+  {
+   "id": "b08-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Theo thang Kelvin, 0 °C ứng với khoảng ___ K.",
+   "answer": [
+    "273",
+    "273,15",
+    "273.15"
+   ]
+  },
+  {
+   "id": "b08-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Một nhiệt kế có vạch 20 °C và 30 °C, giữa hai vạch có 10 khoảng chia. ĐCNN của nhiệt kế là ___ °C.",
+   "answer": [
+    "1",
+    "một",
+    "mot"
+   ]
+  },
+  {
+   "id": "b08-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Thân nhiệt của bé tăng từ 37 °C lên 39,5 °C. Thân nhiệt đã tăng ___ °C.",
+   "answer": [
+    "2,5",
+    "2.5"
+   ]
+  },
+  {
+   "id": "b08-q051",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Trình bày cách dùng nhiệt kế y tế thuỷ ngân để đo thân nhiệt. Nếu chẳng may làm vỡ nhiệt kế thì em cần làm gì?",
+   "answer": "Cách đo: vẩy mạnh nhiệt kế cho thuỷ ngân tụt xuống dưới vạch 35 °C; kẹp nhiệt kế vào nách khoảng 2–3 phút; lấy ra, đọc nhiệt độ theo mực thuỷ ngân. Nếu làm vỡ: không chạm tay vào thuỷ ngân vì thuỷ ngân độc, tránh xa và báo ngay người lớn/giáo viên để thu gom an toàn.",
+   "rubric": "Nêu đúng 3 bước đo: 2đ. Nêu đúng cách xử lí khi vỡ: 1đ."
+  },
+  {
+   "id": "b08-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nhiệt độ là gì? Nêu đơn vị đo nhiệt độ thường dùng ở Việt Nam.",
+   "answer": "Nhiệt độ là số đo độ \"nóng\", \"lạnh\" của vật. Đơn vị thường dùng ở Việt Nam là độ C (°C).",
+   "rubric": "Nêu đúng khái niệm: 0,5đ. Nêu đúng đơn vị °C: 0,5đ."
+  },
+  {
+   "id": "b08-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 3 loại nhiệt kế và công dụng của mỗi loại.",
+   "answer": "Nhiệt kế y tế: đo thân nhiệt. Nhiệt kế rượu: đo nhiệt độ không khí. Nhiệt kế thuỷ ngân (phòng thí nghiệm): đo nhiệt độ trong thí nghiệm. Nhiệt kế hồng ngoại: đo nhiệt độ từ xa không cần tiếp xúc.",
+   "rubric": "Nêu đúng 3 loại kèm công dụng: 1đ (mỗi loại khoảng 0,33đ)."
+  },
+  {
+   "id": "b08-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Theo thang Celsius, nhiệt độ của nước đá đang tan và của nước đang sôi (ở áp suất thường) là bao nhiêu?",
+   "answer": "Nước đá đang tan: 0 °C. Nước đang sôi: 100 °C.",
+   "rubric": "Mỗi ý đúng: 0,5đ."
+  },
+  {
+   "id": "b08-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Vì sao không thể dùng tay để xác định chính xác nhiệt độ của một vật?",
+   "answer": "Vì cảm giác nóng, lạnh của tay phụ thuộc vào nhiệt độ của tay và môi trường trước đó nên không chính xác; muốn biết chính xác nhiệt độ phải dùng nhiệt kế.",
+   "rubric": "Giải thích cảm giác không chính xác: 0,5đ. Nêu cần dùng nhiệt kế: 0,5đ."
+  },
+  {
+   "id": "b08-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nhiệt kế chất lỏng hoạt động dựa trên hiện tượng nào?",
+   "answer": "Dựa trên sự nở vì nhiệt của chất lỏng: chất lỏng nở ra khi nóng lên, co lại khi lạnh đi, làm mực chất lỏng trong ống dâng lên hoặc hạ xuống.",
+   "rubric": "Nêu đúng sự nở vì nhiệt: 0,5đ. Mô tả mực chất lỏng thay đổi: 0,5đ."
+  },
+  {
+   "id": "b08-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu các bước đo nhiệt độ cơ thể bằng nhiệt kế y tế điện tử.",
+   "answer": "B1: Lau sạch nhiệt kế. B2: Bấm nút bật nhiệt kế. B3: Đặt đầu kim loại của nhiệt kế vào nách (hoặc miệng) và kẹp chặt. B4: Chờ có tiếng bíp thì lấy ra. B5: Đọc kết quả trên màn hình, tắt nhiệt kế và lau sạch.",
+   "rubric": "Đủ 5 bước đúng: 2đ. Đúng 3–4 bước: 1,5đ. Đúng 1–2 bước: 0,5đ."
+  },
+  {
+   "id": "b08-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "So sánh nhiệt kế y tế thuỷ ngân và nhiệt kế y tế điện tử (nêu 2 ưu điểm của nhiệt kế điện tử).",
+   "answer": "Cả hai đều đo thân nhiệt, thang đo khoảng 35–42 °C. Nhiệt kế điện tử: an toàn hơn vì không chứa thuỷ ngân độc, không dễ vỡ; đọc nhanh, dễ đọc kết quả hiện số, có tiếng báo khi đo xong.",
+   "rubric": "Nêu điểm giống: 0,5đ. Nêu đúng 2 ưu điểm của nhiệt kế điện tử: 1,5đ."
+  },
+  {
+   "id": "b08-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Hãy chọn nhiệt kế phù hợp để đo: a) nhiệt độ nước đang đun; b) thân nhiệt; c) nhiệt độ không khí; d) nhiệt độ trán của nhiều người khi vào cổng trường. Giải thích ngắn.",
+   "answer": "a) Nhiệt kế thuỷ ngân (phòng thí nghiệm), đo được đến trên 100 °C. b) Nhiệt kế y tế, thang 35–42 °C, chính xác. c) Nhiệt kế rượu treo tường. d) Nhiệt kế hồng ngoại, đo nhanh, không tiếp xúc, tránh lây bệnh.",
+   "rubric": "Mỗi ý đúng có giải thích: 0,5đ."
+  },
+  {
+   "id": "b08-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao trước khi đo nhiệt độ cần ước lượng nhiệt độ của vật?",
+   "answer": "Để chọn nhiệt kế có thang đo (GHĐ) và ĐCNN phù hợp. Nếu nhiệt độ vật cao hơn GHĐ, nhiệt kế có thể bị hỏng, vỡ; nếu chọn nhiệt kế có ĐCNN lớn thì kết quả kém chính xác.",
+   "rubric": "Nêu mục đích chọn nhiệt kế phù hợp: 1đ. Nêu hậu quả nếu chọn sai: 1đ."
+  },
+  {
+   "id": "b08-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Bạn Minh đo nhiệt độ nước trong cốc: cầm bầu nhiệt kế, nhúng vào nước rồi lấy ra ngay khỏi nước để đọc. Chỉ ra các lỗi sai của Minh và nêu cách làm đúng.",
+   "answer": "Lỗi: cầm vào bầu nhiệt kế (nhiệt độ tay ảnh hưởng kết quả); lấy ra đọc ngay khi chưa đủ thời gian và đọc khi nhiệt kế ở ngoài nước (nhiệt độ thay đổi). Cách đúng: cầm phần thân trên của nhiệt kế, nhúng bầu ngập trong nước, không chạm đáy và thành cốc, chờ mực chất lỏng đứng yên, đọc khi nhiệt kế vẫn còn trong nước, mắt nhìn ngang mực chất lỏng.",
+   "rubric": "Chỉ ra đúng 2 lỗi: 1,5đ. Nêu cách làm đúng đủ ý: 1,5đ."
+  },
+  {
+   "id": "b08-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Trong mùa dịch, vì sao ở cổng trường, siêu thị người ta dùng nhiệt kế hồng ngoại thay cho nhiệt kế y tế thuỷ ngân? Nêu một lưu ý khi dùng nhiệt kế hồng ngoại.",
+   "answer": "Vì nhiệt kế hồng ngoại đo không cần tiếp xúc nên tránh lây bệnh, đo rất nhanh (vài giây) phù hợp với nhiều người; không phải vệ sinh nhiệt kế sau mỗi lần đo; an toàn, không chứa thuỷ ngân. Lưu ý: giữ đúng khoảng cách theo hướng dẫn, trán khô ráo, không đo ngay khi người vừa ở ngoài nắng hoặc vừa vận động; nếu kết quả cao cần đo lại bằng nhiệt kế y tế.",
+   "rubric": "Nêu được ít nhất 3 lí do: 2đ. Nêu được 1 lưu ý hợp lí: 1đ."
   }
  ]
 });

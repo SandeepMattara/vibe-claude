@@ -732,6 +732,272 @@ registerLesson({
   },
   {
    "id": "b06-q007",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Cân Roberval thăng bằng khi đĩa bên kia có các quả cân 200 g, 100 g, 50 g. Khối lượng vật là:",
+   "options": [
+    "300 g",
+    "250 g",
+    "350 g",
+    "200 g"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b06-q008",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Một cân có ĐCNN là 10 g. Kết quả đo nào sau đây đúng?",
+   "options": [
+    "298 g",
+    "302 g",
+    "305 g",
+    "3000 g"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b06-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Kí hiệu của đơn vị kilôgam là:",
+   "options": [
+    "kg",
+    "g",
+    "mg",
+    "t"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b06-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "1 tấn bằng bao nhiêu kg?",
+   "options": [
+    "10 kg",
+    "100 kg",
+    "1 000 kg",
+    "10 000 kg"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b06-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Khi đọc số chỉ trên cân đồng hồ, mắt phải nhìn:",
+   "options": [
+    "Xiên từ bên trái",
+    "Vuông góc với mặt số",
+    "Xiên từ bên phải",
+    "Từ phía dưới lên"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b06-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Số ghi trên bao gạo \"Khối lượng tịnh 5 kg\" cho biết:",
+   "options": [
+    "Khối lượng của cả bao và gạo",
+    "Khối lượng của vỏ bao",
+    "Thể tích gạo trong bao",
+    "Khối lượng gạo trong bao"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b06-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Giới hạn đo (GHĐ) của cân là:",
+   "options": [
+    "Số lớn nhất ghi trên cân",
+    "Hiệu hai vạch chia liên tiếp",
+    "Số nhỏ nhất ghi trên cân",
+    "Khối lượng của cái cân"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b06-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Đơn vị nào sau đây KHÔNG phải đơn vị đo khối lượng?",
+   "options": [
+    "Tạ",
+    "Lạng",
+    "Lít",
+    "Yến"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b06-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Để cân một lượng nhỏ hoá chất (khoảng vài gam) trong phòng thí nghiệm, nên dùng:",
+   "options": [
+    "Cân đòn",
+    "Cân điện tử",
+    "Cân đồng hồ loại lớn",
+    "Cân tạ"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b06-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Đổi 350 g ra kg được:",
+   "options": [
+    "3,5 kg",
+    "35 kg",
+    "0,035 kg",
+    "0,35 kg"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b06-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Trên một cân đồng hồ, khoảng giữa vạch 0 và vạch 1 kg có 10 khoảng chia. ĐCNN của cân là:",
+   "options": [
+    "100 g",
+    "10 g",
+    "1 kg",
+    "1 g"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b06-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Vì sao phải hiệu chỉnh cân về số 0 trước khi đo?",
+   "options": [
+    "Để cân bền hơn",
+    "Để cân nhẹ hơn",
+    "Để kết quả đo không bị sai lệch",
+    "Để đo được vật nặng hơn GHĐ"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b06-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Một hộp sữa ghi 380 g. Con số này chỉ:",
+   "options": [
+    "Khối lượng sữa trong hộp",
+    "Thể tích của hộp",
+    "Khối lượng của vỏ hộp",
+    "Trọng lượng của cả hộp"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b06-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Sắp xếp theo thứ tự tăng dần: 1 tạ, 1 yến, 1 tấn.",
+   "options": [
+    "1 tấn, 1 tạ, 1 yến",
+    "1 yến, 1 tạ, 1 tấn",
+    "1 tạ, 1 yến, 1 tấn",
+    "1 yến, 1 tấn, 1 tạ"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b06-q021",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Khi đặt vật lên đĩa cân điện tử, việc nào sau đây là SAI?",
+   "options": [
+    "Đặt vật vào giữa đĩa cân",
+    "Nhấn nút về 0 trước khi đặt vật",
+    "Đặt vật có khối lượng vượt quá GHĐ của cân",
+    "Chờ số ổn định rồi đọc"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b06-q022",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một cân đồng hồ chưa đặt vật mà kim đã chỉ 0,2 kg. Bạn Nam cân quả bưởi thấy kim chỉ 1,5 kg mà không hiệu chỉnh. Khối lượng thật của quả bưởi là:",
+   "options": [
+    "1,7 kg",
+    "1,5 kg",
+    "1,2 kg",
+    "1,3 kg"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b06-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một thùng hàng cân được 25 kg, vỏ thùng nặng 1,5 kg. Khối lượng tịnh của hàng trong thùng là:",
+   "options": [
+    "23,5 kg",
+    "26,5 kg",
+    "25 kg",
+    "1,5 kg"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b06-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một xe tải chỉ chở tối đa 2 tấn. Mỗi bao xi măng nặng 50 kg. Xe chở được nhiều nhất bao nhiêu bao?",
+   "options": [
+    "20 bao",
+    "40 bao",
+    "400 bao",
+    "4 bao"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b06-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Cân Roberval đang thăng bằng: đĩa trái có vật A và quả cân 20 g, đĩa phải có quả cân 100 g và 50 g. Khối lượng vật A là:",
+   "options": [
+    "170 g",
+    "150 g",
+    "130 g",
+    "120 g"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b06-q026",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -749,7 +1015,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b06-q008",
+   "id": "b06-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -767,79 +1033,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b06-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "1 kg = ___ g.",
-   "answer": [
-    "1000",
-    "1 000",
-    "1.000"
-   ]
-  },
-  {
-   "id": "b06-q010",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Khối lượng là số đo lượng ___ của vật.",
-   "answer": [
-    "chất",
-    "chat"
-   ]
-  },
-  {
-   "id": "b06-q011",
-   "type": "fill",
-   "level": 2,
-   "points": 1,
-   "text": "Trước khi đo, cần hiệu chỉnh cân về số ___.",
-   "answer": [
-    "0",
-    "không",
-    "khong"
-   ]
-  },
-  {
-   "id": "b06-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Trình bày các bước đo khối lượng một quả dưa hấu bằng cân đồng hồ.",
-   "answer": "B1: Ước lượng khối lượng quả dưa. B2: Chọn cân đồng hồ có GHĐ và ĐCNN phù hợp. B3: Hiệu chỉnh kim cân về số 0. B4: Đặt quả dưa lên đĩa cân. B5: Mắt nhìn vuông góc mặt số, đọc và ghi kết quả theo vạch chia gần nhất.",
-   "rubric": "Đủ 5 bước đúng thứ tự: 3đ. Đúng 3–4 bước: 2đ. Đúng 1–2 bước: 1đ."
-  },
-  {
-   "id": "b06-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Cân Roberval thăng bằng khi đĩa bên kia có các quả cân 200 g, 100 g, 50 g. Khối lượng vật là:",
-   "options": [
-    "300 g",
-    "250 g",
-    "350 g",
-    "200 g"
-   ],
-   "answer": 2
-  },
-  {
-   "id": "b06-q014",
-   "type": "single",
-   "level": 2,
-   "points": 1,
-   "text": "Một cân có ĐCNN là 10 g. Kết quả đo nào sau đây đúng?",
-   "options": [
-    "298 g",
-    "302 g",
-    "305 g",
-    "3000 g"
-   ],
-   "answer": 3
-  },
-  {
-   "id": "b06-q015",
+   "id": "b06-q028",
    "type": "multi",
    "level": 3,
    "points": 2,
@@ -855,6 +1049,408 @@ registerLesson({
     2,
     3
    ]
+  },
+  {
+   "id": "b06-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các đơn vị đo khối lượng:",
+   "options": [
+    "Kilôgam",
+    "Mét",
+    "Gam",
+    "Tấn"
+   ],
+   "answer": [
+    0,
+    2,
+    3
+   ]
+  },
+  {
+   "id": "b06-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các thông tin cần biết về một cái cân trước khi dùng:",
+   "options": [
+    "Giới hạn đo (GHĐ)",
+    "Màu sắc của cân",
+    "Độ chia nhỏ nhất (ĐCNN)",
+    "Hãng sản xuất"
+   ],
+   "answer": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "b06-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các vật thường được đo bằng cân đồng hồ hoặc cân điện tử ở nhà, ở chợ:",
+   "options": [
+    "Rau, thịt, cá",
+    "Chiều dài bàn học",
+    "Gạo, đường",
+    "Nhiệt độ cơ thể"
+   ],
+   "answer": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "b06-q032",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các cách đặt mắt và đọc kết quả ĐÚNG khi dùng cân đồng hồ:",
+   "options": [
+    "Mắt nhìn vuông góc mặt số",
+    "Đọc theo vạch chia gần nhất với đầu kim",
+    "Nhìn nghiêng để thấy rõ hơn",
+    "Đọc khi kim còn đang dao động"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b06-q033",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các nguyên nhân có thể gây sai số khi đo khối lượng:",
+   "options": [
+    "Không hiệu chỉnh cân về số 0",
+    "Đặt mắt nhìn xiên",
+    "Chọn cân có GHĐ phù hợp",
+    "Đặt vật lệch khỏi đĩa cân, chạm vào vật khác"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b06-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Cần cân chính xác 25 g muối để pha dung dịch. Chọn TẤT CẢ các cân phù hợp:",
+   "options": [
+    "Cân điện tử GHĐ 500 g, ĐCNN 0,1 g",
+    "Cân đòn GHĐ 50 kg, ĐCNN 0,5 kg",
+    "Cân Roberval kèm hộp quả cân nhỏ",
+    "Cân sức khoẻ GHĐ 120 kg"
+   ],
+   "answer": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "b06-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Một cân đồng hồ có GHĐ 5 kg, ĐCNN 20 g. Chọn TẤT CẢ các kết quả có thể ghi được khi đo bằng cân này:",
+   "options": [
+    "1,24 kg",
+    "3 kg",
+    "2,35 kg",
+    "4 860 g"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b06-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "1 kg = ___ g.",
+   "answer": [
+    "1000",
+    "1 000",
+    "1.000"
+   ]
+  },
+  {
+   "id": "b06-q037",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Khối lượng là số đo lượng ___ của vật.",
+   "answer": [
+    "chất",
+    "chat"
+   ]
+  },
+  {
+   "id": "b06-q038",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Trước khi đo, cần hiệu chỉnh cân về số ___.",
+   "answer": [
+    "0",
+    "không",
+    "khong"
+   ]
+  },
+  {
+   "id": "b06-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "1 tạ = ___ kg.",
+   "answer": [
+    "100"
+   ]
+  },
+  {
+   "id": "b06-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Đơn vị đo khối lượng trong hệ đo lường chính thức của nước ta là ___.",
+   "answer": [
+    "kilôgam",
+    "kilogam",
+    "kg",
+    "ki lô gam",
+    "ki-lô-gam"
+   ]
+  },
+  {
+   "id": "b06-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Để đo khối lượng, người ta dùng ___.",
+   "answer": [
+    "cân",
+    "cái cân"
+   ]
+  },
+  {
+   "id": "b06-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "1 kg = ___ mg.",
+   "answer": [
+    "1000000",
+    "1 000 000",
+    "1.000.000"
+   ]
+  },
+  {
+   "id": "b06-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Hiệu số giữa hai vạch chia liên tiếp trên cân gọi là ___ của cân.",
+   "answer": [
+    "độ chia nhỏ nhất",
+    "do chia nho nhat",
+    "đcnn",
+    "dcnn"
+   ]
+  },
+  {
+   "id": "b06-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Số lớn nhất ghi trên cân gọi là ___ của cân.",
+   "answer": [
+    "giới hạn đo",
+    "gioi han do",
+    "ghđ",
+    "ghd"
+   ]
+  },
+  {
+   "id": "b06-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "0,5 tấn = ___ kg.",
+   "answer": [
+    "500"
+   ]
+  },
+  {
+   "id": "b06-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Bao gạo ghi 25 kg, bà đã nấu hết 7,5 kg. Khối lượng gạo còn lại là ___ kg.",
+   "answer": [
+    "17,5",
+    "17.5"
+   ]
+  },
+  {
+   "id": "b06-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Một quả trứng gà nặng khoảng 50 g. Một chục (10) quả trứng nặng khoảng ___ g.",
+   "answer": [
+    "500"
+   ]
+  },
+  {
+   "id": "b06-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Cân Roberval thăng bằng khi một đĩa có vật, đĩa kia có các quả cân 500 g, 200 g, 20 g. Khối lượng vật là ___ g.",
+   "answer": [
+    "720"
+   ]
+  },
+  {
+   "id": "b06-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Một gói kẹo nặng 200 g. Muốn có 3 kg kẹo cần ___ gói.",
+   "answer": [
+    "15",
+    "mười lăm",
+    "muoi lam"
+   ]
+  },
+  {
+   "id": "b06-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Kim cân chỉ 0,1 kg khi chưa đặt vật. Đặt túi cam lên, kim chỉ 2,6 kg. Khối lượng thật của túi cam là ___ kg.",
+   "answer": [
+    "2,5",
+    "2.5"
+   ]
+  },
+  {
+   "id": "b06-q051",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Trình bày các bước đo khối lượng một quả dưa hấu bằng cân đồng hồ.",
+   "answer": "B1: Ước lượng khối lượng quả dưa. B2: Chọn cân đồng hồ có GHĐ và ĐCNN phù hợp. B3: Hiệu chỉnh kim cân về số 0. B4: Đặt quả dưa lên đĩa cân. B5: Mắt nhìn vuông góc mặt số, đọc và ghi kết quả theo vạch chia gần nhất.",
+   "rubric": "Đủ 5 bước đúng thứ tự: 3đ. Đúng 3–4 bước: 2đ. Đúng 1–2 bước: 1đ."
+  },
+  {
+   "id": "b06-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Khối lượng của một vật cho biết điều gì? Nêu đơn vị đo khối lượng trong hệ đo lường chính thức ở nước ta.",
+   "answer": "Khối lượng của một vật là số đo lượng chất của vật đó. Đơn vị đo khối lượng chính thức là kilôgam (kg).",
+   "rubric": "Nêu đúng khối lượng là số đo lượng chất: 0,5đ. Nêu đúng đơn vị kg: 0,5đ."
+  },
+  {
+   "id": "b06-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 4 loại cân thường dùng trong đời sống.",
+   "answer": "Cân đồng hồ, cân điện tử, cân đòn, cân Roberval (cân đĩa), cân sức khoẻ, cân y tế...",
+   "rubric": "Mỗi loại cân đúng: 0,25đ (tối đa 1đ)."
+  },
+  {
+   "id": "b06-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Đổi các đơn vị sau: a) 3 kg = ? g; b) 2 tấn = ? kg.",
+   "answer": "a) 3 kg = 3 000 g. b) 2 tấn = 2 000 kg.",
+   "rubric": "Mỗi ý đúng: 0,5đ."
+  },
+  {
+   "id": "b06-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Giới hạn đo (GHĐ) và độ chia nhỏ nhất (ĐCNN) của cân là gì?",
+   "answer": "GHĐ là số lớn nhất ghi trên cân. ĐCNN là hiệu số giữa hai vạch chia liên tiếp trên cân.",
+   "rubric": "Nêu đúng GHĐ: 0,5đ. Nêu đúng ĐCNN: 0,5đ."
+  },
+  {
+   "id": "b06-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Trên vỏ hộp bánh ghi \"Khối lượng tịnh: 300 g\". Con số đó có ý nghĩa gì?",
+   "answer": "Con số 300 g cho biết khối lượng bánh chứa trong hộp (không tính vỏ hộp) là 300 g.",
+   "rubric": "Nêu được là khối lượng bánh trong hộp: 0,5đ. Nêu được không tính vỏ hộp: 0,5đ."
+  },
+  {
+   "id": "b06-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu cách dùng cân điện tử để cân một quả táo.",
+   "answer": "Ước lượng khối lượng quả táo, chọn cân có GHĐ và ĐCNN phù hợp; bật cân, nhấn nút về 0; đặt quả táo vào giữa đĩa cân; chờ số ổn định rồi đọc và ghi kết quả.",
+   "rubric": "Ước lượng, chọn cân phù hợp: 0,5đ. Bật cân, đưa về 0: 0,5đ. Đặt vật đúng cách: 0,5đ. Đọc, ghi kết quả đúng: 0,5đ."
+  },
+  {
+   "id": "b06-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Muốn cân một bao gạo khoảng 30 kg và một lọ thuốc khoảng 20 g, em chọn loại cân nào cho từng vật? Giải thích.",
+   "answer": "Bao gạo 30 kg: dùng cân đòn hoặc cân bàn có GHĐ lớn hơn 30 kg vì cân nhỏ không đo được. Lọ thuốc 20 g: dùng cân điện tử nhỏ (cân tiểu li) có ĐCNN nhỏ (0,1 g hoặc 1 g) để kết quả chính xác.",
+   "rubric": "Chọn đúng cân cho bao gạo + giải thích theo GHĐ: 1đ. Chọn đúng cân cho lọ thuốc + giải thích theo ĐCNN: 1đ."
+  },
+  {
+   "id": "b06-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu 4 lỗi thường gặp khi đo khối lượng làm kết quả không chính xác.",
+   "answer": "Không hiệu chỉnh cân về số 0; đặt mắt nhìn xiên khi đọc; chọn cân có GHĐ hoặc ĐCNN không phù hợp; đặt vật lệch, chạm vào vật khác hoặc đọc khi kim chưa đứng yên.",
+   "rubric": "Mỗi lỗi đúng: 0,5đ."
+  },
+  {
+   "id": "b06-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Một bạn dùng cân có ĐCNN 0,5 kg và ghi khối lượng cơ thể là 35,3 kg. Cách ghi đó đúng hay sai? Vì sao?",
+   "answer": "Sai. Kết quả đo phải ghi theo ĐCNN của cân, nên chỉ ghi được 35 kg hoặc 35,5 kg; không thể đọc được 35,3 kg với cân có ĐCNN 0,5 kg.",
+   "rubric": "Nhận xét sai: 0,5đ. Giải thích theo ĐCNN: 1đ. Nêu cách ghi đúng: 0,5đ."
+  },
+  {
+   "id": "b06-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Mẹ mua 2 kg thịt ở chợ, về nhà cân lại bằng cân điện tử chỉ được 1,8 kg. Hãy nêu các nguyên nhân có thể dẫn đến sự chênh lệch này và cách kiểm tra.",
+   "answer": "Nguyên nhân có thể: cân ở chợ không chính xác (chưa hiệu chỉnh về 0, bị chỉnh sai); cân ở nhà chưa về 0 hoặc hết pin; người bán đọc sai hoặc gian lận; đọc kết quả sai do nhìn xiên. Cách kiểm tra: hiệu chỉnh cân ở nhà về 0, cân lại một vật đã biết khối lượng (ví dụ gói đường 1 kg còn nguyên) để xem cân có chính xác không, rồi cân lại thịt.",
+   "rubric": "Nêu được ít nhất 3 nguyên nhân hợp lí: 1,5đ (mỗi nguyên nhân 0,5đ). Nêu được cách kiểm tra hợp lí (về 0, cân vật chuẩn): 1,5đ."
+  },
+  {
+   "id": "b06-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Chỉ có một cân sức khoẻ (ĐCNN 0,5 kg), làm thế nào để xác định khối lượng của một con mèo không chịu nằm yên trên cân? Trình bày cách làm và cách tính.",
+   "answer": "Người bế mèo đứng lên cân, đọc khối lượng m1 (người + mèo). Sau đó người đứng một mình lên cân, đọc m2. Khối lượng con mèo = m1 − m2. Ví dụ m1 = 48,5 kg, m2 = 45 kg thì mèo nặng 3,5 kg. Trước mỗi lần cân phải hiệu chỉnh cân về số 0.",
+   "rubric": "Nêu được cách cân 2 lần (có mèo và không có mèo): 1,5đ. Nêu cách tính hiệu: 1đ. Có ví dụ hoặc lưu ý hiệu chỉnh về 0: 0,5đ."
   }
  ]
 });

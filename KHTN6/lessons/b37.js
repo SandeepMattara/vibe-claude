@@ -717,6 +717,272 @@ registerLesson({
   },
   {
    "id": "b37-q007",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Khi quan sát ở sân trường, nhóm động vật nào thường gặp nhiều nhất theo kết quả thu hoạch mẫu?",
+   "options": [
+    "Không xương sống",
+    "Có xương sống",
+    "Ruột khoang",
+    "Giun dẹp"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b37-q008",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một bạn quan sát con vật có lông mao, đẻ con, sống trong hang ở bờ ruộng. Con vật đó là:",
+   "options": [
+    "Ếch",
+    "Rắn",
+    "Chuột đồng",
+    "Châu chấu"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b37-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Dụng cụ nào giúp ghi lại hình ảnh động vật để quan sát lại sau buổi thực hành?",
+   "options": [
+    "Máy ảnh hoặc điện thoại",
+    "Thước kẻ",
+    "Cốc thuỷ tinh",
+    "Nhiệt kế"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b37-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Khi quan sát động vật ngoài thiên nhiên, việc đầu tiên cần ghi chép là:",
+   "options": [
+    "Giá bán của con vật",
+    "Tên, đặc điểm và nơi sống của con vật",
+    "Tên người đi cùng",
+    "Số tiền mua dụng cụ"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b37-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Con ốc sên thường gặp ở nơi nào trong vườn trường?",
+   "options": [
+    "Trên mái tôn nóng",
+    "Trong lớp học",
+    "Nơi ẩm ướt, dưới lá cây",
+    "Trên sân bê tông khô"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b37-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Con giun đất thường được tìm thấy ở đâu?",
+   "options": [
+    "Trên ngọn cây",
+    "Trong nước biển",
+    "Trên không trung",
+    "Trong đất ẩm, tơi xốp"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b37-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Con ếch quan sát được ở bờ ao thuộc lớp nào?",
+   "options": [
+    "Lưỡng cư",
+    "Bò sát",
+    "Cá",
+    "Thú"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b37-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Con chuồn chuồn thuộc ngành động vật nào?",
+   "options": [
+    "Thân mềm",
+    "Chân khớp",
+    "Giun",
+    "Ruột khoang"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b37-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Thời điểm nào thích hợp để quan sát chim trong vườn?",
+   "options": [
+    "Giữa trưa nắng gắt",
+    "Lúc nửa đêm",
+    "Sáng sớm hoặc chiều mát",
+    "Khi đang mưa to"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b37-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Khi quan sát tổ kiến, em nên làm gì?",
+   "options": [
+    "Đổ nước vào tổ để kiến bò ra",
+    "Lấy que chọc phá tổ",
+    "Cầm kiến lên tay",
+    "Quan sát từ khoảng cách an toàn, dùng kính lúp"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b37-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Sau buổi quan sát, các bạn cần làm gì với rác thải?",
+   "options": [
+    "Thu gom, mang về bỏ đúng nơi quy định",
+    "Vứt lại tại chỗ",
+    "Chôn dưới gốc cây",
+    "Ném xuống ao"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b37-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Con thằn lằn bóng có đặc điểm nào giúp nhận biết thuộc lớp Bò sát?",
+   "options": [
+    "Da trần ẩm ướt",
+    "Da khô, có vảy sừng",
+    "Có lông vũ",
+    "Có lông mao"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b37-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Mục đích chính của bài thực hành quan sát động vật ngoài thiên nhiên là:",
+   "options": [
+    "Bắt động vật về nuôi",
+    "Bán động vật lấy tiền",
+    "Nhận biết các nhóm động vật và môi trường sống của chúng",
+    "Tiêu diệt động vật có hại"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b37-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Vì sao khi quan sát động vật cần giữ yên lặng?",
+   "options": [
+    "Để không bị thầy cô nhắc",
+    "Để tiết kiệm sức",
+    "Để nghe nhạc",
+    "Để không làm động vật hoảng sợ bỏ chạy"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b37-q021",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Con nhái bén thường bám trên lá cây gần ao. Môi trường sống này phù hợp với nó vì:",
+   "options": [
+    "Nó cần môi trường ẩm để hô hấp qua da",
+    "Nó thích ánh nắng gắt",
+    "Nó ăn lá cây",
+    "Nó không cần nước"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b37-q022",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Nhóm em quan sát thấy: chim sẻ, ếch, thằn lằn, cá rô, mèo. Các con vật này có điểm chung nào?",
+   "options": [
+    "Đều đẻ con",
+    "Đều có xương sống",
+    "Đều sống dưới nước",
+    "Đều có lông vũ"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b37-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Bạn Bình thấy một con vật có cơ thể mềm, có vỏ xoắn, bò chậm để lại vệt nhớt. Con vật này thuộc ngành:",
+   "options": [
+    "Giun",
+    "Chân khớp",
+    "Thân mềm",
+    "Ruột khoang"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b37-q024",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Khi quay video con bướm đang hút mật, em nên làm gì?",
+   "options": [
+    "Đuổi bướm bay để quay cảnh bay",
+    "Giữ máy chắc tay, đứng yên, không che khuất ánh sáng",
+    "Dùng tay bắt bướm đặt lên hoa",
+    "Bật đèn flash liên tục thật gần"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b37-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Bạn Minh thấy con vật nhỏ có 6 chân, cơ thể chia đầu – ngực – bụng, có 2 đôi cánh màu sặc sỡ. Con vật đó là:",
+   "options": [
+    "Con nhện",
+    "Con rết",
+    "Con bướm",
+    "Con ốc sên"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b37-q026",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -734,7 +1000,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b37-q008",
+   "id": "b37-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -752,77 +1018,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b37-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Để quan sát chim ở xa, ta dùng ống ___.",
-   "answer": [
-    "nhòm",
-    "nhom"
-   ]
-  },
-  {
-   "id": "b37-q010",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Bướm, kiến, châu chấu đều thuộc nhóm Chân ___.",
-   "answer": [
-    "khớp",
-    "khop"
-   ]
-  },
-  {
-   "id": "b37-q011",
-   "type": "fill",
-   "level": 2,
-   "points": 1,
-   "text": "Chim, gà, vịt có cơ thể được bao phủ bởi lông ___.",
-   "answer": [
-    "vũ",
-    "vu"
-   ]
-  },
-  {
-   "id": "b37-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Em hãy lập kế hoạch quan sát động vật ở vườn trường gồm: dụng cụ, các bước tiến hành và ít nhất 2 lưu ý an toàn.",
-   "answer": "Dụng cụ: kính lúp, ống nhòm, điện thoại chụp ảnh, sổ ghi chép, hộp nhựa. Các bước: chọn địa điểm → quan sát → chụp ảnh, ghi tên, nơi sống → xếp vào nhóm → thả động vật. An toàn: không chạm động vật có độc (rắn, ong, sâu róm); đi theo nhóm; rửa tay sau khi quan sát.",
-   "rubric": "Dụng cụ hợp lí: 1đ. Các bước đúng thứ tự: 1đ. Ít nhất 2 lưu ý an toàn: 1đ."
-  },
-  {
-   "id": "b37-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Khi quan sát ở sân trường, nhóm động vật nào thường gặp nhiều nhất theo kết quả thu hoạch mẫu?",
-   "options": [
-    "Không xương sống",
-    "Có xương sống",
-    "Ruột khoang",
-    "Giun dẹp"
-   ],
-   "answer": 1
-  },
-  {
-   "id": "b37-q014",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Một bạn quan sát con vật có lông mao, đẻ con, sống trong hang ở bờ ruộng. Con vật đó là:",
-   "options": [
-    "Ếch",
-    "Rắn",
-    "Chuột đồng",
-    "Châu chấu"
-   ],
-   "answer": 2
-  },
-  {
-   "id": "b37-q015",
+   "id": "b37-q028",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -838,6 +1034,403 @@ registerLesson({
     1,
     2
    ]
+  },
+  {
+   "id": "b37-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ dụng cụ cần chuẩn bị cho buổi quan sát động vật ngoài thiên nhiên:",
+   "options": [
+    "Kính lúp",
+    "Ống nhòm",
+    "Sổ ghi chép",
+    "Bếp gas"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b37-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ động vật thuộc ngành Chân khớp có thể gặp ở vườn trường:",
+   "options": [
+    "Con kiến",
+    "Con bướm",
+    "Con giun đất",
+    "Con châu chấu"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b37-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ động vật có xương sống có thể quan sát ở ao, hồ:",
+   "options": [
+    "Cá rô",
+    "Con ếch",
+    "Con ốc",
+    "Con cua"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b37-q032",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ nơi có thể quan sát động vật ngoài thiên nhiên:",
+   "options": [
+    "Vườn trường",
+    "Bờ ao",
+    "Công viên",
+    "Phòng máy tính"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b37-q033",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ việc làm KHÔNG nên làm khi quan sát động vật ngoài thiên nhiên:",
+   "options": [
+    "Bắt chim non khỏi tổ",
+    "Ghi chép đặc điểm con vật",
+    "Chọc phá tổ ong",
+    "Giữ khoảng cách an toàn"
+   ],
+   "answer": [
+    0,
+    2
+   ]
+  },
+  {
+   "id": "b37-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Bạn Lan quan sát được: con bướm, con ốc sên, con giun đất, con chim chích. Chọn TẤT CẢ con vật thuộc nhóm không xương sống:",
+   "options": [
+    "Con bướm",
+    "Con ốc sên",
+    "Con giun đất",
+    "Con chim chích"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b37-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ đặc điểm giúp nhận biết một con vật thuộc lớp Chim khi quan sát:",
+   "options": [
+    "Có lông vũ",
+    "Có mỏ sừng",
+    "Chi trước biến thành cánh",
+    "Có vây"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b37-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Để quan sát chim ở xa, ta dùng ống ___.",
+   "answer": [
+    "nhòm",
+    "nhom"
+   ]
+  },
+  {
+   "id": "b37-q037",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Bướm, kiến, châu chấu đều thuộc nhóm Chân ___.",
+   "answer": [
+    "khớp",
+    "khop"
+   ]
+  },
+  {
+   "id": "b37-q038",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Chim, gà, vịt có cơ thể được bao phủ bởi lông ___.",
+   "answer": [
+    "vũ",
+    "vu"
+   ]
+  },
+  {
+   "id": "b37-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Để phóng to và quan sát rõ con kiến, ta dùng ___ lúp.",
+   "answer": [
+    "kính",
+    "kinh"
+   ]
+  },
+  {
+   "id": "b37-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Ếch, nhái thuộc lớp ___ cư.",
+   "answer": [
+    "lưỡng",
+    "luong"
+   ]
+  },
+  {
+   "id": "b37-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Sau khi quan sát cần ghi kết quả vào ___ ghi chép.",
+   "answer": [
+    "sổ",
+    "so"
+   ]
+  },
+  {
+   "id": "b37-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Con thằn lằn có da khô phủ ___ sừng.",
+   "answer": [
+    "vảy",
+    "vay"
+   ]
+  },
+  {
+   "id": "b37-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Mèo, chó, chuột có lông ___ bao phủ cơ thể.",
+   "answer": [
+    "mao"
+   ]
+  },
+  {
+   "id": "b37-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Khi quan sát động vật cần đi theo ___, không tự ý tách ra một mình.",
+   "answer": [
+    "nhóm",
+    "nhom"
+   ]
+  },
+  {
+   "id": "b37-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Giun đất, ốc sên ưa sống ở nơi ___ ướt.",
+   "answer": [
+    "ẩm",
+    "am"
+   ]
+  },
+  {
+   "id": "b37-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Sâu xanh có màu giống lá cây giúp nó ___ trang, tránh kẻ thù.",
+   "answer": [
+    "nguỵ",
+    "nguy",
+    "ngụy"
+   ]
+  },
+  {
+   "id": "b37-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Con vật có 6 chân, cơ thể chia 3 phần, có cánh thuộc lớp Côn ___.",
+   "answer": [
+    "trùng",
+    "trung"
+   ]
+  },
+  {
+   "id": "b37-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Nhện có ___ đôi chân nên không phải là côn trùng.",
+   "answer": [
+    "4",
+    "bốn",
+    "bon"
+   ]
+  },
+  {
+   "id": "b37-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Cá thở bằng ___ nên không thể sống lâu khi bị bắt lên cạn.",
+   "answer": [
+    "mang"
+   ]
+  },
+  {
+   "id": "b37-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Ếch đẻ trứng trong ___, nòng nọc sống dưới nước, ếch trưởng thành sống cả ở cạn.",
+   "answer": [
+    "nước",
+    "nuoc"
+   ]
+  },
+  {
+   "id": "b37-q051",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Em hãy lập kế hoạch quan sát động vật ở vườn trường gồm: dụng cụ, các bước tiến hành và ít nhất 2 lưu ý an toàn.",
+   "answer": "Dụng cụ: kính lúp, ống nhòm, điện thoại chụp ảnh, sổ ghi chép, hộp nhựa. Các bước: chọn địa điểm → quan sát → chụp ảnh, ghi tên, nơi sống → xếp vào nhóm → thả động vật. An toàn: không chạm động vật có độc (rắn, ong, sâu róm); đi theo nhóm; rửa tay sau khi quan sát.",
+   "rubric": "Dụng cụ hợp lí: 1đ. Các bước đúng thứ tự: 1đ. Ít nhất 2 lưu ý an toàn: 1đ."
+  },
+  {
+   "id": "b37-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 4 dụng cụ cần chuẩn bị cho buổi quan sát động vật ngoài thiên nhiên và công dụng của mỗi dụng cụ.",
+   "answer": "Kính lúp: phóng to con vật nhỏ; ống nhòm: quan sát động vật ở xa (chim); máy ảnh/điện thoại: chụp ảnh, quay video; sổ, bút: ghi chép; găng tay, vợt, lọ đựng mẫu (nếu cần).",
+   "rubric": "Mỗi dụng cụ kèm công dụng đúng: 0,25 điểm."
+  },
+  {
+   "id": "b37-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 4 động vật em có thể quan sát được ở vườn trường và cho biết mỗi con thuộc nhóm nào.",
+   "answer": "Ví dụ: kiến (Chân khớp), giun đất (Giun), ốc sên (Thân mềm), chim sẻ (Chim), thằn lằn (Bò sát), ếch (Lưỡng cư).",
+   "rubric": "Mỗi con vật xếp đúng nhóm: 0,25 điểm."
+  },
+  {
+   "id": "b37-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu 4 lưu ý về an toàn khi đi quan sát động vật ngoài thiên nhiên.",
+   "answer": "Đi theo nhóm, nghe hướng dẫn của giáo viên; không chạm vào động vật lạ, có độc (rắn, ong, sâu róm); mặc quần áo dài, đi giày; không đến gần ao hồ sâu; mang theo nước uống.",
+   "rubric": "Mỗi lưu ý hợp lí: 0,25 điểm."
+  },
+  {
+   "id": "b37-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Vì sao nên quan sát chim bằng ống nhòm thay vì tiến lại gần?",
+   "answer": "Chim nhạy cảm, dễ hoảng sợ bay đi khi người đến gần. Ống nhòm giúp quan sát rõ từ xa mà không làm ảnh hưởng đến chim.",
+   "rubric": "Nêu chim dễ hoảng sợ: 0,5 điểm; ống nhòm giúp nhìn rõ từ xa: 0,5 điểm."
+  },
+  {
+   "id": "b37-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu cách ghi chép kết quả quan sát một con vật.",
+   "answer": "Ghi tên con vật (hoặc đặc điểm nếu chưa biết tên), nơi sống, thời gian quan sát, đặc điểm hình dạng, màu sắc, cách di chuyển, nhóm động vật; có thể vẽ hình hoặc chụp ảnh minh hoạ.",
+   "rubric": "Nêu được ít nhất 4 nội dung cần ghi: 1 điểm (0,25/nội dung)."
+  },
+  {
+   "id": "b37-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Lập bảng phân loại các động vật sau vào nhóm không xương sống và có xương sống: kiến, chim sẻ, giun đất, ếch, ốc sên, cá rô, bướm, thằn lằn.",
+   "answer": "Không xương sống: kiến, giun đất, ốc sên, bướm. Có xương sống: chim sẻ, ếch, cá rô, thằn lằn.",
+   "rubric": "Mỗi con xếp đúng: 0,25 điểm."
+  },
+  {
+   "id": "b37-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao trong buổi quan sát, ta thường gặp nhiều côn trùng hơn các nhóm động vật khác?",
+   "answer": "Côn trùng (Chân khớp) có số lượng loài và cá thể rất lớn, kích thước nhỏ, sinh sản nhanh, thích nghi với nhiều môi trường sống (đất, lá, hoa, nước), nên dễ gặp ở vườn trường, công viên.",
+   "rubric": "Nêu số lượng loài lớn/sinh sản nhanh: 1 điểm; thích nghi nhiều môi trường: 1 điểm."
+  },
+  {
+   "id": "b37-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu sự khác nhau giữa ếch và thằn lằn mà em có thể quan sát được bằng mắt thường.",
+   "answer": "Ếch: da trần, trơn, ẩm ướt; sống gần nước; chân sau dài, có màng bơi; nhảy. Thằn lằn: da khô có vảy sừng; sống nơi khô ráo; có đuôi dài; bò sát đất.",
+   "rubric": "Mỗi điểm khác nhau đúng (da, nơi sống, cách di chuyển, đuôi/chân): 0,5 điểm."
+  },
+  {
+   "id": "b37-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Sau buổi quan sát, nhóm em cần làm gì để hoàn thành báo cáo?",
+   "answer": "Tổng hợp ghi chép, ảnh chụp; xác định tên và phân loại từng con vật vào nhóm; lập bảng gồm tên, nơi sống, đặc điểm, nhóm; nhận xét về sự đa dạng; trình bày trước lớp.",
+   "rubric": "Tổng hợp và phân loại: 1 điểm; lập bảng và trình bày/nhận xét: 1 điểm."
+  },
+  {
+   "id": "b37-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Trong buổi quan sát, một bạn muốn bắt vài con chim non trong tổ mang về nuôi. Em sẽ khuyên bạn thế nào? Giải thích.",
+   "answer": "Khuyên bạn không bắt. Chim non cần chim bố mẹ chăm sóc, mang về dễ chết; bắt chim làm giảm số lượng loài, ảnh hưởng đến cân bằng tự nhiên vì chim ăn sâu bọ có hại; việc quan sát cần tôn trọng và bảo vệ động vật. Có thể quan sát, chụp ảnh từ xa.",
+   "rubric": "Đưa ra lời khuyên đúng: 1 điểm. Giải thích được ít nhất 2 lí do: 1,5 điểm. Đề xuất cách thay thế (chụp ảnh, quan sát từ xa): 0,5 điểm."
+  },
+  {
+   "id": "b37-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Nhóm em quan sát ở bờ ao và ở bãi cỏ khô. Dự đoán nhóm động vật nào sẽ gặp nhiều ở mỗi nơi và giải thích.",
+   "answer": "Bờ ao: gặp nhiều ếch, nhái, cá, ốc, chuồn chuồn vì nơi này có nước, độ ẩm cao, phù hợp động vật ưa ẩm và sống dưới nước. Bãi cỏ khô: gặp nhiều châu chấu, kiến, thằn lằn vì chúng chịu được khô, có nhiều cỏ làm thức ăn và nơi ẩn nấp.",
+   "rubric": "Dự đoán đúng cho bờ ao: 1 điểm; cho bãi cỏ khô: 1 điểm; giải thích dựa vào điều kiện môi trường: 1 điểm."
   }
  ]
 });

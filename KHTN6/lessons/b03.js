@@ -546,6 +546,272 @@ registerLesson({
   },
   {
    "id": "b03-q007",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Vì sao cần lau kính lúp thường xuyên bằng khăn mềm?",
+   "options": [
+    "Để kính nặng hơn",
+    "Để kính sạch, không bị xước, nhìn rõ hơn",
+    "Để kính đổi màu",
+    "Để tăng độ phóng đại lên 100 lần"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b03-q008",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Khi từ từ dịch kính lúp ra xa vật quá mức, ảnh quan sát được:",
+   "options": [
+    "Rõ hơn",
+    "To hơn mãi",
+    "Không thay đổi",
+    "Mờ đi"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b03-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Kính lúp là:",
+   "options": [
+    "Một thấu kính có phần rìa mỏng hơn phần giữa",
+    "Một tấm kính phẳng",
+    "Một tấm gương cầu lồi",
+    "Một tấm kính màu"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b03-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Kính lúp cầm tay gồm tấm kính và:",
+   "options": [
+    "Ốc to, ốc nhỏ",
+    "Khung và tay cầm",
+    "Thị kính, vật kính",
+    "Đèn chiếu sáng"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b03-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Ảnh của vật khi quan sát qua kính lúp:",
+   "options": [
+    "Bằng vật",
+    "Nhỏ hơn vật",
+    "To hơn vật",
+    "Không nhìn thấy"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b03-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Khi quan sát bằng kính lúp, mắt nên đặt:",
+   "options": [
+    "Thật xa kính",
+    "Bên cạnh vật",
+    "Dưới vật cần quan sát",
+    "Gần mặt kính"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b03-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Vật nào sau đây thích hợp để quan sát bằng kính lúp?",
+   "options": [
+    "Con kiến",
+    "Cây dừa",
+    "Ngôi nhà",
+    "Tế bào vi khuẩn"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b03-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Kính lúp loại nào thường dùng khi sửa chữa đồng hồ?",
+   "options": [
+    "Kính lúp cầm tay",
+    "Kính lúp đeo mắt",
+    "Kính lúp để bàn",
+    "Kính viễn vọng"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b03-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Kính lúp có số bội giác 3x nghĩa là:",
+   "options": [
+    "Phải đặt cách vật 3 cm",
+    "Ảnh nhỏ đi 3 lần",
+    "Ảnh lớn gấp 3 lần so với khi nhìn bằng mắt thường",
+    "Kính nặng 3 lạng"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b03-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Khi dùng kính lúp quan sát, nếu ảnh bị mờ ta cần:",
+   "options": [
+    "Lắc mạnh kính",
+    "Đổi sang tấm kính phẳng",
+    "Nhắm cả hai mắt",
+    "Từ từ điều chỉnh khoảng cách giữa kính và vật đến khi ảnh rõ"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b03-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Vật nào sau đây cần dùng kính hiển vi chứ KHÔNG thể quan sát rõ bằng kính lúp?",
+   "options": [
+    "Tế bào vảy hành",
+    "Gân lá",
+    "Vân tay",
+    "Chân con kiến"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b03-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Để quan sát chữ in rất nhỏ trên hộp thuốc, người già nên dùng:",
+   "options": [
+    "Kính râm",
+    "Kính lúp",
+    "Gương phẳng",
+    "Kính viễn vọng"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b03-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Khi quan sát vật bằng kính lúp, nên đặt kính:",
+   "options": [
+    "Sát mặt vật rồi giữ nguyên",
+    "Thật xa vật ngay từ đầu",
+    "Gần vật rồi từ từ đưa kính ra xa đến khi nhìn rõ",
+    "Phía sau vật"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b03-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Cách làm nào sau đây làm hỏng kính lúp?",
+   "options": [
+    "Lau bằng khăn mềm",
+    "Cất trong hộp sau khi dùng",
+    "Cầm vào tay cầm khi dùng",
+    "Dùng tay sờ vào mặt kính"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b03-q021",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Kính lúp để bàn có ưu điểm gì so với kính lúp cầm tay?",
+   "options": [
+    "Không cần cầm, rảnh tay để thao tác",
+    "Rẻ hơn",
+    "Phóng to hàng nghìn lần",
+    "Nhẹ hơn"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b03-q022",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Bạn An dùng kính lúp quan sát con kiến nhưng ảnh luôn bị mờ dù đã chỉnh khoảng cách. Nguyên nhân có thể là:",
+   "options": [
+    "Con kiến quá to",
+    "Mặt kính bị bẩn hoặc trầy xước",
+    "Trời quá sáng",
+    "Kính lúp quá nhẹ"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b03-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Không được dùng kính lúp hướng thẳng vào Mặt Trời để quan sát vì:",
+   "options": [
+    "Kính sẽ bị vỡ ngay",
+    "Mặt Trời sẽ bị nhỏ lại",
+    "Kính hội tụ ánh sáng mặt trời có thể làm hỏng mắt, gây cháy",
+    "Không nhìn thấy gì"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b03-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một nhà khảo cổ cần xem kĩ hoa văn nhỏ trên đồng xu cổ và vừa phải dùng chổi nhỏ làm sạch. Loại kính phù hợp nhất là:",
+   "options": [
+    "Kính lúp cầm tay",
+    "Kính thiên văn",
+    "Kính hiển vi điện tử",
+    "Kính lúp để bàn hoặc đeo mắt"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b03-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Có hai kính lúp ghi 2x và 5x. Muốn thấy chi tiết nhỏ hơn trên cánh bướm, nên chọn kính nào?",
+   "options": [
+    "Kính 5x vì phóng to nhiều hơn",
+    "Kính 2x vì ảnh rõ hơn",
+    "Hai kính như nhau",
+    "Không kính nào dùng được"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b03-q026",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -563,7 +829,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b03-q008",
+   "id": "b03-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -581,77 +847,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b03-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Tấm kính của kính lúp có phần rìa ___ hơn phần giữa.",
-   "answer": [
-    "mỏng",
-    "mong"
-   ]
-  },
-  {
-   "id": "b03-q010",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Kính lúp dùng để quan sát rõ các vật ___.",
-   "answer": [
-    "nhỏ",
-    "nho"
-   ]
-  },
-  {
-   "id": "b03-q011",
-   "type": "fill",
-   "level": 2,
-   "points": 1,
-   "text": "Nên lau kính lúp bằng khăn ___ hoặc giấy chuyên dụng.",
-   "answer": [
-    "mềm",
-    "mem"
-   ]
-  },
-  {
-   "id": "b03-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Trình bày cách sử dụng kính lúp để quan sát một chiếc lá và nêu cách bảo quản kính lúp.",
-   "answer": "Sử dụng: tay cầm kính, đặt kính lúp gần sát chiếc lá, mắt nhìn vào mặt kính, từ từ dịch kính ra xa đến khi nhìn rõ gân lá. Bảo quản: lau kính bằng khăn mềm hoặc giấy chuyên dụng trước và sau khi dùng; không để mặt kính tiếp xúc vật nhám, bẩn; cất nơi khô ráo.",
-   "rubric": "Nêu đúng cách sử dụng: 1,5đ. Nêu đúng cách bảo quản: 1,5đ."
-  },
-  {
-   "id": "b03-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Vì sao cần lau kính lúp thường xuyên bằng khăn mềm?",
-   "options": [
-    "Để kính nặng hơn",
-    "Để kính sạch, không bị xước, nhìn rõ hơn",
-    "Để kính đổi màu",
-    "Để tăng độ phóng đại lên 100 lần"
-   ],
-   "answer": 1
-  },
-  {
-   "id": "b03-q014",
-   "type": "single",
-   "level": 2,
-   "points": 1,
-   "text": "Khi từ từ dịch kính lúp ra xa vật quá mức, ảnh quan sát được:",
-   "options": [
-    "Rõ hơn",
-    "To hơn mãi",
-    "Không thay đổi",
-    "Mờ đi"
-   ],
-   "answer": 3
-  },
-  {
-   "id": "b03-q015",
+   "id": "b03-q028",
    "type": "multi",
    "level": 3,
    "points": 2,
@@ -667,6 +863,419 @@ registerLesson({
     1,
     2
    ]
+  },
+  {
+   "id": "b03-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các bộ phận của kính lúp cầm tay:",
+   "options": [
+    "Tấm kính",
+    "Khung",
+    "Tay cầm",
+    "Ốc điều chỉnh"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b03-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các vật có thể quan sát rõ hơn bằng kính lúp:",
+   "options": [
+    "Vân tay",
+    "Gân lá cây",
+    "Hạt phấn trên cánh hoa",
+    "Ngọn núi"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b03-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các đặc điểm của tấm kính trong kính lúp:",
+   "options": [
+    "Làm bằng thuỷ tinh hoặc nhựa trong suốt",
+    "Phần rìa mỏng hơn phần giữa",
+    "Có màu đen",
+    "Cho ảnh phóng to"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b03-q032",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các việc KHÔNG nên làm với kính lúp:",
+   "options": [
+    "Dùng tay sờ vào mặt kính",
+    "Lau bằng giấy nhám",
+    "Cất vào hộp sau khi dùng",
+    "Để rơi xuống đất"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b03-q033",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các bước đúng khi sử dụng kính lúp:",
+   "options": [
+    "Tay trái cầm kính lúp",
+    "Để mặt kính gần vật mẫu, mắt nhìn vào mặt kính",
+    "Từ từ điều chỉnh khoảng cách đến khi thấy rõ",
+    "Đặt kính cách vật 2 mét"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b03-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Bạn Mai dùng kính lúp quan sát một bông hoa ngoài trời. Chọn TẤT CẢ các lưu ý đúng:",
+   "options": [
+    "Không hướng kính về phía Mặt Trời",
+    "Giữ mặt kính sạch, không chạm tay",
+    "Điều chỉnh khoảng cách để thấy ảnh rõ nét",
+    "Đặt kính dưới nắng để kính nóng lên"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b03-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các nghề nghiệp thường sử dụng kính lúp:",
+   "options": [
+    "Thợ sửa đồng hồ",
+    "Thợ kim hoàn (làm vàng bạc)",
+    "Nhân viên điều tra xem dấu vân tay",
+    "Phi công lái máy bay"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b03-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Tấm kính của kính lúp có phần rìa ___ hơn phần giữa.",
+   "answer": [
+    "mỏng",
+    "mong"
+   ]
+  },
+  {
+   "id": "b03-q037",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Kính lúp dùng để quan sát rõ các vật ___.",
+   "answer": [
+    "nhỏ",
+    "nho"
+   ]
+  },
+  {
+   "id": "b03-q038",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Nên lau kính lúp bằng khăn ___ hoặc giấy chuyên dụng.",
+   "answer": [
+    "mềm",
+    "mem"
+   ]
+  },
+  {
+   "id": "b03-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Kính lúp gồm một tấm ___ trong suốt có phần rìa mỏng hơn phần giữa.",
+   "answer": [
+    "kính",
+    "kinh"
+   ]
+  },
+  {
+   "id": "b03-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Kính lúp giúp ta nhìn thấy ảnh của vật ___ hơn vật thật.",
+   "answer": [
+    "to",
+    "lớn",
+    "lon"
+   ]
+  },
+  {
+   "id": "b03-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Kính lúp có ba loại: kính lúp cầm tay, kính lúp để bàn và kính lúp ___ mắt.",
+   "answer": [
+    "đeo",
+    "deo"
+   ]
+  },
+  {
+   "id": "b03-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Khi quan sát, đặt mặt kính lúp ___ vật mẫu rồi từ từ điều chỉnh khoảng cách.",
+   "answer": [
+    "gần",
+    "gan",
+    "sát",
+    "sat"
+   ]
+  },
+  {
+   "id": "b03-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Kính lúp có độ phóng đại từ 3 đến ___ lần.",
+   "answer": [
+    "20"
+   ]
+  },
+  {
+   "id": "b03-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Không dùng tay ___ vào mặt kính lúp để tránh làm bẩn kính.",
+   "answer": [
+    "sờ",
+    "so",
+    "chạm",
+    "cham"
+   ]
+  },
+  {
+   "id": "b03-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Sau khi dùng xong, kính lúp cần được cất vào ___ để tránh bụi và va đập.",
+   "answer": [
+    "hộp",
+    "hop",
+    "hộp đựng",
+    "hop dung",
+    "túi",
+    "tui"
+   ]
+  },
+  {
+   "id": "b03-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Kính lúp hội tụ ánh sáng mặt trời có thể làm giấy bị ___, vì vậy không để kính lúp ngoài nắng.",
+   "answer": [
+    "cháy",
+    "chay"
+   ]
+  },
+  {
+   "id": "b03-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Kính lúp không quan sát được tế bào vì độ phóng đại của nó quá ___.",
+   "answer": [
+    "nhỏ",
+    "nho",
+    "thấp",
+    "thap"
+   ]
+  },
+  {
+   "id": "b03-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Muốn hai tay rảnh để gắp và tách các bộ phận của bông hoa khi quan sát, nên dùng kính lúp để ___ .",
+   "answer": [
+    "bàn",
+    "ban"
+   ]
+  },
+  {
+   "id": "b03-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Kính lúp ghi 10x cho ảnh lớn gấp ___ lần so với khi nhìn bằng mắt thường.",
+   "answer": [
+    "10",
+    "mười",
+    "muoi"
+   ]
+  },
+  {
+   "id": "b03-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Nếu đưa kính lúp ra quá xa vật, ảnh sẽ bị ___ hoặc bị ngược.",
+   "answer": [
+    "mờ",
+    "mo",
+    "nhòe",
+    "nhoe",
+    "nhoè"
+   ]
+  },
+  {
+   "id": "b03-q051",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Trình bày cách sử dụng kính lúp để quan sát một chiếc lá và nêu cách bảo quản kính lúp.",
+   "answer": "Sử dụng: tay cầm kính, đặt kính lúp gần sát chiếc lá, mắt nhìn vào mặt kính, từ từ dịch kính ra xa đến khi nhìn rõ gân lá. Bảo quản: lau kính bằng khăn mềm hoặc giấy chuyên dụng trước và sau khi dùng; không để mặt kính tiếp xúc vật nhám, bẩn; cất nơi khô ráo.",
+   "rubric": "Nêu đúng cách sử dụng: 1,5đ. Nêu đúng cách bảo quản: 1,5đ."
+  },
+  {
+   "id": "b03-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kính lúp dùng để làm gì?",
+   "answer": "Kính lúp dùng để quan sát rõ các vật nhỏ mà mắt thường khó nhìn thấy, bằng cách tạo ảnh phóng to của vật.",
+   "rubric": "1 điểm: nêu đúng công dụng quan sát vật nhỏ 0,5 đ; nêu tạo ảnh phóng to 0,5 đ."
+  },
+  {
+   "id": "b03-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên các bộ phận của kính lúp cầm tay.",
+   "answer": "Gồm 3 bộ phận: tấm kính (thấu kính), khung kính và tay cầm.",
+   "rubric": "1 điểm: nêu đủ 3 bộ phận 1 đ; 2 bộ phận 0,5 đ."
+  },
+  {
+   "id": "b03-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 3 loại kính lúp thường gặp.",
+   "answer": "Kính lúp cầm tay, kính lúp để bàn, kính lúp đeo mắt.",
+   "rubric": "1 điểm: nêu đủ 3 loại 1 đ; 2 loại 0,5 đ."
+  },
+  {
+   "id": "b03-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 4 vật nhỏ em có thể quan sát bằng kính lúp.",
+   "answer": "Ví dụ: con kiến, vân tay, gân lá, hạt cát, cánh hoa, sợi vải, chữ nhỏ trên bao bì.",
+   "rubric": "1 điểm: mỗi vật đúng 0,25 đ."
+  },
+  {
+   "id": "b03-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu đặc điểm tấm kính của kính lúp.",
+   "answer": "Tấm kính trong suốt (thuỷ tinh hoặc nhựa), có phần rìa mỏng hơn phần giữa (thấu kính hội tụ).",
+   "rubric": "1 điểm: trong suốt 0,5 đ; rìa mỏng hơn giữa 0,5 đ."
+  },
+  {
+   "id": "b03-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu cách bảo quản kính lúp và giải thích vì sao cần làm như vậy.",
+   "answer": "Không sờ tay vào mặt kính; lau kính bằng khăn mềm hoặc giấy lau chuyên dụng; không để kính rơi, va đập; cất vào hộp nơi khô ráo sau khi dùng. Làm vậy để mặt kính không bị bẩn, trầy xước, vỡ, giúp quan sát rõ và dùng được lâu.",
+   "rubric": "2 điểm: nêu được 3–4 cách bảo quản 1 đ; giải thích đúng 1 đ."
+  },
+  {
+   "id": "b03-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "So sánh kính lúp cầm tay và kính lúp để bàn (cấu tạo, ưu điểm khi sử dụng).",
+   "answer": "Kính lúp cầm tay có tay cầm, nhỏ gọn, dễ mang theo nhưng phải dùng một tay giữ. Kính lúp để bàn có chân đế giữ kính, thường to hơn, người dùng rảnh cả hai tay để thao tác với mẫu vật.",
+   "rubric": "2 điểm: nêu đặc điểm mỗi loại 0,5 đ; nêu ưu điểm mỗi loại 0,5 đ."
+  },
+  {
+   "id": "b03-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao khi quan sát bằng kính lúp cần điều chỉnh khoảng cách giữa kính và vật?",
+   "answer": "Vì chỉ ở một khoảng cách thích hợp (vật nằm gần kính, trong khoảng nhất định) kính lúp mới cho ảnh phóng to, rõ nét. Nếu đặt quá xa hoặc quá gần, ảnh sẽ mờ hoặc không phóng to như mong muốn.",
+   "rubric": "2 điểm: nêu cần khoảng cách thích hợp để ảnh rõ 1 đ; nêu hậu quả khi quá xa/quá gần 1 đ."
+  },
+  {
+   "id": "b03-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Hãy kể 2 tình huống trong đời sống mà kính lúp giúp ích cho con người.",
+   "answer": "Ví dụ: người cao tuổi đọc chữ nhỏ trên hộp thuốc; thợ sửa đồng hồ quan sát linh kiện nhỏ; học sinh quan sát côn trùng, gân lá; kiểm tra vân tay, tiền giả.",
+   "rubric": "2 điểm: mỗi tình huống phù hợp và giải thích được lợi ích 1 đ."
+  },
+  {
+   "id": "b03-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Bạn Nam để kính lúp trên bậu cửa sổ có nắng chiếu vào suốt buổi trưa, gần đó có xấp giấy. Điều gì có thể xảy ra? Em hãy giải thích và khuyên bạn.",
+   "answer": "Kính lúp có thể hội tụ ánh sáng mặt trời vào một điểm nhỏ làm điểm đó rất nóng, có thể làm giấy bốc cháy, gây hoả hoạn. Khuyên bạn: cất kính lúp vào hộp, không để kính dưới nắng hoặc gần vật dễ cháy.",
+   "rubric": "3 điểm: nêu nguy cơ cháy 1 đ; giải thích do kính hội tụ ánh sáng 1 đ; lời khuyên đúng 1 đ."
+  },
+  {
+   "id": "b03-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Em được giao quan sát cấu tạo một bông hoa dâm bụt (nhị, nhuỵ, hạt phấn). Hãy lựa chọn loại kính lúp phù hợp và trình bày các bước quan sát.",
+   "answer": "Chọn kính lúp để bàn (hoặc cầm tay nếu không có) để rảnh tay tách các bộ phận hoa. Các bước: đặt bông hoa lên giấy trắng; dùng kim mũi mác tách cánh hoa, nhị, nhuỵ; đặt kính lúp gần mẫu, mắt nhìn qua mặt kính, từ từ điều chỉnh khoảng cách đến khi thấy rõ; quan sát, vẽ lại các bộ phận; xong lau và cất kính.",
+   "rubric": "3 điểm: chọn kính và giải thích lí do 1 đ; các bước chuẩn bị mẫu 0,5 đ; thao tác điều chỉnh kính đúng 1 đ; ghi chép, bảo quản kính 0,5 đ."
   }
  ]
 });

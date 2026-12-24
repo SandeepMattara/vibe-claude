@@ -793,6 +793,272 @@ registerLesson({
   },
   {
    "id": "b47-q007",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Trong nhà máy thuỷ điện, thứ tự chuyển hoá năng lượng là:",
+   "options": [
+    "Thế năng → Động năng → Điện năng",
+    "Điện năng → Động năng → Thế năng",
+    "Động năng → Thế năng → Nhiệt năng",
+    "Hoá năng → Nhiệt năng → Điện năng"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b47-q008",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Dây cung bị kéo căng chứa dạng năng lượng nào?",
+   "options": [
+    "Động năng",
+    "Năng lượng hoá học",
+    "Thế năng đàn hồi",
+    "Năng lượng điện"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b47-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Mặt Trời cung cấp cho Trái Đất chủ yếu dạng năng lượng nào?",
+   "options": [
+    "Năng lượng âm thanh",
+    "Năng lượng hoá học",
+    "Thế năng đàn hồi",
+    "Năng lượng ánh sáng và nhiệt"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b47-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Tiếng trống trường phát ra mang dạng năng lượng nào?",
+   "options": [
+    "Năng lượng âm thanh",
+    "Năng lượng điện",
+    "Thế năng hấp dẫn",
+    "Năng lượng hoá học"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b47-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Lò xo bị nén có dạng năng lượng nào?",
+   "options": [
+    "Động năng",
+    "Năng lượng ánh sáng",
+    "Năng lượng âm thanh",
+    "Thế năng đàn hồi"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b47-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Bàn là (bàn ủi) đang hoạt động tạo ra chủ yếu dạng năng lượng nào?",
+   "options": [
+    "Năng lượng nhiệt",
+    "Năng lượng âm thanh",
+    "Thế năng hấp dẫn",
+    "Năng lượng ánh sáng"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b47-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Xăng, dầu, than đá dự trữ dạng năng lượng nào?",
+   "options": [
+    "Động năng",
+    "Năng lượng âm thanh",
+    "Năng lượng hoá học",
+    "Thế năng đàn hồi"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b47-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Pin, acquy dự trữ năng lượng dưới dạng:",
+   "options": [
+    "Năng lượng hoá học",
+    "Động năng",
+    "Năng lượng âm thanh",
+    "Thế năng hấp dẫn"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b47-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Động năng của một vật phụ thuộc vào:",
+   "options": [
+    "Màu sắc và hình dạng của vật",
+    "Khối lượng và tốc độ của vật",
+    "Nhiệt độ của vật",
+    "Độ cao của vật so với mặt đất"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b47-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Thế năng hấp dẫn của một vật phụ thuộc vào:",
+   "options": [
+    "Tốc độ của vật",
+    "Màu sắc của vật",
+    "Khối lượng và độ cao của vật so với mặt đất",
+    "Độ biến dạng của vật"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b47-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Hai ô tô chạy cùng tốc độ, xe tải chở hàng và xe con. Xe nào có động năng lớn hơn?",
+   "options": [
+    "Xe con",
+    "Hai xe như nhau",
+    "Không xác định được",
+    "Xe tải chở hàng"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b47-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Một quả táo trên cành cao 3 m và một quả táo giống hệt trên cành cao 2 m. Nhận xét nào đúng?",
+   "options": [
+    "Quả ở cành 3 m có thế năng hấp dẫn lớn hơn",
+    "Quả ở cành 2 m có thế năng hấp dẫn lớn hơn",
+    "Hai quả có thế năng như nhau",
+    "Hai quả đều không có thế năng"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b47-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Vật nào sau đây vừa có động năng vừa có thế năng hấp dẫn (so với mặt đất)?",
+   "options": [
+    "Hòn đá nằm trên mặt đất",
+    "Lò xo bị nén trên mặt bàn",
+    "Máy bay đang bay trên trời",
+    "Quả bóng nằm yên trên sân"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b47-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Dạng năng lượng nào giúp ta nhìn thấy mọi vật?",
+   "options": [
+    "Năng lượng âm thanh",
+    "Năng lượng ánh sáng",
+    "Năng lượng nhiệt",
+    "Năng lượng hoá học"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b47-q021",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Chiếc ná cao su được kéo căng có thể bắn viên sỏi đi xa nhờ:",
+   "options": [
+    "Năng lượng âm thanh",
+    "Năng lượng ánh sáng",
+    "Năng lượng điện",
+    "Thế năng đàn hồi của dây cao su"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b47-q022",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Loa đang phát nhạc chuyển năng lượng điện chủ yếu thành:",
+   "options": [
+    "Năng lượng ánh sáng",
+    "Năng lượng âm thanh",
+    "Năng lượng hoá học",
+    "Thế năng hấp dẫn"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b47-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một quả bóng được ném thẳng lên. Ở điểm cao nhất (bóng dừng lại tức thời), bóng có:",
+   "options": [
+    "Thế năng hấp dẫn lớn nhất, động năng bằng 0",
+    "Động năng lớn nhất",
+    "Cả động năng và thế năng đều bằng 0",
+    "Chỉ có năng lượng âm thanh"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b47-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Búa máy được nâng lên càng cao thì khi rơi đóng cọc càng lún sâu. Điều này cho thấy:",
+   "options": [
+    "Động năng phụ thuộc màu sắc búa",
+    "Thế năng đàn hồi tăng theo độ cao",
+    "Thế năng hấp dẫn càng lớn khi vật ở càng cao",
+    "Năng lượng hoá học của búa tăng"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b47-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Nếu tăng gấp đôi tốc độ của một xe đạp (khối lượng không đổi) thì động năng của xe:",
+   "options": [
+    "Giảm đi",
+    "Không đổi",
+    "Bằng 0",
+    "Tăng lên"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b47-q026",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -810,7 +1076,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b47-q008",
+   "id": "b47-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -828,78 +1094,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b47-q009",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Năng lượng của vật đang chuyển động gọi là ___.",
-   "answer": [
-    "động năng",
-    "dong nang"
-   ]
-  },
-  {
-   "id": "b47-q010",
-   "type": "fill",
-   "level": 1,
-   "points": 1,
-   "text": "Năng lượng dự trữ trong thức ăn và nhiên liệu gọi là năng lượng ___.",
-   "answer": [
-    "hoá học",
-    "hoa hoc",
-    "hóa học"
-   ]
-  },
-  {
-   "id": "b47-q011",
-   "type": "fill",
-   "level": 2,
-   "points": 1,
-   "text": "Năng lượng của vật ở vị trí cao so với mặt đất gọi là ___ hấp dẫn.",
-   "answer": [
-    "thế năng",
-    "the nang"
-   ]
-  },
-  {
-   "id": "b47-q012",
-   "type": "essay",
-   "level": 3,
-   "points": 3,
-   "text": "Hãy phân tích các dạng năng lượng có mặt khi em đạp xe đạp trên đường. Nêu ít nhất 3 dạng năng lượng và giải thích.",
-   "answer": "Khi đạp xe: (1) Năng lượng hoá học từ thức ăn cung cấp cho cơ thể, (2) Động năng do xe và người chuyển động, (3) Năng lượng nhiệt do ma sát giữa lốp xe và mặt đường, có thể thêm (4) Năng lượng âm do tiếng xe phát ra.",
-   "rubric": "Đúng 3 dạng: 3đ. Đúng 2 dạng: 2đ. Đúng 1 dạng: 1đ."
-  },
-  {
-   "id": "b47-q013",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Trong nhà máy thuỷ điện, thứ tự chuyển hoá năng lượng là:",
-   "options": [
-    "Thế năng → Động năng → Điện năng",
-    "Điện năng → Động năng → Thế năng",
-    "Động năng → Thế năng → Nhiệt năng",
-    "Hoá năng → Nhiệt năng → Điện năng"
-   ],
-   "answer": 0
-  },
-  {
-   "id": "b47-q014",
-   "type": "single",
-   "level": 3,
-   "points": 1,
-   "text": "Dây cung bị kéo căng chứa dạng năng lượng nào?",
-   "options": [
-    "Động năng",
-    "Năng lượng hoá học",
-    "Thế năng đàn hồi",
-    "Năng lượng điện"
-   ],
-   "answer": 2
-  },
-  {
-   "id": "b47-q015",
+   "id": "b47-q028",
    "type": "multi",
    "level": 3,
    "points": 2,
@@ -914,6 +1109,411 @@ registerLesson({
     0,
     2
    ]
+  },
+  {
+   "id": "b47-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các vật có động năng:",
+   "options": [
+    "Chiếc lá đang rơi",
+    "Con chim đang bay",
+    "Cái bàn đặt trong lớp",
+    "Dòng sông đang chảy"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b47-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các vật dự trữ năng lượng hoá học:",
+   "options": [
+    "Bánh mì",
+    "Pin",
+    "Củi khô",
+    "Lò xo bị nén"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b47-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các vật có thế năng đàn hồi:",
+   "options": [
+    "Dây cung đang kéo căng",
+    "Lò xo bị nén",
+    "Quả bóng bay chưa thổi",
+    "Sợi dây chun bị kéo dãn"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b47-q032",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các thiết bị tạo ra năng lượng ánh sáng:",
+   "options": [
+    "Bóng đèn LED",
+    "Đèn pin",
+    "Quạt điện",
+    "Màn hình tivi đang bật"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b47-q033",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các dạng năng lượng mà chiếc tivi đang hoạt động tạo ra:",
+   "options": [
+    "Năng lượng ánh sáng",
+    "Năng lượng âm thanh",
+    "Năng lượng nhiệt",
+    "Thế năng đàn hồi"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b47-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ các cách làm tăng thế năng hấp dẫn của một quả nặng:",
+   "options": [
+    "Nâng quả nặng lên cao hơn",
+    "Thay bằng quả nặng có khối lượng lớn hơn ở cùng độ cao",
+    "Sơn quả nặng màu khác",
+    "Hạ quả nặng xuống thấp hơn"
+   ],
+   "answer": [
+    0,
+    1
+   ]
+  },
+  {
+   "id": "b47-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Một quả dừa rơi từ trên cây xuống đất. Chọn TẤT CẢ các nhận định đúng:",
+   "options": [
+    "Khi rơi, thế năng hấp dẫn của quả dừa giảm dần",
+    "Khi rơi, động năng của quả dừa tăng dần",
+    "Khi chạm đất có phát ra năng lượng âm thanh",
+    "Quả dừa có thế năng hấp dẫn lớn nhất khi vừa chạm đất"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b47-q036",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Năng lượng của vật đang chuyển động gọi là ___.",
+   "answer": [
+    "động năng",
+    "dong nang"
+   ]
+  },
+  {
+   "id": "b47-q037",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Năng lượng dự trữ trong thức ăn và nhiên liệu gọi là năng lượng ___.",
+   "answer": [
+    "hoá học",
+    "hoa hoc",
+    "hóa học"
+   ]
+  },
+  {
+   "id": "b47-q038",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Năng lượng của vật ở vị trí cao so với mặt đất gọi là ___ hấp dẫn.",
+   "answer": [
+    "thế năng",
+    "the nang"
+   ]
+  },
+  {
+   "id": "b47-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Năng lượng mà ta nghe được gọi là năng lượng ___.",
+   "answer": [
+    "âm thanh",
+    "am thanh"
+   ]
+  },
+  {
+   "id": "b47-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Năng lượng của lò xo bị nén hay dây cung bị kéo căng gọi là thế năng ___.",
+   "answer": [
+    "đàn hồi",
+    "dan hoi"
+   ]
+  },
+  {
+   "id": "b47-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Quạt điện, máy giặt, tủ lạnh hoạt động nhờ năng lượng ___.",
+   "answer": [
+    "điện",
+    "dien",
+    "điện năng",
+    "dien nang"
+   ]
+  },
+  {
+   "id": "b47-q042",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Vật có khối lượng càng lớn và chuyển động càng nhanh thì động năng càng ___.",
+   "answer": [
+    "lớn",
+    "lon"
+   ]
+  },
+  {
+   "id": "b47-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Vật ở càng cao so với mặt đất thì thế năng hấp dẫn càng ___.",
+   "answer": [
+    "lớn",
+    "lon"
+   ]
+  },
+  {
+   "id": "b47-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Cơ thể người chuyển hoá năng lượng ___ từ thức ăn để hoạt động.",
+   "answer": [
+    "hoá học",
+    "hóa học",
+    "hoa hoc"
+   ]
+  },
+  {
+   "id": "b47-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Ngọn lửa bếp gas toả ra năng lượng ánh sáng và năng lượng ___.",
+   "answer": [
+    "nhiệt",
+    "nhiet"
+   ]
+  },
+  {
+   "id": "b47-q046",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Viên đạn bay nhanh có thể xuyên qua tấm gỗ vì nó có ___ lớn.",
+   "answer": [
+    "động năng",
+    "dong nang"
+   ]
+  },
+  {
+   "id": "b47-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Nước trên đập cao của nhà máy thuỷ điện dự trữ năng lượng dưới dạng ___.",
+   "answer": [
+    "thế năng hấp dẫn",
+    "the nang hap dan",
+    "thế năng",
+    "the nang"
+   ]
+  },
+  {
+   "id": "b47-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Vật nằm yên trên mặt đất (chọn mặt đất làm mốc) thì có động năng và thế năng hấp dẫn đều bằng ___.",
+   "answer": [
+    "0",
+    "không",
+    "khong"
+   ]
+  },
+  {
+   "id": "b47-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Quả bóng rổ bị bóp méo khi chạm đất rồi nảy lên là nhờ thế năng ___.",
+   "answer": [
+    "đàn hồi",
+    "dan hoi"
+   ]
+  },
+  {
+   "id": "b47-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Hai xe cùng khối lượng, xe chạy nhanh hơn có động năng ___ hơn.",
+   "answer": [
+    "lớn",
+    "lon"
+   ]
+  },
+  {
+   "id": "b47-q051",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Hãy phân tích các dạng năng lượng có mặt khi em đạp xe đạp trên đường. Nêu ít nhất 3 dạng năng lượng và giải thích.",
+   "answer": "Khi đạp xe: (1) Năng lượng hoá học từ thức ăn cung cấp cho cơ thể, (2) Động năng do xe và người chuyển động, (3) Năng lượng nhiệt do ma sát giữa lốp xe và mặt đường, có thể thêm (4) Năng lượng âm do tiếng xe phát ra.",
+   "rubric": "Đúng 3 dạng: 3đ. Đúng 2 dạng: 2đ. Đúng 1 dạng: 1đ."
+  },
+  {
+   "id": "b47-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 5 dạng năng lượng thường gặp.",
+   "answer": "Động năng, thế năng (hấp dẫn, đàn hồi), năng lượng nhiệt, năng lượng điện, năng lượng ánh sáng, năng lượng âm thanh, năng lượng hoá học.",
+   "rubric": "1 điểm: kể đúng 5 dạng (mỗi dạng 0,2 điểm)."
+  },
+  {
+   "id": "b47-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Động năng là gì? Cho một ví dụ.",
+   "answer": "Động năng là năng lượng mà vật có được do chuyển động. Ví dụ: ô tô đang chạy, quả bóng đang lăn, gió đang thổi.",
+   "rubric": "0,5 điểm: định nghĩa đúng; 0,5 điểm: ví dụ đúng."
+  },
+  {
+   "id": "b47-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Thế năng hấp dẫn là gì? Cho một ví dụ.",
+   "answer": "Thế năng hấp dẫn là năng lượng vật có do ở trên cao so với mặt đất (vị trí của vật so với mặt đất). Ví dụ: quả táo trên cành, nước trên đập cao.",
+   "rubric": "0,5 điểm: định nghĩa đúng; 0,5 điểm: ví dụ đúng."
+  },
+  {
+   "id": "b47-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 2 vật dự trữ năng lượng hoá học và 2 vật có thế năng đàn hồi.",
+   "answer": "Năng lượng hoá học: thức ăn, xăng, pin, than, củi. Thế năng đàn hồi: lò xo bị nén, dây chun bị kéo dãn, cánh cung bị kéo căng.",
+   "rubric": "0,5 điểm mỗi nhóm đúng 2 vật."
+  },
+  {
+   "id": "b47-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu dạng năng lượng chủ yếu do mỗi thiết bị tạo ra: bóng đèn, loa, bếp điện, quạt điện.",
+   "answer": "Bóng đèn: năng lượng ánh sáng; loa: năng lượng âm thanh; bếp điện: năng lượng nhiệt; quạt điện: động năng (cánh quạt quay).",
+   "rubric": "Mỗi thiết bị đúng 0,25 điểm."
+  },
+  {
+   "id": "b47-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Động năng của vật phụ thuộc vào những yếu tố nào? Cho ví dụ minh hoạ.",
+   "answer": "Động năng phụ thuộc khối lượng và tốc độ của vật: khối lượng càng lớn, tốc độ càng lớn thì động năng càng lớn. Ví dụ: xe tải và xe máy chạy cùng tốc độ, xe tải có động năng lớn hơn; cùng một xe, chạy nhanh có động năng lớn hơn chạy chậm.",
+   "rubric": "1 điểm: nêu đủ 2 yếu tố và chiều phụ thuộc; 1 điểm: ví dụ minh hoạ đúng."
+  },
+  {
+   "id": "b47-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Thế năng hấp dẫn phụ thuộc vào những yếu tố nào? Vì sao không nên đứng dưới chân giàn giáo đang thi công?",
+   "answer": "Thế năng hấp dẫn phụ thuộc khối lượng và độ cao của vật so với mặt đất. Vật trên giàn giáo ở cao có thế năng hấp dẫn lớn, nếu rơi sẽ chuyển thành động năng lớn, tác dụng lực mạnh gây nguy hiểm cho người bên dưới.",
+   "rubric": "1 điểm: nêu đúng 2 yếu tố; 1 điểm: giải thích hợp lí."
+  },
+  {
+   "id": "b47-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Kể tên các dạng năng lượng xuất hiện khi em bật chiếc đèn pin.",
+   "answer": "Năng lượng hoá học trong pin → năng lượng điện chạy qua bóng đèn → năng lượng ánh sáng (và một phần năng lượng nhiệt làm bóng đèn ấm lên).",
+   "rubric": "0,5 điểm mỗi dạng: hoá học, điện, ánh sáng, nhiệt."
+  },
+  {
+   "id": "b47-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Hãy chỉ ra dạng năng lượng của mỗi vật: a) cánh cung đang giương; b) mũi tên đang bay; c) quả táo trên cây; d) cốc trà nóng.",
+   "answer": "a) Thế năng đàn hồi; b) động năng (và thế năng hấp dẫn vì ở trên cao); c) thế năng hấp dẫn; d) năng lượng nhiệt.",
+   "rubric": "Mỗi ý đúng 0,5 điểm."
+  },
+  {
+   "id": "b47-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Hai bạn thả hai quả bóng: bóng sắt và bóng nhựa cùng kích thước, từ cùng độ cao xuống khay cát. Dự đoán vết lõm nào sâu hơn và giải thích. Nếu muốn bóng nhựa tạo vết lõm sâu hơn thì làm thế nào?",
+   "answer": "Bóng sắt tạo vết lõm sâu hơn vì khối lượng lớn hơn nên ở cùng độ cao có thế năng hấp dẫn lớn hơn, khi rơi chuyển thành động năng lớn hơn. Muốn bóng nhựa lõm sâu hơn: thả từ độ cao lớn hơn (hoặc ném mạnh xuống cho có tốc độ lớn hơn).",
+   "rubric": "1 điểm: dự đoán đúng; 1 điểm: giải thích theo khối lượng và thế năng; 1 điểm: đề xuất cách hợp lí."
+  },
+  {
+   "id": "b47-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Ở các thành phố, xe tải nặng thường bị giới hạn tốc độ thấp hơn xe con. Dựa vào kiến thức về động năng, hãy giải thích.",
+   "answer": "Động năng phụ thuộc khối lượng và tốc độ. Xe tải có khối lượng rất lớn nên khi chạy nhanh có động năng rất lớn; nếu va chạm sẽ gây lực tác dụng rất mạnh, thiệt hại nghiêm trọng và khó dừng lại. Giảm tốc độ giúp giảm động năng, giảm nguy hiểm.",
+   "rubric": "1 điểm: nêu động năng phụ thuộc khối lượng và tốc độ; 1 điểm: xe tải khối lượng lớn nên động năng lớn, va chạm nguy hiểm; 1 điểm: giảm tốc độ làm giảm động năng."
   }
  ]
 });

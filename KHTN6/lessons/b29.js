@@ -704,6 +704,244 @@ registerLesson({
   },
   {
    "id": "b29-q009",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Kích thước của virus:",
+   "options": [
+    "Lớn hơn vi khuẩn",
+    "Rất nhỏ, nhỏ hơn vi khuẩn nhiều lần",
+    "Bằng tế bào thực vật",
+    "Nhìn thấy bằng mắt thường"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b29-q010",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Cấu tạo đơn giản của virus gồm:",
+   "options": [
+    "Vỏ protein và lõi là vật chất di truyền",
+    "Thành tế bào và nhân",
+    "Màng tế bào và chất tế bào",
+    "Lục lạp và nhân"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b29-q011",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Virus khảm thuốc lá có dạng:",
+   "options": [
+    "Khối",
+    "Hỗn hợp",
+    "Xoắn",
+    "Cầu"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b29-q012",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Virus gây bệnh khảm ở cây thuốc lá thuộc nhóm virus gây bệnh cho:",
+   "options": [
+    "Người",
+    "Động vật",
+    "Vi khuẩn",
+    "Thực vật"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b29-q013",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Bệnh nào sau đây do virus gây ra?",
+   "options": [
+    "Lao",
+    "Sởi",
+    "Tả",
+    "Uốn ván"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b29-q014",
+   "type": "single",
+   "level": 1,
+   "points": 1,
+   "text": "Virus chỉ sống và sinh sản được ở đâu?",
+   "options": [
+    "Trong tế bào sống của vật chủ",
+    "Trong đất khô",
+    "Trong nước sôi",
+    "Trên mặt kính"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b29-q015",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Thể thực khuẩn (phage) là virus kí sinh ở:",
+   "options": [
+    "Người",
+    "Thực vật",
+    "Vi khuẩn",
+    "Nấm"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b29-q016",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Virus dại thường lây sang người qua:",
+   "options": [
+    "Muỗi đốt",
+    "Thức ăn",
+    "Nước uống",
+    "Vết cắn của chó, mèo bị bệnh"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b29-q017",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Kháng sinh KHÔNG dùng để chữa bệnh cúm vì:",
+   "options": [
+    "Kháng sinh đắt",
+    "Kháng sinh không có tác dụng với virus",
+    "Cúm tự khỏi ngay",
+    "Kháng sinh chỉ chữa bệnh ở cây"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b29-q018",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Bệnh COVID-19 lây truyền chủ yếu qua:",
+   "options": [
+    "Đường hô hấp (giọt bắn, không khí)",
+    "Đường tiêu hoá",
+    "Muỗi đốt",
+    "Vết thương do đinh gỉ"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b29-q019",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Virus được coi là 'dạng sống' vì:",
+   "options": [
+    "Có tế bào hoàn chỉnh",
+    "Tự dưỡng như cây xanh",
+    "Có thể nhân lên khi ở trong tế bào vật chủ",
+    "Sống tự do trong không khí"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b29-q020",
+   "type": "single",
+   "level": 2,
+   "points": 1,
+   "text": "Virus HIV lây truyền qua con đường nào?",
+   "options": [
+    "Bắt tay",
+    "Dùng chung cốc uống nước",
+    "Muỗi đốt",
+    "Đường máu, quan hệ tình dục, mẹ sang con"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b29-q021",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Một bạn bị cảm cúm, mẹ định cho uống kháng sinh. Lời khuyên đúng là:",
+   "options": [
+    "Uống kháng sinh liều cao",
+    "Không tự dùng kháng sinh vì cúm do virus; nghỉ ngơi, đi khám khi cần",
+    "Uống kháng sinh 1 ngày",
+    "Không cần làm gì, đi học bình thường không đeo khẩu trang"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b29-q022",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Vaccine giúp phòng bệnh do virus vì:",
+   "options": [
+    "Kích thích cơ thể tạo miễn dịch chống lại virus",
+    "Diệt virus ngay trong không khí",
+    "Thay thế thức ăn",
+    "Làm virus to ra dễ thấy"
+   ],
+   "answer": 0
+  },
+  {
+   "id": "b29-q023",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Vì sao người dân được khuyên đeo khẩu trang nơi đông người trong mùa dịch cúm?",
+   "options": [
+    "Để giữ ấm mặt",
+    "Để dễ thở hơn",
+    "Hạn chế giọt bắn chứa virus lây qua đường hô hấp",
+    "Để diệt virus trong cơ thể"
+   ],
+   "answer": 2
+  },
+  {
+   "id": "b29-q024",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Rau, cây trồng bị virus gây bệnh thường được xử lí bằng cách:",
+   "options": [
+    "Tưới thêm nhiều nước",
+    "Bón thật nhiều phân",
+    "Phun kháng sinh",
+    "Nhổ bỏ cây bệnh, diệt côn trùng truyền bệnh, dùng giống sạch bệnh"
+   ],
+   "answer": 3
+  },
+  {
+   "id": "b29-q025",
+   "type": "single",
+   "level": 3,
+   "points": 1,
+   "text": "Điều nào cho thấy virus chưa có cấu tạo tế bào?",
+   "options": [
+    "Virus gây bệnh",
+    "Virus chỉ có vỏ protein và lõi vật chất di truyền, không có màng, chất tế bào",
+    "Virus rất nhỏ",
+    "Virus có nhiều hình dạng"
+   ],
+   "answer": 1
+  },
+  {
+   "id": "b29-q026",
    "type": "multi",
    "level": 1,
    "points": 2,
@@ -721,7 +959,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b29-q010",
+   "id": "b29-q027",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -739,7 +977,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b29-q011",
+   "id": "b29-q028",
    "type": "multi",
    "level": 2,
    "points": 2,
@@ -757,7 +995,133 @@ registerLesson({
    ]
   },
   {
-   "id": "b29-q012",
+   "id": "b29-q029",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ thành phần cấu tạo của virus:",
+   "options": [
+    "Vỏ protein",
+    "Lõi vật chất di truyền",
+    "Thành tế bào",
+    "Một số có vỏ ngoài"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b29-q030",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ bệnh do virus gây ra:",
+   "options": [
+    "Sởi",
+    "Quai bị",
+    "Lao",
+    "Thuỷ đậu"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b29-q031",
+   "type": "multi",
+   "level": 1,
+   "points": 2,
+   "text": "Chọn TẤT CẢ biện pháp phòng bệnh cúm:",
+   "options": [
+    "Tiêm vaccine",
+    "Đeo khẩu trang",
+    "Rửa tay thường xuyên",
+    "Uống kháng sinh mỗi ngày"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "id": "b29-q032",
+   "type": "multi",
+   "level": 2,
+   "points": 2,
+   "text": "Chọn TẤT CẢ con đường lây truyền của virus HIV:",
+   "options": [
+    "Đường máu",
+    "Mẹ truyền sang con",
+    "Bắt tay, ôm",
+    "Quan hệ tình dục không an toàn"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b29-q033",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ ý so sánh đúng giữa virus và vi khuẩn:",
+   "options": [
+    "Virus nhỏ hơn vi khuẩn",
+    "Virus chưa có cấu tạo tế bào, vi khuẩn có",
+    "Kháng sinh diệt được cả hai",
+    "Virus kí sinh bắt buộc trong tế bào"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b29-q034",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ việc làm đúng khi bị chó lạ cắn:",
+   "options": [
+    "Rửa vết thương bằng xà phòng dưới vòi nước",
+    "Đến cơ sở y tế để tiêm vaccine phòng dại",
+    "Đắp lá cây lên vết thương rồi bỏ qua",
+    "Theo dõi con chó"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b29-q035",
+   "type": "multi",
+   "level": 3,
+   "points": 2,
+   "text": "Chọn TẤT CẢ ứng dụng có lợi của virus:",
+   "options": [
+    "Sản xuất vaccine",
+    "Sản xuất thuốc trừ sâu sinh học",
+    "Làm phô mai",
+    "Nghiên cứu sản xuất protein, hormone"
+   ],
+   "answer": [
+    0,
+    1,
+    3
+   ]
+  },
+  {
+   "id": "b29-q036",
    "type": "fill",
    "level": 1,
    "points": 1,
@@ -768,7 +1132,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b29-q013",
+   "id": "b29-q037",
    "type": "fill",
    "level": 2,
    "points": 1,
@@ -779,7 +1143,7 @@ registerLesson({
    ]
   },
   {
-   "id": "b29-q014",
+   "id": "b29-q038",
    "type": "fill",
    "level": 3,
    "points": 1,
@@ -790,13 +1154,250 @@ registerLesson({
    ]
   },
   {
-   "id": "b29-q015",
+   "id": "b29-q039",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Virus chưa có cấu tạo ___.",
+   "answer": [
+    "tế bào",
+    "te bao"
+   ]
+  },
+  {
+   "id": "b29-q040",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Virus có 3 dạng hình dạng: dạng xoắn, dạng khối và dạng ___.",
+   "answer": [
+    "hỗn hợp",
+    "hon hop"
+   ]
+  },
+  {
+   "id": "b29-q041",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Bệnh cúm, sởi, quai bị do ___ gây ra.",
+   "answer": [
+    "virus",
+    "vi rút",
+    "vi rut"
+   ]
+  },
+  {
+   "id": "b29-q042",
+   "type": "fill",
+   "level": 1,
+   "points": 1,
+   "text": "Để phòng nhiều bệnh do virus, cần tiêm ___.",
+   "answer": [
+    "vaccine",
+    "vắc xin",
+    "vac xin",
+    "vacxin",
+    "vắc-xin"
+   ]
+  },
+  {
+   "id": "b29-q043",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Virus khảm thuốc lá có dạng ___.",
+   "answer": [
+    "xoắn",
+    "xoan"
+   ]
+  },
+  {
+   "id": "b29-q044",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Virus chỉ nhân lên được khi ở trong tế bào ___.",
+   "answer": [
+    "vật chủ",
+    "vat chu",
+    "sống",
+    "song"
+   ]
+  },
+  {
+   "id": "b29-q045",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Virus gây bệnh cho vi khuẩn được gọi là thể ___.",
+   "answer": [
+    "thực khuẩn",
+    "thuc khuan"
+   ]
+  },
+  {
+   "id": "b29-q046",
+   "type": "fill",
+   "level": 2,
+   "points": 1,
+   "text": "Virus HIV gây ra hội chứng suy giảm ___ ở người (AIDS).",
+   "answer": [
+    "miễn dịch",
+    "mien dich"
+   ]
+  },
+  {
+   "id": "b29-q047",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Thuốc ___ không có tác dụng tiêu diệt virus.",
+   "answer": [
+    "kháng sinh",
+    "khang sinh"
+   ]
+  },
+  {
+   "id": "b29-q048",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Bệnh sốt xuất huyết do virus Dengue gây ra, lây truyền qua ___ vằn đốt.",
+   "answer": [
+    "muỗi",
+    "muoi"
+   ]
+  },
+  {
+   "id": "b29-q049",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Vì virus chỉ sống trong tế bào vật chủ nên virus có lối sống kí sinh nội bào ___.",
+   "answer": [
+    "bắt buộc",
+    "bat buoc"
+   ]
+  },
+  {
+   "id": "b29-q050",
+   "type": "fill",
+   "level": 3,
+   "points": 1,
+   "text": "Virus gây bệnh dại lây sang người chủ yếu qua vết ___ của động vật mắc bệnh.",
+   "answer": [
+    "cắn",
+    "can"
+   ]
+  },
+  {
+   "id": "b29-q051",
    "type": "essay",
    "level": 3,
    "points": 3,
    "text": "So sánh virus với vi khuẩn (cấu tạo, kích thước, lối sống) và nêu 2 biện pháp phòng bệnh do virus.",
    "answer": "Virus chưa có cấu tạo tế bào (lõi + vỏ protein), vi khuẩn có cấu tạo tế bào nhân sơ. Virus nhỏ hơn nhiều, chỉ thấy bằng kính hiển vi điện tử. Virus kí sinh bắt buộc, vi khuẩn có thể sống tự do hoặc kí sinh. Phòng bệnh: tiêm vaccine, đeo khẩu trang, rửa tay, vệ sinh môi trường.",
    "rubric": "1 điểm: so sánh đúng cấu tạo. 1 điểm: so sánh đúng kích thước và lối sống (mỗi ý 0,5). 1 điểm: 2 biện pháp đúng."
+  },
+  {
+   "id": "b29-q052",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu cấu tạo của virus.",
+   "answer": "Virus chưa có cấu tạo tế bào, gồm lớp vỏ protein và lõi là vật chất di truyền; một số virus có thêm lớp vỏ ngoài.",
+   "rubric": "1 điểm: chưa có cấu tạo tế bào (0,25); vỏ protein (0,25); lõi vật chất di truyền (0,25); vỏ ngoài ở một số virus (0,25)."
+  },
+  {
+   "id": "b29-q053",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 3 dạng hình dạng của virus và cho ví dụ.",
+   "answer": "Dạng xoắn (virus khảm thuốc lá), dạng khối (virus adeno/virus bại liệt), dạng hỗn hợp (thể thực khuẩn T4).",
+   "rubric": "1 điểm: mỗi dạng đúng kèm ví dụ ~0,33."
+  },
+  {
+   "id": "b29-q054",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Kể tên 4 bệnh do virus gây ra ở người.",
+   "answer": "Ví dụ: cúm, COVID-19, sởi, quai bị, thuỷ đậu, viêm gan B, HIV/AIDS, dại, sốt xuất huyết.",
+   "rubric": "1 điểm: mỗi bệnh đúng 0,25."
+  },
+  {
+   "id": "b29-q055",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Vì sao nói virus chỉ là \"dạng sống\" kí sinh nội bào bắt buộc? Giải thích ngắn gọn.",
+   "answer": "Vì virus không tự sống và sinh sản được bên ngoài; chỉ nhân lên được khi ở bên trong tế bào sống của vật chủ.",
+   "rubric": "1 điểm: không sống/sinh sản độc lập (0,5); chỉ nhân lên trong tế bào vật chủ (0,5)."
+  },
+  {
+   "id": "b29-q056",
+   "type": "essay",
+   "level": 1,
+   "points": 1,
+   "text": "Nêu 2 vai trò có lợi của virus.",
+   "answer": "Dùng sản xuất vaccine; sản xuất thuốc trừ sâu sinh học; dùng trong nghiên cứu, sản xuất protein, hormone (ví dụ insulin).",
+   "rubric": "1 điểm: mỗi vai trò đúng 0,5."
+  },
+  {
+   "id": "b29-q057",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu các biện pháp phòng bệnh do virus gây ra ở người.",
+   "answer": "Tiêm vaccine; đeo khẩu trang nơi đông người; rửa tay bằng xà phòng thường xuyên; giữ vệ sinh cá nhân và môi trường; diệt muỗi, côn trùng truyền bệnh; tránh tiếp xúc với người bệnh; ăn uống đủ chất, tập thể dục tăng sức đề kháng.",
+   "rubric": "2 điểm: mỗi biện pháp đúng 0,5 (tối đa 4)."
+  },
+  {
+   "id": "b29-q058",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Trình bày đường lây truyền và cách phòng bệnh cúm.",
+   "answer": "Cúm do virus cúm gây ra, lây qua đường hô hấp (giọt bắn khi ho, hắt hơi, nói chuyện) và tiếp xúc tay với bề mặt có virus. Phòng: tiêm vaccine cúm, đeo khẩu trang, rửa tay, che miệng khi ho, giữ ấm, tăng sức đề kháng.",
+   "rubric": "2 điểm: đường lây (1); ít nhất 2 biện pháp phòng (1)."
+  },
+  {
+   "id": "b29-q059",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Vì sao không dùng kháng sinh để chữa bệnh do virus?",
+   "answer": "Kháng sinh tác động lên cấu trúc, hoạt động của tế bào vi khuẩn (như thành tế bào). Virus chưa có cấu tạo tế bào, nhân lên bên trong tế bào vật chủ nên kháng sinh không tiêu diệt được; dùng kháng sinh sai còn gây kháng thuốc và hại vi khuẩn có lợi.",
+   "rubric": "2 điểm: kháng sinh tác động lên vi khuẩn (0,5); virus không có cấu tạo tế bào nên không bị tác động (1); tác hại khi dùng sai (0,5)."
+  },
+  {
+   "id": "b29-q060",
+   "type": "essay",
+   "level": 2,
+   "points": 2,
+   "text": "Nêu đường lây truyền của bệnh dại và việc cần làm khi bị chó cắn.",
+   "answer": "Virus dại có trong nước bọt của chó, mèo bị bệnh, lây sang người qua vết cắn, cào. Khi bị cắn: rửa ngay vết thương bằng xà phòng dưới vòi nước chảy, sát trùng, đến cơ sở y tế để tiêm vaccine (và huyết thanh) phòng dại; theo dõi con vật.",
+   "rubric": "2 điểm: đường lây (0,75); xử lí vết thương (0,5); tiêm phòng dại (0,75)."
+  },
+  {
+   "id": "b29-q061",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Trong mùa dịch COVID-19, vì sao thực hiện '5K' (khẩu trang, khử khuẩn, khoảng cách, không tụ tập, khai báo y tế) cùng tiêm vaccine giúp hạn chế dịch? Liên hệ bản thân.",
+   "answer": "Virus SARS-CoV-2 lây qua giọt bắn, không khí và bề mặt. Khẩu trang chặn giọt bắn; khử khuẩn tay, bề mặt diệt virus bám; giữ khoảng cách, không tụ tập giảm tiếp xúc; khai báo y tế giúp phát hiện, cách li sớm. Vaccine giúp cơ thể tạo miễn dịch, giảm mắc và giảm bệnh nặng. Bản thân: đeo khẩu trang, rửa tay, tiêm đủ vaccine, tuyên truyền gia đình.",
+   "rubric": "3 điểm: nêu đường lây (0,5); giải thích tác dụng các biện pháp 5K (1,5); vai trò vaccine (0,5); liên hệ bản thân (0,5)."
+  },
+  {
+   "id": "b29-q062",
+   "type": "essay",
+   "level": 3,
+   "points": 3,
+   "text": "Có ý kiến cho rằng 'virus là sinh vật vì chúng gây bệnh và sinh sản được'. Em hãy nhận xét và giải thích vì sao virus được xếp là 'dạng sống' chứ không phải sinh vật hoàn chỉnh.",
+   "answer": "Ý kiến chưa chính xác. Virus chưa có cấu tạo tế bào (chỉ có vỏ protein và lõi vật chất di truyền), không tự trao đổi chất, không tự sinh sản ngoài tế bào. Virus chỉ biểu hiện đặc điểm sống (nhân lên, di truyền) khi ở trong tế bào vật chủ; ngoài tế bào chúng như một hạt vô sinh. Vì vậy virus được coi là dạng sống đặc biệt, kí sinh nội bào bắt buộc.",
+   "rubric": "3 điểm: nhận xét chưa đúng (0,5); nêu chưa có cấu tạo tế bào (1); chỉ sống, nhân lên trong tế bào vật chủ (1); kết luận dạng sống đặc biệt (0,5)."
   }
  ]
 });
