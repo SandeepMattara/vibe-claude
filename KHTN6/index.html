@@ -40,7 +40,7 @@
       <button class="btn-quick" onclick="quickLoginStudent()">🎒 Vào nhanh — Học sinh demo</button>
       <button class="btn-quick" onclick="quickLoginTeacher()">👨‍🏫 Vào nhanh — Giáo viên demo</button>
     </div>
-    <div class="app-version">Phiên bản 2026.12.24.27</div>
+    <div class="app-version">Phiên bản 2026.12.24.30</div>
   </div>
 </div>
 
@@ -173,6 +173,9 @@
       <button class="action-card exam-card" onclick="startExam()" id="btn-exam">
         <span>✍️</span> Làm bài kiểm tra
       </button>
+      <button class="action-card hidden" onclick="openBank()" id="btn-bank">
+        <span>🗂️</span> Ngân hàng câu hỏi
+      </button>
       <button class="action-card reset-card hidden" onclick="resetDemoExam()" id="btn-reset-exam">
         <span>🔄</span> Reset bài làm (demo)
       </button>
@@ -194,6 +197,46 @@
     <button class="btn-secondary" id="btn-prev" onclick="prevSlide()">← Trước</button>
     <div class="slide-dots" id="slide-dots"></div>
     <button class="btn-secondary" id="btn-next" onclick="nextSlide()">Tiếp →</button>
+  </div>
+</div>
+
+<!-- ============ SCREEN: BANK ============ -->
+<div id="screen-bank" class="screen">
+  <header class="topbar">
+    <button class="btn-icon" onclick="bankBack()">←</button>
+    <h2 id="bank-title">Ngân hàng câu hỏi</h2>
+    <span></span>
+  </header>
+  <div class="home-content">
+    <div class="bank-bar">
+      <select id="bank-f-type" onchange="renderBank()"><option value="">Tất cả loại</option><option value="single">Trắc nghiệm 1 đáp án</option><option value="multi">Trắc nghiệm nhiều đáp án</option><option value="fill">Điền chỗ trống</option><option value="essay">Tự luận</option></select>
+      <select id="bank-f-level" onchange="renderBank()"><option value="">Mọi mức</option><option value="1">Dễ</option><option value="2">Vừa</option><option value="3">Khó</option></select>
+      <button class="btn-secondary" onclick="editBankQ(-1)">➕ Thêm câu</button>
+      <button class="btn-primary" id="bank-save" onclick="saveBankToGitHub(this)">💾 Lưu lên GitHub</button>
+    </div>
+    <div class="bank-summary" id="bank-summary"></div>
+    <div id="bank-list"></div>
+  </div>
+</div>
+
+<div id="screen-bank-edit" class="screen">
+  <header class="topbar">
+    <button class="btn-icon" onclick="goTo('screen-bank')">←</button>
+    <h2 id="be-title">Sửa câu</h2>
+    <span></span>
+  </header>
+  <div class="home-content">
+    <label class="bd-row"><span>Loại câu</span><select id="be-type" onchange="bankTypeChanged()"><option value="single">Trắc nghiệm 1 đáp án</option><option value="multi">Trắc nghiệm nhiều đáp án</option><option value="fill">Điền chỗ trống</option><option value="essay">Tự luận</option></select></label>
+    <label class="bd-row"><span>Mức độ</span><select id="be-level"><option value="1">Dễ</option><option value="2">Vừa</option><option value="3">Khó</option></select></label>
+    <label class="bd-row"><span>Điểm</span><input id="be-points" type="number" min="0.25" step="0.25"></label>
+    <label class="be-lbl">Nội dung câu hỏi</label>
+    <textarea id="be-text" rows="3"></textarea>
+    <div id="be-answer"></div>
+    <div class="guide-btns">
+      <button class="btn-secondary" onclick="goTo('screen-bank')">Huỷ</button>
+      <button class="btn-primary" onclick="saveBankQ()">✓ Xong câu này</button>
+    </div>
+    <p class="guide-note">Sửa xong các câu, quay lại danh sách bấm <b>💾 Lưu lên GitHub</b> để lưu cho mọi máy.</p>
   </div>
 </div>
 
@@ -527,6 +570,8 @@
 </div>
 
 <!-- ============ MODAL ============ -->
+<div class="loading-overlay hidden" id="loading"><div class="loading-box"><div class="spinner"></div><p id="loading-msg">Đang lưu…</p></div></div>
+<div class="toast hidden" id="toast"></div>
 <div class="modal-overlay hidden" id="modal">
   <div class="modal-box">
     <p id="modal-msg"></p>
@@ -600,6 +645,7 @@
 <script src="grading.js"></script>
 <script src="apps-script/code-gs.js"></script>
 <script src="classes.js"></script>
+<script src="bank.js"></script>
 <script src="results.js"></script>
 <script src="pdf.js"></script>
 <script src="picker.js"></script>

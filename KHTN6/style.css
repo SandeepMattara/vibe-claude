@@ -838,3 +838,34 @@ body {
 .pdf-doc .pr-keytable { width: 100%; border-collapse: collapse; font-size: 11pt; }
 .pdf-doc .pr-keytable td, .pdf-doc .pr-keytable th { border: 1px solid #000; padding: 4px 6px; text-align: left; }
 .pdf-doc .pr-keytable tr { break-inside: avoid; }
+
+/* ===== Ngân hàng câu hỏi ===== */
+.bank-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+.bank-bar select, #screen-bank-edit select, #screen-bank-edit input, #screen-bank-edit textarea { background: var(--card, #1e293b); color: inherit; border: 1px solid #475569; border-radius: 10px; padding: 10px 12px; font-size: 1.05rem; }
+#screen-bank-edit textarea { width: 100%; box-sizing: border-box; font-family: inherit; margin-bottom: 12px; }
+.bank-summary { color: var(--text2); margin-bottom: 16px; line-height: 1.6; }
+.bank-dirty { color: #fbbf24; font-weight: 700; margin-left: 8px; }
+.bank-q { background: var(--card, #1e293b); border: 1px solid #334155; border-radius: 14px; padding: 16px 18px; margin-bottom: 12px; }
+.bank-q-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.bank-id { font-weight: 700; color: var(--text2); margin-right: 4px; }
+.bank-tag { font-size: .85rem; padding: 3px 10px; border-radius: 999px; background: #334155; }
+.bank-tag.lv1 { background: #14532d; } .bank-tag.lv2 { background: #713f12; } .bank-tag.lv3 { background: #7f1d1d; }
+.bank-act { margin-left: auto; display: flex; gap: 8px; }
+.bank-act button { padding: 6px 12px; font-size: .95rem; }
+.bank-text { font-size: 1.15rem; margin-bottom: 8px; }
+.bank-opts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; }
+.bank-opts li.ok { color: #4ade80; font-weight: 700; }
+.bank-key { color: #4ade80; margin-top: 4px; }
+.be-lbl { display: block; font-weight: 600; color: var(--text2); margin: 14px 0 6px; }
+.be-opt { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+.be-opt input[type=radio], .be-opt input[type=checkbox] { width: 22px; height: 22px; flex: none; }
+.be-opt .be-opt-text { flex: 1; }
+.be-opt button { padding: 6px 12px; }
+@media (max-width: 600px) { .bank-opts { grid-template-columns: 1fr; } }
+
+.loading-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; z-index: 2000; }
+.loading-box { background: #1e293b; border-radius: 16px; padding: 28px 40px; text-align: center; font-size: 1.15rem; }
+.spinner { width: 48px; height: 48px; margin: 0 auto 14px; border: 5px solid #334155; border-top-color: #3b82f6; border-radius: 50%; animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.toast { position: fixed; left: 50%; bottom: 32px; transform: translateX(-50%); background: #166534; color: #fff; padding: 14px 24px; border-radius: 12px; font-size: 1.1rem; font-weight: 600; z-index: 2100; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+.loading-overlay.hidden, .toast.hidden { display: none; }

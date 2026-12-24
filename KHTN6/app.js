@@ -187,6 +187,7 @@ function openLesson(id) {
 function renderLessonHome() {
   document.getElementById('home-lesson-title').textContent = `Bài ${LESSON.num}: ${LESSON.title}`;
   document.getElementById('home-lesson-sub').textContent = LESSON.chapter || '';
+  document.getElementById('btn-bank').classList.toggle('hidden', currentUser?.role !== 'teacher');
   updateExamButton();
 }
 
