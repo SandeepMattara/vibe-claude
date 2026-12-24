@@ -334,7 +334,11 @@ async function exportClassExcel() {
 // ===== Hướng dẫn kết nối Drive =====
 function renderDriveGuide() {
   const url = localStorage.getItem('api_url') || '';
-  document.getElementById('guide-url').value = url;
+  document.getElementById('guide-url').value = url || CONFIG_API_URL;
+  document.getElementById('guide-token').value = localStorage.getItem('gh_token') || '';
+  const sh = document.getElementById('guide-shared');
+  sh.innerHTML = CONFIG_API_URL ? '🟢 Cả lớp đang dùng link: <code>' + CONFIG_API_URL.slice(0, 60) + '…</code>' : '⚪ Chưa có link chung: máy học sinh đang ở chế độ demo.';
+  sh.className = 'guide-status ' + (CONFIG_API_URL ? 'ok' : '');
   const m = APPS_SCRIPT_CODE.match(/DEFAULT_BAINOP_FOLDER_ID = '([\w-]+)'[\s\S]*DEFAULT_CLASS_FOLDER_ID = '([\w-]+)'/);
   document.getElementById('guide-bainop').value = localStorage.getItem('folder_bainop') || m[1];
   document.getElementById('guide-classdir').value = localStorage.getItem('folder_class') || m[2];
@@ -365,23 +369,46 @@ async function copyAppsScript(btn) {
   }
 }
 
-async function saveApiUrl() {
+const GH_REPO = 'hungdaica02/vibe-claude', GH_PATH = 'KHTN6/config.js';
+
+async function publishApiUrl(btn) {
   const url = document.getElementById('guide-url').value.trim();
-  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) {
-    showModal('URL chưa đúng dạng https://script.google.com/macros/s/…/exec', null); return;
-  }
+  const token = document.getElementById('guide-token').value.trim();
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) { showModal('Dán URL Apps Script vào ô ở bước 4 trước (dạng https://script.google.com/macros/s/…/exec).', null); return; }
+  if (!token) { showModal('Chưa có mã truy cập GitHub. Làm theo 5 bước ở trên để tạo mã.', null); return; }
+  btn.disabled = true; btn.textContent = '⏳ Đang lưu…';
   try {
-    const r = await (await fetch(url)).json();
-    if (!r.ok) throw new Error();
+    try { const r = await (await fetch(url)).json(); if (!r.ok) throw 0; }
+    catch (e) { throw new Error('Không gọi được URL Apps Script. Kiểm tra bước 3: “Người có quyền truy cập” phải là “Bất kỳ ai”.'); }
+    const api = 'https://api.github.com/repos/' + GH_REPO + '/contents/' + GH_PATH;
+    const headers = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' };
+    const cur = await fetch(api + '?ref=main', { headers });
+    if (cur.status === 401) throw new Error('Mã GitHub sai hoặc đã hết hạn.');
+    if (cur.status === 404) { // chưa có file config.js, hoặc mã không vào được repo
+      const repo = await fetch('https://api.github.com/repos/' + GH_REPO, { headers });
+      if (!repo.ok) throw new Error('Mã GitHub không có quyền vào repo vibe-claude (bước 3 chọn repo vibe-claude).');
+    }
+    const sha = cur.ok ? (await cur.json()).sha : undefined;
+    const text = "// Link Apps Script dùng chung cho mọi máy (giáo viên + học sinh).\n// Sửa bằng nút \"Lưu cho cả lớp\" trong app (Kết nối Google Drive), hoặc sửa tay trên GitHub.\nconst CONFIG_API_URL = '" + url + "';\n";
+    const put = await fetch(api, { method: 'PUT', headers, body: JSON.stringify({
+      message: 'KHTN6: cap nhat link Apps Script (tu app)', branch: 'main', sha,
+      content: btoa(unescape(encodeURIComponent(text))) }) });
+    if (put.status === 403) throw new Error('Mã GitHub chưa có quyền ghi: ở bước 4 chọn Contents → Read and write.');
+    if (!put.ok) throw new Error('GitHub báo lỗi ' + put.status + '.');
+    localStorage.setItem('gh_token', token);
+    localStorage.setItem('api_url', url);
+    showModal('Đã lưu link cho cả lớp! Máy này dùng Drive ngay; khoảng 1–2 phút nữa, học sinh tải lại trang là nộp bài được lên Drive.', null);
+    document.getElementById('modal-ok').onclick = () => location.reload();
   } catch (e) {
-    showModal('Không gọi được URL này. Kiểm tra bước 4: “Người có quyền truy cập” phải là “Bất kỳ ai”.', null); return;
+    showModal(e.message || 'Lỗi mạng, thử lại.', null);
+  } finally {
+    btn.disabled = false; btn.textContent = '🌐 Lưu cho cả lớp';
   }
-  localStorage.setItem('api_url', url);
-  showModal('Kết nối thành công! App sẽ tải lại để dùng Google Drive.', null);
-  document.getElementById('modal-ok').onclick = () => location.reload();
 }
 
-function clearApiUrl() {
-  localStorage.removeItem('api_url');
-  location.reload();
+function forgetToken() {
+  localStorage.removeItem('gh_token');
+  document.getElementById('guide-token').value = '';
+  showModal('Đã xoá mã GitHub khỏi máy này.', null);
 }
+

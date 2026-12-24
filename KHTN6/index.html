@@ -40,7 +40,7 @@
       <button class="btn-quick" onclick="quickLoginStudent()">🎒 Vào nhanh — Học sinh demo</button>
       <button class="btn-quick" onclick="quickLoginTeacher()">👨‍🏫 Vào nhanh — Giáo viên demo</button>
     </div>
-    <div class="app-version">Phiên bản 2026.12.24.26</div>
+    <div class="app-version">Phiên bản 2026.12.24.27</div>
   </div>
 </div>
 
@@ -345,13 +345,24 @@
     </div></div>
 
     <div class="guide-step"><div class="n">4</div><div class="c">
-      <h3>Dán URL vào app</h3>
+      <h3>Lưu link cho cả lớp (lên GitHub)</h3>
+      <div class="guide-status" id="guide-shared"></div>
+      <p><b>Link Apps Script</b> (URL web app ở bước 3):</p>
       <input id="guide-url" class="guide-input" placeholder="https://script.google.com/macros/s/…/exec">
+      <p><b>Mã truy cập GitHub</b> (tạo 1 lần, chỉ lưu trên máy này):</p>
+      <ol>
+        <li>Đăng nhập GitHub, mở <a href="https://github.com/settings/personal-access-tokens/new" target="_blank">github.com/settings/personal-access-tokens/new</a>.</li>
+        <li><b>Token name</b>: KHTN6. <b>Expiration</b>: chọn thời hạn (vd 1 năm).</li>
+        <li><b>Repository access</b>: Only select repositories → chọn <b>vibe-claude</b>.</li>
+        <li><b>Permissions → Repository permissions → Contents</b>: chọn <b>Read and write</b>.</li>
+        <li>Bấm <b>Generate token</b>, chép mã (bắt đầu bằng <code>github_pat_</code>) dán vào ô dưới.</li>
+      </ol>
+      <input id="guide-token" class="guide-input" type="password" placeholder="github_pat_…">
       <div class="guide-btns">
-        <button class="btn-primary" onclick="saveApiUrl()">🔗 Kết nối</button>
-        <button class="btn-secondary" onclick="clearApiUrl()">Ngắt kết nối (về demo)</button>
+        <button class="btn-primary" onclick="publishApiUrl(this)">🌐 Lưu cho cả lớp</button>
+        <button class="btn-secondary" onclick="forgetToken()">Xoá mã khỏi máy này</button>
       </div>
-      <p class="guide-note">App sẽ thử gọi Drive ngay. URL chỉ lưu trên trình duyệt này: dùng máy khác thì dán lại, hoặc nhờ người làm app gắn cố định vào <code>api.js</code> cho cả lớp dùng (học sinh nộp bài cần cách này).</p>
+      <p class="guide-note">App ghi link vào file <code>KHTN6/config.js</code> trên GitHub. Sau 1–2 phút, mọi máy (giáo viên và học sinh) tải lại trang là dùng Drive. Lộ mã thì vào trang GitHub ở trên để xoá (Delete) mã.</p>
     </div></div>
 
     <div class="guide-step"><div class="n">5</div><div class="c">
@@ -527,6 +538,7 @@
 </div>
 
 <script src="data.js"></script>
+<script src="config.js"></script>
 <script src="api.js"></script>
 <script src="lessons/b01.js"></script>
 <script src="lessons/b02.js"></script>

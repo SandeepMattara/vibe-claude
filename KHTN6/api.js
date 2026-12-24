@@ -1,7 +1,7 @@
 // Dán URL web app Apps Script vào đây sau khi triển khai (xem apps-script/HUONG_DAN.md).
 // Để trống = chế độ demo: dữ liệu lưu trong trình duyệt này.
 // Giáo viên cũng có thể dán URL trong app (Hướng dẫn kết nối Drive) — lưu ở trình duyệt đó.
-const API_URL = localStorage.getItem('api_url') || '';
+const API_URL = localStorage.getItem('api_url') || (typeof CONFIG_API_URL !== 'undefined' ? CONFIG_API_URL : '');
 
 const SET_ID_RE = /^[a-z0-9]+_(ly|hoa|sinh)_b\d{2}-b\d{2}_\d{8}(-v\d+)?$/;
 const FILE_RE = /^[a-z0-9]+_(ly|hoa|sinh)_\d{9,11}\.json$/;
