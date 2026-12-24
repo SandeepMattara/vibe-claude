@@ -335,6 +335,9 @@ async function exportClassExcel() {
 function renderDriveGuide() {
   const url = localStorage.getItem('api_url') || '';
   document.getElementById('guide-url').value = url;
+  const m = APPS_SCRIPT_CODE.match(/DEFAULT_BAINOP_FOLDER_ID = '([\w-]+)'[\s\S]*DEFAULT_CLASS_FOLDER_ID = '([\w-]+)'/);
+  document.getElementById('guide-bainop').value = localStorage.getItem('folder_bainop') || m[1];
+  document.getElementById('guide-classdir').value = localStorage.getItem('folder_class') || m[2];
   document.getElementById('guide-status').innerHTML = isDemoMode()
     ? '⚪ Đang ở <b>chế độ demo</b>: chưa kết nối Google Drive.'
     : '🟢 Đã kết nối Apps Script' + (url ? '' : ' (gắn cố định trong api.js)') + '.';
@@ -343,7 +346,14 @@ function renderDriveGuide() {
 
 async function copyAppsScript(btn) {
   try {
-    const code = APPS_SCRIPT_CODE;
+    const id = el => { const v = document.getElementById(el).value.trim(); const f = v.match(/folders\/([\w-]+)/) || v.match(/[?&]id=([\w-]+)/); return f ? f[1] : v; };
+    const bainop = id('guide-bainop'), classdir = id('guide-classdir');
+    if (!/^[\w-]{20,}$/.test(bainop) || !/^[\w-]{20,}$/.test(classdir)) { showModal('ID thư mục chưa đúng. Mở thư mục trên Drive, chép đoạn sau /folders/ trên thanh địa chỉ.', null); return; }
+    localStorage.setItem('folder_bainop', bainop); localStorage.setItem('folder_class', classdir);
+    const code = APPS_SCRIPT_CODE
+      .replace(/(DEFAULT_BAINOP_FOLDER_ID = ')[\w-]+'/, `$1${bainop}'`)
+      .replace(/(DEFAULT_CLASS_FOLDER_ID = ')[\w-]+'/, `$1${classdir}'`)
+      .replace(/PROPS\.getProperty\('(BAINOP|CLASS)_FOLDER_ID'\) \|\| /g, '');
     try { await navigator.clipboard.writeText(code); }
     catch (e) { // file:// có thể chặn clipboard API: dùng cách chép cũ
       const t = document.createElement('textarea'); t.value = code; document.body.appendChild(t); t.select();

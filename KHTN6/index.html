@@ -40,7 +40,7 @@
       <button class="btn-quick" onclick="quickLoginStudent()">🎒 Vào nhanh — Học sinh demo</button>
       <button class="btn-quick" onclick="quickLoginTeacher()">👨‍🏫 Vào nhanh — Giáo viên demo</button>
     </div>
-    <div class="app-version">Phiên bản 2026.12.24.25</div>
+    <div class="app-version">Phiên bản 2026.12.24.26</div>
   </div>
 </div>
 
@@ -311,7 +311,10 @@
 
     <div class="guide-step"><div class="n">1</div><div class="c">
       <h3>Chép mã Apps Script</h3>
-      <p>Bấm nút dưới đây để chép toàn bộ mã vào bộ nhớ tạm.</p>
+      <p>Nhập ID (hoặc dán cả link) 2 thư mục trên Drive của bạn, rồi bấm chép mã. ID sẽ được gắn sẵn vào mã.</p>
+      <label class="bd-row"><span>📁 Thư mục bài nộp</span><input id="guide-bainop" placeholder="ID hoặc link thư mục"></label>
+      <label class="bd-row"><span>📁 Thư mục danh sách lớp</span><input id="guide-classdir" placeholder="ID hoặc link thư mục"></label>
+      <p class="guide-note">ID là đoạn sau <code>/folders/</code> trên thanh địa chỉ khi mở thư mục, ví dụ drive.google.com/drive/folders/<b>1wzHtt1k…</b></p>
       <button class="btn-primary" onclick="copyAppsScript(this)">📋 Chép mã Code.gs</button>
       <p class="guide-note">Nếu nút không chép được: mở file <code>KHTN6/apps-script/Code.gs</code> trong thư mục app, chọn tất cả (Cmd/Ctrl + A) rồi chép.</p>
     </div></div>
