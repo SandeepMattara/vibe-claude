@@ -40,7 +40,7 @@
       <button class="btn-quick" onclick="quickLoginStudent()">🎒 Vào nhanh — Học sinh demo</button>
       <button class="btn-quick" onclick="quickLoginTeacher()">👨‍🏫 Vào nhanh — Giáo viên demo</button>
     </div>
-    <div class="app-version">Phiên bản 2026.12.24.14</div>
+    <div class="app-version">Phiên bản 2026.12.24.19</div>
   </div>
 </div>
 
@@ -63,8 +63,12 @@
       <button class="teacher-tool" onclick="goTo('screen-grading')">✅ Chấm bài</button>
       <button class="teacher-tool" onclick="goTo('screen-classes')">👥 Danh sách lớp</button>
       <button class="teacher-tool" onclick="openPicker()">🎲 Gọi tên</button>
+      <button class="teacher-tool" onclick="goTo('screen-drive-guide')">☁️ Kết nối Google Drive</button>
     </div>
-    <button class="teacher-tool hidden" id="btn-official" onclick="goTo('screen-official')">✍️ Bài kiểm tra của lớp</button>
+    <div class="teacher-row hidden" id="btn-official">
+      <button class="teacher-tool" onclick="goTo('screen-official')">✍️ Bài kiểm tra của lớp</button>
+      <button class="teacher-tool" onclick="goTo('screen-results')">📚 Bài kiểm tra đã làm</button>
+    </div>
     <div class="demo-note hidden" id="demo-note">Chế độ demo: chưa kết nối Google Drive, đề và bài nộp lưu tạm trong trình duyệt này.</div>
   </div>
 </div>
@@ -296,7 +300,7 @@
 
 <div id="screen-drive-guide" class="screen">
   <header class="topbar">
-    <button class="btn-icon" onclick="goTo('screen-classes')">←</button>
+    <button class="btn-icon" onclick="goTo('screen-subjects')">←</button>
     <h2>Hướng dẫn kết nối Google Drive</h2>
     <span></span>
   </header>
@@ -377,7 +381,6 @@
       <label class="teacher-tool file-btn">📥 Nhập từ Excel<input type="file" id="class-file" accept=".xlsx,.xls,.csv" onchange="importClassExcel(this.files[0])"></label>
       <button class="teacher-tool" onclick="openDriveClassPicker()">☁️ Chọn từ Drive</button>
       <button class="teacher-tool" onclick="newEmptyClass()">➕ Tạo lớp trống</button>
-      <button class="teacher-tool" onclick="goTo('screen-drive-guide')">📖 Hướng dẫn kết nối Drive</button>
     </div>
     <div id="drive-class-list" class="drive-box hidden"></div>
     <div id="class-list"></div>
@@ -437,6 +440,25 @@
   <div class="home-content"><div id="official-list"></div></div>
 </div>
 
+<!-- ============ SCREEN: RESULTS (STUDENT) ============ -->
+<div id="screen-results" class="screen">
+  <header class="topbar">
+    <button class="btn-icon" onclick="goTo('screen-subjects')">←</button>
+    <h2>Bài kiểm tra đã làm</h2>
+    <span></span>
+  </header>
+  <div class="home-content"><div id="results-list"></div></div>
+</div>
+
+<div id="screen-result-view" class="screen">
+  <header class="topbar">
+    <button class="btn-icon" onclick="goTo('screen-results')">←</button>
+    <h2 id="rv-title">Xem lại bài</h2>
+    <span class="rv-score" id="rv-score"></span>
+  </header>
+  <div class="home-content rv-wrap"><div id="rv-content"></div></div>
+</div>
+
 <!-- ============ SCREEN: SUBMITTED ============ -->
 <div id="screen-submitted" class="screen">
   <div class="locked-container">
@@ -460,8 +482,7 @@
   <div class="home-content">
     <div class="builder-form">
       <label>Bộ đề<select id="gr-set" onchange="loadSubmissions()"></select></label>
-      <label>Hoặc mở file bài làm từ máy<input type="file" id="gr-files" accept=".json" multiple onchange="loadLocalSubmissions(this.files)"></label>
-      <label>Nhập đáp án (key.json) nếu máy này không tạo đề<input type="file" id="gr-key" accept=".json" onchange="importKey(this.files[0])"></label>
+      <button class="btn-secondary gr-reload" onclick="reloadGrading()">🔄 Tải lại</button>
     </div>
     <div id="grading-result"></div>
   </div>
@@ -477,6 +498,7 @@
   <div class="exam-content" id="gd-content"></div>
   <div class="exam-footer">
     <button class="btn-secondary" onclick="printGraded([gradingCurrent])">🖨️ In bài đã chấm</button>
+    <button class="btn-secondary" onclick="saveGradedPdf(gradingCurrent)">⬇️ Lưu PDF</button>
     <button class="btn-primary" onclick="saveOneGrading()">💾 Lưu điểm</button>
   </div>
 </div>
@@ -554,6 +576,8 @@
 <script src="grading.js"></script>
 <script src="apps-script/code-gs.js"></script>
 <script src="classes.js"></script>
+<script src="results.js"></script>
+<script src="pdf.js"></script>
 <script src="picker.js"></script>
 <div id="print-area"></div>
 </body>

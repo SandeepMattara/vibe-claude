@@ -110,14 +110,14 @@ Khi chấm, `grading` = `{total (thang 10), earned, maxPoints, perQuestion:{id: 
 
 ### 3.4 Google Drive (khi đã triển khai Apps Script)
 ```
-KHTN6_BaiNop/                      (riêng tư, tự tạo)
+AppDayHoc/ (ID 1wzHtt1kIRc3JnKNC-ndH5awv5dXZPQtY, chứa cả Danh Sach Lop)
   _packages/{examSetId}.json       gói đề đã phát (server xoá answer/rubric lần nữa cho chắc)
   {examSetId}/                     mỗi bộ đề 1 thư mục
     {lop}_{mon}_{sdt}.json         bài nộp
 ```
-Script Properties: (không cần đặt tay; Apps Script không kiểm tra mã nào — chỉ giáo viên dùng) `ROOT_FOLDER_ID` (tự tạo), `ACTIVE` (map `{lop}_{mon}` → examSetId đang phát).
+Script Properties: (không cần đặt tay; Apps Script không kiểm tra mã nào — chỉ giáo viên dùng) `BAINOP_FOLDER_ID` (tuỳ chọn, mặc định thư mục AppDayHoc), `ACTIVE` (map `{lop}_{mon}` → examSetId đang phát).
 
-API (đều là POST JSON, `Content-Type: text/plain`): `publish`*, `listActive`, `getPackage`, `status`, `submit`, `listSets`*, `listSubmissions`*, `saveGrading`* (*dành cho giáo viên, không kiểm tra mã). `api.js` có bản giả lập `localApi` cùng hợp đồng.
+API (đều là POST JSON, `Content-Type: text/plain`): `publish`*, `listActive`, `getPackage`, `status`, `submit`, `listSets`*, `listSubmissions`*, `saveGrading`*, `returnSet`* (phát bài: chỉ khi mọi bài đã chấm xong, lưu `_packages/<id>.return.json` gồm returnedAt + key), `listClassSets`, `getResult` (học sinh xem lại bài khi đã phát) (*dành cho giáo viên, không kiểm tra mã). `api.js` có bản giả lập `localApi` cùng hợp đồng.
 
 ---
 

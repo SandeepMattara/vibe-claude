@@ -15,7 +15,7 @@ async function api(action, data = {}) {
     body: JSON.stringify(body)
   });
   const json = await res.json();
-  if (!json.ok) throw new Error(json.error || 'server_error');
+  if (!json.ok) throw Object.assign(new Error(json.error || 'server_error'), { names: json.names });
   return json;
 }
 
@@ -29,7 +29,8 @@ function saveMockDrive(d) { localStorage.setItem('mock_drive', JSON.stringify(d)
 
 function localApi(action, b) {
   const d = mockDrive();
-  const teacherOnly = ['publish', 'listSets', 'listSubmissions', 'saveGrading', 'listClassFiles', 'getClassFile'];
+  const teacherOnly = ['publish', 'listSets', 'listSubmissions', 'saveGrading', 'listClassFiles', 'getClassFile', 'returnSet'];
+  d.returned = d.returned || {};
   if (teacherOnly.includes(action) && currentUser?.role !== 'teacher') return Promise.reject(new Error('bad_teacher_code'));
 
   if (action === 'publish') {
@@ -66,7 +67,7 @@ function localApi(action, b) {
     return Promise.resolve({ ok: true, receivedAt });
   }
   if (action === 'listSets') {
-    const sets = Object.keys(d.packages).map(id => ({ ...packageMeta(d.packages[id]), count: Object.keys(d.subs[id] || {}).length }));
+    const sets = Object.keys(d.packages).map(id => ({ ...packageMeta(d.packages[id]), count: Object.keys(d.subs[id] || {}).length, returnedAt: d.returned[id]?.returnedAt || null }));
     return Promise.resolve({ ok: true, sets });
   }
   if (action === 'listSubmissions') {
@@ -80,6 +81,25 @@ function localApi(action, b) {
     saveMockDrive(d);
     return Promise.resolve({ ok: true });
   }
+  if (action === 'returnSet') {
+    const subs = Object.entries(d.subs[b.examSetId] || {});
+    const notDone = subs.filter(([, s]) => !isFullyGraded(s)).map(([, s]) => s.student.name);
+    if (!subs.length) return Promise.reject(new Error('no_submissions'));
+    if (notDone.length) return Promise.reject(Object.assign(new Error('not_all_graded'), { names: notDone }));
+    d.returned[b.examSetId] = { returnedAt: new Date().toISOString(), key: b.key };
+    saveMockDrive(d);
+    return Promise.resolve({ ok: true, count: subs.length, returnedAt: d.returned[b.examSetId].returnedAt });
+  }
+  if (action === 'listClassSets') {
+    const list = Object.values(d.packages).filter(p => p.cls === b.cls).map(packageMeta);
+    return Promise.resolve({ ok: true, list });
+  }
+  if (action === 'getResult') {
+    const s = (d.subs[b.examSetId] || {})[b.fileName], r = d.returned[b.examSetId];
+    if (!s) return Promise.resolve({ ok: true, submitted: false });
+    if (!r) return Promise.resolve({ ok: true, submitted: true, returned: false });
+    return Promise.resolve({ ok: true, submitted: true, returned: true, returnedAt: r.returnedAt, submission: s, package: d.packages[b.examSetId], key: r.key });
+  }
   if (action === 'listClassFiles') {
     // Demo: tên các file đang có trong thư mục "Danh Sach Lop" trên Drive của giáo viên
     return Promise.resolve({ ok: true, files: [
@@ -91,6 +111,11 @@ function localApi(action, b) {
   return Promise.reject(new Error('unknown_action'));
 }
 
+// Bài đã chấm xong: có khối grading và không còn câu nào chưa có điểm (tự luận chưa chấm = null)
+function isFullyGraded(s) {
+  return !!(s && s.grading && s.grading.perQuestion && Object.values(s.grading.perQuestion).every(v => v !== null && v !== undefined));
+}
+
 function packageMeta(p) {
   if (!p) return null;
   return { examSetId: p.examSetId, cls: p.cls, subject: p.subject, from: p.from, to: p.to, durationMin: p.durationMin, title: p.title };
@@ -99,10 +124,12 @@ function packageMeta(p) {
 const API_ERRORS = {
   duplicate: 'Mã học sinh này đã nộp bài trước đó. Mỗi mã chỉ được nộp 1 lần, hệ thống giữ bài nộp đầu tiên.',
   bad_teacher_code: 'Sai mã giáo viên.',
-  demo_drive: 'Chế độ demo: chưa kết nối Apps Script nên chưa tải được file thật từ Drive. Bấm nút “📖 Hướng dẫn kết nối Drive” và làm theo 5 bước.',
+  demo_drive: 'Chế độ demo: chưa kết nối Apps Script nên chưa tải được file thật từ Drive. Ở màn hình chính giáo viên, bấm “☁️ Kết nối Google Drive” và làm theo 5 bước.',
   not_in_class_folder: 'File không nằm trong thư mục danh sách lớp.',
   bad_name: 'Thông tin lớp/số điện thoại không đúng định dạng.',
-  not_found: 'Không tìm thấy đề hoặc bài làm.'
+  not_found: 'Không tìm thấy đề hoặc bài làm.',
+  not_all_graded: 'Còn bài chưa chấm xong (hoặc chưa lưu điểm).',
+  no_submissions: 'Bộ đề này chưa có bài nộp nào.'
 };
 function apiErrorText(err) {
   return API_ERRORS[err.message] || ('Lỗi kết nối: ' + err.message);

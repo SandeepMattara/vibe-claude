@@ -1,11 +1,12 @@
 // KHTN6 — nhận bài nộp và phục vụ giáo viên. Chạy bằng tài khoản giáo viên.
-// Không cần đặt Script Properties. ROOT_FOLDER_ID tự tạo lần đầu.
+// Không cần đặt Script Properties. Bài nộp lưu trong thư mục AppDayHoc (DEFAULT_BAINOP_FOLDER_ID).
 // CLASS_FOLDER_ID (tuỳ chọn): ID thư mục Drive chứa file Excel danh sách lớp.
 
 const PROPS = PropertiesService.getScriptProperties();
 const SET_ID_RE = /^[a-z0-9]+_(ly|hoa|sinh)_b\d{2}-b\d{2}_\d{8}(-v\d+)?$/;
 const FILE_RE = /^[a-z0-9]+_(ly|hoa|sinh)_\d{9,11}\.json$/;
 const MAX_BODY = 300000;
+const DEFAULT_BAINOP_FOLDER_ID = '1wzHtt1kIRc3JnKNC-ndH5awv5dXZPQtY'; // thư mục "AppDayHoc"
 const DEFAULT_CLASS_FOLDER_ID = '1g84rE-mby3j6A7nBxp58GfQWkIoMkziX'; // thư mục "Danh Sach Lop"
 
 function doGet() {
@@ -32,6 +33,9 @@ function handle(b) {
     case 'listSets': return listSets();
     case 'listSubmissions': return listSubmissions(b.examSetId);
     case 'saveGrading': return saveGrading(b);
+    case 'returnSet': return returnSet(b);
+    case 'listClassSets': return listClassSets(b.cls);
+    case 'getResult': return getResult(b.examSetId, b.fileName);
     case 'listClassFiles': return listClassFiles();
     case 'getClassFile': return getClassFile(b.fileId);
   }
@@ -114,10 +118,14 @@ function listSets() {
   const sets = [];
   const it = sub(root(), '_packages').getFiles();
   while (it.hasNext()) {
-    const p = readJson(it.next());
+    const pf = it.next();
+    if (/\.return\.json$/.test(pf.getName())) continue;
+    const p = readJson(pf);
     const m = meta(p);
     const folders = root().getFoldersByName(p.examSetId);
     m.count = folders.hasNext() ? countFiles(folders.next()) : 0;
+    const r = returnInfo(p.examSetId);
+    m.returnedAt = r ? r.returnedAt : null;
     sets.push(m);
   }
   return { ok: true, sets: sets };
@@ -147,13 +155,8 @@ function saveGrading(b) {
 
 // ---------- Drive helpers ----------
 function root() {
-  const id = PROPS.getProperty('ROOT_FOLDER_ID');
-  if (id) {
-    try { return DriveApp.getFolderById(id); } catch (e) {}
-  }
-  const f = DriveApp.createFolder('KHTN6_BaiNop');
-  PROPS.setProperty('ROOT_FOLDER_ID', f.getId());
-  return f;
+  // Mọi bài nộp và gói đề nằm trong thư mục "AppDayHoc" của giáo viên (đổi bằng Script Property BAINOP_FOLDER_ID).
+  return DriveApp.getFolderById(PROPS.getProperty('BAINOP_FOLDER_ID') || DEFAULT_BAINOP_FOLDER_ID);
 }
 
 function sub(parent, name) {
@@ -217,4 +220,53 @@ function getClassFile(id) {
     name += '.xlsx';
   }
   return { ok: true, name: name, base64: Utilities.base64Encode(blob.getBytes()) };
+}
+
+// ===== Phát bài (trả bài đã chấm cho học sinh) =====
+function isFullyGraded(s) {
+  if (!s || !s.grading || !s.grading.perQuestion) return false;
+  const pq = s.grading.perQuestion;
+  return Object.keys(pq).every(function (k) { return pq[k] !== null && pq[k] !== undefined; });
+}
+
+function returnFileName(id) { return id + '.return.json'; }
+
+function returnInfo(id) {
+  const it = sub(root(), '_packages').getFilesByName(returnFileName(id));
+  return it.hasNext() ? readJson(it.next()) : null;
+}
+
+function returnSet(b) {
+  checkSetId(b.examSetId);
+  const subs = listSubmissions(b.examSetId).files;
+  if (!subs.length) throw new Error('no_submissions');
+  const notDone = subs.filter(function (f) { return !isFullyGraded(f.data); }).map(function (f) { return f.data.student.name; });
+  if (notDone.length) return { ok: false, error: 'not_all_graded', names: notDone };
+  const folder = sub(root(), '_packages'), name = returnFileName(b.examSetId);
+  const old = folder.getFilesByName(name);
+  while (old.hasNext()) old.next().setTrashed(true);
+  const info = { returnedAt: new Date().toISOString(), key: b.key || {} };
+  writeJson(folder, name, info);
+  return { ok: true, count: subs.length, returnedAt: info.returnedAt };
+}
+
+function listClassSets(cls) {
+  const list = [], it = sub(root(), '_packages').getFiles();
+  while (it.hasNext()) {
+    const f = it.next();
+    if (/\.return\.json$/.test(f.getName())) continue;
+    const p = readJson(f);
+    if (p.cls === cls) list.push(meta(p));
+  }
+  return { ok: true, list: list };
+}
+
+function getResult(setId, fileName) {
+  checkNames(setId, fileName);
+  const it = sub(root(), setId).getFilesByName(fileName);
+  if (!it.hasNext()) return { ok: true, submitted: false };
+  const r = returnInfo(setId);
+  if (!r) return { ok: true, submitted: true, returned: false };
+  return { ok: true, submitted: true, returned: true, returnedAt: r.returnedAt,
+    submission: readJson(it.next()), package: readJson(packageFile(setId)), key: r.key };
 }

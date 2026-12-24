@@ -21,7 +21,7 @@ Gửi URL đó cho người làm app (hoặc mở file `api.js`, dán vào dòng
 Kiểm tra: mở URL trong trình duyệt phải thấy `{"ok":true,"service":"khtn6"}`.
 
 ## Dữ liệu nằm ở đâu
-- Trong Google Drive của giáo viên có thư mục **KHTN6_BaiNop** (tự tạo ở lần nộp/phát đề đầu tiên). Thư mục này **riêng tư**, học sinh không mở được.
+- Bài nộp nằm trong thư mục **AppDayHoc** trên Drive của giáo viên (cùng chỗ với thư mục Danh Sach Lop). Đổi thư mục: thêm Script Property `BAINOP_FOLDER_ID` = ID thư mục mới. Nên để thư mục ở chế độ riêng tư.
   - `_packages/` — các gói đề đã phát (không có đáp án).
   - `6a1_ly_b40-b45_20261223/` — mỗi bộ đề một thư mục, đúng cú pháp lớp_môn_từ bài-đến bài_ngày.
     - `6a1_ly_0901234567.json` — bài của từng học sinh (lớp_môn_sđt). Có `receivedAt` là giờ máy chủ Google nhận bài.

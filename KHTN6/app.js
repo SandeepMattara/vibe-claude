@@ -49,7 +49,8 @@ function goTo(screenId) {
   if (screenId === 'screen-classes') renderClassList();
   if (screenId === 'screen-drive-guide') renderDriveGuide();
   if (screenId === 'screen-official') renderOfficialList();
-  if (screenId === 'screen-grading') initGrading();
+  if (screenId === 'screen-results') renderResultsList();
+  if (screenId === 'screen-grading' && !gradingState) initGrading(); // giữ bộ đề đang chấm, không tải lại
 }
 
 // ======== LOGIN ========

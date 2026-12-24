@@ -9,7 +9,7 @@ async function initGrading() {
     const { sets } = await api('listSets');
     sets.sort((a, b) => b.examSetId.localeCompare(a.examSetId));
     sel.innerHTML = '<option value="">— Chọn bộ đề —</option>' + sets.map(s =>
-      `<option value="${s.examSetId}">${s.title} · lớp ${s.cls.toUpperCase()} · ${s.count} bài nộp</option>`).join('');
+      `<option value="${s.examSetId}">${s.title} · lớp ${s.cls.toUpperCase()} · ${s.count} bài nộp${s.returnedAt ? ' · đã phát bài' : ''}</option>`).join('');
   } catch (err) {
     sel.innerHTML = '<option value="">Không tải được danh sách</option>';
     document.getElementById('grading-result').innerHTML = `<div class="builder-error">${apiErrorText(err)}</div>`;
@@ -31,33 +31,20 @@ async function resolveQuestions(setId) {
   return pkg;
 }
 
+// Tải lại danh sách bộ đề và bài nộp mới nhất (màn hình chấm bài được giữ nguyên khi quay lại)
+async function reloadGrading() {
+  const cur = document.getElementById('gr-set').value;
+  await initGrading();
+  if (cur && [...document.getElementById('gr-set').options].some(o => o.value === cur)) {
+    document.getElementById('gr-set').value = cur;
+    await loadSubmissions();
+  }
+}
+
 async function loadSubmissions() {
   const setId = document.getElementById('gr-set').value;
   if (!setId) return;
   await openGradingSet(setId, 'drive', async () => (await api('listSubmissions', { examSetId: setId })).files);
-}
-
-async function loadLocalSubmissions(fileList) {
-  const files = [];
-  for (const f of fileList) {
-    try { files.push({ fileName: f.name, data: JSON.parse(await f.text()) }); } catch (e) {}
-  }
-  if (!files.length) return;
-  const setId = files[0].data.examSetId;
-  await openGradingSet(setId, 'local', async () => files.filter(f => f.data.examSetId === setId));
-}
-
-async function importKey(file) {
-  if (!file) return;
-  try {
-    const k = JSON.parse(await file.text());
-    if (!k.examSetId || !k.keys) throw new Error();
-    localStorage.setItem('key_' + k.examSetId, JSON.stringify(k));
-    showModal(`Đã nhập đáp án cho bộ đề ${k.examSetId}.`, null);
-    if (gradingState?.setId === k.examSetId || document.getElementById('gr-set').value === k.examSetId) loadSubmissions();
-  } catch (e) {
-    showModal('File không phải key.json hợp lệ.', null);
-  }
 }
 
 async function openGradingSet(setId, source, fetchFiles) {
@@ -69,7 +56,7 @@ async function openGradingSet(setId, source, fetchFiles) {
     files = await fetchFiles();
   } catch (err) {
     out.innerHTML = `<div class="builder-error">${err.message === 'no_key'
-      ? `Máy này không có đáp án của bộ đề ${setId}.\nHãy nhập file key.json (tải về lúc tạo đề) ở ô bên trên.`
+      ? `Máy này không có đáp án của bộ đề ${setId}.\nHãy chấm trên máy đã tạo đề này.`
       : apiErrorText(err)}</div>`;
     return;
   }
@@ -88,8 +75,12 @@ async function openGradingSet(setId, source, fetchFiles) {
     accepted[code] = f;
   }
 
+  let returnedAt = null;
+  if (source === 'drive') {
+    try { returnedAt = ((await api('listSets')).sets.find(s => s.examSetId === setId) || {}).returnedAt || null; } catch (e) {}
+  }
   gradingState = {
-    setId, source, set,
+    setId, source, set, returnedAt,
     items: Object.values(accepted).map(f => ({ ...f, grading: computeGrading(set, f.data, f.data.grading) })),
     rejected
   };
@@ -154,7 +145,10 @@ function renderGradingTable() {
     <div class="builder-actions">
       <button class="btn-primary" onclick="saveAllGrading()">💾 Lưu điểm tất cả</button>
       <button class="btn-secondary" onclick="printGraded(gradingState.items)">🖨️ In tất cả bài đã chấm</button>
+      <button class="btn-secondary" onclick="saveAllGradedPdf()">⬇️ Lưu tất cả PDF</button>
+      ${g.source === 'drive' ? `<button class="btn-primary btn-return" onclick="returnGradedSet()">📤 ${g.returnedAt ? 'Phát bài lại' : 'Phát bài cho học sinh'}</button>` : ''}
     </div>
+    ${g.returnedAt ? `<div class="builder-stats" style="border-color:#22c55e">✅ Đã phát bài lúc ${fmtTime(g.returnedAt)}: học sinh đã xem được bài và điểm. Sửa điểm xong bấm “Phát bài lại” để cập nhật đáp án.</div>` : ''}
     ${items.length ? `<table class="gr-table">
       <tr><th>Học sinh</th><th>SĐT</th><th>Đề</th><th>Mất focus</th><th>Nộp lúc</th><th>Điểm /10</th><th>Trạng thái</th></tr>
       ${items.map(i => {
@@ -205,7 +199,7 @@ function openGradeDetail(fileName) {
         return `<div class="option-btn ${cls}" style="pointer-events:none"><div class="option-letter">${LETTERS[oi]}</div><span>${o}${chosen ? ' &nbsp;← HS chọn' : ''}</span></div>`;
       }).join('')}</div>`;
     } else if (q.type === 'fill') {
-      body = `<div class="explain-box show">Học sinh: <b>${formatStudentAnswer(q, a)}</b><br>Đáp án chấp nhận: ${q.answer.join(' / ')}</div>`;
+      body = `<div class="explain-box show">Bài làm: <b>${formatStudentAnswer(q, a)}</b><br>Đáp án chấp nhận: ${q.answer.join(' / ')}</div>`;
     } else {
       body = `<div class="explain-box show" style="color:var(--text)"><b>Bài làm:</b><br>${formatStudentAnswer(q, a)}</div>
         <div class="explain-box show"><b>Đáp án mẫu:</b> ${q.answer}${q.rubric ? `<br><b>Biểu điểm:</b> ${q.rubric}` : ''}</div>
@@ -297,12 +291,11 @@ async function saveAllGrading() {
   });
 }
 
-function printGraded(items) {
-  const set = gradingState.set;
-  const html = items.filter(i => i.grading).map(i => {
-    const exam = examOf(set, i.data.examId);
-    const g = i.grading;
-    return `<div class="pr-exam">
+// HTML một bài đã chấm (dùng cho in và lưu PDF)
+function gradedHtml(i, set) {
+  const exam = examOf(set, i.data.examId);
+  const g = i.grading;
+  return `<div class="pr-exam">
       <div class="pr-head"><div>Họ tên: <b>${escapeHtml(i.data.student.name)}</b><br>Lớp: ${i.data.student.class.toUpperCase()} · SĐT: ${i.data.student.phone}</div>
         <div style="text-align:right">Mã đề: ${i.data.examId.toUpperCase()}<br>Điểm: <b>${g.total}/10</b>${g.pendingEssay ? ' (chưa chấm hết tự luận)' : ''}</div></div>
       <div class="pr-title">BÀI KIỂM TRA ĐÃ CHẤM — ${escapeHtml(set.title || set.examSetId)}</div>
@@ -311,11 +304,55 @@ function printGraded(items) {
         const key = q.type === 'fill' ? q.answer[0] : q.type === 'essay' ? q.answer : formatAnswer(q);
         return `<div class="pr-q"><b>Câu ${qi + 1}</b> (${s ?? '?'}/${q.points} điểm). ${q.text}
           ${q.options ? `<div class="pr-opts">${q.options.map((o, oi) => `<div>${LETTERS[oi]}. ${o}</div>`).join('')}</div>` : ''}
-          <div class="pr-key">Học sinh: ${formatStudentAnswer(q, i.data.answers[q.id])} &nbsp;|&nbsp; Đáp án: ${key}</div></div>`;
+          <div class="pr-key">Bài làm: ${formatStudentAnswer(q, i.data.answers[q.id])} &nbsp;|&nbsp; Đáp án: ${key}</div></div>`;
       }).join('')}
       ${g.note ? `<div class="pr-sec">Nhận xét: <span style="font-weight:400">${escapeHtml(g.note)}</span></div>` : ''}
     </div>`;
-  }).join('');
-  document.getElementById('print-area').innerHTML = html;
+}
+
+function printGraded(items) {
+  document.getElementById('print-area').innerHTML = items.filter(i => i.grading).map(i => gradedHtml(i, gradingState.set)).join('');
   window.print();
+}
+
+const pdfFileName = d => `${d.student.name} - ${d.student.phone}.pdf`;
+
+async function saveGradedPdf(item) {
+  try { await savePdf(gradedHtml(item, gradingState.set), pdfFileName(item.data)); }
+  catch (err) { showModal(err.message, null); }
+}
+
+async function saveAllGradedPdf() {
+  const items = gradingState.items.filter(i => i.grading);
+  if (!items.length) { showModal('Chưa có bài nào để lưu.', null); return; }
+  const folder = (gradingState.set.title || gradingState.setId) + ' - lớp ' + (gradingState.set.cls || '').toUpperCase();
+  try {
+    const n = await savePdfFolder(folder, items.map(i => ({ name: pdfFileName(i.data), html: gradedHtml(i, gradingState.set) })));
+    showModal(n, null);
+  } catch (err) { if (err.name !== 'AbortError') showModal(err.message, null); }
+}
+
+// ===== Phát bài: trả bài đã chấm cho học sinh xem lại =====
+async function returnGradedSet() {
+  const g = gradingState;
+  const notDone = g.items.filter(i => !i.grading || i.grading.pendingEssay || !i.data.grading
+    || Object.values(i.data.grading.perQuestion || {}).some(v => v === null || v === undefined));
+  if (!g.items.length) { showModal('Bộ đề này chưa có bài nộp nào.', null); return; }
+  if (notDone.length) {
+    showModal(`Chưa phát bài được: còn ${notDone.length}/${g.items.length} bài chưa chấm xong hoặc chưa lưu điểm:\n\n• ${notDone.map(i => i.data.student.name + (i.grading?.pendingEssay ? ` (còn ${i.grading.pendingEssay} câu tự luận)` : ' (chưa lưu điểm)')).join('\n• ')}\n\nChấm xong rồi bấm “Lưu điểm”, sau đó phát bài.`, null);
+    return;
+  }
+  // Gửi kèm đáp án để học sinh xem lại (lúc này đã chấm xong nên không còn bí mật)
+  const key = {};
+  g.set.exams.forEach(e => e.questions.forEach(q => { key[q.id] = q.answer; }));
+  showModal(`Phát bài cho ${g.items.length} học sinh?\n\nHọc sinh sẽ xem được bài làm, điểm từng câu, nhận xét và đáp án đúng (chỉ xem, không sửa được).`, async () => {
+    try {
+      const r = await api('returnSet', { examSetId: g.setId, key });
+      g.returnedAt = r.returnedAt;
+      renderGradingTable();
+      showModal(`Đã phát bài cho ${r.count} học sinh.`, null);
+    } catch (err) {
+      showModal(err.message === 'not_all_graded' && err.names ? `Máy chủ báo còn bài chưa chấm xong:\n• ${err.names.join('\n• ')}` : apiErrorText(err), null);
+    }
+  });
 }
