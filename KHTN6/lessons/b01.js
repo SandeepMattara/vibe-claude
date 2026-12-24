@@ -646,7 +646,7 @@ registerLesson({
    "points": 1,
    "text": "Khoa học tự nhiên là ngành khoa học nghiên cứu về:",
    "options": [
-    "Các sự vật, hiện tượng, quy luật tự nhiên",
+    "Các sự vật, hiện tượng, quy luật tự nhiên ...",
     "Văn hoá các dân tộc",
     "Kinh tế thị trường",
     "Lịch sử thế giới"
