@@ -40,7 +40,7 @@
       <button class="btn-quick" onclick="quickLoginStudent()">🎒 Vào nhanh — Học sinh demo</button>
       <button class="btn-quick" onclick="quickLoginTeacher()">👨‍🏫 Vào nhanh — Giáo viên demo</button>
     </div>
-    <div class="app-version">Phiên bản 2026.12.23.6</div>
+    <div class="app-version">Phiên bản 2026.12.24.5</div>
   </div>
 </div>
 
@@ -59,7 +59,11 @@
       <button class="teacher-tool" onclick="goTo('screen-builder')">📝 Tạo đề</button>
       <button class="teacher-tool" onclick="goTo('screen-saved')">📚 Đề đã tạo</button>
     </div>
-    <button class="teacher-tool hidden" id="btn-grading" onclick="goTo('screen-grading')">✅ Chấm bài</button>
+    <div class="teacher-row hidden" id="btn-grading">
+      <button class="teacher-tool" onclick="goTo('screen-grading')">✅ Chấm bài</button>
+      <button class="teacher-tool" onclick="goTo('screen-classes')">👥 Danh sách lớp</button>
+      <button class="teacher-tool" onclick="openPicker()">🎲 Gọi tên</button>
+    </div>
     <button class="teacher-tool hidden" id="btn-official" onclick="goTo('screen-official')">✍️ Bài kiểm tra của lớp</button>
     <div class="demo-note hidden" id="demo-note">Chế độ demo: chưa kết nối Google Drive, đề và bài nộp lưu tạm trong trình duyệt này.</div>
   </div>
@@ -263,6 +267,73 @@
 </div>
 
 <!-- ============ SCREEN: SAVED SETS ============ -->
+<div id="screen-picker" class="screen">
+  <header class="topbar">
+    <button class="btn-icon" onclick="goTo('screen-subjects')">←</button>
+    <h2>Gọi tên trả bài</h2>
+    <span></span>
+  </header>
+  <div class="home-content pk-wrap">
+    <div class="pk-bar">
+      <select id="pk-class" onchange="pickerClassChanged()"></select>
+      <label class="pk-opt"><input type="checkbox" id="pk-norepeat" checked> Không gọi trùng</label>
+      <span id="pk-left" class="pk-left"></span>
+    </div>
+    <div id="pk-modes" class="pk-modes"></div>
+    <div id="pk-play" class="hidden">
+      <div class="pk-modehead"><button class="btn-secondary" onclick="showPickerModes()">← Chọn kiểu khác</button><h3 id="pk-mode-title"></h3></div>
+      <div class="pk-stage" id="pk-stage"></div>
+      <div class="pk-result" id="pk-result"></div>
+      <div class="pk-actions">
+        <button class="btn-primary pk-spin" id="pk-spin" onclick="spinPicker()">🎲 Bắt đầu</button>
+        <button class="btn-secondary" onclick="resetPicker()">↺ Làm lại từ đầu</button>
+      </div>
+    </div>
+    <h3 class="pk-h">Đã gọi</h3>
+    <div id="pk-history" class="pk-history"></div>
+  </div>
+</div>
+
+<div id="screen-classes" class="screen">
+  <header class="topbar">
+    <button class="btn-icon" onclick="goTo('screen-subjects')">←</button>
+    <h2>Danh sách lớp</h2>
+    <span></span>
+  </header>
+  <div class="home-content">
+    <div class="teacher-row" style="margin:0 0 18px">
+      <label class="teacher-tool file-btn">📥 Nhập từ Excel<input type="file" id="class-file" accept=".xlsx,.xls,.csv" onchange="importClassExcel(this.files[0])"></label>
+      <button class="teacher-tool" onclick="newEmptyClass()">➕ Tạo lớp trống</button>
+    </div>
+    <div id="class-list"></div>
+  </div>
+</div>
+
+<div id="screen-class-edit" class="screen">
+  <header class="topbar">
+    <button class="btn-icon" onclick="goTo('screen-classes')">←</button>
+    <h2 id="ce-title">Lớp</h2>
+    <span class="ce-saved" id="ce-saved">✓ Đã lưu</span>
+  </header>
+  <div class="home-content">
+    <div class="ce-meta">
+      <label>Tên lớp<input id="ce-name" oninput="editClassMeta()"></label>
+      <label>Mã lớp (dùng khi học sinh đăng nhập)<input id="ce-code" oninput="editClassMeta()"></label>
+      <label>Năm học<input id="ce-year" oninput="editClassMeta()" placeholder="2026-2027"></label>
+    </div>
+    <div class="ce-bar">
+      <span id="ce-stats"></span>
+      <div class="ce-actions">
+        <button class="btn-secondary" onclick="addClassRow()">➕ Thêm học sinh</button>
+        <button class="btn-secondary" onclick="exportClassExcel()">⬇️ Xuất Excel</button>
+        <button class="btn-secondary btn-danger" onclick="deleteClass(editingClass.uid)">Xoá lớp</button>
+      </div>
+    </div>
+    <div class="xl-wrap" id="ce-grid"></div>
+    <div class="ce-hint">Bấm vào ô để sửa như Excel · Enter / ↑ ↓ để chuyển dòng · Enter ở dòng cuối để thêm dòng mới · Tự động lưu</div>
+  </div>
+</div>
+
 <div id="screen-saved" class="screen">
   <header class="topbar">
     <button class="btn-icon" onclick="goTo('screen-subjects')">←</button>
@@ -406,6 +477,8 @@
 <script src="app.js"></script>
 <script src="builder.js"></script>
 <script src="grading.js"></script>
+<script src="classes.js"></script>
+<script src="picker.js"></script>
 <div id="print-area"></div>
 </body>
 </html>
