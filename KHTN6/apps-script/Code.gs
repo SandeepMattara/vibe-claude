@@ -1,11 +1,12 @@
 // KHTN6 — nhận bài nộp và phục vụ giáo viên. Chạy bằng tài khoản giáo viên.
-// Script Properties cần có: SUBMIT_SECRET, TEACHER_CODE. ROOT_FOLDER_ID tự tạo lần đầu.
+// Không cần đặt Script Properties. ROOT_FOLDER_ID tự tạo lần đầu.
+// CLASS_FOLDER_ID (tuỳ chọn): ID thư mục Drive chứa file Excel danh sách lớp.
 
 const PROPS = PropertiesService.getScriptProperties();
 const SET_ID_RE = /^[a-z0-9]+_(ly|hoa|sinh)_b\d{2}-b\d{2}_\d{8}(-v\d+)?$/;
 const FILE_RE = /^[a-z0-9]+_(ly|hoa|sinh)_\d{9,11}\.json$/;
 const MAX_BODY = 300000;
-const TEACHER_ONLY = ['publish', 'listSets', 'listSubmissions', 'saveGrading'];
+const DEFAULT_CLASS_FOLDER_ID = '1g84rE-mby3j6A7nBxp58GfQWkIoMkziX'; // thư mục "Danh Sach Lop"
 
 function doGet() {
   return out({ ok: true, service: 'khtn6' });
@@ -15,10 +16,6 @@ function doPost(e) {
   try {
     if (!e.postData || e.postData.contents.length > MAX_BODY) throw new Error('too_large');
     const b = JSON.parse(e.postData.contents);
-    if (b.secret !== PROPS.getProperty('SUBMIT_SECRET')) throw new Error('bad_secret');
-    if (TEACHER_ONLY.indexOf(b.action) >= 0 && b.teacherCode !== PROPS.getProperty('TEACHER_CODE')) {
-      throw new Error('bad_teacher_code');
-    }
     return out(handle(b));
   } catch (err) {
     return out({ ok: false, error: String(err.message || err) });
@@ -35,6 +32,8 @@ function handle(b) {
     case 'listSets': return listSets();
     case 'listSubmissions': return listSubmissions(b.examSetId);
     case 'saveGrading': return saveGrading(b);
+    case 'listClassFiles': return listClassFiles();
+    case 'getClassFile': return getClassFile(b.fileId);
   }
   throw new Error('unknown_action');
 }
@@ -186,4 +185,36 @@ function countFiles(folder) {
 
 function out(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// ===== Danh sách lớp từ Drive =====
+function classFolder() {
+  return DriveApp.getFolderById(PROPS.getProperty('CLASS_FOLDER_ID') || DEFAULT_CLASS_FOLDER_ID);
+}
+
+function listClassFiles() {
+  const it = classFolder().getFiles(), files = [];
+  while (it.hasNext()) {
+    const f = it.next();
+    if (!/\.(xlsx|xls|csv)$/i.test(f.getName()) && f.getMimeType() !== MimeType.GOOGLE_SHEETS) continue;
+    files.push({ id: f.getId(), name: f.getName(), modified: f.getLastUpdated().toISOString(), size: f.getSize() });
+  }
+  files.sort(function (a, b) { return b.modified.localeCompare(a.modified); });
+  return { ok: true, files: files };
+}
+
+function getClassFile(id) {
+  const f = DriveApp.getFileById(id);
+  // Chỉ cho lấy file nằm trong thư mục danh sách lớp
+  const parents = f.getParents(), folderId = classFolder().getId();
+  let inside = false;
+  while (parents.hasNext()) if (parents.next().getId() === folderId) inside = true;
+  if (!inside) throw new Error('not_in_class_folder');
+  let blob = f.getBlob(), name = f.getName();
+  if (f.getMimeType() === MimeType.GOOGLE_SHEETS) {
+    blob = UrlFetchApp.fetch('https://docs.google.com/spreadsheets/d/' + id + '/export?format=xlsx',
+      { headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() } }).getBlob();
+    name += '.xlsx';
+  }
+  return { ok: true, name: name, base64: Utilities.base64Encode(blob.getBytes()) };
 }

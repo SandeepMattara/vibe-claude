@@ -73,15 +73,65 @@ async function importClassExcel(file) {
   document.getElementById('class-file').value = '';
   try {
     await loadSheetJS();
-    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: false });
-    const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: '' });
-    const c = parseClassRows(rows, file.name);
-    storeClass(c);
-    showModal(`Đã nhập lớp ${c.name}: ${c.students.length} học sinh.\n\nKiểm tra lại bảng và điền cột SĐT (dùng làm mã đăng nhập của học sinh).`, null);
-    openClass(c.uid);
+    importClassBuffer(await file.arrayBuffer(), file.name, 'excel');
   } catch (err) {
     showModal(err.message, null);
   }
+}
+
+function importClassBuffer(buf, fileName, source) {
+  const wb = XLSX.read(buf, { type: 'array', cellDates: false });
+  const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: false, defval: '' });
+  const c = parseClassRows(rows, fileName);
+  if (source) c.source = source + ': ' + fileName;
+  const done = () => {
+    storeClass(c);
+    showModal(`Đã nhập lớp ${c.name}: ${c.students.length} học sinh.\n\nKiểm tra lại bảng và điền cột SĐT (dùng làm mã đăng nhập của học sinh).`, null);
+    openClass(c.uid);
+  };
+  const old = Object.values(loadClasses()).find(o => o.name === c.name);
+  if (!old) return done();
+  // Lớp đã có: OK = ghi đè (giữ SĐT đã nhập theo tên), Huỷ = tạo bản mới
+  showModal(`Lớp ${c.name} đã có trong app (${old.students.length} học sinh).\n\nBấm OK để GHI ĐÈ lớp cũ (giữ lại SĐT đã nhập), hoặc Huỷ để tạo BẢN MỚI.`, () => {
+    const phones = Object.fromEntries(old.students.filter(s => s.phone).map(s => [s.name, s.phone]));
+    c.students.forEach(s => { if (!s.phone && phones[s.name]) s.phone = phones[s.name]; });
+    c.uid = old.uid; c.createdAt = old.createdAt;
+    done();
+  });
+  const cancel = document.getElementById('modal-cancel'), ok = document.getElementById('modal-ok'), okFn = ok.onclick;
+  const restore = () => { cancel.onclick = closeModal; };
+  cancel.onclick = () => { restore(); closeModal(); c.name += ' (mới)'; c.uid = 'c' + Date.now(); done(); };
+  ok.onclick = () => { restore(); okFn(); };
+}
+
+// ===== Chọn file danh sách lớp từ Google Drive (qua Apps Script) =====
+async function openDriveClassPicker() {
+  const box = document.getElementById('drive-class-list');
+  box.classList.remove('hidden');
+  box.innerHTML = '<div class="muted-box">Đang tải danh sách file trên Drive…</div>';
+  try {
+    const r = await api('listClassFiles');
+    box.innerHTML = `<div class="drive-head">☁️ Thư mục “Danh Sach Lop” trên Drive${isDemoMode() ? ' <span class="bd-tag">demo</span>' : ''}
+        <button class="btn-secondary" onclick="document.getElementById('drive-class-list').classList.add('hidden')">Đóng</button></div>` +
+      (r.files.length ? r.files.map(f => `<div class="official-card">
+        <div class="info"><div class="t">📄 ${escapeHtml(f.name)}</div><div class="s">sửa lúc ${new Date(f.modified).toLocaleString('vi-VN')}</div></div>
+        <button class="btn-primary" onclick="importDriveClass('${f.id}', this)">Nhập lớp này</button></div>`).join('')
+        : '<div class="muted-box">Thư mục chưa có file Excel nào.</div>');
+  } catch (err) {
+    box.innerHTML = `<div class="muted-box">${escapeHtml(apiErrorText(err))}</div>`;
+  }
+}
+
+async function importDriveClass(id, btn) {
+  btn.disabled = true; const t = btn.textContent; btn.textContent = 'Đang tải…';
+  try {
+    const [r] = await Promise.all([api('getClassFile', { fileId: id }), loadSheetJS()]);
+    const bin = atob(r.base64), buf = new Uint8Array(bin.length);
+    for (let k = 0; k < bin.length; k++) buf[k] = bin.charCodeAt(k);
+    importClassBuffer(buf, r.name, 'drive');
+  } catch (err) {
+    showModal(apiErrorText(err), null);
+  } finally { btn.disabled = false; btn.textContent = t; }
 }
 
 function parseClassRows(rows, fileName) {
@@ -260,4 +310,49 @@ async function exportClassExcel() {
   } catch (err) {
     showModal(err.message, null);
   }
+}
+
+// ===== Hướng dẫn kết nối Drive =====
+function renderDriveGuide() {
+  const url = localStorage.getItem('api_url') || '';
+  document.getElementById('guide-url').value = url;
+  document.getElementById('guide-status').innerHTML = isDemoMode()
+    ? '⚪ Đang ở <b>chế độ demo</b>: chưa kết nối Google Drive.'
+    : '🟢 Đã kết nối Apps Script' + (url ? '' : ' (gắn cố định trong api.js)') + '.';
+  document.getElementById('guide-status').className = 'guide-status ' + (isDemoMode() ? '' : 'ok');
+}
+
+async function copyAppsScript(btn) {
+  try {
+    const code = APPS_SCRIPT_CODE;
+    try { await navigator.clipboard.writeText(code); }
+    catch (e) { // file:// có thể chặn clipboard API: dùng cách chép cũ
+      const t = document.createElement('textarea'); t.value = code; document.body.appendChild(t); t.select();
+      const ok = document.execCommand('copy'); t.remove(); if (!ok) throw e;
+    }
+    btn.textContent = '✓ Đã chép mã — sang bước 2';
+  } catch (e) {
+    showModal('Trình duyệt không cho chép tự động. Mở file KHTN6/apps-script/Code.gs, chọn tất cả rồi chép.', null);
+  }
+}
+
+async function saveApiUrl() {
+  const url = document.getElementById('guide-url').value.trim();
+  if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) {
+    showModal('URL chưa đúng dạng https://script.google.com/macros/s/…/exec', null); return;
+  }
+  try {
+    const r = await (await fetch(url)).json();
+    if (!r.ok) throw new Error();
+  } catch (e) {
+    showModal('Không gọi được URL này. Kiểm tra bước 4: “Người có quyền truy cập” phải là “Bất kỳ ai”.', null); return;
+  }
+  localStorage.setItem('api_url', url);
+  showModal('Kết nối thành công! App sẽ tải lại để dùng Google Drive.', null);
+  document.getElementById('modal-ok').onclick = () => location.reload();
+}
+
+function clearApiUrl() {
+  localStorage.removeItem('api_url');
+  location.reload();
 }

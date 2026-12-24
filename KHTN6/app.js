@@ -47,6 +47,7 @@ function goTo(screenId) {
   if (screenId === 'screen-builder') initBuilder();
   if (screenId === 'screen-saved') renderSavedSets();
   if (screenId === 'screen-classes') renderClassList();
+  if (screenId === 'screen-drive-guide') renderDriveGuide();
   if (screenId === 'screen-official') renderOfficialList();
   if (screenId === 'screen-grading') initGrading();
 }

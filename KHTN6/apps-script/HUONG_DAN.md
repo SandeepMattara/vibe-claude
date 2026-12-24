@@ -7,14 +7,7 @@ Làm 1 lần, khoảng 10 phút, bằng tài khoản Google của giáo viên.
 2. Đặt tên dự án: `KHTN6 Nop Bai`.
 3. Xoá hết nội dung file `Code.gs` có sẵn, dán toàn bộ nội dung file `apps-script/Code.gs` trong thư mục app vào. Bấm **Lưu** (Ctrl/Cmd + S).
 
-## 2. Đặt mã bí mật
-1. Bên trái bấm biểu tượng bánh răng **Cài đặt dự án** (Project Settings).
-2. Kéo xuống **Thuộc tính tập lệnh** (Script Properties) → **Thêm thuộc tính**:
-   - `SUBMIT_SECRET` = `khtn6-nop-bai` (phải giống `SUBMIT_SECRET` trong file `api.js` của app)
-   - `TEACHER_CODE` = `gv2024` (mã giáo viên; khi đổi mã ở app thì đổi cả ở đây)
-3. Bấm **Lưu thuộc tính**.
-
-## 3. Triển khai thành web app
+## 2. Triển khai thành web app
 1. Góc trên phải bấm **Triển khai** (Deploy) → **Tùy chọn triển khai mới** (New deployment).
 2. Bánh răng cạnh "Chọn loại" → chọn **Ứng dụng web** (Web app).
 3. Điền:
@@ -23,7 +16,7 @@ Làm 1 lần, khoảng 10 phút, bằng tài khoản Google của giáo viên.
 4. Bấm **Triển khai** → **Cấp quyền truy cập** → chọn tài khoản → nếu hiện "Google chưa xác minh ứng dụng này" bấm **Nâng cao** → **Đi tới KHTN6 Nop Bai (không an toàn)** → **Cho phép**. (Đây là script của chính bạn, chỉ truy cập Drive của bạn.)
 5. Sao chép **URL ứng dụng web** (dạng `https://script.google.com/macros/s/.../exec`).
 
-## 4. Gắn URL vào app
+## 3. Gắn URL vào app
 Gửi URL đó cho người làm app (hoặc mở file `api.js`, dán vào dòng `const API_URL = '';` giữa hai dấu nháy) rồi đưa bản mới lên.
 Kiểm tra: mở URL trong trình duyệt phải thấy `{"ok":true,"service":"khtn6"}`.
 
@@ -37,3 +30,10 @@ Kiểm tra: mở URL trong trình duyệt phải thấy `{"ok":true,"service":"k
 
 ## Khi sửa Code.gs
 Sau khi sửa phải **Triển khai → Quản lý các bản triển khai → bút chì → Phiên bản: Phiên bản mới → Triển khai**. URL giữ nguyên.
+
+## Danh sách lớp từ Drive
+
+- Bỏ file Excel danh sách lớp (.xlsx, .xls, .csv hoặc Google Sheets) vào thư mục **Danh Sach Lop** trên Drive.
+- Mặc định script dùng thư mục có ID `1g84rE-mby3j6A7nBxp58GfQWkIoMkziX`. Muốn đổi thư mục: thêm Script Property `CLASS_FOLDER_ID` = ID thư mục mới (phần cuối của link thư mục).
+- Lần đầu chạy, Google sẽ hỏi lại quyền truy cập Drive: bấm Cho phép.
+- Trong app: Giáo viên → 👥 Danh sách lớp → ☁️ Chọn từ Drive → Nhập lớp này. Chỉ giáo viên (có mã giáo viên) mới lấy được file.

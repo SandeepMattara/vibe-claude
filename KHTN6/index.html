@@ -40,7 +40,7 @@
       <button class="btn-quick" onclick="quickLoginStudent()">🎒 Vào nhanh — Học sinh demo</button>
       <button class="btn-quick" onclick="quickLoginTeacher()">👨‍🏫 Vào nhanh — Giáo viên demo</button>
     </div>
-    <div class="app-version">Phiên bản 2026.12.24.7</div>
+    <div class="app-version">Phiên bản 2026.12.24.12</div>
   </div>
 </div>
 
@@ -294,6 +294,78 @@
   </div>
 </div>
 
+<div id="screen-drive-guide" class="screen">
+  <header class="topbar">
+    <button class="btn-icon" onclick="goTo('screen-classes')">←</button>
+    <h2>Hướng dẫn kết nối Google Drive</h2>
+    <span></span>
+  </header>
+  <div class="home-content guide">
+    <div class="guide-status" id="guide-status"></div>
+    <p class="guide-intro">Làm <b>một lần</b>, khoảng 10 phút, trên máy tính, bằng tài khoản Google chứa thư mục <b>Danh Sach Lop</b>.
+      Sau khi xong, app lấy được danh sách lớp từ Drive, và học sinh nộp bài thẳng vào Drive của bạn.</p>
+
+    <div class="guide-step"><div class="n">1</div><div class="c">
+      <h3>Chép mã Apps Script</h3>
+      <p>Bấm nút dưới đây để chép toàn bộ mã vào bộ nhớ tạm.</p>
+      <button class="btn-primary" onclick="copyAppsScript(this)">📋 Chép mã Code.gs</button>
+      <p class="guide-note">Nếu nút không chép được: mở file <code>KHTN6/apps-script/Code.gs</code> trong thư mục app, chọn tất cả (Cmd/Ctrl + A) rồi chép.</p>
+    </div></div>
+
+    <div class="guide-step"><div class="n">2</div><div class="c">
+      <h3>Tạo dự án Apps Script</h3>
+      <ol>
+        <li>Mở <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com → Dự án mới</a> (đăng nhập đúng tài khoản Google có thư mục Danh Sach Lop).</li>
+        <li>Bấm vào chữ <b>“Dự án không có tiêu đề”</b> ở góc trên trái, đổi tên thành <code>KHTN6</code>.</li>
+        <li>Trong ô soạn mã (file <code>Code.gs</code>), <b>xoá hết</b> dòng <code>function myFunction() {…}</code> có sẵn.</li>
+        <li>Dán mã vừa chép (Cmd/Ctrl + V), rồi bấm biểu tượng 💾 <b>Lưu</b> (hoặc Cmd/Ctrl + S).</li>
+      </ol>
+    </div></div>
+
+    <div class="guide-step"><div class="n">3</div><div class="c">
+      <h3>Triển khai thành ứng dụng web</h3>
+      <ol>
+        <li>Góc trên phải bấm nút xanh <b>Triển khai</b> → <b>Tùy chọn triển khai mới</b>.</li>
+        <li>Bấm bánh răng ⚙️ cạnh chữ “Chọn loại” → chọn <b>Ứng dụng web</b>.</li>
+        <li>Điền:
+          <ul><li><b>Thực thi dưới dạng:</b> Tôi (email của bạn)</li>
+              <li><b>Người có quyền truy cập:</b> Bất kỳ ai</li></ul></li>
+        <li>Bấm <b>Triển khai</b> → <b>Cấp quyền truy cập</b> → chọn tài khoản của bạn.</li>
+        <li>Nếu hiện <i>“Google chưa xác minh ứng dụng này”</i>: bấm <b>Nâng cao</b> → <b>Đi tới KHTN6 (không an toàn)</b> → <b>Cho phép</b>.
+          <p class="guide-note">Đây là script của chính bạn, chạy bằng tài khoản của bạn, chỉ đọc/ghi Drive của bạn. Thư mục Drive vẫn riêng tư.</p></li>
+        <li>Chép <b>URL ứng dụng web</b> (dạng <code>https://script.google.com/macros/s/…/exec</code>).</li>
+      </ol>
+    </div></div>
+
+    <div class="guide-step"><div class="n">4</div><div class="c">
+      <h3>Dán URL vào app</h3>
+      <input id="guide-url" class="guide-input" placeholder="https://script.google.com/macros/s/…/exec">
+      <div class="guide-btns">
+        <button class="btn-primary" onclick="saveApiUrl()">🔗 Kết nối</button>
+        <button class="btn-secondary" onclick="clearApiUrl()">Ngắt kết nối (về demo)</button>
+      </div>
+      <p class="guide-note">App sẽ thử gọi Drive ngay. URL chỉ lưu trên trình duyệt này: dùng máy khác thì dán lại, hoặc nhờ người làm app gắn cố định vào <code>api.js</code> cho cả lớp dùng (học sinh nộp bài cần cách này).</p>
+    </div></div>
+
+    <div class="guide-step"><div class="n">5</div><div class="c">
+      <h3>Bỏ file danh sách lớp vào Drive</h3>
+      <ul>
+        <li>Đặt file Excel (.xlsx, .xls, .csv) hoặc Google Sheets vào thư mục <b>Danh Sach Lop</b>.</li>
+        <li>File cần có hàng tiêu đề chứa cột <b>Họ tên</b> (hoặc Họ / Tên), có thể có Ngày sinh, Giới tính, SĐT.</li>
+        <li>Quay lại <b>👥 Danh sách lớp → ☁️ Chọn từ Drive → Nhập lớp này</b>.</li>
+      </ul>
+    </div></div>
+
+    <div class="guide-step"><div class="n">?</div><div class="c">
+      <h3>Gặp lỗi?</h3>
+      <ul>
+        <li><b>Không tải được / lỗi mạng</b>: ở bước 4 phải chọn “Bất kỳ ai”; mở URL trong trình duyệt phải thấy <code>{"ok":true,"service":"khtn6"}</code>.</li>
+        <li><b>Sửa mã Code.gs sau này</b>: Triển khai → Quản lý các bản triển khai → ✏️ → Phiên bản: <b>Phiên bản mới</b> → Triển khai. URL giữ nguyên.</li>
+      </ul>
+    </div></div>
+  </div>
+</div>
+
 <div id="screen-classes" class="screen">
   <header class="topbar">
     <button class="btn-icon" onclick="goTo('screen-subjects')">←</button>
@@ -301,10 +373,13 @@
     <span></span>
   </header>
   <div class="home-content">
-    <div class="teacher-row" style="margin:0 0 18px">
+    <div class="teacher-row" style="margin:0 0 18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
       <label class="teacher-tool file-btn">📥 Nhập từ Excel<input type="file" id="class-file" accept=".xlsx,.xls,.csv" onchange="importClassExcel(this.files[0])"></label>
+      <button class="teacher-tool" onclick="openDriveClassPicker()">☁️ Chọn từ Drive</button>
       <button class="teacher-tool" onclick="newEmptyClass()">➕ Tạo lớp trống</button>
+      <button class="teacher-tool" onclick="goTo('screen-drive-guide')">📖 Hướng dẫn kết nối Drive</button>
     </div>
+    <div id="drive-class-list" class="drive-box hidden"></div>
     <div id="class-list"></div>
   </div>
 </div>
@@ -477,6 +552,7 @@
 <script src="app.js"></script>
 <script src="builder.js"></script>
 <script src="grading.js"></script>
+<script src="apps-script/code-gs.js"></script>
 <script src="classes.js"></script>
 <script src="picker.js"></script>
 <div id="print-area"></div>

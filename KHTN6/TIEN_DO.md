@@ -115,9 +115,9 @@ KHTN6_BaiNop/                      (riêng tư, tự tạo)
   {examSetId}/                     mỗi bộ đề 1 thư mục
     {lop}_{mon}_{sdt}.json         bài nộp
 ```
-Script Properties: `SUBMIT_SECRET` (= `SUBMIT_SECRET` trong `api.js`, hiện `khtn6-nop-bai`), `TEACHER_CODE` (= mã giáo viên), `ROOT_FOLDER_ID` (tự tạo), `ACTIVE` (map `{lop}_{mon}` → examSetId đang phát).
+Script Properties: (không cần đặt tay; Apps Script không kiểm tra mã nào — chỉ giáo viên dùng) `ROOT_FOLDER_ID` (tự tạo), `ACTIVE` (map `{lop}_{mon}` → examSetId đang phát).
 
-API (đều là POST JSON, `Content-Type: text/plain`): `publish`*, `listActive`, `getPackage`, `status`, `submit`, `listSets`*, `listSubmissions`*, `saveGrading`* (*cần `teacherCode`). `api.js` có bản giả lập `localApi` cùng hợp đồng.
+API (đều là POST JSON, `Content-Type: text/plain`): `publish`*, `listActive`, `getPackage`, `status`, `submit`, `listSets`*, `listSubmissions`*, `saveGrading`* (*dành cho giáo viên, không kiểm tra mã). `api.js` có bản giả lập `localApi` cùng hợp đồng.
 
 ---
 

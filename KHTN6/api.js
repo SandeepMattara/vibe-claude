@@ -1,15 +1,14 @@
 // Dán URL web app Apps Script vào đây sau khi triển khai (xem apps-script/HUONG_DAN.md).
 // Để trống = chế độ demo: dữ liệu lưu trong trình duyệt này.
-const API_URL = '';
-const SUBMIT_SECRET = 'khtn6-nop-bai';
+// Giáo viên cũng có thể dán URL trong app (Hướng dẫn kết nối Drive) — lưu ở trình duyệt đó.
+const API_URL = localStorage.getItem('api_url') || '';
 
 const SET_ID_RE = /^[a-z0-9]+_(ly|hoa|sinh)_b\d{2}-b\d{2}_\d{8}(-v\d+)?$/;
 const FILE_RE = /^[a-z0-9]+_(ly|hoa|sinh)_\d{9,11}\.json$/;
 
 async function api(action, data = {}) {
   if (!API_URL) return localApi(action, data);
-  const body = { action, secret: SUBMIT_SECRET, ...data };
-  if (currentUser?.role === 'teacher') body.teacherCode = currentUser.code;
+  const body = { action, ...data };
   const res = await fetch(API_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -30,7 +29,7 @@ function saveMockDrive(d) { localStorage.setItem('mock_drive', JSON.stringify(d)
 
 function localApi(action, b) {
   const d = mockDrive();
-  const teacherOnly = ['publish', 'listSets', 'listSubmissions', 'saveGrading'];
+  const teacherOnly = ['publish', 'listSets', 'listSubmissions', 'saveGrading', 'listClassFiles', 'getClassFile'];
   if (teacherOnly.includes(action) && currentUser?.role !== 'teacher') return Promise.reject(new Error('bad_teacher_code'));
 
   if (action === 'publish') {
@@ -81,6 +80,14 @@ function localApi(action, b) {
     saveMockDrive(d);
     return Promise.resolve({ ok: true });
   }
+  if (action === 'listClassFiles') {
+    // Demo: tên các file đang có trong thư mục "Danh Sach Lop" trên Drive của giáo viên
+    return Promise.resolve({ ok: true, files: [
+      { id: 'demo1', name: 'Danh_sach_hoc_sinh (20).xlsx', modified: '2026-12-24T06:36:41Z' },
+      { id: 'demo2', name: 'Danh_sach_hoc_sinh_2.xlsx', modified: '2026-12-24T06:36:41Z' },
+      { id: 'demo3', name: 'Danh_sach_hoc_sinh (1).xlsx', modified: '2026-12-24T06:36:41Z' }] });
+  }
+  if (action === 'getClassFile') return Promise.reject(new Error('demo_drive'));
   return Promise.reject(new Error('unknown_action'));
 }
 
@@ -91,8 +98,9 @@ function packageMeta(p) {
 
 const API_ERRORS = {
   duplicate: 'Mã học sinh này đã nộp bài trước đó. Mỗi mã chỉ được nộp 1 lần, hệ thống giữ bài nộp đầu tiên.',
-  bad_secret: 'Sai mã bí mật của ứng dụng. Báo giáo viên kiểm tra cấu hình.',
   bad_teacher_code: 'Sai mã giáo viên.',
+  demo_drive: 'Chế độ demo: chưa kết nối Apps Script nên chưa tải được file thật từ Drive. Bấm nút “📖 Hướng dẫn kết nối Drive” và làm theo 5 bước.',
+  not_in_class_folder: 'File không nằm trong thư mục danh sách lớp.',
   bad_name: 'Thông tin lớp/số điện thoại không đúng định dạng.',
   not_found: 'Không tìm thấy đề hoặc bài làm.'
 };
